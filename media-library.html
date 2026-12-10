@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Library | FELCRA Banner Builder</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #24352e;
+}
+.sidebar {
+    width: 245px;
+    background: #123d32;
+    color: white;
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 28px 18px;
+}
+.logo { font-size: 20px; font-weight: bold; margin-bottom: 42px; }
+.logo span { color: #9bd2ae; }
+.menu a {
+    display: block;
+    color: #dce9e2;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+.menu a.active, .menu a:hover { background: #24634e; color: white; }
+.main { margin-left: 245px; padding: 35px; }
+h1 { margin: 0 0 8px; }
+.muted { color: #78877f; }
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.btn {
+    background: #176b50;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+.toolbar {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+input {
+    padding: 12px;
+    border: 1px solid #dce4df;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 180px;
+}
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+.image-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px #153d3210;
+}
+.image-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+.image-info { padding: 14px; }
+.image-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;
+}
+.image-info small { color: #78877f; }
+.actions { display: flex; gap: 7px; margin-top: 12px; }
+.actions button {
+    border: 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e8f2ec;
+    color: #176b50;
+}
+.empty {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 12px;
+    color: #78877f;
+}
+@media(max-width: 1000px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+@media(max-width: 750px) {
+    .sidebar { position: static; width: 100%; padding: 18px; }
+    .logo { margin-bottom: 15px; }
+    .main { margin: 0; padding: 20px; }
+    .menu { display: flex; flex-wrap: wrap; }
+    .menu a { padding: 9px; font-size: 13px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">FELCRA <span>Banner Builder</span></div>
+    <nav class="menu">
+        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+        <a href="media-library.html" class="active">▣ &nbsp; Media Library</a>
+        <a href="#">▤ &nbsp; Banner Builder</a>
+        <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
+        <a href="#">⚙ &nbsp; Tetapan</a>
+        <a href="index.html">↪ &nbsp; Log Keluar</a>
+    </nav>
+</aside>
+
+<main class="main">
+    <div class="header">
+        <div>
+            <h1>Media Library</h1>
+            <div class="muted">Simpan dan urus semua gambar banner FELCRA.</div>
+        </div>
+        <button class="btn" onclick="document.getElementById('fileInput').click()">+ Upload Gambar</button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Cari nama gambar...">
+    </div>
+
+    <div class="gallery" id="gallery">
+        <div class="empty">
+            <h3>Belum ada gambar</h3>
+            <p>Tekan Upload Gambar untuk mula membina koleksi media.</p>
+        </div>
+    </div>
+</main>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const gallery = document.getElementById('gallery');
+const searchInput = document.getElementById('searchInput');
+let images = [];
+
+function renderGallery() {
+    const search = searchInput.value.toLowerCase();
+    const filtered = images.filter(item => item.name.toLowerCase().includes(search));
+
+    gallery.innerHTML = '';
+
+    if (filtered.length === 0) {
+        gallery.innerHTML = '<div class="empty"><h3>Tiada gambar dijumpai</h3></div>';
+        return;
+    }
+
+    filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'image-card';
+
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.name;
+
+        const info = document.createElement('div');
+        info.className = 'image-info';
+
+        const name = document.createElement('strong');
+        name.textContent = item.name;
+
+        const date = document.createElement('small');
+        date.textContent = 'Pratonton sementara';
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+
+        const copy = document.createElement('button');
+        copy.textContent = 'Salin URL';
+        copy.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(item.url);
+                copy.textContent = 'Disalin!';
+            } catch {
+                prompt('Salin URL gambar ini:', item.url);
+            }
+        };
+
+        const remove = document.createElement('button');
+        remove.textContent = 'Buang';
+        remove.onclick = () => {
+            images = images.filter(image => image !== item);
+            URL.revokeObjectURL(item.url);
+            renderGallery();
+        };
+
+        actions.append(copy, remove);
+        info.append(name, date, actions);
+        card.append(img, info);
+        gallery.append(card);
+    });
+}
+
+fileInput.addEventListener('change', event => {
+    Array.from(event.target.files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        images.push({
+            name: file.name,
+            url: URL.createObjectURL(file)
+        });
+    });
+
+    renderGallery();
+    fileInput.value = '';
+});
+
+searchInput.addEventListener('input', renderGallery);
+</script>
+
+</body>
+</html>
