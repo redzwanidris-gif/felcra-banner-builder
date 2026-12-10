@@ -1,26 +1,181 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FELCRA Banner Builder</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELCRA Banner Builder</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f2f5f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 950px;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(0,0,0,.10);
+}
+
+.brand {
+  background: linear-gradient(145deg,#123d32,#176b50);
+  color: white;
+  padding: 55px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  border: 2px solid #d9bd72;
+  color: #e5cf91;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.brand h1 {
+  font-size: 36px;
+  margin: 25px 0 10px;
+}
+
+.brand p {
+  color: #d7e6df;
+  line-height: 1.7;
+}
+
+.brand small {
+  color: #c4d8ce;
+}
+
+.login {
+  padding: 65px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login h2 {
+  color: #183d31;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: #7b8781;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #344b40;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce4df;
+  border-radius: 9px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #176b50;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #176b50;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #10543e;
+}
+
+.footer {
+  text-align: center;
+  color: #9aa59f;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
+@media(max-width:700px) {
+  .container { grid-template-columns: 1fr; }
+  .brand { padding: 30px; min-height: 250px; }
+  .brand h1 { font-size: 28px; }
+  .login { padding: 40px 28px; }
+}
+</style>
 </head>
+
 <body>
+<div class="container">
 
-  <h1>FELCRA Banner Builder</h1>
-  <p>Sistem Pengurusan Banner Portal ePeserta</p>
+  <section class="brand">
+    <div>
+      <div class="logo">F</div>
+      <h1>FELCRA<br>Banner Builder</h1>
+      <p>
+        Sistem Pengurusan Banner<br>
+        Portal ePeserta FELCRA Berhad
+      </p>
+    </div>
+    <small>INTERNAL MANAGEMENT SYSTEM</small>
+  </section>
 
-  <h2>Log Masuk</h2>
+  <section class="login">
+    <h2>Selamat Datang</h2>
+    <p class="subtitle">Sila log masuk untuk meneruskan.</p>
 
-  <form>
-    <label>User ID</label><br>
-    <input type="text" id="user_id" placeholder="Masukkan User ID"><br><br>
+    <form>
+      <label for="user_id">User ID</label>
+      <input id="user_id" type="text"
+        placeholder="Masukkan User ID" required>
 
-    <label>Kata Laluan</label><br>
-    <input type="password" id="password" placeholder="Masukkan kata laluan"><br><br>
+      <label for="password">Kata Laluan</label>
+      <input id="password" type="password"
+        placeholder="Masukkan kata laluan" required>
 
-    <button type="submit">Log Masuk</button>
-  </form>
+      <button type="submit">LOG MASUK</button>
+    </form>
 
+    <div class="footer">
+      FELCRA BERHAD · SISTEM DALAMAN
+    </div>
+  </section>
+
+</div>
 </body>
 </html>
