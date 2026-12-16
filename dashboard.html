@@ -95,27 +95,35 @@ const supabase = createClient(
   "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
 );
 
-const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+const logoutButton = document.getElementById("logoutButton");
 
-if (sessionError || !session) {
-  window.location.replace("index.html");
-} else {
-  document.getElementById("logoutButton").addEventListener("click", async (event) => {
-    event.preventDefault();
+try {
+  const { data: { session }, error } = await supabase.auth.getSession();
 
-    const button = event.currentTarget;
-    button.textContent = "SEDANG LOG KELUAR...";
-
-    const { error } = await supabase.auth.signOut({ scope: "local" });
-
-    if (error) {
-      alert("Log keluar gagal: " + error.message);
-      button.textContent = "↪ Log Keluar";
-      return;
-    }
-
+  if (error || !session) {
     window.location.replace("index.html");
-  });
+  } else {
+    logoutButton.addEventListener("click", async (event) => {
+      event.preventDefault();
+      logoutButton.textContent = "SEDANG LOG KELUAR...";
+      logoutButton.style.pointerEvents = "none";
+
+      try {
+        await Promise.race([
+          supabase.auth.signOut({ scope: "local" }),
+          new Promise((resolve) => setTimeout(resolve, 3000))
+        ]);
+      } catch (err) {
+        console.error("Logout error:", err);
+      }
+
+      localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
+      window.location.replace("index.html");
+    });
+  }
+} catch (err) {
+  console.error("Session error:", err);
+  window.location.replace("index.html");
 }
 </script>
 
