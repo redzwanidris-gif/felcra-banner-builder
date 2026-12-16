@@ -7,195 +7,117 @@
 <title>Dashboard | FELCRA Banner Builder</title>
 <style>
 * { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f7f5;
-    color: #24352e;
+body { margin:0; font-family:Arial,sans-serif; background:#f4f7f5; color:#24352e; }
+.sidebar { width:245px; background:#123d32; color:white; position:fixed; inset:0 auto 0 0; padding:28px 18px; }
+.logo { font-size:21px; font-weight:bold; margin-bottom:42px; }
+.logo span { color:#9bd2ae; }
+.menu a { display:block; color:#dce9e2; text-decoration:none; padding:14px; border-radius:8px; margin-bottom:8px; }
+.menu a.active,.menu a:hover { background:#24634e; color:white; }
+.main { margin-left:245px; padding:35px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; }
+h1 { margin:0 0 8px; font-size:28px; }
+.muted { color:#78877f; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:28px 0; }
+.card { background:white; padding:23px; border-radius:12px; box-shadow:0 2px 12px #153d3210; }
+.number { font-size:30px; font-weight:bold; margin:12px 0 5px; color:#176b50; }
+.section { background:white; padding:25px; border-radius:12px; margin-top:22px; }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { display:inline-block; background:#176b50; color:white; padding:13px 18px; border-radius:8px; text-decoration:none; font-size:14px; }
+.btn.secondary { background:#e8f2ec; color:#176b50; }
+@media(max-width:850px) {
+.sidebar { width:190px; }
+.main { margin-left:190px; padding:22px; }
+.cards { grid-template-columns:repeat(2,1fr); }
 }
-.sidebar {
-    width: 245px;
-    background: #123d32;
-    color: white;
-    position: fixed;
-    inset: 0 auto 0 0;
-    padding: 28px 18px;
-}
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 42px;
-}
-.logo span { color: #9bd2ae; }
-.menu a {
-    display: block;
-    color: #dce9e2;
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-}
-.menu a.active, .menu a:hover {
-    background: #24634e;
-    color: white;
-}
-.main {
-    margin-left: 245px;
-    padding: 35px;
-}
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-h1 { margin: 0 0 8px; font-size: 28px; }
-.muted { color: #78877f; }
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin: 28px 0;
-}
-.card {
-    background: white;
-    padding: 23px;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px #153d3210;
-}
-.card .number {
-    font-size: 30px;
-    font-weight: bold;
-    margin: 12px 0 5px;
-    color: #176b50;
-}
-.section {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 22px;
-}
-.actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-.btn {
-    display: inline-block;
-    background: #176b50;
-    color: white;
-    padding: 13px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-}
-.btn.secondary {
-    background: #e8f2ec;
-    color: #176b50;
-}
-@media(max-width: 850px) {
-    .sidebar { width: 190px; }
-    .main { margin-left: 190px; padding: 22px; }
-    .cards { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width: 550px) {
-    .sidebar {
-        position: static;
-        width: 100%;
-        padding: 18px;
-    }
-    .logo { margin-bottom: 15px; }
-    .menu { display: flex; flex-wrap: wrap; }
-    .menu a { padding: 9px; font-size: 13px; }
-    .main { margin: 0; padding: 20px; }
-    .cards { grid-template-columns: repeat(2, 1fr); }
+@media(max-width:550px) {
+.sidebar { position:static; width:100%; padding:18px; }
+.logo { margin-bottom:15px; }
+.menu { display:flex; flex-wrap:wrap; }
+.menu a { padding:9px; font-size:13px; }
+.main { margin:0; padding:20px; }
+.cards { grid-template-columns:repeat(2,1fr); }
 }
 </style>
 </head>
 <body>
 
 <aside class="sidebar">
-    <div class="logo">FELCRA <span>Banner Builder</span></div>
-    <nav class="menu">
-        <a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
-        <a href="#">▣ &nbsp; Media Library</a>
-        <a href="#">▤ &nbsp; Banner Builder</a>
-        <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
-        <a href="#">⚙ &nbsp; Tetapan</a>
-        <a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
-    </nav>
+<div class="logo">FELCRA <span>Banner Builder</span></div>
+<nav class="menu">
+<a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
+<a href="#">▣ &nbsp; Media Library</a>
+<a href="#">▤ &nbsp; Banner Builder</a>
+<a href="#">♙ &nbsp; Pengurusan Pengguna</a>
+<a href="#">⚙ &nbsp; Tetapan</a>
+<a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
+</nav>
 </aside>
 
 <main class="main">
-    <div class="topbar">
-        <div>
-            <h1>Dashboard</h1>
-            <div class="muted">Sistem Pengurusan Banner FELCRA</div>
-        </div>
-        <strong>Super Admin</strong>
-    </div>
+<div class="topbar">
+<div>
+<h1>Dashboard</h1>
+<div class="muted">Sistem Pengurusan Banner FELCRA</div>
+</div>
+<strong>Super Admin</strong>
+</div>
 
-    <h2>Selamat Datang!</h2>
-    <p class="muted">Urus dan pantau semua banner Portal ePeserta di sini.</p>
+<h2>Selamat Datang!</h2>
+<p class="muted">Urus dan pantau semua banner Portal ePeserta di sini.</p>
 
-    <div class="cards">
-        <div class="card">
-            <div>▣ Jumlah Banner</div>
-            <div class="number">12</div>
-            <div class="muted">Keseluruhan banner</div>
-        </div>
-        <div class="card">
-            <div>🌐 Diterbitkan</div>
-            <div class="number">8</div>
-            <div class="muted">Banner aktif</div>
-        </div>
-        <div class="card">
-            <div>✎ Draf</div>
-            <div class="number">4</div>
-            <div class="muted">Belum diterbitkan</div>
-        </div>
-        <div class="card">
-            <div>♙ Pengguna</div>
-            <div class="number">5</div>
-            <div class="muted">Admin berdaftar</div>
-        </div>
-    </div>
+<div class="cards">
+<div class="card"><div>▣ Jumlah Banner</div><div class="number">12</div><div class="muted">Keseluruhan banner</div></div>
+<div class="card"><div>🌐 Diterbitkan</div><div class="number">8</div><div class="muted">Banner aktif</div></div>
+<div class="card"><div>✎ Draf</div><div class="number">4</div><div class="muted">Belum diterbitkan</div></div>
+<div class="card"><div>♙ Pengguna</div><div class="number">5</div><div class="muted">Admin berdaftar</div></div>
+</div>
 
-    <div class="section">
-        <h2>Pengurusan Banner</h2>
-        <p class="muted">Mulakan dengan mencipta banner baharu atau mengurus koleksi media.</p>
-        <div class="actions">
-            <a class="btn" href="#">+ Cipta Banner Baharu</a>
-            <a class="btn secondary" href="#">Buka Media Library</a>
-        </div>
-    </div>
+<div class="section">
+<h2>Pengurusan Banner</h2>
+<p class="muted">Mulakan dengan mencipta banner baharu atau mengurus koleksi media.</p>
+<div class="actions">
+<a class="btn" href="#">+ Cipta Banner Baharu</a>
+<a class="btn secondary" href="#">Buka Media Library</a>
+</div>
+</div>
 
-    <div class="section">
-        <h2>Aktiviti Terkini</h2>
-        <p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
-    </div>
+<div class="section">
+<h2>Aktiviti Terkini</h2>
+<p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
+</div>
 </main>
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 
-<script>
-const supabase = window.supabase.createClient(
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
   "https://hvcqwxyeglhreyoqgmmq.supabase.co",
   "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
 );
 
-document.getElementById("logoutButton").addEventListener("click", async function(e) {
-  e.preventDefault();
+const { data: { session }, error: sessionError } = await supabase.auth.getSession();
 
-  try {
+if (sessionError || !session) {
+  window.location.replace("index.html");
+} else {
+  document.getElementById("logoutButton").addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const button = event.currentTarget;
+    button.textContent = "SEDANG LOG KELUAR...";
+
     const { error } = await supabase.auth.signOut({ scope: "global" });
 
-    if (error) throw error;
+    if (error) {
+      alert("Log keluar gagal: " + error.message);
+      button.textContent = "↪ Log Keluar";
+      return;
+    }
 
-    window.location.href = "index.html";
-  } catch (error) {
-    alert("Log keluar gagal: " + error.message);
-  }
-});
+    window.location.replace("index.html");
+  });
+}
 </script>
+
 </body>
 </html>
