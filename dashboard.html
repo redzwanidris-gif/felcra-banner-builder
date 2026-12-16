@@ -106,7 +106,7 @@ if (sessionError || !session) {
     const button = event.currentTarget;
     button.textContent = "SEDANG LOG KELUAR...";
 
-    const { error } = await supabase.auth.signOut({ scope: "global" });
+    const { error } = await supabase.auth.signOut({ scope: "local" });
 
     if (error) {
       alert("Log keluar gagal: " + error.message);
