@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FELCRA Banner Builder</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -63,9 +64,7 @@ body {
   line-height: 1.7;
 }
 
-.brand small {
-  color: #c4d8ce;
-}
+.brand small { color: #c4d8ce; }
 
 .login {
   padding: 65px 45px;
@@ -104,9 +103,7 @@ input {
   outline: none;
 }
 
-input:focus {
-  border-color: #176b50;
-}
+input:focus { border-color: #176b50; }
 
 button {
   width: 100%;
@@ -120,8 +117,26 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #10543e;
+button:hover { background: #10543e; }
+button:disabled { opacity: .6; cursor: wait; }
+
+#message {
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.forgot {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.forgot a {
+  color: #176b50;
+  font-size: 13px;
+  text-decoration: none;
 }
 
 .footer {
@@ -159,7 +174,7 @@ button:hover {
     <h2>Selamat Datang</h2>
     <p class="subtitle">Sila log masuk untuk meneruskan.</p>
 
-    <form>
+    <form id="loginForm">
       <label for="user_id">User ID</label>
       <input id="user_id" type="text"
         placeholder="Masukkan User ID" required>
@@ -168,12 +183,14 @@ button:hover {
       <input id="password" type="password"
         placeholder="Masukkan kata laluan" required>
 
-  <button type="submit">LOG MASUK</button>
+      <button id="loginButton" type="submit">LOG MASUK</button>
+    </form>
 
-<p style="text-align:center; margin-top:15px;">
-  <a href="forgot-password.html">Lupa Kata Laluan?</a>
-</p>
-</form>
+    <p class="forgot">
+      <a href="forgot-password.html">Lupa Kata Laluan?</a>
+    </p>
+
+    <p id="message"></p>
 
     <div class="footer">
       FELCRA BERHAD · SISTEM DALAMAN
@@ -181,5 +198,62 @@ button:hover {
   </section>
 
 </div>
+
+<script type="module">
+import { createClient } from
+  "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+  "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+  "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const user_id = document.getElementById("user_id").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  button.textContent = "SEDANG LOG MASUK...";
+  message.textContent = "";
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "user-login",
+      {
+        body: { user_id, password }
+      }
+    );
+
+    if (error) throw error;
+    if (!data || data.error || !data.session) {
+      throw new Error(data?.error || "Log masuk gagal.");
+    }
+
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token
+    });
+
+    if (sessionError) throw sessionError;
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      error.message || "Tidak berjaya log masuk. Sila cuba lagi.";
+
+    button.disabled = false;
+    button.textContent = "LOG MASUK";
+  }
+});
+</script>
+
 </body>
 </html>
