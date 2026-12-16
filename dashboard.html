@@ -175,6 +175,27 @@ h1 { margin: 0 0 8px; font-size: 28px; }
         <p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
     </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const supabase = window.supabase.createClient(
+  "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+  "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
+
+document.getElementById("logoutButton").addEventListener("click", async function(e) {
+  e.preventDefault();
+
+  try {
+    const { error } = await supabase.auth.signOut({ scope: "global" });
+
+    if (error) throw error;
+
+    window.location.href = "index.html";
+  } catch (error) {
+    alert("Log keluar gagal: " + error.message);
+  }
+});
+</script>
 </body>
 </html>
