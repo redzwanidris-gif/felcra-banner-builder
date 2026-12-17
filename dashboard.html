@@ -9,11 +9,38 @@
 <style>
 * { box-sizing:border-box; }
 
+:root {
+  color-scheme: light;
+  --page-bg:#f4f7f5;
+  --text:#24352e;
+  --muted:#78877f;
+  --surface:#ffffff;
+  --border:#e5eee8;
+  --green:#176b50;
+  --green-hover:#12543f;
+  --soft:#e8f2ec;
+  --shadow:0 2px 12px #153d3210;
+}
+
+body.dark-mode {
+  color-scheme:dark;
+  --page-bg:#111b18;
+  --text:#e4eee8;
+  --muted:#9aada3;
+  --surface:#1c2b25;
+  --border:#34473d;
+  --green:#79c99e;
+  --green-hover:#9bdab5;
+  --soft:#293d32;
+  --shadow:0 2px 12px #00000030;
+}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
-  background:#f4f7f5;
-  color:#24352e;
+  background:var(--page-bg);
+  color:var(--text);
+  transition:background .25s,color .25s;
 }
 
 /* SIDEBAR */
@@ -62,15 +89,15 @@ body {
   padding:18px 14px 8px;
 }
 
+body.sidebar-hidden .sidebar {
+  transform:translateX(-100%);
+}
+
 /* MAIN */
 .main {
   margin-left:245px;
   padding:30px 35px;
   transition:margin-left .3s ease;
-}
-
-body.sidebar-hidden .sidebar {
-  transform:translateX(-100%);
 }
 
 body.sidebar-hidden .main {
@@ -92,20 +119,42 @@ body.sidebar-hidden .main {
   gap:18px;
 }
 
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
 .toggle-btn {
   width:42px;
   height:42px;
   border:0;
   border-radius:9px;
-  background:white;
-  color:#176b50;
+  background:var(--surface);
+  color:var(--green);
   font-size:23px;
   cursor:pointer;
-  box-shadow:0 2px 10px #153d3210;
+  box-shadow:var(--shadow);
 }
 
 .toggle-btn:hover {
-  background:#e8f2ec;
+  background:var(--soft);
+}
+
+.theme-btn {
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+
+.theme-btn:hover {
+  background:var(--soft);
 }
 
 h1 {
@@ -113,7 +162,9 @@ h1 {
   font-size:28px;
 }
 
-.muted { color:#78877f; }
+h2 { color:var(--text); }
+
+.muted { color:var(--muted); }
 
 /* CARDS */
 .cards {
@@ -124,25 +175,26 @@ h1 {
 }
 
 .card {
-  background:white;
+  background:var(--surface);
   padding:23px;
   border-radius:12px;
-  box-shadow:0 2px 12px #153d3210;
+  box-shadow:var(--shadow);
+  transition:background .25s;
 }
 
 .number {
   font-size:30px;
   font-weight:bold;
   margin:12px 0 5px;
-  color:#176b50;
+  color:var(--green);
 }
 
 .section {
-  background:white;
+  background:var(--surface);
   padding:25px;
   border-radius:12px;
   margin-top:22px;
-  box-shadow:0 2px 12px #153d3208;
+  box-shadow:var(--shadow);
 }
 
 .actions {
@@ -164,8 +216,8 @@ h1 {
 .btn:hover { background:#12543f; }
 
 .btn.secondary {
-  background:#e8f2ec;
-  color:#176b50;
+  background:var(--soft);
+  color:var(--green);
 }
 
 .feature-grid {
@@ -176,56 +228,50 @@ h1 {
 }
 
 .feature {
-  border:1px solid #e5eee8;
+  border:1px solid var(--border);
   border-radius:10px;
   padding:20px;
 }
 
 .feature h3 {
   margin:0 0 10px;
-  color:#176b50;
+  color:var(--green);
   font-size:17px;
 }
 
 .feature p {
-  color:#78877f;
+  color:var(--muted);
   font-size:13px;
   line-height:1.6;
   min-height:40px;
 }
 
 .feature a {
-  color:#176b50;
+  color:var(--green);
   font-size:13px;
   font-weight:bold;
   text-decoration:none;
 }
 
 /* MOBILE */
-.mobile-overlay {
-  display:none;
-}
+.mobile-overlay { display:none; }
 
 @media(max-width:1000px) {
   .cards { grid-template-columns:repeat(2,1fr); }
 }
 
 @media(max-width:850px) {
-  .sidebar {
-    width:245px;
-  }
+  .sidebar { width:245px; }
 
   .main {
     margin-left:0;
     padding:22px;
   }
 
+  .sidebar { transform:translateX(-100%); }
+
   body:not(.sidebar-hidden) .sidebar {
     transform:translateX(0);
-  }
-
-  .sidebar {
-    transform:translateX(-100%);
   }
 
   body:not(.sidebar-hidden) .mobile-overlay {
@@ -235,26 +281,27 @@ h1 {
     background:#0006;
     z-index:900;
   }
-
-  body:not(.sidebar-hidden) .sidebar {
-    transform:translateX(0);
-  }
 }
 
 @media(max-width:550px) {
   .main { padding:18px; }
-
   .cards { grid-template-columns:repeat(2,1fr); }
-
   .feature-grid { grid-template-columns:1fr; }
-
   .topbar { align-items:flex-start; }
-
   h1 { font-size:23px; }
-
   .card { padding:15px; }
-
   .number { font-size:24px; }
+  .topbar-right { gap:7px; }
+  .topbar-right strong { font-size:12px; }
+}
+
+/* DARK MODE FORM & TEXT */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background:#1c2b25;
+  color:#e4eee8;
+  border-color:#465a4e;
 }
 </style>
 </head>
@@ -305,7 +352,14 @@ h1 {
 
     </div>
 
-    <strong>Super Admin</strong>
+    <div class="topbar-right">
+
+      <button class="theme-btn" id="themeToggle"
+        title="Tukar tema" aria-label="Tukar tema">🌙</button>
+
+      <strong>Super Admin</strong>
+
+    </div>
 
   </div>
 
@@ -381,7 +435,7 @@ h1 {
         <p>
           Ubah warna, saiz, jarak, font dan kelajuan animasi menggunakan Easy Mode atau Advanced Mode.
         </p>
-        <a href="slideshow/index.html">BUKA EDITOR →</a>
+        <a href="slideshow/editor.html">BUKA EDITOR →</a>
       </div>
 
     </div>
@@ -409,7 +463,27 @@ const supabase = createClient(
 const logoutButton = document.getElementById("logoutButton");
 const toggleSidebar = document.getElementById("toggleSidebar");
 const mobileOverlay = document.getElementById("mobileOverlay");
+const themeToggle = document.getElementById("themeToggle");
 
+/* DARK MODE */
+function applyTheme(theme) {
+  document.body.classList.toggle("dark-mode", theme === "dark");
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  themeToggle.title = theme === "dark" ? "Tukar ke Light Mode" : "Tukar ke Dark Mode";
+  localStorage.setItem("felcra_theme", theme);
+}
+
+const savedTheme = localStorage.getItem("felcra_theme") || "light";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("dark-mode")
+    ? "light"
+    : "dark";
+  applyTheme(nextTheme);
+});
+
+/* SIDEBAR */
 function updateSidebar() {
   const isOpen = !document.body.classList.contains("sidebar-hidden");
   toggleSidebar.setAttribute("aria-expanded", String(isOpen));
@@ -425,6 +499,7 @@ mobileOverlay.addEventListener("click", () => {
   updateSidebar();
 });
 
+/* AUTHENTICATION */
 try {
 
   const { data: { session }, error } =
