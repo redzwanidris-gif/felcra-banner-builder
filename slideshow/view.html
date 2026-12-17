@@ -12,6 +12,7 @@
 html,body{
     margin:0;
     width:100%;
+    height:100%;
     min-height:100%;
     font-family:Arial,sans-serif;
     overflow:hidden;
@@ -23,6 +24,11 @@ html,body{
     position:relative;
     overflow:hidden;
     background:#fff;
+    --image-fit:cover;
+    --image-border-width:0px;
+    --image-border-color:#ffffff;
+    --image-padding:0px;
+    --image-radius:0px;
 }
 
 .track{
@@ -37,13 +43,19 @@ html,body{
     height:100%;
     position:relative;
     overflow:hidden;
+    border:var(--image-border-width) solid var(--image-border-color);
+    padding:var(--image-padding);
+    border-radius:var(--image-radius);
+    background:inherit;
 }
 
 .slide img{
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:var(--image-fit);
+    object-position:center;
     display:block;
+    border-radius:inherit;
 }
 
 .slide a{
@@ -61,6 +73,7 @@ html,body{
     color:white;
     font-weight:bold;
     background:linear-gradient(transparent,#0009);
+    pointer-events:none;
 }
 
 .arrow{
@@ -140,18 +153,14 @@ html,body{
     height:100%;
 }
 
-.vertical{
-    flex-direction:column;
-}
+.vertical{flex-direction:column}
 
 .vertical .slide{
     min-width:100%;
     min-height:100%;
 }
 
-.stacked .slide{
-    min-width:100%;
-}
+.stacked .slide{min-width:100%}
 
 .masonry{
     display:grid;
@@ -163,9 +172,7 @@ html,body{
     height:100%;
 }
 
-.team .slide img{
-    object-fit:cover;
-}
+.team .slide img{object-fit:var(--image-fit)}
 
 #slideshow[data-mode="stacked"] .track{
     justify-content:center;
@@ -199,20 +206,11 @@ html,body{
     border:4px solid white;
 }
 
-#slideshow[data-mode="coverflow"] .slide{
-    min-width:70%;
-}
-
-#slideshow[data-mode="hero"] .slide{
-    min-width:100%;
-}
-
-#slideshow[data-mode="split"] .slide{
-    min-width:50%;
-}
+#slideshow[data-mode="coverflow"] .slide{min-width:70%}
+#slideshow[data-mode="hero"] .slide{min-width:100%}
+#slideshow[data-mode="split"] .slide{min-width:50%}
 
 @media(max-width:600px){
-    #slideshow{height:220px}
     .arrow{width:32px;height:32px}
     .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
     .masonry{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -237,14 +235,24 @@ const SUPABASE_KEY =
 "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const container=document.getElementById("slideshow");
+const params=new URLSearchParams(location.search);
 
 let images=[];
 let settings={};
 let currentIndex=0;
 let timer=null;
 let refreshTimer=null;
+
+const embedOptions={
+    fit:params.get("fit"),
+    border:params.get("border"),
+    borderColor:params.get("borderColor"),
+    borderWidth:params.get("borderWidth"),
+    padding:params.get("padding"),
+    radius:params.get("radius"),
+    responsive:params.get("responsive")
+};
 
 function showStatus(message){
     container.innerHTML=
@@ -255,16 +263,46 @@ function safeUrl(url){
     try{
         const parsed=new URL(url);
         return ["http:","https:"].includes(parsed.protocol)
-            ? parsed.href
-            : "";
+            ? parsed.href : "";
     }catch{
         return "";
     }
 }
 
 function getToken(){
-    const params=new URLSearchParams(location.search);
     return params.get("token");
+}
+
+function getDisplaySettings(){
+    const result={...settings};
+
+    if(["contain","cover"].includes(embedOptions.fit)){
+        result.imageFit=embedOptions.fit;
+    }
+
+    if(embedOptions.border==="0"){
+        result.embedBorder=false;
+    }else if(embedOptions.border==="1"){
+        result.embedBorder=true;
+    }
+
+    if(embedOptions.borderColor){
+        result.embedBorderColor="#"+embedOptions.borderColor.replace(/^#/,"");
+    }
+
+    if(embedOptions.borderWidth!==null){
+        result.embedBorderWidth=Number(embedOptions.borderWidth);
+    }
+
+    if(embedOptions.padding!==null){
+        result.embedPadding=Number(embedOptions.padding);
+    }
+
+    if(embedOptions.radius!==null){
+        result.embedRadius=Number(embedOptions.radius);
+    }
+
+    return result;
 }
 
 async function loadSlideshow(){
@@ -310,7 +348,11 @@ async function loadSlideshow(){
 function renderSlideshow(){
     clearInterval(timer);
 
+    const display=getDisplaySettings();
     const mode=settings.displayMode || "slider";
+
+    const responsive=embedOptions.responsive==="1";
+
     const height=Math.max(120,Math.min(1000,
         Number(settings.slideHeight)||350
     ));
@@ -319,22 +361,38 @@ function renderSlideshow(){
     const radius=Math.max(0,Number(settings.slideRadius)||0);
 
     container.innerHTML="";
-    container.style.height=height+"px";
+    container.style.height=responsive?"100%":height+"px";
     container.style.background=settings.bgColor || "#fff";
     container.style.fontFamily=settings.fontFamily || "Arial";
     container.dataset.mode=mode;
 
-    container.style.setProperty("--gap",gap+"px");
-    container.style.setProperty("--radius",radius+"px");
+    const fit=display.imageFit==="contain"?"contain":"cover";
+    const borderEnabled=display.embedBorder!==false;
+    const borderWidth=borderEnabled
+        ? Math.max(0,Math.min(20,Number(display.embedBorderWidth)||0))
+        : 0;
 
-    const track=document.createElement("div");
-    track.className="track";
+    const borderColor=display.embedBorderColor || "#ffffff";
+    const padding=Math.max(0,Math.min(40,Number(display.embedPadding)||0));
+    const imageRadius=Math.max(0,Math.min(60,Number(display.embedRadius)||radius));
+
+    container.style.setProperty("--image-fit",fit);
+    container.style.setProperty("--image-border-width",borderWidth+"px");
+    container.style.setProperty("--image-border-color",borderColor);
+    container.style.setProperty("--image-padding",padding+"px");
+    container.style.setProperty("--image-radius",imageRadius+"px");
+    container.style.setProperty("--gap",gap+"px");
+
+    container.classList.remove("fade","zoom");
 
     if(settings.animationType==="fade"){
         container.classList.add("fade");
     }else if(settings.animationType==="zoom"){
         container.classList.add("zoom");
     }
+
+    const track=document.createElement("div");
+    track.className="track";
 
     images.forEach((item,index)=>{
         const slide=document.createElement("div");
@@ -343,10 +401,6 @@ function renderSlideshow(){
         const img=document.createElement("img");
         img.src=safeUrl(item.url);
         img.alt=item.name || "FELCRA";
-
-        if(mode==="hero"){
-            img.style.objectFit="cover";
-        }
 
         const link=safeUrl(item.link);
 
@@ -369,38 +423,39 @@ function renderSlideshow(){
         }
 
         if(index===currentIndex) slide.classList.add("active");
-
         track.appendChild(slide);
     });
 
     container.appendChild(track);
 
-    const previous=document.createElement("button");
-    previous.className="arrow prev";
-    previous.textContent="‹";
-    previous.setAttribute("aria-label","Gambar sebelumnya");
-    previous.onclick=()=>changeSlide(-1);
+    if(images.length>1){
+        const previous=document.createElement("button");
+        previous.className="arrow prev";
+        previous.textContent="‹";
+        previous.setAttribute("aria-label","Gambar sebelumnya");
+        previous.onclick=()=>changeSlide(-1);
 
-    const next=document.createElement("button");
-    next.className="arrow next";
-    next.textContent="›";
-    next.setAttribute("aria-label","Gambar seterusnya");
-    next.onclick=()=>changeSlide(1);
+        const next=document.createElement("button");
+        next.className="arrow next";
+        next.textContent="›";
+        next.setAttribute("aria-label","Gambar seterusnya");
+        next.onclick=()=>changeSlide(1);
 
-    container.append(previous,next);
+        container.append(previous,next);
 
-    const dots=document.createElement("div");
-    dots.className="dots";
+        const dots=document.createElement("div");
+        dots.className="dots";
 
-    images.forEach((item,index)=>{
-        const dot=document.createElement("button");
-        dot.className="dot"+(index===currentIndex?" active":"");
-        dot.setAttribute("aria-label","Gambar "+(index+1));
-        dot.onclick=()=>goToSlide(index);
-        dots.appendChild(dot);
-    });
+        images.forEach((item,index)=>{
+            const dot=document.createElement("button");
+            dot.className="dot"+(index===currentIndex?" active":"");
+            dot.setAttribute("aria-label","Gambar "+(index+1));
+            dot.onclick=()=>goToSlide(index);
+            dots.appendChild(dot);
+        });
 
-    container.appendChild(dots);
+        container.appendChild(dots);
+    }
 
     updatePosition();
     startAutoplay();
@@ -419,13 +474,11 @@ function updatePosition(){
 
         if(mode==="vertical"){
             track.style.flexDirection="column";
-            track.style.transform=
-                `translateY(-${currentIndex*100}%)`;
+            track.style.transform=`translateY(-${currentIndex*100}%)`;
         }else if(mode==="gallery" || mode==="masonry"){
             track.style.transform="none";
         }else{
-            track.style.transform=
-                `translateX(-${currentIndex*100}%)`;
+            track.style.transform=`translateX(-${currentIndex*100}%)`;
         }
     }
 
@@ -449,9 +502,7 @@ function changeSlide(direction){
 function startAutoplay(){
     if(images.length<2) return;
 
-    const speed=Math.max(1000,
-        Number(settings.animationSpeed)||4000
-    );
+    const speed=Math.max(1000,Number(settings.animationSpeed)||4000);
 
     timer=setInterval(()=>{
         currentIndex=(currentIndex+1)%images.length;
@@ -464,7 +515,6 @@ function restartAutoplay(){
     startAutoplay();
 }
 
-/* KEMAS KINI DATA PROJEK SECARA BERKALA */
 async function refreshSlideshow(){
     const token=getToken();
     if(!token) return;
@@ -481,13 +531,15 @@ async function refreshSlideshow(){
             ? data.images.filter(item=>safeUrl(item.url))
             : [];
 
+        const newSettings=data.settings || {};
+
         const changed=
             JSON.stringify(images)!==JSON.stringify(newImages) ||
-            JSON.stringify(settings)!==JSON.stringify(data.settings || {});
+            JSON.stringify(settings)!==JSON.stringify(newSettings);
 
         if(changed){
             images=newImages;
-            settings=data.settings || {};
+            settings=newSettings;
             currentIndex=Math.min(currentIndex,Math.max(0,images.length-1));
 
             if(images.length){
@@ -503,7 +555,6 @@ async function refreshSlideshow(){
 }
 
 loadSlideshow();
-
 refreshTimer=setInterval(refreshSlideshow,30000);
 
 window.addEventListener("beforeunload",()=>{
