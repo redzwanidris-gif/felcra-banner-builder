@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Embed Generator | FELCRA Banner Builder</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --page-bg:#f4f7f5;
+    --surface:#fff;
+    --text:#24352e;
+    --muted:#78877f;
+    --border:#e5ebe7;
+    --input:#fff;
+    --soft:#edf5ef;
+    --shadow:0 3px 15px #153d3208;
+}
+
+body.dark-mode{
+    --page-bg:#151e1a;
+    --surface:#202c26;
+    --text:#e5eee8;
+    --muted:#a0b1a7;
+    --border:#35443b;
+    --input:#26342c;
+    --soft:#293a30;
+    --shadow:0 3px 15px #0003;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:245px;
+    background:#123d32;
+    position:fixed;
+    inset:0 auto 0 0;
+    padding:28px 18px;
+    z-index:1000;
+    transition:transform .3s ease;
+    overflow-y:auto;
+}
+
+.logo{
+    color:white;
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:42px;
+    line-height:1.5;
+}
+
+.logo span{color:#9bd2ae}
+
+.menu a{
+    display:block;
+    color:#dce9e2;
+    text-decoration:none;
+    padding:14px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#24634e;
+    color:white;
+}
+
+.menu-label{
+    color:#83ad99;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
+}
+
+body.sidebar-hidden .sidebar{
+    transform:translateX(-100%);
+}
+
+.overlay{display:none}
+
+/* MAIN */
+.main{
+    margin-left:245px;
+    min-height:100vh;
+    padding:28px 35px;
+    transition:margin-left .3s ease;
+}
+
+body.sidebar-hidden .main{margin-left:0}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.topbar h1{
+    font-size:25px;
+    margin:0 0 6px;
+}
+
+.subtitle{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.top-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.toggle-btn,.theme-btn{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:9px;
+    background:var(--surface);
+    color:#176b50;
+    font-size:21px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+/* CONTENT */
+.content-grid{
+    display:grid;
+    grid-template-columns:minmax(280px,420px) minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+}
+
+.panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+    box-shadow:var(--shadow);
+    min-width:0;
+}
+
+.panel h2{
+    font-size:17px;
+    margin:0 0 7px;
+}
+
+.panel-description{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.field{
+    margin-bottom:18px;
+}
+
+.field label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.field input,
+.field select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    outline:none;
+    font-size:13px;
+}
+
+.field input:focus,
+.field select:focus{
+    border-color:#39966e;
+}
+
+.field small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+    line-height:1.5;
+}
+
+.dimensions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.primary-btn{
+    border:0;
+    background:#176b50;
+    color:white;
+    padding:13px 18px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.primary-btn:hover{background:#12543e}
+
+.secondary-btn{
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.full-btn{width:100%}
+
+.code-area{
+    width:100%;
+    min-height:190px;
+    resize:vertical;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    font-family:Consolas,monospace;
+    font-size:12px;
+    line-height:1.6;
+    outline:none;
+}
+
+.preview-frame{
+    width:100%;
+    min-height:350px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.preview-frame iframe{
+    width:100%;
+    border:0;
+    display:block;
+}
+
+.preview-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.preview-heading h2{
+    font-size:16px;
+    margin:0;
+}
+
+.preview-note{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.status{
+    padding:12px;
+    background:var(--soft);
+    border-radius:8px;
+    color:#267052;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+body.dark-mode .status{color:#a9dec0}
+
+.empty-message{
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#176b50;
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+    font-size:13px;
+    z-index:2000;
+    display:none;
+}
+
+.toast.error{background:#bd3e3e}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+    .content-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:850px){
+    .sidebar{transform:translateX(-100%)}
+    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+    .main{margin-left:0;padding:22px}
+    body.sidebar-hidden .main{margin-left:0}
+    .overlay{
+        position:fixed;
+        inset:0;
+        background:#0006;
+        z-index:999;
+    }
+    body:not(.sidebar-hidden) .overlay{display:block}
+}
+
+@media(max-width:600px){
+    .main{padding:17px}
+    .topbar{align-items:flex-start}
+    .topbar h1{font-size:20px}
+    .topbar-left{gap:10px}
+    .panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">FELCRA<br><span>Banner Builder</span></div>
+
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+
+        <div class="menu-label">PENGURUSAN MEDIA</div>
+        <a href="media-library.html">Media Library</a>
+        <a href="banners/builder.html">Banner Builder</a>
+        <a href="slideshow/index.html">Slideshow Template</a>
+        <a href="slideshow/projects.html">Pengurusan Projek Slideshow</a>
+        <a href="embed-generator.html" class="active">HTML Embed Generator</a>
+
+        <div class="menu-label">PENTADBIRAN</div>
+        <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
+        <a href="#" onclick="comingSoon(event)">Tetapan</a>
+        <a href="#" onclick="logout()">Log Keluar</a>
+    </nav>
+</aside>
+
+<div class="overlay" onclick="setSidebarState(true)"></div>
+
+<main class="main">
+
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="toggle-btn" id="toggleSidebarBtn">☰</button>
+        <div>
+            <h1>HTML Embed Generator</h1>
+            <div class="subtitle">
+                Jana kod HTML untuk paparan slideshow Portal ePeserta
+            </div>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <button class="theme-btn" id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="content-grid">
+
+    <!-- SETTINGS -->
+    <section class="panel">
+
+        <h2>Tetapan Embed</h2>
+        <div class="panel-description">
+            Pilih projek slideshow yang telah diterbitkan dan tetapkan saiz paparan.
+        </div>
+
+        <div class="status">
+            <strong>Info:</strong> Projek perlu diterbitkan terlebih dahulu
+            melalui halaman Pengurusan Projek Slideshow.
+        </div>
+
+        <div class="field">
+            <label>Pilih Projek Slideshow</label>
+            <select id="projectSelect">
+                <option value="">Memuatkan projek...</option>
+            </select>
+            <small>Hanya projek yang telah diterbitkan akan dipaparkan.</small>
+        </div>
+
+        <div class="field">
+            <label>Preset Saiz Paparan</label>
+            <select id="sizePreset">
+                <option value="350">Standard - 350px</option>
+                <option value="400">Besar - 400px</option>
+                <option value="450">Lebih Besar - 450px</option>
+                <option value="500">Banner Tinggi - 500px</option>
+                <option value="600">Paparan Penuh - 600px</option>
+                <option value="custom">Saiz Sendiri</option>
+            </select>
+        </div>
+
+        <div class="dimensions">
+            <div class="field">
+                <label>Lebar</label>
+                <input id="embedWidth" value="100%" type="text">
+                <small>Contoh: 100% atau 800px</small>
+            </div>
+
+            <div class="field">
+                <label>Tinggi (px)</label>
+                <input id="embedHeight" value="350" type="number" min="100" max="2000">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Nama Paparan</label>
+            <input id="embedTitle" value="FELCRA Slideshow" type="text">
+        </div>
+
+        <button class="primary-btn full-btn" id="generateBtn">
+            ⚙️ Jana Kod HTML
+        </button>
+
+        <div style="height:22px"></div>
+
+        <div class="field">
+            <label>Kod HTML Untuk Portal ePeserta</label>
+            <textarea class="code-area" id="embedCode"
+                readonly
+                placeholder="Kod HTML akan dijana di sini..."></textarea>
+        </div>
+
+        <button class="primary-btn full-btn" id="copyBtn">
+            📋 Salin HTML
+        </button>
+
+        <div style="height:10px"></div>
+
+        <button class="secondary-btn full-btn" id="openLinkBtn">
+            ↗ Buka Pautan Slideshow
+        </button>
+
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="panel">
+
+        <div class="preview-heading">
+            <h2>Pratonton Slideshow</h2>
+            <span class="preview-note">Live Preview</span>
+        </div>
+
+        <div class="preview-frame" id="previewFrame">
+            <div class="empty-message">
+                Pilih projek slideshow untuk melihat pratonton di sini.
+            </div>
+        </div>
+
+        <div style="height:20px"></div>
+
+        <div class="status">
+            <strong>Cara penggunaan:</strong><br>
+            1. Pilih projek yang telah diterbitkan.<br>
+            2. Tetapkan saiz paparan.<br>
+            3. Klik Jana Kod HTML.<br>
+            4. Klik Salin HTML.<br>
+            5. Tampal kod tersebut ke dalam Portal ePeserta.
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
+
+const VIEW_URL =
+"https://redzwanidris-gif.github.io/felcra-banner-builder/slideshow/view.html";
+
+let projects = [];
+let selectedProject = null;
+
+/* UTILITIES */
+
+function showToast(message,isError=false){
+    const toast=document.getElementById("toast");
+    toast.textContent=message;
+    toast.classList.toggle("error",isError);
+    toast.style.display="block";
+
+    setTimeout(()=>toast.style.display="none",3000);
+}
+
+function escapeAttribute(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+/* SESSION */
+
+async function checkSession(){
+    const {data,error}=await supabase.auth.getSession();
+
+    if(error || !data.session){
+        window.location.href="index.html";
+        return false;
+    }
+
+    return true;
+}
+
+/* LOAD PUBLISHED PROJECTS */
+
+async function loadProjects(){
+
+    const select=document.getElementById("projectSelect");
+
+    select.innerHTML='<option value="">Sedang memuatkan...</option>';
+
+    const {data,error}=await supabase
+        .from("slideshow_projects")
+        .select("id,name,public_token,is_published,images")
+        .eq("is_published",true)
+        .order("updated_at",{ascending:false});
+
+    if(error){
+        console.error(error);
+        select.innerHTML='<option value="">Gagal memuatkan projek</option>';
+        showToast("Gagal memuatkan projek: "+error.message,true);
+        return;
+    }
+
+    projects=(data || []).filter(project=>project.public_token);
+
+    if(!projects.length){
+        select.innerHTML='<option value="">Tiada projek diterbitkan</option>';
+        return;
+    }
+
+    select.innerHTML='<option value="">-- Pilih Projek --</option>';
+
+    projects.forEach(project=>{
+        const option=document.createElement("option");
+        option.value=project.id;
+        option.textContent=project.name;
+        select.appendChild(option);
+    });
+}
+
+/* SELECT PROJECT */
+
+function selectProject(){
+
+    const id=document.getElementById("projectSelect").value;
+
+    selectedProject=projects.find(project=>project.id===id) || null;
+
+    document.getElementById("embedCode").value="";
+
+    if(!selectedProject){
+        document.getElementById("previewFrame").innerHTML=`
+            <div class="empty-message">
+                Pilih projek slideshow untuk melihat pratonton di sini.
+            </div>
+        `;
+        return;
+    }
+
+    updatePreview();
+}
+
+/* URL */
+
+function getProjectUrl(){
+    if(!selectedProject) return "";
+
+    return VIEW_URL+"?token="+encodeURIComponent(selectedProject.public_token);
+}
+
+/* HEIGHT AND WIDTH */
+
+function getHeight(){
+    const value=parseInt(document.getElementById("embedHeight").value,10);
+
+    if(!Number.isFinite(value)) return 350;
+
+    return Math.max(100,Math.min(2000,value));
+}
+
+function getWidth(){
+    let width=document.getElementById("embedWidth").value.trim();
+
+    if(!width) return "100%";
+
+    if(/^\d+$/.test(width)){
+        width=width+"px";
+    }
+
+    if(!/^(100%|\d+(px|%))$/.test(width)){
+        showToast("Format lebar tidak sah. Gunakan 100%, 800px atau 800.",true);
+        return null;
+    }
+
+    return width;
+}
+
+/* PREVIEW */
+
+function updatePreview(){
+
+    const preview=document.getElementById("previewFrame");
+
+    if(!selectedProject){
+        preview.innerHTML='<div class="empty-message">Pilih projek slideshow dahulu.</div>';
+        return;
+    }
+
+    const height=getHeight();
+
+    preview.innerHTML="";
+
+    const iframe=document.createElement("iframe");
+    iframe.src=getProjectUrl();
+    iframe.title=document.getElementById("embedTitle").value || "FELCRA Slideshow";
+    iframe.style.height=height+"px";
+    iframe.style.width="100%";
+    iframe.setAttribute("loading","lazy");
+    iframe.setAttribute("allowfullscreen","");
+
+    preview.appendChild(iframe);
+}
+
+/* GENERATE HTML */
+
+function generateCode(){
+
+    if(!selectedProject){
+        showToast("Sila pilih projek slideshow dahulu.",true);
+        return;
+    }
+
+    const width=getWidth();
+
+    if(!width) return;
+
+    const height=getHeight();
+
+    document.getElementById("embedHeight").value=height;
+
+    const title=escapeAttribute(
+        document.getElementById("embedTitle").value || "FELCRA Slideshow"
+    );
+
+    const url=escapeAttribute(getProjectUrl());
+
+    const code=`<iframe
+    src="${url}"
+    title="${title}"
+    width="${width}"
+    height="${height}"
+    style="width:${width}; max-width:100%; border:0; display:block;"
+    loading="lazy"
+    allowfullscreen>
+</iframe>`;
+
+    document.getElementById("embedCode").value=code;
+
+    updatePreview();
+
+    showToast("Kod HTML berjaya dijana!");
+}
+
+/* COPY */
+
+async function copyCode(){
+
+    const code=document.getElementById("embedCode").value;
+
+    if(!code){
+        showToast("Jana kod HTML dahulu.",true);
+        return;
+    }
+
+    try{
+        await navigator.clipboard.writeText(code);
+        showToast("Kod HTML berjaya disalin!");
+    }catch(error){
+        const textarea=document.getElementById("embedCode");
+        textarea.focus();
+        textarea.select();
+
+        try{
+            document.execCommand("copy");
+            showToast("Kod HTML berjaya disalin!");
+        }catch(copyError){
+            showToast("Sila salin kod secara manual.",true);
+        }
+    }
+}
+
+/* OPEN PUBLIC LINK */
+
+function openPublicLink(){
+
+    if(!selectedProject){
+        showToast("Sila pilih projek dahulu.",true);
+        return;
+    }
+
+    window.open(getProjectUrl(),"_blank","noopener");
+}
+
+/* PRESET */
+
+document.getElementById("sizePreset").addEventListener("change",event=>{
+
+    if(event.target.value==="custom") return;
+
+    document.getElementById("embedHeight").value=event.target.value;
+
+    if(selectedProject) updatePreview();
+});
+
+/* EVENTS */
+
+document.getElementById("projectSelect")
+    .addEventListener("change",selectProject);
+
+document.getElementById("generateBtn")
+    .addEventListener("click",generateCode);
+
+document.getElementById("copyBtn")
+    .addEventListener("click",copyCode);
+
+document.getElementById("openLinkBtn")
+    .addEventListener("click",openPublicLink);
+
+document.getElementById("embedHeight")
+    .addEventListener("input",()=>{
+        if(selectedProject) updatePreview();
+    });
+
+document.getElementById("embedTitle")
+    .addEventListener("input",()=>{
+        if(selectedProject) updatePreview();
+    });
+
+/* SIDEBAR */
+
+const toggleSidebarBtn=document.getElementById("toggleSidebarBtn");
+
+function updateSidebarButton(){
+    const isOpen=!document.body.classList.contains("sidebar-hidden");
+    toggleSidebarBtn.setAttribute("aria-expanded",String(isOpen));
+}
+
+function setSidebarState(isHidden){
+    document.body.classList.toggle("sidebar-hidden",isHidden);
+    localStorage.setItem("felcra_sidebar",isHidden?"hidden":"open");
+    updateSidebarButton();
+}
+
+function openSidebarOnPageLoad(){
+    document.body.classList.remove("sidebar-hidden");
+    localStorage.setItem("felcra_sidebar","open");
+    updateSidebarButton();
+}
+
+toggleSidebarBtn.addEventListener("click",()=>{
+    const isHidden=document.body.classList.contains("sidebar-hidden");
+    setSidebarState(!isHidden);
+});
+
+openSidebarOnPageLoad();
+
+/* DARK MODE */
+
+const themeToggle=document.getElementById("themeToggle");
+
+function applyTheme(theme){
+    document.body.classList.toggle("dark-mode",theme==="dark");
+
+    themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+
+    localStorage.setItem("felcra_theme",theme);
+}
+
+applyTheme(localStorage.getItem("felcra_theme") || "light");
+
+themeToggle.addEventListener("click",()=>{
+    const nextTheme=document.body.classList.contains("dark-mode")
+        ?"light":"dark";
+
+    applyTheme(nextTheme);
+});
+
+/* OTHER */
+
+function comingSoon(event){
+    event.preventDefault();
+    showToast("Fungsi ini akan dibangunkan kemudian.");
+}
+
+async function logout(){
+
+    if(!confirm("Anda pasti mahu log keluar?")) return;
+
+    await supabase.auth.signOut({scope:"local"});
+
+    sessionStorage.removeItem("felcra_selected_template");
+    localStorage.removeItem("felcra_sidebar");
+
+    window.location.href="index.html";
+}
+
+Object.assign(window,{
+    comingSoon,
+    logout,
+    setSidebarState
+});
+
+/* START */
+
+if(await checkSession()){
+    await loadProjects();
+}
+</script>
+
+</body>
+</html>
