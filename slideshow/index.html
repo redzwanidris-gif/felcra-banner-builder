@@ -10,25 +10,27 @@
 *{box-sizing:border-box}
 
 :root{
-    color-scheme:light;
     --page-bg:#f4f7f5;
     --text:#24352e;
-    --muted:#7a8b82;
-    --surface:#ffffff;
-    --border:#e4ebe6;
-    --soft:#edf5ef;
+    --surface:#fff;
+    --border:#e5ece7;
+    --muted:#718078;
+    --soft:#edf4ef;
     --green:#176b50;
+    --green-dark:#123d32;
+    --shadow:0 4px 18px rgba(20,60,40,.06);
 }
 
 body.dark-mode{
-    color-scheme:dark;
-    --page-bg:#111b18;
-    --text:#e4eee8;
-    --muted:#9aada3;
-    --surface:#1c2b25;
-    --border:#34473d;
-    --soft:#293d32;
-    --green:#79c99e;
+    --page-bg:#111a16;
+    --text:#e5eee8;
+    --surface:#1b2922;
+    --border:#304239;
+    --muted:#a0b2a7;
+    --soft:#26382e;
+    --green:#75c49a;
+    --green-dark:#102b22;
+    --shadow:0 4px 18px rgba(0,0,0,.18);
 }
 
 body{
@@ -36,11 +38,10 @@ body{
     font-family:Arial,sans-serif;
     background:var(--page-bg);
     color:var(--text);
-    transition:background .25s,color .25s;
+    transition:background .2s,color .2s;
 }
 
 /* SIDEBAR */
-
 .sidebar{
     width:245px;
     background:#123d32;
@@ -62,14 +63,6 @@ body{
 
 .logo span{color:#9bd2ae}
 
-.menu-label{
-    color:#83ad99;
-    font-size:10px;
-    font-weight:bold;
-    letter-spacing:1px;
-    padding:18px 14px 8px;
-}
-
 .menu a{
     display:block;
     color:#dce9e2;
@@ -78,38 +71,48 @@ body{
     border-radius:8px;
     margin-bottom:8px;
     font-size:14px;
+    transition:.2s;
 }
 
-.menu a:hover,.menu a.active{
+.menu a:hover,
+.menu a.active{
     background:#24634e;
     color:white;
+}
+
+.menu-label{
+    color:#83ad99;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
 }
 
 body.sidebar-hidden .sidebar{
     transform:translateX(-100%);
 }
 
-/* MAIN */
-
-.main{
-    margin-left:245px;
-    padding:30px 35px;
-    transition:margin-left .3s ease;
-    min-height:100vh;
+.overlay{
+    display:none;
 }
 
-body.sidebar-hidden .main{margin-left:0}
+/* MAIN */
+.main{
+    margin-left:245px;
+    padding:25px 32px 50px;
+    transition:margin-left .3s ease;
+}
 
-.overlay{display:none}
-
-/* TOPBAR */
+body.sidebar-hidden .main{
+    margin-left:0;
+}
 
 .topbar{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:30px;
     gap:15px;
+    margin-bottom:30px;
 }
 
 .topbar-left{
@@ -118,118 +121,87 @@ body.sidebar-hidden .main{margin-left:0}
     gap:18px;
 }
 
-.topbar-title{min-width:0}
+.page-title{
+    font-size:25px;
+    font-weight:bold;
+    color:var(--text);
+}
+
+.page-subtitle{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:5px;
+}
 
 .toggle-btn{
     width:42px;
     height:42px;
-    flex-shrink:0;
     border:0;
     border-radius:9px;
     background:var(--surface);
     color:var(--green);
     font-size:23px;
     cursor:pointer;
-    box-shadow:0 2px 10px #153d3210;
+    box-shadow:var(--shadow);
 }
 
 .toggle-btn:hover{background:var(--soft)}
 
-.theme-btn{
+.topbar-right{
+    display:flex;
+    align-items:center;
+}
+
+.theme-toggle{
     width:42px;
     height:42px;
-    flex-shrink:0;
     border:1px solid var(--border);
     border-radius:9px;
     background:var(--surface);
     color:var(--text);
-    font-size:20px;
+    font-size:19px;
     cursor:pointer;
+    box-shadow:var(--shadow);
 }
 
-.theme-btn:hover{background:var(--soft)}
+.theme-toggle:hover{background:var(--soft)}
 
-.page-title{
-    font-size:24px;
-    font-weight:bold;
+/* PAGE INTRO */
+.page-intro{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px 24px;
+    margin-bottom:24px;
+    box-shadow:var(--shadow);
 }
 
-.page-subtitle{
+.page-intro h2{
+    margin:0 0 8px;
+    font-size:18px;
+}
+
+.page-intro p{
+    margin:0;
     color:var(--muted);
     font-size:13px;
-    margin-top:5px;
+    line-height:1.6;
 }
 
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.header-label{
-    background:#e3f1e8;
-    color:#24634e;
-    padding:9px 14px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:bold;
-}
-
-/* INTRO */
-
-.intro{
-    background:linear-gradient(120deg,#123d32,#287653);
-    color:white;
-    padding:28px;
-    border-radius:15px;
-    margin-bottom:25px;
-}
-
-.intro h2{
-    margin:0 0 10px;
-    font-size:23px;
-}
-
-.intro p{
-    margin:0;
-    color:#d4e9dc;
-    font-size:14px;
-    line-height:1.7;
-    max-width:700px;
-}
-
-.intro-stats{
-    display:flex;
-    gap:25px;
-    margin-top:20px;
-    flex-wrap:wrap;
-}
-
-.intro-stat strong{
-    display:block;
-    font-size:22px;
-}
-
-.intro-stat span{
-    color:#c6dfd0;
-    font-size:11px;
-}
-
-/* TOOLBAR */
-
+/* SEARCH */
 .toolbar{
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    gap:12px;
+    justify-content:space-between;
+    gap:15px;
     flex-wrap:wrap;
-    margin-bottom:22px;
+    margin-bottom:20px;
 }
 
 .search-box{
     flex:1;
     min-width:220px;
-    max-width:380px;
+    max-width:360px;
 }
 
 .search-box input{
@@ -249,49 +221,38 @@ body.sidebar-hidden .main{margin-left:0}
 
 .filters{
     display:flex;
-    gap:7px;
+    gap:8px;
     flex-wrap:wrap;
 }
 
 .filter-btn{
-    padding:10px 14px;
     border:1px solid var(--border);
     background:var(--surface);
+    color:var(--muted);
+    padding:10px 15px;
     border-radius:8px;
-    cursor:pointer;
-    color:var(--text);
     font-size:12px;
+    cursor:pointer;
 }
 
+.filter-btn:hover,
 .filter-btn.active{
     background:#176b50;
     color:white;
     border-color:#176b50;
 }
 
-.section-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:28px 0 15px;
-}
-
-.section-heading h3{
-    font-size:16px;
-    margin:0;
-}
-
-.section-heading span{
-    color:var(--muted);
+.result-count{
     font-size:12px;
+    color:var(--muted);
+    margin-bottom:15px;
 }
 
 /* TEMPLATE GRID */
-
 .template-grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:18px;
+    gap:20px;
 }
 
 .template-card{
@@ -299,22 +260,24 @@ body.sidebar-hidden .main{margin-left:0}
     border:1px solid var(--border);
     border-radius:13px;
     overflow:hidden;
-    transition:.2s;
+    box-shadow:var(--shadow);
+    transition:transform .2s,box-shadow .2s;
 }
 
 .template-card:hover{
-    transform:translateY(-3px);
-    box-shadow:0 8px 25px #173e2d12;
-    border-color:#a7cdb5;
+    transform:translateY(-4px);
+    box-shadow:0 9px 24px rgba(20,60,40,.12);
 }
 
 .preview{
-    height:165px;
+    height:175px;
+    background:#eaf0ec;
     padding:13px;
-    background:var(--soft);
-    position:relative;
     overflow:hidden;
+    position:relative;
 }
+
+body.dark-mode .preview{background:#26372e}
 
 .preview-inner{
     width:100%;
@@ -322,290 +285,294 @@ body.sidebar-hidden .main{margin-left:0}
     border-radius:7px;
     overflow:hidden;
     position:relative;
-    background:#d5e5db;
+    background:#d3e4d8;
 }
 
 .mock-image{
-    background:linear-gradient(135deg,#8ab89a,#286b50);
-    border-radius:5px;
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#8eb99a,#3e8061);
 }
 
 .mock-image.alt{
-    background:linear-gradient(135deg,#e7c48c,#b86d40);
+    background:linear-gradient(135deg,#b8c9a0,#588b68);
 }
 
 .mock-image.blue{
-    background:linear-gradient(135deg,#8eb5c9,#426d87);
+    background:linear-gradient(135deg,#9bb8c4,#456f80);
 }
 
-.mock-image.purple{
-    background:linear-gradient(135deg,#b5a3ca,#6c5588);
+.mock-image.gold{
+    background:linear-gradient(135deg,#e6c78e,#a77b3c);
 }
 
-.mock-image.dark{
-    background:linear-gradient(135deg,#71847a,#263d32);
+.mock-image.pink{
+    background:linear-gradient(135deg,#d7a8a0,#986c75);
+}
+
+.mock-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.55),transparent);
 }
 
 .mock-text{
-    height:6px;
-    border-radius:5px;
-    background:#ffffffc9;
-    margin-top:7px;
-}
-
-.mock-text.short{width:45%}
-.mock-text.medium{width:70%}
-.mock-text.long{width:90%}
-
-.preview-tag{
     position:absolute;
-    top:10px;
-    left:10px;
-    background:#ffffffdf;
-    color:#176b50;
-    padding:5px 8px;
-    border-radius:5px;
-    font-size:9px;
+    left:15px;
+    bottom:15px;
+    color:white;
+    font-size:12px;
     font-weight:bold;
-    z-index:5;
+    text-shadow:0 1px 4px #000;
 }
 
-.layout-dynamic{
-    display:flex;
-    gap:5px;
-    height:100%;
+.mock-small{
+    font-size:8px;
+    margin-top:5px;
+    font-weight:normal;
 }
-.layout-dynamic .mock-image{flex:1}
 
-.layout-responsive{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:6px;
-    height:100%;
-}
-.layout-responsive .mock-image{height:100%}
-
-.layout-hero{
-    height:100%;
-    padding:28px;
-    background:linear-gradient(90deg,#174c3b,#83a88d);
-}
-.layout-hero .mock-image{
+.mock-dots{
     position:absolute;
-    inset:0;
-    opacity:.35;
-}
-.layout-hero .mock-content{
-    position:relative;
-    z-index:2;
-    padding-top:20px;
+    bottom:7px;
+    right:10px;
+    display:flex;
+    gap:4px;
 }
 
+.mock-dots span{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#ffffff99;
+}
+
+.mock-dots span:first-child{background:white}
+
+/* PREVIEW LAYOUTS */
 .layout-split{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:10px;
-    height:100%;
-    padding:12px;
+}
+
+.layout-split .mock-image{position:relative}
+
+.layout-split .split-text{
     background:#fff;
+    padding:18px 10px;
+    color:#294536;
+    font-size:10px;
+    font-weight:bold;
 }
-.layout-split .mock-image{height:100%}
-.layout-split .mock-content{padding-top:18px}
 
-.layout-portfolio{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:6px;
-    height:100%;
-}
-.layout-portfolio .mock-image:nth-child(1){grid-row:span 2}
-
-.layout-masonry{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:5px;
-    height:100%;
-}
-.layout-masonry .mock-image:nth-child(2){height:55px}
-.layout-masonry .mock-image:nth-child(3){height:65px}
-.layout-masonry .mock-image:nth-child(4){height:55px}
-.layout-masonry .mock-image:nth-child(5){height:65px}
-.layout-masonry .mock-image:nth-child(6){height:50px}
-
-.layout-lightbox{
+.layout-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     grid-template-rows:repeat(2,1fr);
-    gap:5px;
-    height:100%;
+    gap:4px;
+    padding:4px;
+    background:#fff;
+}
+
+.layout-grid .mock-image{
+    position:relative;
+    border-radius:3px;
 }
 
 .layout-horizontal{
     display:flex;
-    align-items:center;
-    gap:8px;
-    padding:20px 10px;
-    height:100%;
-}
-.layout-horizontal .mock-image{
-    min-width:31%;
-    height:100%;
-}
-
-.layout-promotional{
-    display:flex;
-    gap:8px;
-    height:100%;
-    align-items:center;
-}
-.layout-promotional .mock-image{
-    flex:1;
-    height:90%;
-    border-radius:8px;
-}
-.layout-promotional .mock-image:nth-child(2){height:100%}
-
-.layout-news{
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:8px;
-    height:100%;
-    background:white;
+    gap:5px;
     padding:8px;
+    background:#fff;
 }
-.layout-news .mock-image{height:100%}
-.news-lines{padding-top:15px}
+
+.layout-horizontal .mock-image{
+    position:relative;
+    min-width:34%;
+    border-radius:5px;
+}
+
+.layout-cards{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.layout-cards .mock-image{
+    position:relative;
+    width:27%;
+    height:75%;
+    border-radius:7px;
+}
+
+.layout-cards .mock-image:nth-child(2){
+    height:92%;
+    width:34%;
+}
 
 .layout-vertical{
     display:flex;
     flex-direction:column;
-    gap:5px;
-    height:100%;
+    gap:4px;
+    padding:7px;
+    background:#fff;
 }
-.layout-vertical .mock-image{flex:1}
 
-.layout-coverflow{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:5px;
-    height:100%;
-}
-.layout-coverflow .mock-image{
-    width:25%;
-    height:65%;
-}
-.layout-coverflow .mock-image:nth-child(2){
-    width:38%;
-    height:95%;
+.layout-vertical .mock-image{
+    position:relative;
+    height:50%;
+    border-radius:4px;
 }
 
 .layout-team{
     display:flex;
     justify-content:center;
+    align-items:center;
     gap:12px;
-    align-items:center;
-    height:100%;
 }
+
 .team-person{
-    width:27%;
-    height:85%;
-    background:#fff;
-    border-radius:8px;
-    padding:8px 5px;
-    text-align:center;
-}
-.team-avatar{
-    width:35px;
-    height:35px;
-    border-radius:50%;
-    margin:auto;
-    background:linear-gradient(135deg,#9ac6a7,#397858);
+    width:52px;
+    height:85px;
+    border-radius:30px 30px 5px 5px;
+    background:linear-gradient(#d5b79c 0 30%,#426e55 30%);
+    position:relative;
 }
 
-.layout-hipster{
+.team-person:nth-child(2){
+    height:105px;
+    background:linear-gradient(#d5b79c 0 30%,#8d6b45 30%);
+}
+
+.team-person:nth-child(3){
+    background:linear-gradient(#d5b79c 0 30%,#547b8a 30%);
+}
+
+.layout-film{
     display:flex;
-    justify-content:center;
     align-items:center;
-    gap:9px;
-    height:100%;
-}
-.hip-card{
-    background:#fff;
-    width:28%;
-    height:90%;
-    border-radius:7px;
-    padding:7px;
-    transform:rotate(-4deg);
-}
-.hip-card:nth-child(2){transform:rotate(3deg)}
-.hip-card:nth-child(3){transform:rotate(-2deg)}
-
-.layout-stacked{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100%;
-}
-.stack-card{
-    width:38%;
-    height:80%;
-    border:4px solid white;
-    border-radius:8px;
-    position:absolute;
-}
-.stack-card:nth-child(1){
-    transform:translateX(-25px) rotate(-12deg);
-    opacity:.7;
-}
-.stack-card:nth-child(2){transform:translateX(25px) rotate(12deg)}
-.stack-card:nth-child(3){transform:translateY(-3px)}
-
-.layout-filmstrip{
-    display:flex;
     gap:5px;
-    height:100%;
+    padding:12px;
+    background:#27332c;
+}
+
+.layout-film .mock-image{
+    position:relative;
+    min-width:27%;
+    height:75%;
+    border-radius:3px;
+}
+
+.layout-film .mock-image:nth-child(2){height:95%}
+
+.layout-masonry{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:4px;
+    padding:5px;
+    background:white;
+}
+
+.layout-masonry .mock-image{
+    position:relative;
+    border-radius:3px;
+}
+
+.layout-masonry .mock-image:first-child{
+    grid-row:span 2;
+}
+
+.layout-news{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    background:white;
+}
+
+.layout-news .mock-image{position:relative}
+
+.news-text{
+    padding:12px 8px;
+    color:#294536;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.layout-coverflow{
+    display:flex;
     align-items:center;
-    background:#263c33;
-    padding:10px;
+    justify-content:center;
+    gap:5px;
 }
-.layout-filmstrip .mock-image{
-    flex:1;
+
+.layout-coverflow .mock-image{
+    position:relative;
+    width:25%;
     height:65%;
-    border:3px solid white;
+    border-radius:5px;
 }
 
-/* CARD INFO */
+.layout-coverflow .mock-image:nth-child(2){
+    height:95%;
+    width:34%;
+}
 
-.card-info{padding:16px}
+.layout-stack{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
 
-.card-top{
+.stack-card{
+    position:absolute;
+    width:48%;
+    height:76%;
+    border-radius:8px;
+    background:linear-gradient(135deg,#a6c5ad,#4d8061);
+    box-shadow:0 3px 8px #0003;
+}
+
+.stack-card:nth-child(1){transform:rotate(-10deg) translateX(-20px)}
+.stack-card:nth-child(2){transform:rotate(8deg) translateX(18px)}
+.stack-card:nth-child(3){
+    transform:rotate(0);
+    background:linear-gradient(135deg,#d5c18e,#9c7542);
+}
+
+/* CARD DETAILS */
+.card-content{padding:17px}
+
+.card-heading{
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:8px;
+    margin-bottom:9px;
 }
 
-.card-top h4{
-    margin:0;
+.card-heading h3{
     font-size:14px;
+    margin:0;
+    line-height:1.4;
 }
 
 .category-tag{
+    font-size:9px;
+    font-weight:bold;
     background:var(--soft);
     color:var(--green);
-    padding:5px 7px;
-    border-radius:5px;
-    font-size:9px;
+    padding:5px 8px;
+    border-radius:20px;
     white-space:nowrap;
 }
 
-.card-info p{
+.card-content p{
     font-size:12px;
-    color:var(--muted);
     line-height:1.6;
+    color:var(--muted);
     min-height:38px;
-    margin:10px 0 13px;
+    margin:0 0 15px;
 }
 
 .card-actions{
@@ -617,9 +584,9 @@ body.sidebar-hidden .main{margin-left:0}
     border:0;
     border-radius:7px;
     padding:10px 12px;
-    cursor:pointer;
     font-size:11px;
     font-weight:bold;
+    cursor:pointer;
 }
 
 .btn-preview{
@@ -628,7 +595,7 @@ body.sidebar-hidden .main{margin-left:0}
     flex:1;
 }
 
-.btn-select{
+.btn-use{
     background:#176b50;
     color:white;
     flex:1;
@@ -638,21 +605,20 @@ body.sidebar-hidden .main{margin-left:0}
 
 .no-results{
     display:none;
-    padding:40px;
     text-align:center;
-    color:var(--muted);
     background:var(--surface);
+    padding:45px 20px;
+    border:1px solid var(--border);
     border-radius:12px;
-    grid-column:1/-1;
+    color:var(--muted);
 }
 
 /* MODAL */
-
 .modal{
     display:none;
     position:fixed;
     inset:0;
-    background:#10251dcc;
+    background:rgba(0,0,0,.65);
     z-index:2000;
     align-items:center;
     justify-content:center;
@@ -663,20 +629,19 @@ body.sidebar-hidden .main{margin-left:0}
 
 .modal-box{
     width:100%;
-    max-width:750px;
+    max-width:650px;
     background:var(--surface);
     color:var(--text);
     border-radius:14px;
     overflow:hidden;
-    max-height:90vh;
-    overflow-y:auto;
+    box-shadow:0 15px 50px #0003;
 }
 
 .modal-header{
-    padding:20px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    padding:18px 22px;
     border-bottom:1px solid var(--border);
 }
 
@@ -685,124 +650,138 @@ body.sidebar-hidden .main{margin-left:0}
     font-size:17px;
 }
 
-.close-btn{
+.close-modal{
     border:0;
-    background:var(--soft);
-    color:var(--text);
-    width:32px;
-    height:32px;
-    border-radius:7px;
-    cursor:pointer;
-    font-size:18px;
-}
-
-.modal-body{padding:20px}
-
-.large-preview{
-    height:300px;
-    background:var(--soft);
-    border-radius:10px;
-    padding:25px;
-    overflow:hidden;
-}
-
-.large-preview .preview-inner{height:100%}
-
-.modal-description{
+    background:transparent;
     color:var(--muted);
+    font-size:25px;
+    cursor:pointer;
+}
+
+.modal-preview{
+    height:270px;
+    padding:20px;
+    background:var(--soft);
+}
+
+.modal-preview .preview-inner{height:100%}
+
+.modal-info{padding:20px 22px}
+
+.modal-info p{
     font-size:13px;
     line-height:1.7;
-    margin:15px 0;
+    color:var(--muted);
 }
 
 .modal-footer{
-    padding:15px 20px;
-    border-top:1px solid var(--border);
     display:flex;
     justify-content:flex-end;
     gap:10px;
+    padding:0 22px 22px;
+}
+
+.btn-cancel{
+    background:var(--soft);
+    color:var(--text);
+}
+
+.btn-primary{
+    background:#176b50;
+    color:white;
 }
 
 /* TOAST */
-
 .toast{
     position:fixed;
     bottom:25px;
     right:25px;
-    background:#123d32;
+    background:#176b50;
     color:white;
     padding:14px 20px;
     border-radius:9px;
     font-size:13px;
     box-shadow:0 5px 20px #0002;
-    display:none;
+    opacity:0;
+    transform:translateY(15px);
+    transition:.3s;
+    pointer-events:none;
     z-index:3000;
 }
 
-.toast.show{display:block}
-
-/* DARK MODE PREVIEW */
-
-body.dark-mode .preview{
-    background:#26362f;
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
 }
 
-body.dark-mode .preview-inner{
-    background:#344a3e;
+/* DARK MODE */
+body.dark-mode .page-intro,
+body.dark-mode .template-card,
+body.dark-mode .no-results,
+body.dark-mode .modal-box{
+    background:var(--surface);
+    border-color:var(--border);
 }
 
-body.dark-mode .layout-split,
-body.dark-mode .layout-news{
-    background:#e8efea;
+body.dark-mode .search-box input{
+    background:var(--surface);
+    color:var(--text);
+    border-color:var(--border);
 }
 
-body.dark-mode .team-person,
-body.dark-mode .hip-card{
-    background:#e8efea;
+body.dark-mode .filter-btn{
+    background:var(--surface);
+    color:var(--muted);
+    border-color:var(--border);
+}
+
+body.dark-mode .filter-btn.active{
+    background:#24634e;
+    color:white;
+}
+
+body.dark-mode .btn-preview{
+    background:#2b4336;
+    color:#a8dfbd;
 }
 
 /* RESPONSIVE */
-
 @media(max-width:1100px){
-    .template-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:850px){
-    .sidebar{width:245px}
-
-    .main{margin-left:0}
+    .sidebar{
+        transform:translateX(-100%);
+    }
 
     body:not(.sidebar-hidden) .sidebar{
         transform:translateX(0);
     }
 
-    body:not(.sidebar-hidden) .overlay{
-        display:block;
+    .main{margin-left:0;padding:20px}
+    body.sidebar-hidden .main{margin-left:0}
+
+    .overlay{
         position:fixed;
         inset:0;
         background:#0006;
-        z-index:900;
+        z-index:999;
     }
+
+    body:not(.sidebar-hidden) .overlay{display:block}
 }
 
-@media(max-width:600px){
-    .main{padding:20px 15px}
-
+@media(max-width:580px){
     .template-grid{grid-template-columns:1fr}
-
-    .page-title{font-size:19px}
-
-    .header-label{display:none}
-
-    .intro{padding:22px}
-
-    .preview{height:190px}
-
-    .large-preview{height:220px}
-
-    .topbar{align-items:flex-start}
+    .main{padding:16px}
+    .page-title{font-size:20px}
+    .page-subtitle{font-size:11px}
+    .toolbar{align-items:stretch}
+    .search-box{max-width:none}
+    .filters{width:100%}
+    .filter-btn{flex:1}
+    .topbar{margin-bottom:22px}
 }
 </style>
 </head>
@@ -810,342 +789,470 @@ body.dark-mode .hip-card{
 <body>
 
 <aside class="sidebar">
-<div class="logo">FELCRA<br><span>Banner Builder</span></div>
+    <div class="logo">FELCRA<br><span>Banner Builder</span></div>
 
-<nav class="menu">
-<a href="../dashboard.html">Dashboard</a>
+    <nav class="menu">
+        <a href="../dashboard.html">Dashboard</a>
 
-<div class="menu-label">PENGURUSAN MEDIA</div>
-<a href="../media-library.html">Media Library</a>
-<a href="../banners/builder.html">Banner Builder</a>
-<a href="index.html" class="active">Slideshow Template</a>
+        <div class="menu-label">PENGURUSAN MEDIA</div>
+        <a href="../media-library.html">Media Library</a>
+        <a href="../banners/builder.html">Banner Builder</a>
+        <a href="index.html" class="active">Slideshow Template</a>
 
-<div class="menu-label">PENTADBIRAN</div>
-<a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
-<a href="#" onclick="comingSoon(event)">Tetapan</a>
-<a href="#" onclick="logout()">Log Keluar</a>
-</nav>
+        <div class="menu-label">PENTADBIRAN</div>
+        <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
+        <a href="#" onclick="comingSoon(event)">Tetapan</a>
+        <a href="#" onclick="logout()">Log Keluar</a>
+    </nav>
 </aside>
 
-<div class="overlay" id="mobileOverlay"></div>
+<div class="overlay" onclick="setSidebarState(true)"></div>
 
 <main class="main">
 
-<div class="topbar">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="toggle-btn" id="toggleSidebarBtn"
+                onclick="toggleSidebar()" aria-label="Buka menu"
+                aria-expanded="true">☰</button>
 
-<div class="topbar-left">
+            <div>
+                <div class="page-title">Slideshow Template</div>
+                <div class="page-subtitle">Pilih reka bentuk paparan banner Portal ePeserta</div>
+            </div>
+        </div>
 
-<button class="toggle-btn" id="toggleSidebarBtn"
-aria-label="Buka atau tutup menu" aria-expanded="true">☰</button>
+        <!-- Butang Dark Mode sahaja di sebelah kanan -->
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle"
+                title="Tukar ke Dark Mode">🌙</button>
+        </div>
+    </div>
 
-<div class="topbar-title">
-<div class="page-title">Slideshow Template</div>
-<div class="page-subtitle">Pilih reka bentuk paparan banner Portal ePeserta</div>
-</div>
+    <section class="page-intro">
+        <h2>Pilih Template Slideshow</h2>
+        <p>
+            Pilih reka bentuk paparan yang sesuai untuk memaparkan banner,
+            promosi, pengumuman dan maklumat di Portal ePeserta.
+            Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.
+        </p>
+    </section>
 
-</div>
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Cari template..."
+                oninput="filterTemplates()">
+        </div>
 
-<div class="header-actions">
-<div class="header-label">FELCRA BANNER BUILDER</div>
-<button class="theme-btn" id="themeToggle" title="Tukar tema">🌙</button>
-</div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('all',this)">Semua</button>
+            <button class="filter-btn" onclick="setFilter('slider',this)">Slider</button>
+            <button class="filter-btn" onclick="setFilter('gallery',this)">Gallery</button>
+            <button class="filter-btn" onclick="setFilter('team',this)">Team</button>
+            <button class="filter-btn" onclick="setFilter('creative',this)">Creative</button>
+        </div>
+    </div>
 
-</div>
+    <div class="result-count" id="resultCount">Memaparkan 16 template</div>
 
-<section class="intro">
-<h2>Pilih gaya paparan anda</h2>
-<p>Pilih template yang sesuai untuk memaparkan banner, promosi, berita dan hebahan di Portal ePeserta. Setiap template mempunyai reka bentuk tersendiri dan boleh disesuaikan mengikut keperluan.</p>
+    <div class="template-grid" id="templateGrid">
 
-<div class="intro-stats">
-<div class="intro-stat"><strong>16</strong><span>Template tersedia</span></div>
-<div class="intro-stat"><strong>4</strong><span>Kategori reka bentuk</span></div>
-<div class="intro-stat"><strong>3</strong><span>Format responsif</span></div>
-</div>
-</section>
+        <!-- 1 Dynamic Image Slider -->
+        <article class="template-card" data-category="slider" data-name="dynamic image slider">
+            <div class="preview">
+                <div class="preview-inner">
+                    <div class="mock-image"></div><div class="mock-overlay"></div>
+                    <div class="mock-text">DYNAMIC IMAGE SLIDER<div class="mock-small">Paparan imej dinamik</div></div>
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Dynamic Image Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Slider imej dinamik dengan paparan besar dan navigasi ringkas.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(1)">Preview</button><button class="btn btn-use" onclick="selectTemplate(1)">Gunakan</button></div>
+            </div>
+        </article>
 
-<div class="toolbar">
+        <!-- 2 Responsive jQuery Slider -->
+        <article class="template-card" data-category="slider" data-name="responsive jquery slider">
+            <div class="preview">
+                <div class="preview-inner">
+                    <div class="mock-image blue"></div><div class="mock-overlay"></div>
+                    <div class="mock-text">RESPONSIVE SLIDER<div class="mock-small">Sesuai untuk pelbagai skrin</div></div>
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Responsive jQuery Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Reka bentuk slider responsif untuk desktop, tablet dan telefon.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(2)">Preview</button><button class="btn btn-use" onclick="selectTemplate(2)">Gunakan</button></div>
+            </div>
+        </article>
 
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="Cari template...">
-</div>
+        <!-- 3 Full Width Hero Slider -->
+        <article class="template-card" data-category="slider" data-name="full width hero slider">
+            <div class="preview">
+                <div class="preview-inner">
+                    <div class="mock-image gold"></div><div class="mock-overlay"></div>
+                    <div class="mock-text">FULL WIDTH HERO<div class="mock-small">Paparan banner lebar</div></div>
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Full Width Hero Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Slider lebar penuh yang sesuai untuk banner utama portal.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(3)">Preview</button><button class="btn btn-use" onclick="selectTemplate(3)">Gunakan</button></div>
+            </div>
+        </article>
 
-<div class="filters">
-<button class="filter-btn active" data-filter="all">Semua</button>
-<button class="filter-btn" data-filter="slider">Slider</button>
-<button class="filter-btn" data-filter="gallery">Gallery</button>
-<button class="filter-btn" data-filter="content">Promosi & Berita</button>
-<button class="filter-btn" data-filter="creative">Kreatif</button>
-</div>
+        <!-- 4 Split Image Slider -->
+        <article class="template-card" data-category="slider" data-name="split image slider">
+            <div class="preview">
+                <div class="preview-inner layout-split">
+                    <div class="mock-image"></div>
+                    <div class="split-text">INFORMASI TERKINI<br><br><small>Ketahui maklumat lanjut</small></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Split Image Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Gabungan imej dan teks dalam susun atur dua bahagian.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(4)">Preview</button><button class="btn btn-use" onclick="selectTemplate(4)">Gunakan</button></div>
+            </div>
+        </article>
 
-</div>
+        <!-- 5 Portfolio Skin Gallery -->
+        <article class="template-card" data-category="gallery" data-name="portfolio skin gallery">
+            <div class="preview">
+                <div class="preview-inner layout-grid">
+                    <div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div>
+                    <div class="mock-image gold"></div><div class="mock-image pink"></div><div class="mock-image"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Portfolio Skin Gallery</h3><span class="category-tag">GALLERY</span></div>
+                <p>Galeri portfolio berbentuk grid untuk koleksi banner dan aktiviti.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(5)">Preview</button><button class="btn btn-use" onclick="selectTemplate(5)">Gunakan</button></div>
+            </div>
+        </article>
 
-<div class="section-heading">
-<h3>Senarai Template</h3>
-<span id="resultCount">16 template</span>
-</div>
+        <!-- 6 Masonry Gallery -->
+        <article class="template-card" data-category="gallery" data-name="masonry gallery">
+            <div class="preview">
+                <div class="preview-inner layout-masonry">
+                    <div class="mock-image"></div><div class="mock-image blue"></div><div class="mock-image gold"></div>
+                    <div class="mock-image pink"></div><div class="mock-image alt"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Masonry Gallery</h3><span class="category-tag">GALLERY</span></div>
+                <p>Galeri susunan tidak sekata untuk paparan koleksi yang menarik.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(6)">Preview</button><button class="btn btn-use" onclick="selectTemplate(6)">Gunakan</button></div>
+            </div>
+        </article>
 
-<div class="template-grid" id="templateGrid">
+        <!-- 7 Lightbox Gallery -->
+        <article class="template-card" data-category="gallery" data-name="lightbox gallery">
+            <div class="preview">
+                <div class="preview-inner layout-grid">
+                    <div class="mock-image blue"></div><div class="mock-image"></div><div class="mock-image gold"></div>
+                    <div class="mock-image alt"></div><div class="mock-image pink"></div><div class="mock-image blue"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Lightbox Gallery</h3><span class="category-tag">GALLERY</span></div>
+                <p>Galeri imej yang boleh dibesarkan untuk melihat paparan penuh.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(7)">Preview</button><button class="btn btn-use" onclick="selectTemplate(7)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="slider" data-name="Dynamic Image Slider">
-<div class="preview"><div class="preview-inner layout-dynamic"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">01 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>Dynamic Image Slider</h4><span class="category-tag">Slider</span></div><p>Slider gambar automatik dengan pertukaran imej dan navigasi.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(1)">Preview</button><button class="btn btn-select" onclick="selectTemplate(1)">Pilih Template</button></div></div>
-</article>
+        <!-- 8 Horizontal Gallery -->
+        <article class="template-card" data-category="gallery" data-name="horizontal gallery">
+            <div class="preview">
+                <div class="preview-inner layout-horizontal">
+                    <div class="mock-image"></div><div class="mock-image blue"></div><div class="mock-image gold"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Horizontal Gallery</h3><span class="category-tag">GALLERY</span></div>
+                <p>Galeri imej melintang untuk paparan beberapa banner serentak.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(8)">Preview</button><button class="btn btn-use" onclick="selectTemplate(8)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="slider" data-name="Responsive jQuery Slider">
-<div class="preview"><div class="preview-inner layout-responsive"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">02 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>Responsive jQuery Slider</h4><span class="category-tag">Slider</span></div><p>Paparan beberapa gambar serentak dengan kawalan navigasi.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(2)">Preview</button><button class="btn btn-select" onclick="selectTemplate(2)">Pilih Template</button></div></div>
-</article>
+        <!-- 9 Promotional Card Slider -->
+        <article class="template-card" data-category="creative" data-name="promotional card slider">
+            <div class="preview">
+                <div class="preview-inner layout-cards">
+                    <div class="mock-image blue"></div><div class="mock-image gold"></div><div class="mock-image"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Promotional Card Slider</h3><span class="category-tag">CREATIVE</span></div>
+                <p>Slider berbentuk kad untuk promosi produk dan hebahan.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(9)">Preview</button><button class="btn btn-use" onclick="selectTemplate(9)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="slider" data-name="Full Width Hero Slider">
-<div class="preview"><div class="preview-inner layout-hero"><div class="mock-image"></div><div class="mock-content"><div class="mock-text long"></div><div class="mock-text medium"></div><div class="mock-text short"></div></div></div><span class="preview-tag">03 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>Full Width Hero Slider</h4><span class="category-tag">Slider</span></div><p>Banner besar memenuhi ruang utama paparan portal.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(3)">Preview</button><button class="btn btn-select" onclick="selectTemplate(3)">Pilih Template</button></div></div>
-</article>
+        <!-- 10 News & Announcement Slider -->
+        <article class="template-card" data-category="slider" data-name="news announcement slider">
+            <div class="preview">
+                <div class="preview-inner layout-news">
+                    <div class="mock-image blue"></div>
+                    <div class="news-text">PENGUMUMAN TERKINI<br><br><small>Berita dan maklumat FELCRA</small></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>News &amp; Announcement Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Reka bentuk khas untuk berita, pengumuman dan hebahan rasmi.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(10)">Preview</button><button class="btn btn-use" onclick="selectTemplate(10)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="slider" data-name="Split Image Slider">
-<div class="preview"><div class="preview-inner layout-split"><div class="mock-content"><div class="mock-text long"></div><div class="mock-text medium"></div><div class="mock-text short"></div></div><div class="mock-image blue"></div></div><span class="preview-tag">04 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>Split Image Slider</h4><span class="category-tag">Slider</span></div><p>Gabungan imej dan teks dalam susun atur dua bahagian.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(4)">Preview</button><button class="btn btn-select" onclick="selectTemplate(4)">Pilih Template</button></div></div>
-</article>
+        <!-- 11 Vertical Slider -->
+        <article class="template-card" data-category="slider" data-name="vertical slider">
+            <div class="preview">
+                <div class="preview-inner layout-vertical">
+                    <div class="mock-image"></div><div class="mock-image gold"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Vertical Slider</h3><span class="category-tag">SLIDER</span></div>
+                <p>Slider menegak untuk paparan kandungan secara berturutan.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(11)">Preview</button><button class="btn btn-use" onclick="selectTemplate(11)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="gallery" data-name="Portfolio Skin Gallery">
-<div class="preview"><div class="preview-inner layout-portfolio"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">05 · GALLERY</span></div>
-<div class="card-info"><div class="card-top"><h4>Portfolio Skin Gallery</h4><span class="category-tag">Gallery</span></div><p>Galeri portfolio dengan susunan gambar pelbagai saiz.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(5)">Preview</button><button class="btn btn-select" onclick="selectTemplate(5)">Pilih Template</button></div></div>
-</article>
+        <!-- 12 3D Coverflow Slider -->
+        <article class="template-card" data-category="creative" data-name="3d coverflow slider">
+            <div class="preview">
+                <div class="preview-inner layout-coverflow">
+                    <div class="mock-image blue"></div><div class="mock-image"></div><div class="mock-image gold"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>3D Coverflow Slider</h3><span class="category-tag">CREATIVE</span></div>
+                <p>Gaya paparan 3D dengan imej utama dan imej sokongan di sisi.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(12)">Preview</button><button class="btn btn-use" onclick="selectTemplate(12)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="gallery" data-name="Masonry Gallery">
-<div class="preview"><div class="preview-inner layout-masonry"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div><div class="mock-image purple"></div><div class="mock-image dark"></div><div class="mock-image"></div></div><span class="preview-tag">06 · GALLERY</span></div>
-<div class="card-info"><div class="card-top"><h4>Masonry Gallery</h4><span class="category-tag">Gallery</span></div><p>Susunan gambar tidak seragam dengan gaya Pinterest.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(6)">Preview</button><button class="btn btn-select" onclick="selectTemplate(6)">Pilih Template</button></div></div>
-</article>
+        <!-- 13 Cool Team Slider -->
+        <article class="template-card" data-category="team" data-name="cool team slider">
+            <div class="preview">
+                <div class="preview-inner layout-team">
+                    <div class="team-person"></div><div class="team-person"></div><div class="team-person"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Cool Team Slider</h3><span class="category-tag">TEAM</span></div>
+                <p>Slider profil kakitangan atau ahli pasukan dalam bentuk kad.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(13)">Preview</button><button class="btn btn-use" onclick="selectTemplate(13)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="gallery" data-name="Lightbox Gallery">
-<div class="preview"><div class="preview-inner layout-lightbox"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div><div class="mock-image purple"></div><div class="mock-image dark"></div><div class="mock-image"></div></div><span class="preview-tag">07 · GALLERY</span></div>
-<div class="card-info"><div class="card-top"><h4>Lightbox Gallery</h4><span class="category-tag">Gallery</span></div><p>Galeri grid dengan paparan imej besar apabila diklik.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(7)">Preview</button><button class="btn btn-select" onclick="selectTemplate(7)">Pilih Template</button></div></div>
-</article>
+        <!-- 14 Hipster Meet the Team -->
+        <article class="template-card" data-category="team" data-name="hipster meet the team">
+            <div class="preview">
+                <div class="preview-inner layout-team">
+                    <div class="team-person" style="background:linear-gradient(#d5b79c 0 30%,#7c6a50 30%)"></div>
+                    <div class="team-person" style="background:linear-gradient(#d5b79c 0 30%,#426f76 30%)"></div>
+                    <div class="team-person" style="background:linear-gradient(#d5b79c 0 30%,#a16a65 30%)"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Hipster Meet the Team</h3><span class="category-tag">TEAM</span></div>
+                <p>Reka bentuk kreatif untuk memperkenalkan warga kerja dan pasukan.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(14)">Preview</button><button class="btn btn-use" onclick="selectTemplate(14)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="gallery" data-name="Horizontal Gallery">
-<div class="preview"><div class="preview-inner layout-horizontal"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">08 · GALLERY</span></div>
-<div class="card-info"><div class="card-top"><h4>Horizontal Gallery</h4><span class="category-tag">Gallery</span></div><p>Galeri mendatar yang boleh ditatal ke kiri dan kanan.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(8)">Preview</button><button class="btn btn-select" onclick="selectTemplate(8)">Pilih Template</button></div></div>
-</article>
+        <!-- 15 Stacked Card Slider -->
+        <article class="template-card" data-category="creative" data-name="stacked card slider">
+            <div class="preview">
+                <div class="preview-inner layout-stack">
+                    <div class="stack-card"></div><div class="stack-card"></div><div class="stack-card"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Stacked Card Slider</h3><span class="category-tag">CREATIVE</span></div>
+                <p>Susunan kad bertindih dengan penekanan pada kad utama.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(15)">Preview</button><button class="btn btn-use" onclick="selectTemplate(15)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="content" data-name="Promotional Card Slider">
-<div class="preview"><div class="preview-inner layout-promotional"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">09 · PROMOSI</span></div>
-<div class="card-info"><div class="card-top"><h4>Promotional Card Slider</h4><span class="category-tag">Promosi</span></div><p>Kad promosi dengan ruang gambar, tajuk dan pautan.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(9)">Preview</button><button class="btn btn-select" onclick="selectTemplate(9)">Pilih Template</button></div></div>
-</article>
+        <!-- 16 Filmstrip Slider -->
+        <article class="template-card" data-category="creative" data-name="filmstrip slider">
+            <div class="preview">
+                <div class="preview-inner layout-film">
+                    <div class="mock-image blue"></div><div class="mock-image"></div><div class="mock-image gold"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-heading"><h3>Filmstrip Slider</h3><span class="category-tag">CREATIVE</span></div>
+                <p>Gaya jalur filem untuk paparan beberapa imej secara berterusan.</p>
+                <div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(16)">Preview</button><button class="btn btn-use" onclick="selectTemplate(16)">Gunakan</button></div>
+            </div>
+        </article>
 
-<article class="template-card" data-category="content" data-name="News Announcement Slider">
-<div class="preview"><div class="preview-inner layout-news"><div class="mock-image blue"></div><div class="news-lines"><div class="mock-text long" style="background:#357657"></div><div class="mock-text medium" style="background:#a8b8ae"></div><div class="mock-text long" style="background:#a8b8ae"></div><div class="mock-text short" style="background:#a8b8ae"></div></div></div><span class="preview-tag">10 · BERITA</span></div>
-<div class="card-info"><div class="card-top"><h4>News & Announcement Slider</h4><span class="category-tag">Berita</span></div><p>Susun atur berita dan pengumuman dengan imej serta teks.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(10)">Preview</button><button class="btn btn-select" onclick="selectTemplate(10)">Pilih Template</button></div></div>
-</article>
+    </div>
 
-<article class="template-card" data-category="slider" data-name="Vertical Slider">
-<div class="preview"><div class="preview-inner layout-vertical"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div></div><span class="preview-tag">11 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>Vertical Slider</h4><span class="category-tag">Slider</span></div><p>Animasi pertukaran imej secara menegak.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(11)">Preview</button><button class="btn btn-select" onclick="selectTemplate(11)">Pilih Template</button></div></div>
-</article>
+    <div class="no-results" id="noResults">
+        <h3>Template tidak dijumpai</h3>
+        <p>Cuba gunakan kata carian atau kategori yang lain.</p>
+    </div>
 
-<article class="template-card" data-category="slider" data-name="3D Coverflow Slider">
-<div class="preview"><div class="preview-inner layout-coverflow"><div class="mock-image alt"></div><div class="mock-image"></div><div class="mock-image blue"></div></div><span class="preview-tag">12 · SLIDER</span></div>
-<div class="card-info"><div class="card-top"><h4>3D Coverflow Slider</h4><span class="category-tag">Slider</span></div><p>Gaya 3D dengan imej utama di tengah dan imej sisi.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(12)">Preview</button><button class="btn btn-select" onclick="selectTemplate(12)">Pilih Template</button></div></div>
-</article>
-
-<article class="template-card" data-category="creative" data-name="Cool Team Slider">
-<div class="preview"><div class="preview-inner layout-team"><div class="team-person"><div class="team-avatar"></div><div class="mock-text medium" style="background:#9caea2;margin:10px auto"></div></div><div class="team-person"><div class="team-avatar" style="background:linear-gradient(135deg,#e9c99b,#ae784b)"></div><div class="mock-text medium" style="background:#9caea2;margin:10px auto"></div></div><div class="team-person"><div class="team-avatar" style="background:linear-gradient(135deg,#a5b9d2,#526f95)"></div><div class="mock-text medium" style="background:#9caea2;margin:10px auto"></div></div></div><span class="preview-tag">13 · KREATIF</span></div>
-<div class="card-info"><div class="card-top"><h4>Cool Team Slider</h4><span class="category-tag">Kreatif</span></div><p>Kad profil dengan gaya paparan ahli pasukan.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(13)">Preview</button><button class="btn btn-select" onclick="selectTemplate(13)">Pilih Template</button></div></div>
-</article>
-
-<article class="template-card" data-category="creative" data-name="Hipster Meet the Team">
-<div class="preview"><div class="preview-inner layout-hipster"><div class="hip-card"><div class="mock-image" style="height:65%"></div><div class="mock-text medium" style="background:#9caea2"></div></div><div class="hip-card"><div class="mock-image alt" style="height:65%"></div><div class="mock-text medium" style="background:#9caea2"></div></div><div class="hip-card"><div class="mock-image blue" style="height:65%"></div><div class="mock-text medium" style="background:#9caea2"></div></div></div><span class="preview-tag">14 · KREATIF</span></div>
-<div class="card-info"><div class="card-top"><h4>Hipster Meet the Team</h4><span class="category-tag">Kreatif</span></div><p>Reka bentuk portfolio kreatif dengan kad condong.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(14)">Preview</button><button class="btn btn-select" onclick="selectTemplate(14)">Pilih Template</button></div></div>
-</article>
-
-<article class="template-card" data-category="creative" data-name="Stacked Card Slider">
-<div class="preview"><div class="preview-inner layout-stacked"><div class="stack-card mock-image alt"></div><div class="stack-card mock-image blue"></div><div class="stack-card mock-image"></div></div><span class="preview-tag">15 · KREATIF</span></div>
-<div class="card-info"><div class="card-top"><h4>Stacked Card Slider</h4><span class="category-tag">Kreatif</span></div><p>Kad imej bertindih dengan gaya interaktif.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(15)">Preview</button><button class="btn btn-select" onclick="selectTemplate(15)">Pilih Template</button></div></div>
-</article>
-
-<article class="template-card" data-category="creative" data-name="Filmstrip Slider">
-<div class="preview"><div class="preview-inner layout-filmstrip"><div class="mock-image"></div><div class="mock-image alt"></div><div class="mock-image blue"></div><div class="mock-image purple"></div></div><span class="preview-tag">16 · KREATIF</span></div>
-<div class="card-info"><div class="card-top"><h4>Filmstrip Slider</h4><span class="category-tag">Kreatif</span></div><p>Gaya jalur filem dengan beberapa imej dalam satu baris.</p><div class="card-actions"><button class="btn btn-preview" onclick="previewTemplate(16)">Preview</button><button class="btn btn-select" onclick="selectTemplate(16)">Pilih Template</button></div></div>
-</article>
-
-<div class="no-results" id="noResults">Tiada template dijumpai.</div>
-
-</div>
 </main>
 
 <!-- PREVIEW MODAL -->
-
 <div class="modal" id="previewModal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Template Preview</h3>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
 
-<div class="modal-box">
+        <div class="modal-preview">
+            <div class="preview-inner" id="modalPreview"></div>
+        </div>
 
-<div class="modal-header">
-<h3 id="modalTitle">Template Preview</h3>
-<button class="close-btn" onclick="closeModal()">×</button>
-</div>
+        <div class="modal-info">
+            <span class="category-tag" id="modalCategory"></span>
+            <p id="modalDescription"></p>
+        </div>
 
-<div class="modal-body">
-<div class="large-preview">
-<div class="preview-inner" id="modalPreview"></div>
-</div>
-<p class="modal-description" id="modalDescription"></p>
-</div>
-
-<div class="modal-footer">
-<button class="btn btn-preview" onclick="closeModal()">Tutup</button>
-<button class="btn btn-select" id="modalSelect">Pilih Template</button>
-</div>
-
-</div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeModal()">Tutup</button>
+            <button class="btn btn-primary" id="modalUseBtn">Gunakan Template</button>
+        </div>
+    </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const templates=[
-{id:1,name:"Dynamic Image Slider",category:"slider",description:"Slider gambar automatik dengan pertukaran imej dan navigasi.",layout:"layout-dynamic"},
-{id:2,name:"Responsive jQuery Slider",category:"slider",description:"Paparan beberapa gambar serentak dengan kawalan navigasi.",layout:"layout-responsive"},
-{id:3,name:"Full Width Hero Slider",category:"slider",description:"Banner besar memenuhi ruang utama paparan portal.",layout:"layout-hero"},
-{id:4,name:"Split Image Slider",category:"slider",description:"Gabungan imej dan teks dalam susun atur dua bahagian.",layout:"layout-split"},
-{id:5,name:"Portfolio Skin Gallery",category:"gallery",description:"Galeri portfolio dengan susunan gambar pelbagai saiz.",layout:"layout-portfolio"},
-{id:6,name:"Masonry Gallery",category:"gallery",description:"Susunan gambar tidak seragam dengan gaya Pinterest.",layout:"layout-masonry"},
-{id:7,name:"Lightbox Gallery",category:"gallery",description:"Galeri grid dengan paparan imej besar apabila diklik.",layout:"layout-lightbox"},
-{id:8,name:"Horizontal Gallery",category:"gallery",description:"Galeri mendatar yang boleh ditatal ke kiri dan kanan.",layout:"layout-horizontal"},
-{id:9,name:"Promotional Card Slider",category:"content",description:"Kad promosi dengan ruang gambar, tajuk dan pautan.",layout:"layout-promotional"},
-{id:10,name:"News & Announcement Slider",category:"content",description:"Susun atur berita dan pengumuman dengan imej serta teks.",layout:"layout-news"},
-{id:11,name:"Vertical Slider",category:"slider",description:"Animasi pertukaran imej secara menegak.",layout:"layout-vertical"},
-{id:12,name:"3D Coverflow Slider",category:"slider",description:"Gaya 3D dengan imej utama di tengah dan imej sisi.",layout:"layout-coverflow"},
-{id:13,name:"Cool Team Slider",category:"creative",description:"Kad profil dengan gaya paparan ahli pasukan.",layout:"layout-team"},
-{id:14,name:"Hipster Meet the Team",category:"creative",description:"Reka bentuk portfolio kreatif dengan kad condong.",layout:"layout-hipster"},
-{id:15,name:"Stacked Card Slider",category:"creative",description:"Kad imej bertindih dengan gaya interaktif.",layout:"layout-stacked"},
-{id:16,name:"Filmstrip Slider",category:"creative",description:"Gaya jalur filem dengan beberapa imej.",layout:"layout-filmstrip"}
+const templates = [
+    {id:1,name:"Dynamic Image Slider",category:"Slider",description:"Slider imej dinamik dengan paparan besar dan navigasi ringkas.",layout:"hero"},
+    {id:2,name:"Responsive jQuery Slider",category:"Slider",description:"Reka bentuk slider responsif untuk desktop, tablet dan telefon.",layout:"responsive"},
+    {id:3,name:"Full Width Hero Slider",category:"Slider",description:"Slider lebar penuh yang sesuai untuk banner utama portal.",layout:"hero"},
+    {id:4,name:"Split Image Slider",category:"Slider",description:"Gabungan imej dan teks dalam susun atur dua bahagian.",layout:"split"},
+    {id:5,name:"Portfolio Skin Gallery",category:"Gallery",description:"Galeri portfolio berbentuk grid untuk koleksi banner dan aktiviti.",layout:"grid"},
+    {id:6,name:"Masonry Gallery",category:"Gallery",description:"Galeri susunan tidak sekata untuk paparan koleksi yang menarik.",layout:"masonry"},
+    {id:7,name:"Lightbox Gallery",category:"Gallery",description:"Galeri imej yang boleh dibesarkan untuk melihat paparan penuh.",layout:"grid"},
+    {id:8,name:"Horizontal Gallery",category:"Gallery",description:"Galeri imej melintang untuk paparan beberapa banner serentak.",layout:"horizontal"},
+    {id:9,name:"Promotional Card Slider",category:"Creative",description:"Slider berbentuk kad untuk promosi produk dan hebahan.",layout:"cards"},
+    {id:10,name:"News & Announcement Slider",category:"Slider",description:"Reka bentuk khas untuk berita, pengumuman dan hebahan rasmi.",layout:"news"},
+    {id:11,name:"Vertical Slider",category:"Slider",description:"Slider menegak untuk paparan kandungan secara berturutan.",layout:"vertical"},
+    {id:12,name:"3D Coverflow Slider",category:"Creative",description:"Gaya paparan 3D dengan imej utama dan imej sokongan di sisi.",layout:"coverflow"},
+    {id:13,name:"Cool Team Slider",category:"Team",description:"Slider profil kakitangan atau ahli pasukan dalam bentuk kad.",layout:"team"},
+    {id:14,name:"Hipster Meet the Team",category:"Team",description:"Reka bentuk kreatif untuk memperkenalkan warga kerja dan pasukan.",layout:"team"},
+    {id:15,name:"Stacked Card Slider",category:"Creative",description:"Susunan kad bertindih dengan penekanan pada kad utama.",layout:"stack"},
+    {id:16,name:"Filmstrip Slider",category:"Creative",description:"Gaya jalur filem untuk paparan beberapa imej secara berterusan.",layout:"film"}
 ];
 
-let currentFilter="all";
+let currentFilter = "all";
+let toastTimer;
 
-/* DARK MODE */
-
-const themeToggle=document.getElementById("themeToggle");
-
-function applyTheme(theme){
-    document.body.classList.toggle("dark-mode",theme==="dark");
-
-    themeToggle.textContent=theme==="dark"?"☀️":"🌙";
-
-    themeToggle.title=theme==="dark"
-        ?"Tukar ke Light Mode"
-        :"Tukar ke Dark Mode";
-
-    localStorage.setItem("felcra_theme",theme);
-}
-
-applyTheme(localStorage.getItem("felcra_theme")||"light");
-
-themeToggle.addEventListener("click",()=>{
-    const nextTheme=document.body.classList.contains("dark-mode")
-        ?"light":"dark";
-
-    applyTheme(nextTheme);
-});
-
-/* SIDEBAR */
-
-const toggleSidebarBtn=document.getElementById("toggleSidebarBtn");
-const mobileOverlay=document.getElementById("mobileOverlay");
-
-function updateSidebarButton(){
-    const open=!document.body.classList.contains("sidebar-hidden");
-    toggleSidebarBtn.setAttribute("aria-expanded",String(open));
+function openSidebarOnPageLoad(){
+    document.body.classList.remove("sidebar-hidden");
+    const btn = document.getElementById("toggleSidebarBtn");
+    btn.setAttribute("aria-expanded","true");
+    localStorage.setItem("felcra_sidebar","open");
 }
 
 function setSidebarState(isHidden){
     document.body.classList.toggle("sidebar-hidden",isHidden);
-
-    localStorage.setItem(
-        "felcra_sidebar",
-        isHidden?"hidden":"open"
-    );
-
-    updateSidebarButton();
+    const btn = document.getElementById("toggleSidebarBtn");
+    btn.setAttribute("aria-expanded",String(!isHidden));
+    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
 }
 
-function openSidebarOnPageLoad(){
-    document.body.classList.remove("sidebar-hidden");
-
-    toggleSidebarBtn.setAttribute("aria-expanded","true");
-
-    localStorage.setItem("felcra_sidebar","open");
-}
-
-toggleSidebarBtn.addEventListener("click",()=>{
-    const isHidden=document.body.classList.contains("sidebar-hidden");
+function toggleSidebar(){
+    const isHidden = document.body.classList.contains("sidebar-hidden");
     setSidebarState(!isHidden);
+}
+
+/* DARK MODE */
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme){
+    document.body.classList.toggle("dark-mode",theme === "dark");
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    themeToggle.title = theme === "dark"
+        ? "Tukar ke Light Mode"
+        : "Tukar ke Dark Mode";
+
+    localStorage.setItem("felcra_theme",theme);
+}
+
+applyTheme(localStorage.getItem("felcra_theme") || "light");
+
+themeToggle.addEventListener("click",()=>{
+    const nextTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
 });
 
-mobileOverlay.addEventListener("click",()=>{
-    setSidebarState(true);
-});
-
-// Sidebar dibuka setiap kali halaman dimasuki.
-openSidebarOnPageLoad();
-
-/* FILTER TEMPLATE */
-
+/* FILTER */
 function setFilter(category,button){
-    currentFilter=category;
+    currentFilter = category;
 
-    document.querySelectorAll(".filter-btn").forEach(b=>{
-        b.classList.remove("active");
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
     });
 
     button.classList.add("active");
-
     filterTemplates();
 }
 
-document.querySelectorAll(".filter-btn").forEach(button=>{
-    button.addEventListener("click",()=>{
-        setFilter(button.dataset.filter,button);
-    });
-});
-
 function filterTemplates(){
-    const search=document.getElementById("searchInput").value.toLowerCase();
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
 
-    let count=0;
+    const cards = document.querySelectorAll(".template-card");
+    let visible = 0;
 
-    document.querySelectorAll(".template-card").forEach(card=>{
-        const visible=
-            (currentFilter==="all"||card.dataset.category===currentFilter)&&
-            card.dataset.name.toLowerCase().includes(search);
+    cards.forEach(card=>{
+        const category = card.dataset.category;
+        const name = card.dataset.name;
 
-        card.style.display=visible?"":"none";
+        const matchCategory =
+            currentFilter === "all" || category === currentFilter;
 
-        if(visible)count++;
+        const matchSearch = name.includes(search);
+
+        const show = matchCategory && matchSearch;
+        card.style.display = show ? "" : "none";
+
+        if(show) visible++;
     });
 
-    document.getElementById("resultCount").textContent=count+" template";
+    document.getElementById("resultCount").textContent =
+        "Memaparkan " + visible + " daripada " + cards.length + " template";
 
-    document.getElementById("noResults").style.display=count?"none":"block";
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
 }
 
-document.getElementById("searchInput").addEventListener("input",filterTemplates);
-
-/* PREVIEW TEMPLATE */
-
+/* PREVIEW */
 function previewTemplate(id){
-    const template=templates.find(t=>t.id===id);
-    const card=document.querySelectorAll(".template-card")[id-1];
+    const template = templates.find(item=>item.id === id);
+    if(!template) return;
 
-    document.getElementById("modalTitle").textContent=template.name;
+    const card = document.querySelectorAll(".template-card")[id-1];
+    const preview = card.querySelector(".preview-inner");
 
-    document.getElementById("modalDescription").textContent=template.description;
+    document.getElementById("modalTitle").textContent = template.name;
+    document.getElementById("modalCategory").textContent = template.category;
+    document.getElementById("modalDescription").textContent = template.description;
 
-    document.getElementById("modalPreview").className=
-        "preview-inner "+template.layout;
+    const modalPreview = document.getElementById("modalPreview");
+    modalPreview.className = preview.className;
+    modalPreview.innerHTML = preview.innerHTML;
 
-    document.getElementById("modalPreview").innerHTML=
-        card.querySelector(".preview-inner").innerHTML;
-
-    document.getElementById("modalSelect").onclick=()=>{
+    document.getElementById("modalUseBtn").onclick = ()=>{
         selectTemplate(id);
     };
 
@@ -1157,51 +1264,61 @@ function closeModal(){
 }
 
 function closeModalOutside(event){
-    if(event.target.id==="previewModal")closeModal();
+    if(event.target.id === "previewModal"){
+        closeModal();
+    }
 }
 
 /* SELECT TEMPLATE */
-
 function selectTemplate(id){
-    const template=templates.find(t=>t.id===id);
+    const template = templates.find(item=>item.id === id);
+    if(!template) return;
 
     sessionStorage.setItem(
         "felcra_selected_template",
         JSON.stringify(template)
     );
 
-    window.location.href="editor.html";
+    window.location.href = "editor.html";
 }
 
 /* TOAST */
-
 function showToast(message){
-    const toast=document.getElementById("toast");
-
-    toast.textContent=message;
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
     toast.classList.add("show");
 
-    setTimeout(()=>{
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(()=>{
         toast.classList.remove("show");
-    },3000);
+    },2500);
 }
 
+/* ADMIN */
 function comingSoon(event){
     event.preventDefault();
-    showToast("Modul ini akan dibangunkan kemudian.");
+    showToast("Fungsi ini akan dibangunkan kemudian.");
 }
 
 /* LOGOUT */
-
 function logout(){
-    if(!confirm("Anda pasti mahu log keluar?"))return;
-
-    sessionStorage.removeItem("felcra_selected_template");
-
-    localStorage.removeItem("felcra_sidebar");
-
-    window.location.href="../index.html";
+    if(confirm("Adakah anda pasti ingin log keluar?")){
+        sessionStorage.removeItem("felcra_selected_template");
+        localStorage.removeItem("felcra_sidebar");
+        window.location.href = "../index.html";
+    }
 }
+
+/* INITIALISE */
+openSidebarOnPageLoad();
+filterTemplates();
+
+document.addEventListener("keydown",event=>{
+    if(event.key === "Escape"){
+        closeModal();
+    }
+});
 </script>
 
 </body>
