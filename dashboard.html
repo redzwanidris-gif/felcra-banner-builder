@@ -5,89 +5,400 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard | FELCRA Banner Builder</title>
+
 <style>
-* { box-sizing: border-box; }
-body { margin:0; font-family:Arial,sans-serif; background:#f4f7f5; color:#24352e; }
-.sidebar { width:245px; background:#123d32; color:white; position:fixed; inset:0 auto 0 0; padding:28px 18px; }
-.logo { font-size:21px; font-weight:bold; margin-bottom:42px; }
-.logo span { color:#9bd2ae; }
-.menu a { display:block; color:#dce9e2; text-decoration:none; padding:14px; border-radius:8px; margin-bottom:8px; }
-.menu a.active,.menu a:hover { background:#24634e; color:white; }
-.main { margin-left:245px; padding:35px; }
-.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; }
-h1 { margin:0 0 8px; font-size:28px; }
-.muted { color:#78877f; }
-.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:28px 0; }
-.card { background:white; padding:23px; border-radius:12px; box-shadow:0 2px 12px #153d3210; }
-.number { font-size:30px; font-weight:bold; margin:12px 0 5px; color:#176b50; }
-.section { background:white; padding:25px; border-radius:12px; margin-top:22px; }
-.actions { display:flex; gap:12px; flex-wrap:wrap; }
-.btn { display:inline-block; background:#176b50; color:white; padding:13px 18px; border-radius:8px; text-decoration:none; font-size:14px; }
-.btn.secondary { background:#e8f2ec; color:#176b50; }
-@media(max-width:850px) {
-.sidebar { width:190px; }
-.main { margin-left:190px; padding:22px; }
-.cards { grid-template-columns:repeat(2,1fr); }
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7f5;
+  color:#24352e;
 }
+
+/* SIDEBAR */
+.sidebar {
+  width:245px;
+  background:#123d32;
+  color:white;
+  position:fixed;
+  inset:0 auto 0 0;
+  padding:28px 18px;
+  overflow-y:auto;
+  transition:transform .3s ease;
+  z-index:1000;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:bold;
+  margin-bottom:42px;
+  line-height:1.5;
+}
+
+.logo span { color:#9bd2ae; }
+
+.menu a {
+  display:block;
+  color:#dce9e2;
+  text-decoration:none;
+  padding:14px;
+  border-radius:8px;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.menu a.active,
+.menu a:hover {
+  background:#24634e;
+  color:white;
+}
+
+.menu-label {
+  color:#83ad99;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  padding:18px 14px 8px;
+}
+
+/* MAIN */
+.main {
+  margin-left:245px;
+  padding:30px 35px;
+  transition:margin-left .3s ease;
+}
+
+body.sidebar-hidden .sidebar {
+  transform:translateX(-100%);
+}
+
+body.sidebar-hidden .main {
+  margin-left:0;
+}
+
+/* TOPBAR */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+  gap:15px;
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.toggle-btn {
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:9px;
+  background:white;
+  color:#176b50;
+  font-size:23px;
+  cursor:pointer;
+  box-shadow:0 2px 10px #153d3210;
+}
+
+.toggle-btn:hover {
+  background:#e8f2ec;
+}
+
+h1 {
+  margin:0 0 8px;
+  font-size:28px;
+}
+
+.muted { color:#78877f; }
+
+/* CARDS */
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin:28px 0;
+}
+
+.card {
+  background:white;
+  padding:23px;
+  border-radius:12px;
+  box-shadow:0 2px 12px #153d3210;
+}
+
+.number {
+  font-size:30px;
+  font-weight:bold;
+  margin:12px 0 5px;
+  color:#176b50;
+}
+
+.section {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  margin-top:22px;
+  box-shadow:0 2px 12px #153d3208;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  display:inline-block;
+  background:#176b50;
+  color:white;
+  padding:13px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.btn:hover { background:#12543f; }
+
+.btn.secondary {
+  background:#e8f2ec;
+  color:#176b50;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+
+.feature {
+  border:1px solid #e5eee8;
+  border-radius:10px;
+  padding:20px;
+}
+
+.feature h3 {
+  margin:0 0 10px;
+  color:#176b50;
+  font-size:17px;
+}
+
+.feature p {
+  color:#78877f;
+  font-size:13px;
+  line-height:1.6;
+  min-height:40px;
+}
+
+.feature a {
+  color:#176b50;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* MOBILE */
+.mobile-overlay {
+  display:none;
+}
+
+@media(max-width:1000px) {
+  .cards { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:850px) {
+  .sidebar {
+    width:245px;
+  }
+
+  .main {
+    margin-left:0;
+    padding:22px;
+  }
+
+  body:not(.sidebar-hidden) .sidebar {
+    transform:translateX(0);
+  }
+
+  .sidebar {
+    transform:translateX(-100%);
+  }
+
+  body:not(.sidebar-hidden) .mobile-overlay {
+    display:block;
+    position:fixed;
+    inset:0;
+    background:#0006;
+    z-index:900;
+  }
+
+  body:not(.sidebar-hidden) .sidebar {
+    transform:translateX(0);
+  }
+}
+
 @media(max-width:550px) {
-.sidebar { position:static; width:100%; padding:18px; }
-.logo { margin-bottom:15px; }
-.menu { display:flex; flex-wrap:wrap; }
-.menu a { padding:9px; font-size:13px; }
-.main { margin:0; padding:20px; }
-.cards { grid-template-columns:repeat(2,1fr); }
+  .main { padding:18px; }
+
+  .cards { grid-template-columns:repeat(2,1fr); }
+
+  .feature-grid { grid-template-columns:1fr; }
+
+  .topbar { align-items:flex-start; }
+
+  h1 { font-size:23px; }
+
+  .card { padding:15px; }
+
+  .number { font-size:24px; }
 }
 </style>
 </head>
-<body>
 
-<aside class="sidebar">
-<div class="logo">FELCRA <span>Banner Builder</span></div>
-<nav class="menu">
-<a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
-<a href="media-library.html">▣ &nbsp; Media Library</a>
-<a href="#">▤ &nbsp; Banner Builder</a>
-<a href="#">♙ &nbsp; Pengurusan Pengguna</a>
-<a href="#">⚙ &nbsp; Tetapan</a>
-<a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
-</nav>
+<body class="sidebar-hidden">
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    FELCRA <span>Banner Builder</span>
+  </div>
+
+  <nav class="menu">
+
+    <a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
+
+    <div class="menu-label">PENGURUSAN MEDIA</div>
+
+    <a href="media-library.html">▣ &nbsp; Media Library</a>
+    <a href="banners/builder.html">▤ &nbsp; Banner Builder</a>
+    <a href="slideshow/index.html">▧ &nbsp; Slideshow Template</a>
+
+    <div class="menu-label">PENTADBIRAN</div>
+
+    <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
+    <a href="#">⚙ &nbsp; Tetapan</a>
+    <a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
+
+  </nav>
 </aside>
 
 <main class="main">
-<div class="topbar">
-<div>
-<h1>Dashboard</h1>
-<div class="muted">Sistem Pengurusan Banner FELCRA</div>
-</div>
-<strong>Super Admin</strong>
-</div>
 
-<h2>Selamat Datang!</h2>
-<p class="muted">Urus dan pantau semua banner Portal ePeserta di sini.</p>
+  <div class="topbar">
 
-<div class="cards">
-<div class="card"><div>▣ Jumlah Banner</div><div class="number">12</div><div class="muted">Keseluruhan banner</div></div>
-<div class="card"><div>🌐 Diterbitkan</div><div class="number">8</div><div class="muted">Banner aktif</div></div>
-<div class="card"><div>✎ Draf</div><div class="number">4</div><div class="muted">Belum diterbitkan</div></div>
-<div class="card"><div>♙ Pengguna</div><div class="number">5</div><div class="muted">Admin berdaftar</div></div>
-</div>
+    <div class="topbar-left">
 
-<div class="section">
-<h2>Pengurusan Banner</h2>
-<p class="muted">Mulakan dengan mencipta banner baharu atau mengurus koleksi media.</p>
-<div class="actions">
-<a class="btn" href="#">+ Cipta Banner Baharu</a>
-<a class="btn secondary" href="#">Buka Media Library</a>
-</div>
-</div>
+      <button class="toggle-btn" id="toggleSidebar"
+        aria-label="Buka atau sembunyikan menu"
+        aria-expanded="false">☰</button>
 
-<div class="section">
-<h2>Aktiviti Terkini</h2>
-<p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
-</div>
+      <div>
+        <h1>Dashboard</h1>
+        <div class="muted">Sistem Pengurusan Banner FELCRA</div>
+      </div>
+
+    </div>
+
+    <strong>Super Admin</strong>
+
+  </div>
+
+  <h2>Selamat Datang!</h2>
+
+  <p class="muted">
+    Urus dan pantau semua banner Portal ePeserta di sini.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div>▣ Jumlah Banner</div>
+      <div class="number">12</div>
+      <div class="muted">Keseluruhan banner</div>
+    </div>
+
+    <div class="card">
+      <div>🌐 Diterbitkan</div>
+      <div class="number">8</div>
+      <div class="muted">Banner aktif</div>
+    </div>
+
+    <div class="card">
+      <div>✎ Draf</div>
+      <div class="number">4</div>
+      <div class="muted">Belum diterbitkan</div>
+    </div>
+
+    <div class="card">
+      <div>♙ Pengguna</div>
+      <div class="number">5</div>
+      <div class="muted">Admin berdaftar</div>
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <h2>Pengurusan Banner</h2>
+
+    <p class="muted">
+      Cipta reka bentuk banner atau urus koleksi media untuk Portal ePeserta.
+    </p>
+
+    <div class="actions">
+      <a class="btn" href="banners/builder.html">+ Cipta Banner Baharu</a>
+      <a class="btn secondary" href="media-library.html">Buka Media Library</a>
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <h2>Slideshow & Gallery</h2>
+
+    <p class="muted">
+      Pilih gaya paparan banner untuk Portal ePeserta menggunakan koleksi template yang disediakan.
+    </p>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <h3>▧ Slideshow Template</h3>
+        <p>
+          Pilih pelbagai gaya slideshow, image slider, portfolio gallery dan promotional slider.
+        </p>
+        <a href="slideshow/index.html">BUKA TEMPLATE LIBRARY →</a>
+      </div>
+
+      <div class="feature">
+        <h3>⚙ Template Editor</h3>
+        <p>
+          Ubah warna, saiz, jarak, font dan kelajuan animasi menggunakan Easy Mode atau Advanced Mode.
+        </p>
+        <a href="slideshow/index.html">BUKA EDITOR →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <h2>Aktiviti Terkini</h2>
+    <p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
+
+  </div>
+
 </main>
 
 <script type="module">
+
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
@@ -96,35 +407,72 @@ const supabase = createClient(
 );
 
 const logoutButton = document.getElementById("logoutButton");
+const toggleSidebar = document.getElementById("toggleSidebar");
+const mobileOverlay = document.getElementById("mobileOverlay");
+
+function updateSidebar() {
+  const isOpen = !document.body.classList.contains("sidebar-hidden");
+  toggleSidebar.setAttribute("aria-expanded", String(isOpen));
+}
+
+toggleSidebar.addEventListener("click", () => {
+  document.body.classList.toggle("sidebar-hidden");
+  updateSidebar();
+});
+
+mobileOverlay.addEventListener("click", () => {
+  document.body.classList.add("sidebar-hidden");
+  updateSidebar();
+});
 
 try {
-  const { data: { session }, error } = await supabase.auth.getSession();
+
+  const { data: { session }, error } =
+    await supabase.auth.getSession();
 
   if (error || !session) {
+
     window.location.replace("index.html");
+
   } else {
+
     logoutButton.addEventListener("click", async (event) => {
+
       event.preventDefault();
+
       logoutButton.textContent = "SEDANG LOG KELUAR...";
       logoutButton.style.pointerEvents = "none";
 
       try {
+
         await Promise.race([
           supabase.auth.signOut({ scope: "local" }),
-          new Promise((resolve) => setTimeout(resolve, 3000))
+          new Promise(resolve => setTimeout(resolve, 3000))
         ]);
+
       } catch (err) {
+
         console.error("Logout error:", err);
+
       }
 
-      localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
+      localStorage.removeItem(
+        "sb-hvcqwxyeglhreyoqgmmq-auth-token"
+      );
+
       window.location.replace("index.html");
+
     });
+
   }
+
 } catch (err) {
+
   console.error("Session error:", err);
   window.location.replace("index.html");
+
 }
+
 </script>
 
 </body>
