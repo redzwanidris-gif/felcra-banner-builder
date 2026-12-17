@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -577,6 +576,7 @@ body.dark-mode .theme-toggle:hover{background:var(--soft)}
 
 <aside class="sidebar">
     <div class="logo">FELCRA<br><span>Banner Builder</span></div>
+
     <nav class="menu">
         <a href="../dashboard.html">Dashboard</a>
 
@@ -584,6 +584,7 @@ body.dark-mode .theme-toggle:hover{background:var(--soft)}
         <a href="../media-library.html">Media Library</a>
         <a href="../banners/builder.html">Banner Builder</a>
         <a href="index.html" class="active">Slideshow Template</a>
+        <a href="projects.html">Pengurusan Projek Slideshow</a>
 
         <div class="menu-label">PENTADBIRAN</div>
         <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
@@ -592,7 +593,7 @@ body.dark-mode .theme-toggle:hover{background:var(--soft)}
     </nav>
 </aside>
 
-<div class="overlay" onclick="setSidebarState(true)"></div>
+<div class="overlay" id="mobileOverlay" onclick="setSidebarState(true)"></div>
 
 <main class="main">
 
@@ -786,14 +787,14 @@ body.dark-mode .theme-toggle:hover{background:var(--soft)}
 
     <section class="panel">
         <div class="panel-title">05. Simpan Projek</div>
-        <p class="panel-note">Simpan konfigurasi sementara pada pelayar ini.</p>
+        <p class="panel-note">Projek akan disimpan ke Supabase dan boleh dibuka semula melalui Pengurusan Projek Slideshow.</p>
 
         <div class="field">
             <label>Nama Simpanan</label>
-            <input id="saveName" type="text" placeholder="Nama template saya">
+            <input id="saveName" type="text" placeholder="Nama projek saya">
         </div>
 
-        <button class="primary-btn" style="width:100%" onclick="saveProject()">Simpan Konfigurasi</button>
+        <button class="primary-btn" id="saveProjectBtn" style="width:100%" onclick="saveProject()">Simpan Konfigurasi</button>
         <div style="height:9px"></div>
         <button class="secondary-btn" style="width:100%" onclick="loadProject()">Muat Semula Simpanan</button>
     </section>
@@ -822,6 +823,8 @@ let images = [];
 let currentMode = "easy";
 let mediaLibraryImages = [];
 let toastTimer;
+let currentProjectId = null;
+let currentUser = null;
 
 const descriptions = {
     hero:"Slider gambar besar untuk paparan utama.",
@@ -839,11 +842,40 @@ const descriptions = {
     horizontal:"Galeri imej melintang."
 };
 
+/* HELPER TEMPLATE */
+function normaliseLayout(layout){
+    return String(layout || "").replace(/^layout-/,"").toLowerCase();
+}
+
+function getTemplateId(template){
+    return String(template?.id ?? template?.layout ?? "custom");
+}
+
+function getTemplateDescription(template){
+    const layout=normaliseLayout(template?.layout);
+    return descriptions[layout] || "Sesuaikan paparan slideshow anda.";
+}
+
+function updateTemplateInformation(){
+    if(!selectedTemplate) return;
+
+    document.getElementById("templateName").textContent=
+        selectedTemplate.name || "Template Slideshow";
+
+    document.getElementById("templateDescription").textContent=
+        getTemplateDescription(selectedTemplate);
+
+    document.getElementById("templateNumber").textContent=
+        "TEMPLATE "+String(selectedTemplate.id || "").padStart(2,"0");
+}
+
 /* SIDEBAR */
 function openSidebarOnPageLoad(){
     document.body.classList.remove("sidebar-hidden");
+
     const btn=document.getElementById("toggleSidebarBtn");
     btn.setAttribute("aria-expanded","true");
+
     localStorage.setItem("felcra_sidebar","open");
 }
 
@@ -894,30 +926,64 @@ function setMode(mode){
     document.getElementById("advancedSettings").classList.toggle("hidden",mode!=="advanced");
 }
 
+/* SESSION */
+async function checkUserSession(){
+    const {data,error}=await supabase.auth.getSession();
+
+    if(error) throw error;
+
+    if(!data.session){
+        showToast("Sesi log masuk tamat. Sila log masuk semula.");
+
+        setTimeout(()=>{
+            window.location.href="../index.html";
+        },1200);
+
+        return false;
+    }
+
+    currentUser=data.session.user;
+    return true;
+}
+
 /* INITIALISE */
-function initialise(){
+async function initialise(){
+    openSidebarOnPageLoad();
+
     try{
-        selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
-    }catch(e){
-        selectedTemplate=null;
+        const loggedIn=await checkUserSession();
+        if(!loggedIn) return;
+
+        const params=new URLSearchParams(window.location.search);
+        const projectId=params.get("id");
+
+        if(projectId){
+            await loadProjectFromSupabase(projectId);
+        }else{
+            try{
+                selectedTemplate=JSON.parse(
+                    sessionStorage.getItem("felcra_selected_template")
+                );
+            }catch(e){
+                selectedTemplate=null;
+            }
+
+            if(!selectedTemplate){
+                document.getElementById("templateName").textContent="Tiada Template Dipilih";
+                document.getElementById("templateDescription").textContent="Sila kembali ke galeri dan pilih template dahulu.";
+                document.getElementById("templateNumber").textContent="BELUM DIPILIH";
+            }else{
+                updateTemplateInformation();
+                applyTemplateLayout();
+            }
+
+            updatePreview();
+        }
+
+    }catch(error){
+        console.error(error);
+        showToast("Gagal memulakan editor: "+error.message);
     }
-
-    if(!selectedTemplate){
-        document.getElementById("templateName").textContent="Tiada Template Dipilih";
-        document.getElementById("templateDescription").textContent="Sila kembali ke galeri dan pilih template dahulu.";
-        document.getElementById("templateNumber").textContent="BELUM DIPILIH";
-    }else{
-        document.getElementById("templateName").textContent=selectedTemplate.name;
-        document.getElementById("templateDescription").textContent=
-            descriptions[selectedTemplate.layout] || "Sesuaikan paparan slideshow anda.";
-
-        document.getElementById("templateNumber").textContent=
-            "TEMPLATE "+String(selectedTemplate.id).padStart(2,"0");
-
-        applyTemplateLayout();
-    }
-
-    updatePreview();
 }
 
 function applyTemplateLayout(){
@@ -938,8 +1004,8 @@ function applyTemplateLayout(){
     };
 
     if(selectedTemplate){
-        document.getElementById("displayMode").value=
-            map[selectedTemplate.layout] || "slider";
+        const layout=normaliseLayout(selectedTemplate.layout);
+        document.getElementById("displayMode").value=map[layout] || "slider";
     }
 }
 
@@ -1026,7 +1092,7 @@ function renderMediaPicker(){
 
         info.append(name,button);
         card.append(img,info);
-        grid.appendChild(card);
+        grid.append(card);
     });
 }
 
@@ -1117,13 +1183,13 @@ function renderImageList(){
 
         const img=document.createElement("img");
         img.src=item.url;
-        img.alt=item.name;
+        img.alt=item.name || "Gambar";
 
         const details=document.createElement("div");
 
         const name=document.createElement("div");
         name.className="image-name";
-        name.textContent=item.name;
+        name.textContent=item.name || "Gambar";
 
         const link=document.createElement("div");
         link.className="image-link";
@@ -1151,7 +1217,7 @@ function renderImageList(){
 
         actions.append(up,down,del);
         row.append(img,details,actions);
-        container.appendChild(row);
+        container.append(row);
     });
 }
 
@@ -1223,32 +1289,65 @@ function updatePreview(){
 
         const img=document.createElement("img");
         img.src=item.url;
-        img.alt=item.name;
+        img.alt=item.name || "Gambar";
 
         if(item.link){
             const anchor=document.createElement("a");
             anchor.href=item.link;
             anchor.target="_blank";
             anchor.rel="noopener noreferrer";
-            anchor.appendChild(img);
-            card.appendChild(anchor);
+            anchor.append(img);
+            card.append(anchor);
         }else{
-            card.appendChild(img);
+            card.append(img);
         }
 
         if(mode==="hero" || mode==="split"){
             const caption=document.createElement("div");
             caption.className="slide-caption";
-            caption.textContent=item.name;
-            card.appendChild(caption);
+            caption.textContent=item.name || "";
+            card.append(caption);
         }
 
-        preview.appendChild(card);
+        preview.append(card);
     });
 }
 
-/* SAVE PROJECT */
-function saveProject(){
+/* COLLECT SETTINGS */
+function collectProjectData(){
+    const projectName=document.getElementById("projectName").value.trim();
+    const saveName=document.getElementById("saveName").value.trim();
+
+    const settings={
+        displayMode:document.getElementById("displayMode").value,
+        deviceMode:document.getElementById("deviceMode").value,
+        bgColor:document.getElementById("bgColor").value,
+        themeColor:document.getElementById("themeColor").value,
+        slideHeight:document.getElementById("slideHeight").value,
+        slideGap:document.getElementById("slideGap").value,
+        slideRadius:document.getElementById("slideRadius").value,
+        animationSpeed:document.getElementById("animationSpeed").value,
+        animationType:document.getElementById("animationType").value,
+        fontFamily:document.getElementById("fontFamily").value,
+
+        mode:currentMode,
+        projectName:projectName,
+        saveName:saveName,
+
+        template:selectedTemplate
+    };
+
+    return {
+        name:saveName || projectName || selectedTemplate.name || "Slideshow Tanpa Tajuk",
+        description:getTemplateDescription(selectedTemplate),
+        template_id:getTemplateId(selectedTemplate),
+        settings:settings,
+        images:images
+    };
+}
+
+/* SAVE PROJECT TO SUPABASE */
+async function saveProject(){
     if(!selectedTemplate){
         showToast("Sila pilih template dahulu.");
         return;
@@ -1259,50 +1358,200 @@ function saveProject(){
         return;
     }
 
-    const project={
-        template:selectedTemplate,
-        name:document.getElementById("projectName").value,
-        saveName:document.getElementById("saveName").value,
-        images:images,
-        mode:currentMode,
-        settings:{
-            displayMode:document.getElementById("displayMode").value,
-            deviceMode:document.getElementById("deviceMode").value,
-            bgColor:document.getElementById("bgColor").value,
-            themeColor:document.getElementById("themeColor").value,
-            slideHeight:document.getElementById("slideHeight").value,
-            slideGap:document.getElementById("slideGap").value,
-            slideRadius:document.getElementById("slideRadius").value,
-            animationSpeed:document.getElementById("animationSpeed").value,
-            animationType:document.getElementById("animationType").value,
-            fontFamily:document.getElementById("fontFamily").value
-        }
-    };
+    const saveButton=document.getElementById("saveProjectBtn");
+    saveButton.disabled=true;
+    saveButton.textContent="Menyimpan...";
 
-    localStorage.setItem("felcra_slideshow_project",JSON.stringify(project));
-    showToast("Konfigurasi berjaya disimpan pada pelayar.");
+    try{
+        const loggedIn=await checkUserSession();
+
+        if(!loggedIn) return;
+
+        const project=collectProjectData();
+        let result;
+
+        if(currentProjectId){
+            /* KEMAS KINI PROJEK SEDIA ADA */
+            result=await supabase
+                .from("slideshow_projects")
+                .update({
+                    name:project.name,
+                    description:project.description,
+                    template_id:project.template_id,
+                    settings:project.settings,
+                    images:project.images,
+                    updated_at:new Date().toISOString()
+                })
+                .eq("id",currentProjectId)
+                .select()
+                .single();
+
+        }else{
+            /* CIPTA PROJEK BAHARU */
+            result=await supabase
+                .from("slideshow_projects")
+                .insert({
+                    name:project.name,
+                    description:project.description,
+                    template_id:project.template_id,
+                    settings:project.settings,
+                    images:project.images,
+                    created_by:currentUser.id
+                })
+                .select()
+                .single();
+        }
+
+        if(result.error) throw result.error;
+
+        currentProjectId=result.data.id;
+
+        /* SIMPAN ID DALAM URL SUPAYA EDIT SETERUSNYA UPDATE REKOD SAMA */
+        const newUrl=new URL(window.location.href);
+        newUrl.searchParams.set("id",currentProjectId);
+        window.history.replaceState({}, "", newUrl);
+
+        /* SANDARAN LOCAL STORAGE */
+        localStorage.setItem(
+            "felcra_slideshow_project",
+            JSON.stringify({
+                template:selectedTemplate,
+                name:document.getElementById("projectName").value,
+                saveName:document.getElementById("saveName").value,
+                images:images,
+                mode:currentMode,
+                settings:project.settings
+            })
+        );
+
+        showToast("Projek berjaya disimpan ke Supabase.");
+
+    }catch(error){
+        console.error("Save project error:",error);
+        showToast("Gagal menyimpan projek: "+error.message);
+
+    }finally{
+        saveButton.disabled=false;
+        saveButton.textContent="Simpan Konfigurasi";
+    }
 }
 
-function loadProject(){
-    const saved=localStorage.getItem("felcra_slideshow_project");
+/* LOAD PROJECT FROM SUPABASE */
+async function loadProjectFromSupabase(projectId){
+    showToast("Memuatkan projek...");
 
-    if(!saved){
-        showToast("Tiada simpanan dijumpai.");
+    const {data,error}=await supabase
+        .from("slideshow_projects")
+        .select("*")
+        .eq("id",projectId)
+        .single();
+
+    if(error) throw error;
+
+    if(!data){
+        showToast("Projek tidak dijumpai.");
         return;
     }
 
+    currentProjectId=data.id;
+
+    const settings=data.settings || {};
+
+    /* DAPATKAN TEMPLATE YANG DISIMPAN */
+    if(settings.template){
+        selectedTemplate=settings.template;
+    }else{
+        const savedTemplate=sessionStorage.getItem("felcra_selected_template");
+
+        try{
+            selectedTemplate=savedTemplate ? JSON.parse(savedTemplate) : null;
+        }catch(e){
+            selectedTemplate=null;
+        }
+
+        if(!selectedTemplate){
+            selectedTemplate={
+                id:data.template_id,
+                name:data.name || "Template Slideshow",
+                layout:data.template_id
+            };
+        }
+    }
+
+    updateTemplateInformation();
+
+    images=Array.isArray(data.images) ? data.images : [];
+
+    document.getElementById("projectName").value=
+        settings.projectName || data.name || "";
+
+    document.getElementById("saveName").value=
+        settings.saveName || data.name || "";
+
+    /* PULIHKAN SEMUA TETAPAN */
+    const settingIds=[
+        "displayMode",
+        "deviceMode",
+        "bgColor",
+        "themeColor",
+        "slideHeight",
+        "slideGap",
+        "slideRadius",
+        "animationSpeed",
+        "animationType",
+        "fontFamily"
+    ];
+
+    settingIds.forEach(key=>{
+        const element=document.getElementById(key);
+
+        if(element && settings[key] !== undefined && settings[key] !== null){
+            element.value=settings[key];
+        }
+    });
+
+    setMode(settings.mode || "easy");
+
+    renderImageList();
+    updatePreview();
+
+    /* SIMPAN SALINAN TEMPATAN */
+    localStorage.setItem(
+        "felcra_slideshow_project",
+        JSON.stringify({
+            template:selectedTemplate,
+            name:document.getElementById("projectName").value,
+            saveName:document.getElementById("saveName").value,
+            images:images,
+            mode:currentMode,
+            settings:settings
+        })
+    );
+
+    showToast("Projek berjaya dimuatkan.");
+}
+
+/* LOAD PROJECT */
+async function loadProject(){
     try{
+        if(currentProjectId){
+            await loadProjectFromSupabase(currentProjectId);
+            return;
+        }
+
+        const saved=localStorage.getItem("felcra_slideshow_project");
+
+        if(!saved){
+            showToast("Tiada simpanan dijumpai.");
+            return;
+        }
+
         const project=JSON.parse(saved);
 
         selectedTemplate=project.template;
         images=project.images || [];
 
-        document.getElementById("templateName").textContent=selectedTemplate.name;
-        document.getElementById("templateDescription").textContent=
-            descriptions[selectedTemplate.layout] || "";
-
-        document.getElementById("templateNumber").textContent=
-            "TEMPLATE "+String(selectedTemplate.id).padStart(2,"0");
+        updateTemplateInformation();
 
         document.getElementById("projectName").value=project.name || "";
         document.getElementById("saveName").value=project.saveName || "";
@@ -1310,7 +1559,9 @@ function loadProject(){
         if(project.settings){
             Object.entries(project.settings).forEach(([key,value])=>{
                 const element=document.getElementById(key);
-                if(element) element.value=value;
+                if(element && value !== undefined && value !== null){
+                    element.value=value;
+                }
             });
         }
 
@@ -1318,11 +1569,11 @@ function loadProject(){
         renderImageList();
         updatePreview();
 
-        showToast("Konfigurasi berjaya dimuatkan.");
+        showToast("Simpanan tempatan berjaya dimuatkan.");
 
-    }catch(e){
-        console.error(e);
-        showToast("Gagal membaca simpanan.");
+    }catch(error){
+        console.error(error);
+        showToast("Gagal memuatkan simpanan: "+error.message);
     }
 }
 
@@ -1342,11 +1593,16 @@ function resetEditor(){
     document.getElementById("slideHeight").value=260;
     document.getElementById("slideGap").value=10;
     document.getElementById("slideRadius").value=7;
+    document.getElementById("animationSpeed").value="4000";
+    document.getElementById("animationType").value="slide";
+    document.getElementById("fontFamily").value="Arial";
 
     if(selectedTemplate) applyTemplateLayout();
 
+    setMode("easy");
     updatePreview();
-    showToast("Editor telah direset.");
+
+    showToast("Editor telah direset. Tekan Simpan untuk menyimpan perubahan.");
 }
 
 /* NOTIFICATION */
@@ -1360,7 +1616,7 @@ function showToast(message){
 
     toastTimer=setTimeout(()=>{
         toast.classList.remove("show");
-    },3000);
+    },3500);
 }
 
 /* ADMIN */
@@ -1369,8 +1625,14 @@ function comingSoon(event){
     showToast("Modul ini akan dibangunkan kemudian.");
 }
 
-function logout(){
+async function logout(){
     if(!confirm("Anda pasti mahu log keluar?")) return;
+
+    try{
+        await supabase.auth.signOut({scope:"local"});
+    }catch(error){
+        console.error("Logout error:",error);
+    }
 
     sessionStorage.removeItem("felcra_selected_template");
     localStorage.removeItem("felcra_sidebar");
@@ -1398,7 +1660,6 @@ Object.assign(window,{
 });
 
 /* START */
-openSidebarOnPageLoad();
 initialise();
 </script>
 
