@@ -52,6 +52,7 @@ body {
     inset:0 auto 0 0;
     padding:28px 18px;
     z-index:1000;
+    overflow-y:auto;
     transition:transform .3s ease;
 }
 
@@ -157,9 +158,13 @@ body.sidebar-hidden .main {
     border:1px solid var(--border);
     border-radius:9px;
     background:var(--surface);
+    color:var(--text);
     cursor:pointer;
     font-size:19px;
+    box-shadow:var(--shadow);
 }
+
+.theme-btn:hover { background:var(--soft); }
 
 /* BUTTON */
 .btn {
@@ -297,9 +302,7 @@ body.dark-mode .actions button.delete {
     color:var(--muted);
 }
 
-.empty h3 {
-    color:var(--text);
-}
+.empty h3 { color:var(--text); }
 
 /* RESPONSIVE */
 @media(max-width:1100px) {
@@ -307,9 +310,7 @@ body.dark-mode .actions button.delete {
 }
 
 @media(max-width:850px) {
-    .sidebar {
-        transform:translateX(-100%);
-    }
+    .sidebar { width:245px; }
 
     body:not(.sidebar-hidden) .sidebar {
         transform:translateX(0);
@@ -352,7 +353,7 @@ body.dark-mode .actions button.delete {
 </style>
 </head>
 
-<body class="sidebar-hidden">
+<body>
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
@@ -387,7 +388,7 @@ body.dark-mode .actions button.delete {
         <div class="topbar-left">
             <button class="toggle-btn" id="sidebarToggle"
                 aria-label="Buka atau tutup sidebar"
-                aria-expanded="false">☰</button>
+                aria-expanded="true">☰</button>
 
             <div>
                 <h1>Media Library</h1>
@@ -441,25 +442,55 @@ const uploadButton = document.getElementById("uploadButton");
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
 const statusBox = document.getElementById("status");
+const logoutButton = document.getElementById("logoutButton");
 
 let images = [];
 
-/* SIDEBAR */
+/* SIDEBAR - SHARED ACROSS ALL PAGES */
 const sidebarToggle = document.getElementById("sidebarToggle");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
 
-function setSidebar(open) {
-    document.body.classList.toggle("sidebar-hidden", !open);
-    sidebarToggle.setAttribute("aria-expanded", String(open));
+function applySidebarState() {
+    let savedSidebar = localStorage.getItem("felcra_sidebar");
+
+    // Pengguna baharu: buka sidebar secara automatik.
+    if (savedSidebar === null) {
+        savedSidebar = "open";
+        localStorage.setItem("felcra_sidebar", "open");
+    }
+
+    const isHidden = savedSidebar === "hidden";
+
+    document.body.classList.toggle("sidebar-hidden", isHidden);
+    sidebarToggle.setAttribute("aria-expanded", String(!isHidden));
+}
+
+function setSidebarState(isHidden) {
+    document.body.classList.toggle("sidebar-hidden", isHidden);
+
+    localStorage.setItem(
+        "felcra_sidebar",
+        isHidden ? "hidden" : "open"
+    );
+
+    sidebarToggle.setAttribute(
+        "aria-expanded",
+        String(!isHidden)
+    );
 }
 
 sidebarToggle.addEventListener("click", () => {
-    setSidebar(document.body.classList.contains("sidebar-hidden"));
+    const isHidden = document.body.classList.contains("sidebar-hidden");
+    setSidebarState(!isHidden);
 });
 
-sidebarOverlay.addEventListener("click", () => setSidebar(false));
+sidebarOverlay.addEventListener("click", () => {
+    setSidebarState(true);
+});
 
-/* DARK MODE */
+applySidebarState();
+
+/* DARK MODE - SHARED ACROSS ALL PAGES */
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
@@ -792,13 +823,26 @@ fileInput.addEventListener("change", async () => {
 searchInput.addEventListener("input", renderGallery);
 
 /* LOGOUT */
-document.getElementById("logoutButton").addEventListener("click", async (event) => {
+logoutButton.addEventListener("click", async (event) => {
     event.preventDefault();
 
     const confirmed = confirm("Adakah kau pasti mahu log keluar?");
     if (!confirmed) return;
 
-    await supabase.auth.signOut();
+    logoutButton.textContent = "SEDANG LOG KELUAR...";
+    logoutButton.style.pointerEvents = "none";
+
+    try {
+        await supabase.auth.signOut({ scope: "local" });
+    } catch (error) {
+        console.error("Logout error:", error);
+    }
+
+    localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
+
+    // Reset status untuk login seterusnya.
+    localStorage.removeItem("felcra_sidebar");
+
     window.location.replace("index.html");
 });
 
