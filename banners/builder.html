@@ -169,6 +169,7 @@ button,input,select{font:inherit}
 <div class="hint">
 Klik elemen untuk memilih. Seret untuk mengubah kedudukan.
 Gunakan penjuru objek untuk mengubah saiz.
+Tekan Delete atau Backspace untuk memadam elemen terpilih.
 </div>
 
 </section>
@@ -512,10 +513,7 @@ fontSize:Math.max(8,Math.min(fontSize||48,200))
 const color=document.getElementById("colorValue").value;
 const opacity=Number(document.getElementById("opacityValue").value)/100;
 
-obj.set({
-fill:color,
-opacity
-});
+obj.set({fill:color,opacity});
 
 canvas.requestRenderAll();
 saveHistory();
@@ -674,6 +672,28 @@ showStatus("Eksport gagal: "+error.message,true);
 }
 }
 
+function deleteSelectedObject(){
+const selected=canvas.getActiveObject();
+
+if(!selected)return false;
+
+// Elakkan memadam teks ketika sedang menaip atau mengedit
+if(selected.isEditing)return false;
+
+if(selected.type==="activeSelection"){
+selected.forEachObject(obj=>canvas.remove(obj));
+}else{
+canvas.remove(selected);
+}
+
+canvas.discardActiveObject();
+canvas.requestRenderAll();
+saveHistory();
+showStatus("Elemen berjaya dipadam daripada kanvas.");
+return true;
+}
+
+// Butang kawalan
 document.getElementById("addTextBtn").addEventListener("click",addText);
 document.getElementById("addRectBtn").addEventListener("click",addRect);
 document.getElementById("addCircleBtn").addEventListener("click",addCircle);
@@ -698,17 +718,7 @@ currentProjectId=null;
 showStatus("Format kanvas telah ditukar. Simpan sebagai projek baharu.");
 });
 
-document.getElementById("deleteBtn").addEventListener("click",()=>{
-const obj=canvas.getActiveObject();
-if(!obj){
-showStatus("Sila pilih elemen untuk dipadam.",true);
-return;
-}
-canvas.remove(obj);
-canvas.discardActiveObject();
-canvas.requestRenderAll();
-saveHistory();
-});
+document.getElementById("deleteBtn").addEventListener("click",deleteSelectedObject);
 
 document.getElementById("frontBtn").addEventListener("click",()=>{
 const obj=canvas.getActiveObject();
@@ -724,6 +734,32 @@ if(!obj)return;
 canvas.sendToBack(obj);
 canvas.requestRenderAll();
 saveHistory();
+});
+
+// Keyboard Delete dan Backspace
+document.addEventListener("keydown",function(event){
+
+if(event.key!=="Delete"&&event.key!=="Backspace")return;
+
+const target=event.target;
+const tag=target.tagName?.toLowerCase();
+
+// Jangan ganggu input, dropdown atau ruang menaip
+if(
+tag==="input"||
+tag==="textarea"||
+tag==="select"||
+target.isContentEditable
+)return;
+
+// Jangan padam jika pengguna sedang mengedit teks dalam kanvas
+const selected=canvas.getActiveObject();
+if(!selected||selected.isEditing)return;
+
+// Elakkan tindakan Backspace daripada kembali ke halaman sebelumnya
+event.preventDefault();
+
+deleteSelectedObject();
 });
 
 document.getElementById("mediaSearch").addEventListener("input",renderMedia);
