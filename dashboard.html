@@ -428,7 +428,9 @@ const themeToggle = document.getElementById("themeToggle");
 /* DARK MODE */
 function applyTheme(theme) {
   document.body.classList.toggle("dark-mode", theme === "dark");
+
   themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
   themeToggle.title = theme === "dark"
     ? "Tukar ke Light Mode"
     : "Tukar ke Dark Mode";
@@ -446,36 +448,30 @@ themeToggle.addEventListener("click", () => {
   applyTheme(nextTheme);
 });
 
-/* SIDEBAR - STATUS DIKONGSI ANTARA SEMUA HALAMAN */
-function applySidebarState() {
-  let savedSidebar = localStorage.getItem("felcra_sidebar");
+/* SIDEBAR - SENTIASA TERBUKA APABILA HALAMAN DIBUKA */
 
-  // Pengguna baharu: sidebar dibuka secara automatik.
-  if (savedSidebar === null) {
-    savedSidebar = "open";
-    localStorage.setItem("felcra_sidebar", "open");
-  }
+function openSidebarOnPageLoad() {
+  document.body.classList.remove("sidebar-hidden");
 
-  const isHidden = savedSidebar === "hidden";
+  toggleSidebar.setAttribute("aria-expanded", "true");
 
-  document.body.classList.toggle("sidebar-hidden", isHidden);
-
-  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
+  localStorage.setItem("felcra_sidebar", "open");
 }
 
 function setSidebarState(isHidden) {
   document.body.classList.toggle("sidebar-hidden", isHidden);
 
+  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
+
   localStorage.setItem(
     "felcra_sidebar",
     isHidden ? "hidden" : "open"
   );
-
-  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
 }
 
 toggleSidebar.addEventListener("click", () => {
   const isHidden = document.body.classList.contains("sidebar-hidden");
+
   setSidebarState(!isHidden);
 });
 
@@ -483,8 +479,8 @@ mobileOverlay.addEventListener("click", () => {
   setSidebarState(true);
 });
 
-// Pulihkan status sidebar apabila halaman dibuka.
-applySidebarState();
+// Buka sidebar setiap kali Dashboard dimasuki.
+openSidebarOnPageLoad();
 
 /* AUTHENTICATION */
 try {
@@ -515,7 +511,6 @@ try {
         "sb-hvcqwxyeglhreyoqgmmq-auth-token"
       );
 
-      // Tetapkan sidebar terbuka untuk sesi login seterusnya.
       localStorage.removeItem("felcra_sidebar");
 
       window.location.replace("index.html");
