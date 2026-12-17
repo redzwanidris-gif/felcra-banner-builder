@@ -8,361 +8,93 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f7f5;
-    color:#24352e;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#24352e}
 
 /* SIDEBAR */
 .sidebar{
-    width:245px;
-    background:#123d32;
-    position:fixed;
-    inset:0 auto 0 0;
-    padding:28px 18px;
-    transition:transform .3s ease;
-    z-index:1000;
-    overflow-y:auto;
+    width:245px;background:#123d32;position:fixed;
+    inset:0 auto 0 0;padding:28px 18px;
+    transition:transform .3s ease;z-index:1000;overflow-y:auto
 }
-
-.logo{
-    color:white;
-    font-size:21px;
-    font-weight:bold;
-    margin-bottom:42px;
-    line-height:1.5;
-}
+.logo{color:white;font-size:21px;font-weight:bold;margin-bottom:42px;line-height:1.5}
 .logo span{color:#9bd2ae}
-
-.menu-label{
-    color:#83ad99;
-    font-size:10px;
-    font-weight:bold;
-    letter-spacing:1px;
-    padding:18px 14px 8px;
-}
-
-.menu a{
-    display:block;
-    color:#dce9e2;
-    text-decoration:none;
-    padding:14px;
-    border-radius:8px;
-    margin-bottom:8px;
-    font-size:14px;
-}
-.menu a:hover,.menu a.active{
-    background:#24634e;
-    color:white;
-}
-
-.main{
-    margin-left:245px;
-    padding:30px 35px;
-    transition:margin-left .3s ease;
-}
+.menu-label{color:#83ad99;font-size:10px;font-weight:bold;letter-spacing:1px;padding:18px 14px 8px}
+.menu a{display:block;color:#dce9e2;text-decoration:none;padding:14px;border-radius:8px;margin-bottom:8px;font-size:14px}
+.menu a:hover,.menu a.active{background:#24634e;color:white}
+.main{margin-left:245px;padding:30px 35px;transition:margin-left .3s ease}
 body.sidebar-hidden .sidebar{transform:translateX(-100%)}
 body.sidebar-hidden .main{margin-left:0}
-
 .overlay{display:none}
 
-.topbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:28px;
-}
-
-.topbar-left{
-    display:flex;
-    align-items:center;
-    gap:18px;
-}
-
-.toggle-btn{
-    width:42px;
-    height:42px;
-    border:0;
-    border-radius:9px;
-    background:white;
-    color:#176b50;
-    font-size:23px;
-    cursor:pointer;
-    box-shadow:0 2px 10px #153d3210;
-}
-
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+.topbar-left{display:flex;align-items:center;gap:18px}
+.toggle-btn{width:42px;height:42px;border:0;border-radius:9px;background:white;color:#176b50;font-size:23px;cursor:pointer;box-shadow:0 2px 10px #153d3210}
 .page-title{font-size:24px;font-weight:bold}
 .page-subtitle{color:#7a8b82;font-size:13px;margin-top:5px}
+.back-btn{border:1px solid #dce6df;background:white;color:#286b50;padding:11px 15px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold}
 
-.back-btn{
-    border:1px solid #dce6df;
-    background:white;
-    color:#286b50;
-    padding:11px 15px;
-    border-radius:8px;
-    text-decoration:none;
-    font-size:12px;
-    font-weight:bold;
-}
-
-/* TEMPLATE INFO */
-.template-info{
-    background:#123d32;
-    color:white;
-    border-radius:12px;
-    padding:20px 23px;
-    margin-bottom:22px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-}
+/* TEMPLATE */
+.template-info{background:#123d32;color:white;border-radius:12px;padding:20px 23px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .template-info h2{margin:0 0 7px;font-size:19px}
 .template-info p{margin:0;color:#d4e9dc;font-size:12px}
-.template-number{
-    font-size:12px;
-    background:#ffffff20;
-    padding:9px 13px;
-    border-radius:7px;
-}
+.template-number{font-size:12px;background:#ffffff20;padding:9px 13px;border-radius:7px}
 
 /* MODE */
-.mode-bar{
-    display:flex;
-    gap:8px;
-    margin-bottom:20px;
-}
-.mode-btn{
-    padding:11px 18px;
-    border:1px solid #dce6df;
-    background:white;
-    color:#53645a;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:12px;
-    font-weight:bold;
-}
-.mode-btn.active{
-    background:#176b50;
-    color:white;
-    border-color:#176b50;
-}
+.mode-bar{display:flex;gap:8px;margin-bottom:20px}
+.mode-btn{padding:11px 18px;border:1px solid #dce6df;background:white;color:#53645a;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
+.mode-btn.active{background:#176b50;color:white;border-color:#176b50}
 
-/* EDITOR LAYOUT */
-.editor-grid{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 330px;
-    gap:20px;
-    align-items:start;
-}
+/* LAYOUT */
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.panel{background:white;border:1px solid #e4ebe6;border-radius:12px;padding:20px;margin-bottom:18px}
+.panel-title{font-size:15px;font-weight:bold;margin-bottom:16px}
+.panel-note{color:#829087;font-size:11px;line-height:1.6;margin-top:-8px;margin-bottom:15px}
 
-.panel{
-    background:white;
-    border:1px solid #e4ebe6;
-    border-radius:12px;
-    padding:20px;
-    margin-bottom:18px;
-}
-
-.panel-title{
-    font-size:15px;
-    font-weight:bold;
-    margin-bottom:16px;
-}
-
-.panel-note{
-    color:#829087;
-    font-size:11px;
-    line-height:1.6;
-    margin-top:-8px;
-    margin-bottom:15px;
-}
-
-/* IMAGE FORM */
-.image-form{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-bottom:15px;
-}
-
+/* FORM */
+.image-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
 .field{margin-bottom:14px}
-.field label{
-    display:block;
-    font-size:11px;
-    color:#66766d;
-    font-weight:bold;
-    margin-bottom:7px;
-}
-
-.field input,.field select{
-    width:100%;
-    border:1px solid #dce6df;
-    border-radius:7px;
-    padding:11px;
-    font-size:12px;
-    outline:none;
-    background:white;
-}
+.field label{display:block;font-size:11px;color:#66766d;font-weight:bold;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid #dce6df;border-radius:7px;padding:11px;font-size:12px;outline:none;background:white}
 .field input:focus,.field select:focus{border-color:#388663}
+.primary-btn{border:0;background:#176b50;color:white;padding:11px 15px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:bold}
+.secondary-btn{border:1px solid #dce6df;background:white;color:#286b50;padding:10px 13px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:bold}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-.primary-btn{
-    border:0;
-    background:#176b50;
-    color:white;
-    padding:11px 15px;
-    border-radius:7px;
-    cursor:pointer;
-    font-size:12px;
-    font-weight:bold;
-}
-.secondary-btn{
-    border:1px solid #dce6df;
-    background:white;
-    color:#286b50;
-    padding:10px 13px;
-    border-radius:7px;
-    cursor:pointer;
-    font-size:11px;
-    font-weight:bold;
-}
+/* MEDIA PICKER */
+.media-picker{margin-top:16px;padding:15px;background:#f7faf8;border:1px solid #e4ebe6;border-radius:9px}
+.media-picker-toolbar{display:flex;gap:8px;margin-bottom:12px}
+.media-picker-toolbar input{flex:1;min-width:0;padding:10px;border:1px solid #dce6df;border-radius:7px;font-size:12px}
+.media-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:350px;overflow-y:auto}
+.media-picker-card{background:white;border:1px solid #e4ebe6;border-radius:8px;overflow:hidden}
+.media-picker-card img{width:100%;height:90px;object-fit:cover;display:block}
+.media-picker-card div{padding:8px}
+.media-picker-card strong{display:block;font-size:10px;overflow-wrap:anywhere;margin-bottom:7px}
+.media-picker-card button{width:100%;border:0;background:#176b50;color:white;padding:7px;border-radius:5px;font-size:10px;cursor:pointer}
+.media-picker-status{font-size:11px;color:#829087;padding:10px 0}
+.hidden{display:none!important}
 
-.image-list{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-
-.image-item{
-    border:1px solid #e4ebe6;
-    border-radius:9px;
-    padding:10px;
-    display:grid;
-    grid-template-columns:65px 1fr auto;
-    align-items:center;
-    gap:10px;
-}
-
-.image-item img{
-    width:65px;
-    height:48px;
-    object-fit:cover;
-    border-radius:5px;
-    background:#edf2ee;
-}
-
-.image-name{
-    font-size:11px;
-    font-weight:bold;
-    overflow-wrap:anywhere;
-}
-.image-link{
-    font-size:10px;
-    color:#89958d;
-    margin-top:5px;
-    overflow-wrap:anywhere;
-}
-
-.image-actions{
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-}
-
-.image-actions button{
-    border:0;
-    background:#edf3ef;
-    color:#286b50;
-    border-radius:5px;
-    padding:6px 8px;
-    font-size:10px;
-    cursor:pointer;
-}
+/* IMAGE LIST */
+.image-list{display:flex;flex-direction:column;gap:10px}
+.image-item{border:1px solid #e4ebe6;border-radius:9px;padding:10px;display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:10px}
+.image-item img{width:65px;height:48px;object-fit:cover;border-radius:5px;background:#edf2ee}
+.image-name{font-size:11px;font-weight:bold;overflow-wrap:anywhere}
+.image-link{font-size:10px;color:#89958d;margin-top:5px;overflow-wrap:anywhere}
+.image-actions{display:flex;flex-direction:column;gap:5px}
+.image-actions button{border:0;background:#edf3ef;color:#286b50;border-radius:5px;padding:6px 8px;font-size:10px;cursor:pointer}
 .image-actions button.delete{color:#b84a4a;background:#fff0f0}
 
 /* PREVIEW */
-.preview-panel{
-    background:#e9efeb;
-    border-radius:10px;
-    padding:18px;
-}
-
-.preview-toolbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
+.preview-panel{background:#e9efeb;border-radius:10px;padding:18px}
+.preview-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
 .preview-toolbar strong{font-size:12px}
 .preview-toolbar span{font-size:10px;color:#77877e}
-
-.preview-stage{
-    width:100%;
-    min-height:220px;
-    background:white;
-    border-radius:8px;
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.slideshow-preview{
-    width:100%;
-    height:var(--preview-height,260px);
-    background:var(--preview-bg,#ffffff);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:var(--preview-gap,10px);
-    padding:15px;
-    overflow:hidden;
-    position:relative;
-}
-
-.slide-card{
-    flex:1;
-    min-width:0;
-    height:100%;
-    overflow:hidden;
-    border-radius:var(--preview-radius,7px);
-    position:relative;
-    background:#dce8df;
-}
-
-.slide-card img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-}
-
-.slide-card a{
-    display:block;
-    width:100%;
-    height:100%;
-}
-
-.slide-caption{
-    position:absolute;
-    bottom:0;
-    left:0;
-    right:0;
-    padding:20px 10px 10px;
-    color:white;
-    font-size:11px;
-    font-weight:bold;
-    background:linear-gradient(transparent,#0009);
-}
-
-/* PREVIEW LAYOUTS */
+.preview-stage{width:100%;min-height:220px;background:white;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.slideshow-preview{width:100%;height:var(--preview-height,260px);background:var(--preview-bg,#fff);display:flex;align-items:center;justify-content:center;gap:var(--preview-gap,10px);padding:15px;overflow:hidden;position:relative}
+.slide-card{flex:1;min-width:0;height:100%;overflow:hidden;border-radius:var(--preview-radius,7px);position:relative;background:#dce8df}
+.slide-card img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-card a{display:block;width:100%;height:100%}
+.slide-caption{position:absolute;bottom:0;left:0;right:0;padding:20px 10px 10px;color:white;font-size:11px;font-weight:bold;background:linear-gradient(transparent,#0009)}
 .slideshow-preview.hero .slide-card{flex:none;width:100%}
 .slideshow-preview.split .slide-card{flex:1}
 .slideshow-preview.vertical{flex-direction:column}
@@ -371,7 +103,6 @@ body.sidebar-hidden .main{margin-left:0}
 .slideshow-preview.masonry .slide-card:nth-child(even){height:75%}
 .slideshow-preview.coverflow .slide-card:nth-child(2){flex:1.5}
 .slideshow-preview.filmstrip .slide-card{border:3px solid white}
-.slideshow-preview.stacked{position:relative}
 .slideshow-preview.stacked .slide-card{position:absolute;width:38%;height:80%;flex:none}
 .slideshow-preview.stacked .slide-card:nth-child(1){transform:translateX(-25px) rotate(-10deg)}
 .slideshow-preview.stacked .slide-card:nth-child(2){transform:translateX(25px) rotate(10deg)}
@@ -379,91 +110,31 @@ body.sidebar-hidden .main{margin-left:0}
 .slideshow-preview.team .slide-card{border-radius:50% 50% 8px 8px}
 
 /* SETTINGS */
-.setting-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-}
-.setting-row label{
-    font-size:11px;
-    color:#53645a;
-    font-weight:bold;
-}
-.setting-row input[type="range"]{width:125px}
-.setting-row input[type="color"]{
-    width:40px;
-    height:30px;
-    border:0;
-    background:none;
-    cursor:pointer;
-}
-.setting-row select{
-    padding:7px;
-    border:1px solid #dce6df;
-    border-radius:6px;
-    font-size:11px;
-}
-.value-label{
-    font-size:10px;
-    color:#829087;
-    min-width:28px;
-    text-align:right;
-}
-
-.hidden{display:none!important}
-
-.empty-state{
-    text-align:center;
-    color:#87958c;
-    padding:25px 10px;
-    font-size:12px;
-    line-height:1.7;
-}
-
-.footer-actions{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    margin-top:20px;
-    flex-wrap:wrap;
-}
-
-.toast{
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    background:#123d32;
-    color:white;
-    padding:14px 20px;
-    border-radius:9px;
-    font-size:13px;
-    display:none;
-    z-index:3000;
-}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.setting-row label{font-size:11px;color:#53645a;font-weight:bold}
+.setting-row input[type=range]{width:125px}
+.setting-row input[type=color]{width:40px;height:30px;border:0;background:none;cursor:pointer}
+.setting-row select{padding:7px;border:1px solid #dce6df;border-radius:6px;font-size:11px}
+.value-label{font-size:10px;color:#829087;min-width:28px;text-align:right}
+.empty-state{text-align:center;color:#87958c;padding:25px 10px;font-size:12px;line-height:1.7}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:25px;right:25px;background:#123d32;color:white;padding:14px 20px;border-radius:9px;font-size:13px;display:none;z-index:3000;max-width:90%}
 .toast.show{display:block}
 
-@media(max-width:1050px){
-    .editor-grid{grid-template-columns:1fr}
-}
+@media(max-width:1050px){.editor-grid{grid-template-columns:1fr}}
 @media(max-width:850px){
-    .sidebar{transform:translateX(-100%)}
-    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
-    .main{margin-left:0}
-    .overlay{
-        position:fixed;
-        inset:0;
-        background:#0006;
-        z-index:900;
-    }
-    body:not(.sidebar-hidden) .overlay{display:block}
+.sidebar{transform:translateX(-100%)}
+body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+.main{margin-left:0}
+.overlay{position:fixed;inset:0;background:#0006;z-index:900}
+body:not(.sidebar-hidden) .overlay{display:block}
 }
 @media(max-width:600px){
-    .main{padding:20px 15px}
-    .page-title{font-size:19px}
-    .template-info{padding:18px}
-    .image-form{grid-template-columns:1fr}
+.main{padding:20px 15px}
+.page-title{font-size:19px}
+.template-info{padding:18px}
+.image-form{grid-template-columns:1fr}
+.media-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -471,19 +142,13 @@ body.sidebar-hidden .main{margin-left:0}
 <body class="sidebar-hidden">
 
 <aside class="sidebar">
-    <div class="logo">
-        FELCRA<br>
-        <span>Banner Builder</span>
-    </div>
-
+    <div class="logo">FELCRA<br><span>Banner Builder</span></div>
     <nav class="menu">
         <a href="../dashboard.html">Dashboard</a>
-
         <div class="menu-label">PENGURUSAN MEDIA</div>
         <a href="../media-library.html">Media Library</a>
         <a href="../banners/builder.html">Banner Builder</a>
         <a href="index.html" class="active">Slideshow Template</a>
-
         <div class="menu-label">PENTADBIRAN</div>
         <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
         <a href="#" onclick="comingSoon(event)">Tetapan</a>
@@ -495,211 +160,212 @@ body.sidebar-hidden .main{margin-left:0}
 
 <main class="main">
 
-    <div class="topbar">
-        <div class="topbar-left">
-            <button class="toggle-btn" onclick="toggleSidebar()" aria-label="Buka menu" aria-expanded="false">☰</button>
-            <div>
-                <div class="page-title">Template Editor</div>
-                <div class="page-subtitle">Ubah suai paparan slideshow anda</div>
+<div class="topbar">
+    <div class="topbar-left">
+        <button class="toggle-btn" onclick="toggleSidebar()" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <div>
+            <div class="page-title">Template Editor</div>
+            <div class="page-subtitle">Ubah suai paparan slideshow anda</div>
+        </div>
+    </div>
+    <a href="index.html" class="back-btn">← Kembali ke Template</a>
+</div>
+
+<section class="template-info">
+    <div>
+        <h2 id="templateName">Template Editor</h2>
+        <p id="templateDescription">Sediakan gambar dan tetapan paparan anda.</p>
+    </div>
+    <div class="template-number" id="templateNumber">TEMPLATE</div>
+</section>
+
+<div class="mode-bar">
+    <button class="mode-btn active" id="easyModeBtn" onclick="setMode('easy')">Easy Mode</button>
+    <button class="mode-btn" id="advancedModeBtn" onclick="setMode('advanced')">Advanced Mode</button>
+</div>
+
+<div class="editor-grid">
+
+<div>
+    <section class="panel">
+        <div class="panel-title">01. Pengurusan Gambar</div>
+        <p class="panel-note">Pilih gambar daripada Media Library atau masukkan URL gambar secara manual.</p>
+
+        <button class="primary-btn" onclick="openMediaPicker()">+ Pilih dari Media Library</button>
+
+        <div class="media-picker hidden" id="mediaPicker">
+            <div class="media-picker-toolbar">
+                <input type="search" id="mediaSearch" placeholder="Cari nama gambar..." oninput="renderMediaPicker()">
+                <button class="secondary-btn" onclick="closeMediaPicker()">Tutup</button>
+            </div>
+            <div class="media-picker-status" id="mediaPickerStatus">Memuatkan gambar...</div>
+            <div class="media-picker-grid" id="mediaPickerGrid"></div>
+        </div>
+
+        <div style="height:20px"></div>
+        <div class="panel-title" style="font-size:12px">Tambah melalui URL</div>
+
+        <div class="image-form">
+            <div class="field">
+                <label>URL Gambar</label>
+                <input id="imageUrl" type="url" placeholder="https://ik.imagekit.io/...">
+            </div>
+            <div class="field">
+                <label>Pautan Destinasi</label>
+                <input id="imageLink" type="url" placeholder="https://www.felcra.com.my">
             </div>
         </div>
-        <a href="index.html" class="back-btn">← Kembali ke Template</a>
-    </div>
 
-    <section class="template-info">
-        <div>
-            <h2 id="templateName">Template Editor</h2>
-            <p id="templateDescription">Sediakan gambar dan tetapan paparan anda.</p>
+        <button class="primary-btn" onclick="addImage()">+ Tambah Gambar</button>
+
+        <div style="height:18px"></div>
+        <div class="panel-title" style="font-size:12px">Senarai Gambar Slideshow</div>
+        <div class="image-list" id="imageList">
+            <div class="empty-state">Belum ada gambar dimasukkan.</div>
         </div>
-        <div class="template-number" id="templateNumber">TEMPLATE</div>
     </section>
 
-    <div class="mode-bar">
-        <button class="mode-btn active" id="easyModeBtn" onclick="setMode('easy')">Easy Mode</button>
-        <button class="mode-btn" id="advancedModeBtn" onclick="setMode('advanced')">Advanced Mode</button>
-    </div>
-
-    <div class="editor-grid">
-
-        <div>
-
-            <section class="panel">
-                <div class="panel-title">01. Pengurusan Gambar</div>
-                <p class="panel-note">Masukkan URL gambar dan pautan destinasi. Sambungan terus ke Media Library akan ditambah dalam langkah seterusnya.</p>
-
-                <div class="image-form">
-                    <div class="field">
-                        <label>URL Gambar</label>
-                        <input id="imageUrl" type="url" placeholder="https://ik.imagekit.io/...">
-                    </div>
-                    <div class="field">
-                        <label>Pautan Destinasi</label>
-                        <input id="imageLink" type="url" placeholder="https://www.felcra.com.my">
-                    </div>
-                </div>
-
-                <button class="primary-btn" onclick="addImage()">+ Tambah Gambar</button>
-
-                <div style="height:18px"></div>
-                <div class="panel-title" style="font-size:12px">Senarai Gambar</div>
-
-                <div class="image-list" id="imageList">
-                    <div class="empty-state">
-                        Belum ada gambar dimasukkan.<br>
-                        Masukkan URL gambar untuk bermula.
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel">
-                <div class="preview-toolbar">
-                    <strong>02. Live Preview</strong>
-                    <span>Pratonton paparan slideshow</span>
-                </div>
-
-                <div class="preview-panel">
-                    <div class="preview-toolbar">
-                        <strong>Portal ePeserta</strong>
-                        <span id="previewSize">Desktop Preview</span>
-                    </div>
-                    <div class="preview-stage">
-                        <div class="slideshow-preview" id="slideshowPreview">
-                            <div class="empty-state">Preview akan dipaparkan di sini.</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+    <section class="panel">
+        <div class="preview-toolbar">
+            <strong>02. Live Preview</strong>
+            <span>Pratonton paparan slideshow</span>
         </div>
-
-        <div>
-
-            <section class="panel">
-                <div class="panel-title">03. Tetapan Paparan</div>
-
-                <div class="field">
-                    <label>Nama Projek Slideshow</label>
-                    <input id="projectName" type="text" placeholder="Contoh: Banner Utama Portal">
-                </div>
-
-                <div class="field">
-                    <label>Jenis Paparan</label>
-                    <select id="displayMode" onchange="updatePreview()">
-                        <option value="slider">Slider</option>
-                        <option value="gallery">Gallery</option>
-                        <option value="hero">Hero Banner</option>
-                        <option value="vertical">Vertical Slider</option>
-                        <option value="coverflow">3D Coverflow</option>
-                        <option value="stacked">Stacked Cards</option>
-                        <option value="filmstrip">Filmstrip</option>
-                        <option value="team">Team Cards</option>
-                        <option value="masonry">Masonry</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label>Format Preview</label>
-                    <select id="deviceMode" onchange="updatePreview()">
-                        <option value="desktop">Desktop</option>
-                        <option value="tablet">Tablet</option>
-                        <option value="mobile">Mobile</option>
-                    </select>
-                </div>
-            </section>
-
-            <section class="panel hidden" id="advancedSettings">
-                <div class="panel-title">04. Advanced Settings</div>
-
-                <div class="setting-row">
-                    <label>Warna Latar</label>
-                    <input type="color" id="bgColor" value="#ffffff" oninput="updatePreview()">
-                </div>
-
-                <div class="setting-row">
-                    <label>Warna Tema</label>
-                    <input type="color" id="themeColor" value="#176b50" oninput="updatePreview()">
-                </div>
-
-                <div class="setting-row">
-                    <label>Tinggi Paparan</label>
-                    <input type="range" id="slideHeight" min="120" max="600" value="260" oninput="updatePreview()">
-                    <span class="value-label" id="heightValue">260px</span>
-                </div>
-
-                <div class="setting-row">
-                    <label>Jarak Gambar</label>
-                    <input type="range" id="slideGap" min="0" max="40" value="10" oninput="updatePreview()">
-                    <span class="value-label" id="gapValue">10px</span>
-                </div>
-
-                <div class="setting-row">
-                    <label>Bucu Gambar</label>
-                    <input type="range" id="slideRadius" min="0" max="40" value="7" oninput="updatePreview()">
-                    <span class="value-label" id="radiusValue">7px</span>
-                </div>
-
-                <div class="setting-row">
-                    <label>Kelajuan Animasi</label>
-                    <select id="animationSpeed">
-                        <option value="2000">Pantas</option>
-                        <option value="4000" selected>Sederhana</option>
-                        <option value="7000">Perlahan</option>
-                    </select>
-                </div>
-
-                <div class="setting-row">
-                    <label>Jenis Animasi</label>
-                    <select id="animationType">
-                        <option value="slide">Slide</option>
-                        <option value="fade">Fade</option>
-                        <option value="zoom">Zoom</option>
-                    </select>
-                </div>
-
-                <div class="setting-row">
-                    <label>Font</label>
-                    <select id="fontFamily" onchange="updatePreview()">
-                        <option value="Arial">Arial</option>
-                        <option value="Verdana">Verdana</option>
-                        <option value="Tahoma">Tahoma</option>
-                        <option value="Georgia">Georgia</option>
-                    </select>
-                </div>
-            </section>
-
-            <section class="panel">
-                <div class="panel-title">05. Simpan Projek</div>
-                <p class="panel-note">Simpan konfigurasi sementara pada pelayar ini. Sambungan simpanan Supabase akan dibuat selepas struktur editor dimuktamadkan.</p>
-
-                <div class="field">
-                    <label>Nama Simpanan</label>
-                    <input id="saveName" type="text" placeholder="Nama template saya">
-                </div>
-
-                <button class="primary-btn" style="width:100%" onclick="saveProject()">Simpan Konfigurasi</button>
-
-                <div style="height:9px"></div>
-
-                <button class="secondary-btn" style="width:100%" onclick="loadProject()">Muat Semula Simpanan</button>
-            </section>
-
-            <div class="footer-actions">
-                <button class="secondary-btn" onclick="resetEditor()">Reset</button>
-                <button class="primary-btn" onclick="saveProject()">Simpan</button>
+        <div class="preview-panel">
+            <div class="preview-toolbar">
+                <strong>Portal ePeserta</strong>
+                <span id="previewSize">Desktop Preview</span>
             </div>
+            <div class="preview-stage">
+                <div class="slideshow-preview" id="slideshowPreview">
+                    <div class="empty-state">Preview akan dipaparkan di sini.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 
+<div>
+    <section class="panel">
+        <div class="panel-title">03. Tetapan Paparan</div>
+
+        <div class="field">
+            <label>Nama Projek Slideshow</label>
+            <input id="projectName" type="text" placeholder="Contoh: Banner Utama Portal">
         </div>
 
-    </div>
+        <div class="field">
+            <label>Jenis Paparan</label>
+            <select id="displayMode" onchange="updatePreview()">
+                <option value="slider">Slider</option>
+                <option value="gallery">Gallery</option>
+                <option value="hero">Hero Banner</option>
+                <option value="vertical">Vertical Slider</option>
+                <option value="coverflow">3D Coverflow</option>
+                <option value="stacked">Stacked Cards</option>
+                <option value="filmstrip">Filmstrip</option>
+                <option value="team">Team Cards</option>
+                <option value="masonry">Masonry</option>
+            </select>
+        </div>
 
+        <div class="field">
+            <label>Format Preview</label>
+            <select id="deviceMode" onchange="updatePreview()">
+                <option value="desktop">Desktop</option>
+                <option value="tablet">Tablet</option>
+                <option value="mobile">Mobile</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="panel hidden" id="advancedSettings">
+        <div class="panel-title">04. Advanced Settings</div>
+
+        <div class="setting-row">
+            <label>Warna Latar</label>
+            <input type="color" id="bgColor" value="#ffffff" oninput="updatePreview()">
+        </div>
+        <div class="setting-row">
+            <label>Warna Tema</label>
+            <input type="color" id="themeColor" value="#176b50" oninput="updatePreview()">
+        </div>
+        <div class="setting-row">
+            <label>Tinggi Paparan</label>
+            <input type="range" id="slideHeight" min="120" max="600" value="260" oninput="updatePreview()">
+            <span class="value-label" id="heightValue">260px</span>
+        </div>
+        <div class="setting-row">
+            <label>Jarak Gambar</label>
+            <input type="range" id="slideGap" min="0" max="40" value="10" oninput="updatePreview()">
+            <span class="value-label" id="gapValue">10px</span>
+        </div>
+        <div class="setting-row">
+            <label>Bucu Gambar</label>
+            <input type="range" id="slideRadius" min="0" max="40" value="7" oninput="updatePreview()">
+            <span class="value-label" id="radiusValue">7px</span>
+        </div>
+        <div class="setting-row">
+            <label>Kelajuan Animasi</label>
+            <select id="animationSpeed">
+                <option value="2000">Pantas</option>
+                <option value="4000" selected>Sederhana</option>
+                <option value="7000">Perlahan</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label>Jenis Animasi</label>
+            <select id="animationType">
+                <option value="slide">Slide</option>
+                <option value="fade">Fade</option>
+                <option value="zoom">Zoom</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label>Font</label>
+            <select id="fontFamily" onchange="updatePreview()">
+                <option value="Arial">Arial</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Tahoma">Tahoma</option>
+                <option value="Georgia">Georgia</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-title">05. Simpan Projek</div>
+        <p class="panel-note">Simpan konfigurasi sementara pada pelayar ini.</p>
+        <div class="field">
+            <label>Nama Simpanan</label>
+            <input id="saveName" type="text" placeholder="Nama template saya">
+        </div>
+        <button class="primary-btn" style="width:100%" onclick="saveProject()">Simpan Konfigurasi</button>
+        <div style="height:9px"></div>
+        <button class="secondary-btn" style="width:100%" onclick="loadProject()">Muat Semula Simpanan</button>
+    </section>
+
+    <div class="footer-actions">
+        <button class="secondary-btn" onclick="resetEditor()">Reset</button>
+        <button class="primary-btn" onclick="saveProject()">Simpan</button>
+    </div>
+</div>
+
+</div>
 </main>
 
 <div class="toast" id="toast"></div>
 
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
+
 let selectedTemplate = null;
 let images = [];
 let currentMode = "easy";
+let mediaLibraryImages = [];
 
 const descriptions = {
     "layout-dynamic":"Slider gambar automatik dengan pertukaran imej dan navigasi.",
@@ -720,21 +386,22 @@ const descriptions = {
     "layout-filmstrip":"Gaya jalur filem dengan beberapa imej."
 };
 
+/* SIDEBAR */
 function toggleSidebar(){
     document.body.classList.toggle("sidebar-hidden");
     const isOpen=!document.body.classList.contains("sidebar-hidden");
     document.querySelector(".toggle-btn").setAttribute("aria-expanded",isOpen);
 }
 
+/* MODE */
 function setMode(mode){
     currentMode=mode;
-
     document.getElementById("easyModeBtn").classList.toggle("active",mode==="easy");
     document.getElementById("advancedModeBtn").classList.toggle("active",mode==="advanced");
-
     document.getElementById("advancedSettings").classList.toggle("hidden",mode!=="advanced");
 }
 
+/* INITIALISE */
 function initialise(){
     try{
         selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
@@ -784,6 +451,109 @@ function applyTemplateLayout(){
     }
 }
 
+/* MEDIA LIBRARY */
+async function openMediaPicker(){
+    document.getElementById("mediaPicker").classList.remove("hidden");
+    await loadMediaLibrary();
+}
+
+function closeMediaPicker(){
+    document.getElementById("mediaPicker").classList.add("hidden");
+}
+
+async function loadMediaLibrary(){
+    const status=document.getElementById("mediaPickerStatus");
+    const grid=document.getElementById("mediaPickerGrid");
+
+    status.textContent="Memuatkan gambar daripada Media Library...";
+    grid.innerHTML="";
+
+    try{
+        const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+
+        if(sessionError || !sessionData.session){
+            window.location.href="../index.html";
+            throw new Error("Sila log masuk semula.");
+        }
+
+        const {data,error}=await supabase
+            .from("media_library")
+            .select("*")
+            .order("created_at",{ascending:false});
+
+        if(error) throw error;
+
+        mediaLibraryImages=data || [];
+        renderMediaPicker();
+
+    }catch(error){
+        console.error(error);
+        status.textContent="Gagal memuatkan gambar: "+error.message;
+    }
+}
+
+function renderMediaPicker(){
+    const grid=document.getElementById("mediaPickerGrid");
+    const status=document.getElementById("mediaPickerStatus");
+    const search=document.getElementById("mediaSearch").value.trim().toLowerCase();
+
+    const filtered=mediaLibraryImages.filter(item=>
+        (item.name || "").toLowerCase().includes(search)
+    );
+
+    grid.innerHTML="";
+
+    if(!filtered.length){
+        status.textContent=mediaLibraryImages.length
+            ? "Tiada gambar yang sepadan dengan carian."
+            : "Belum ada gambar dalam Media Library.";
+        return;
+    }
+
+    status.textContent=filtered.length+" gambar dijumpai.";
+
+    filtered.forEach(item=>{
+        const card=document.createElement("div");
+        card.className="media-picker-card";
+
+        const img=document.createElement("img");
+        img.src=item.url;
+        img.alt=item.name || "Gambar";
+        img.loading="lazy";
+
+        const info=document.createElement("div");
+        const name=document.createElement("strong");
+        name.textContent=item.name || "Gambar";
+
+        const button=document.createElement("button");
+        button.textContent="Gunakan Gambar";
+        button.onclick=()=>selectMediaImage(item);
+
+        info.append(name,button);
+        card.append(img,info);
+        grid.appendChild(card);
+    });
+}
+
+function selectMediaImage(item){
+    if(images.some(image=>image.url===item.url)){
+        showToast("Gambar ini sudah dimasukkan.");
+        return;
+    }
+
+    images.push({
+        url:item.url,
+        link:"",
+        name:item.name || "Gambar "+(images.length+1)
+    });
+
+    renderImageList();
+    updatePreview();
+    showToast("Gambar berjaya dimasukkan daripada Media Library.");
+    closeMediaPicker();
+}
+
+/* MANUAL IMAGE */
 function addImage(){
     const url=document.getElementById("imageUrl").value.trim();
     const link=document.getElementById("imageLink").value.trim();
@@ -812,6 +582,7 @@ function addImage(){
     }
 
     const image=new Image();
+
     image.onload=()=>{
         images.push({
             url:url,
@@ -833,6 +604,7 @@ function addImage(){
     image.src=url;
 }
 
+/* IMAGE LIST */
 function renderImageList(){
     const container=document.getElementById("imageList");
 
@@ -852,6 +624,7 @@ function renderImageList(){
         img.alt=item.name;
 
         const details=document.createElement("div");
+
         const name=document.createElement("div");
         name.className="image-name";
         name.textContent=item.name;
@@ -897,12 +670,12 @@ function moveImage(index,direction){
 
 function deleteImage(index){
     images.splice(index,1);
-    images.forEach((item,i)=>item.name="Gambar "+(i+1));
     renderImageList();
     updatePreview();
     showToast("Gambar dipadam.");
 }
 
+/* LIVE PREVIEW */
 function updatePreview(){
     const preview=document.getElementById("slideshowPreview");
     const mode=document.getElementById("displayMode").value;
@@ -945,7 +718,7 @@ function updatePreview(){
     if(mode==="team") visibleImages=images.slice(0,3);
     if(mode==="filmstrip") visibleImages=images.slice(0,5);
 
-    visibleImages.forEach((item,index)=>{
+    visibleImages.forEach(item=>{
         const card=document.createElement("div");
         card.className="slide-card";
 
@@ -975,6 +748,7 @@ function updatePreview(){
     });
 }
 
+/* SAVE PROJECT */
 function saveProject(){
     if(!selectedTemplate){
         showToast("Sila pilih template dahulu.");
@@ -1044,11 +818,14 @@ function loadProject(){
         renderImageList();
         updatePreview();
         showToast("Konfigurasi berjaya dimuatkan.");
+
     }catch(e){
+        console.error(e);
         showToast("Gagal membaca simpanan.");
     }
 }
 
+/* RESET */
 function resetEditor(){
     if(!confirm("Anda pasti mahu reset semua tetapan dan gambar?")) return;
 
@@ -1071,11 +848,11 @@ function resetEditor(){
     showToast("Editor telah direset.");
 }
 
+/* NOTIFICATION */
 function showToast(message){
     const toast=document.getElementById("toast");
     toast.textContent=message;
     toast.classList.add("show");
-
     setTimeout(()=>toast.classList.remove("show"),3000);
 }
 
@@ -1089,6 +866,14 @@ function logout(){
     sessionStorage.removeItem("felcra_selected_template");
     window.location.href="../index.html";
 }
+
+/* EXPOSE FUNCTIONS */
+Object.assign(window,{
+    toggleSidebar,setMode,openMediaPicker,closeMediaPicker,
+    renderMediaPicker,addImage,moveImage,deleteImage,
+    updatePreview,saveProject,loadProject,resetEditor,
+    comingSoon,logout
+});
 
 initialise();
 </script>
