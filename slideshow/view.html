@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELCRA Slideshow</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    width:100%;
+    min-height:100%;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+#slideshow{
+    width:100%;
+    height:350px;
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+}
+
+.track{
+    display:flex;
+    width:100%;
+    height:100%;
+    transition:transform 1s ease,opacity .8s ease;
+}
+
+.slide{
+    min-width:100%;
+    height:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.slide a{
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.caption{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:35px 20px 15px;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(transparent,#0009);
+}
+
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:#0007;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    z-index:5;
+}
+
+.prev{left:12px}
+.next{right:12px}
+
+.dots{
+    position:absolute;
+    bottom:12px;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    z-index:6;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+    border:0;
+    border-radius:50%;
+    background:#ffffff80;
+    padding:0;
+    cursor:pointer;
+}
+
+.dot.active{background:#fff}
+
+.status{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    color:#64746b;
+    font-size:13px;
+}
+
+.fade .track{transition:none}
+.fade .slide{display:none}
+.fade .slide.active{display:block}
+
+.zoom .slide img{
+    animation:zoomImage 5s ease-in-out infinite alternate;
+}
+
+@keyframes zoomImage{
+    from{transform:scale(1)}
+    to{transform:scale(1.12)}
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    align-content:stretch;
+}
+
+.gallery .slide{
+    min-width:0;
+    height:100%;
+}
+
+.vertical{
+    flex-direction:column;
+}
+
+.vertical .slide{
+    min-width:100%;
+    min-height:100%;
+}
+
+.stacked .slide{
+    min-width:100%;
+}
+
+.masonry{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.masonry .slide{
+    min-width:0;
+    height:100%;
+}
+
+.team .slide img{
+    object-fit:cover;
+}
+
+#slideshow[data-mode="stacked"] .track{
+    justify-content:center;
+    align-items:center;
+}
+
+#slideshow[data-mode="stacked"] .slide{
+    position:absolute;
+    width:38%;
+    min-width:0;
+    height:80%;
+}
+
+#slideshow[data-mode="stacked"] .slide:nth-child(1){
+    transform:translateX(-35%) rotate(-8deg);
+}
+
+#slideshow[data-mode="stacked"] .slide:nth-child(2){
+    transform:translateX(35%) rotate(8deg);
+}
+
+#slideshow[data-mode="stacked"] .slide:nth-child(3){
+    transform:translateY(-3px);
+}
+
+#slideshow[data-mode="team"] .slide{
+    border-radius:50% 50% 8px 8px;
+}
+
+#slideshow[data-mode="filmstrip"] .slide{
+    border:4px solid white;
+}
+
+#slideshow[data-mode="coverflow"] .slide{
+    min-width:70%;
+}
+
+#slideshow[data-mode="hero"] .slide{
+    min-width:100%;
+}
+
+#slideshow[data-mode="split"] .slide{
+    min-width:50%;
+}
+
+@media(max-width:600px){
+    #slideshow{height:220px}
+    .arrow{width:32px;height:32px}
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .masonry{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<div id="slideshow">
+    <div class="status">Memuatkan slideshow FELCRA...</div>
+</div>
+
+<script type="module">
+import {createClient} from
+"https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL =
+"https://hvcqwxyeglhreyoqgmmq.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp";
+
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const container=document.getElementById("slideshow");
+
+let images=[];
+let settings={};
+let currentIndex=0;
+let timer=null;
+let refreshTimer=null;
+
+function showStatus(message){
+    container.innerHTML=
+    `<div class="status">${message}</div>`;
+}
+
+function safeUrl(url){
+    try{
+        const parsed=new URL(url);
+        return ["http:","https:"].includes(parsed.protocol)
+            ? parsed.href
+            : "";
+    }catch{
+        return "";
+    }
+}
+
+function getToken(){
+    const params=new URLSearchParams(location.search);
+    return params.get("token");
+}
+
+async function loadSlideshow(){
+    const token=getToken();
+
+    if(!token){
+        showStatus("Pautan slideshow tidak sah.");
+        return;
+    }
+
+    try{
+        const {data,error}=await supabase.rpc(
+            "get_public_slideshow",
+            {p_token:token}
+        );
+
+        if(error) throw error;
+
+        if(!data){
+            showStatus("Slideshow tidak ditemui atau belum diterbitkan.");
+            return;
+        }
+
+        settings=data.settings || {};
+        images=Array.isArray(data.images)
+            ? data.images.filter(item=>safeUrl(item.url))
+            : [];
+
+        if(!images.length){
+            showStatus("Tiada gambar dalam slideshow ini.");
+            return;
+        }
+
+        currentIndex=0;
+        renderSlideshow();
+
+    }catch(error){
+        console.error(error);
+        showStatus("Gagal memuatkan slideshow.");
+    }
+}
+
+function renderSlideshow(){
+    clearInterval(timer);
+
+    const mode=settings.displayMode || "slider";
+    const height=Math.max(120,Math.min(1000,
+        Number(settings.slideHeight)||350
+    ));
+
+    const gap=Math.max(0,Number(settings.slideGap)||0);
+    const radius=Math.max(0,Number(settings.slideRadius)||0);
+
+    container.innerHTML="";
+    container.style.height=height+"px";
+    container.style.background=settings.bgColor || "#fff";
+    container.style.fontFamily=settings.fontFamily || "Arial";
+    container.dataset.mode=mode;
+
+    container.style.setProperty("--gap",gap+"px");
+    container.style.setProperty("--radius",radius+"px");
+
+    const track=document.createElement("div");
+    track.className="track";
+
+    if(settings.animationType==="fade"){
+        container.classList.add("fade");
+    }else if(settings.animationType==="zoom"){
+        container.classList.add("zoom");
+    }
+
+    images.forEach((item,index)=>{
+        const slide=document.createElement("div");
+        slide.className="slide";
+
+        const img=document.createElement("img");
+        img.src=safeUrl(item.url);
+        img.alt=item.name || "FELCRA";
+
+        if(mode==="hero"){
+            img.style.objectFit="cover";
+        }
+
+        const link=safeUrl(item.link);
+
+        if(link){
+            const anchor=document.createElement("a");
+            anchor.href=link;
+            anchor.target="_blank";
+            anchor.rel="noopener noreferrer";
+            anchor.appendChild(img);
+            slide.appendChild(anchor);
+        }else{
+            slide.appendChild(img);
+        }
+
+        if(item.name && (mode==="hero" || mode==="split")){
+            const caption=document.createElement("div");
+            caption.className="caption";
+            caption.textContent=item.name;
+            slide.appendChild(caption);
+        }
+
+        if(index===currentIndex) slide.classList.add("active");
+
+        track.appendChild(slide);
+    });
+
+    container.appendChild(track);
+
+    const previous=document.createElement("button");
+    previous.className="arrow prev";
+    previous.textContent="‹";
+    previous.setAttribute("aria-label","Gambar sebelumnya");
+    previous.onclick=()=>changeSlide(-1);
+
+    const next=document.createElement("button");
+    next.className="arrow next";
+    next.textContent="›";
+    next.setAttribute("aria-label","Gambar seterusnya");
+    next.onclick=()=>changeSlide(1);
+
+    container.append(previous,next);
+
+    const dots=document.createElement("div");
+    dots.className="dots";
+
+    images.forEach((item,index)=>{
+        const dot=document.createElement("button");
+        dot.className="dot"+(index===currentIndex?" active":"");
+        dot.setAttribute("aria-label","Gambar "+(index+1));
+        dot.onclick=()=>goToSlide(index);
+        dots.appendChild(dot);
+    });
+
+    container.appendChild(dots);
+
+    updatePosition();
+    startAutoplay();
+}
+
+function updatePosition(){
+    const track=container.querySelector(".track");
+    if(!track) return;
+
+    if(settings.animationType==="fade"){
+        track.querySelectorAll(".slide").forEach((slide,index)=>{
+            slide.classList.toggle("active",index===currentIndex);
+        });
+    }else{
+        const mode=settings.displayMode || "slider";
+
+        if(mode==="vertical"){
+            track.style.flexDirection="column";
+            track.style.transform=
+                `translateY(-${currentIndex*100}%)`;
+        }else if(mode==="gallery" || mode==="masonry"){
+            track.style.transform="none";
+        }else{
+            track.style.transform=
+                `translateX(-${currentIndex*100}%)`;
+        }
+    }
+
+    container.querySelectorAll(".dot").forEach((dot,index)=>{
+        dot.classList.toggle("active",index===currentIndex);
+    });
+}
+
+function goToSlide(index){
+    currentIndex=index;
+    updatePosition();
+    restartAutoplay();
+}
+
+function changeSlide(direction){
+    currentIndex=(currentIndex+direction+images.length)%images.length;
+    updatePosition();
+    restartAutoplay();
+}
+
+function startAutoplay(){
+    if(images.length<2) return;
+
+    const speed=Math.max(1000,
+        Number(settings.animationSpeed)||4000
+    );
+
+    timer=setInterval(()=>{
+        currentIndex=(currentIndex+1)%images.length;
+        updatePosition();
+    },speed);
+}
+
+function restartAutoplay(){
+    clearInterval(timer);
+    startAutoplay();
+}
+
+/* KEMAS KINI DATA PROJEK SECARA BERKALA */
+async function refreshSlideshow(){
+    const token=getToken();
+    if(!token) return;
+
+    try{
+        const {data,error}=await supabase.rpc(
+            "get_public_slideshow",
+            {p_token:token}
+        );
+
+        if(error || !data) return;
+
+        const newImages=Array.isArray(data.images)
+            ? data.images.filter(item=>safeUrl(item.url))
+            : [];
+
+        const changed=
+            JSON.stringify(images)!==JSON.stringify(newImages) ||
+            JSON.stringify(settings)!==JSON.stringify(data.settings || {});
+
+        if(changed){
+            images=newImages;
+            settings=data.settings || {};
+            currentIndex=Math.min(currentIndex,Math.max(0,images.length-1));
+
+            if(images.length){
+                renderSlideshow();
+            }else{
+                clearInterval(timer);
+                showStatus("Tiada gambar dalam slideshow ini.");
+            }
+        }
+    }catch(error){
+        console.error("Refresh error:",error);
+    }
+}
+
+loadSlideshow();
+
+refreshTimer=setInterval(refreshSlideshow,30000);
+
+window.addEventListener("beforeunload",()=>{
+    clearInterval(timer);
+    clearInterval(refreshTimer);
+});
+</script>
+
+</body>
+</html>
