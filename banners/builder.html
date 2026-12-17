@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FELCRA Banner Builder</title>
+<title>Banner Builder | FELCRA Banner Builder</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 
@@ -13,17 +13,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f7f5;
-    color:#24352e;
+* {
+    box-sizing:border-box;
 }
 
-/* SIDEBAR - SAMA SEPERTI DASHBOARD DAN MEDIA LIBRARY */
-.sidebar{
+:root {
+    color-scheme:light;
+    --page-bg:#f4f7f5;
+    --text:#24352e;
+    --muted:#78877f;
+    --surface:#ffffff;
+    --border:#e5ebe7;
+    --green:#176b50;
+    --soft:#e8f2ec;
+    --shadow:0 2px 12px #153d3210;
+}
+
+body.dark-mode {
+    color-scheme:dark;
+    --page-bg:#111b18;
+    --text:#e4eee8;
+    --muted:#9aada3;
+    --surface:#1c2b25;
+    --border:#34473d;
+    --green:#79c99e;
+    --soft:#293d32;
+    --shadow:0 2px 12px #00000030;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
+    transition:background .25s,color .25s;
+}
+
+/* SIDEBAR */
+
+.sidebar {
     width:245px;
     background:#123d32;
     color:white;
@@ -35,16 +63,19 @@ body{
     overflow-y:auto;
 }
 
-.logo{
+.logo {
     font-size:21px;
     font-weight:bold;
     margin-bottom:42px;
     line-height:1.5;
 }
 
-.logo span{color:#9bd2ae}
+.logo span {
+    color:#9bd2ae;
+}
 
-.menu a,.menu button{
+.menu a,
+.menu button {
     display:block;
     width:100%;
     text-align:left;
@@ -60,17 +91,19 @@ body{
     cursor:pointer;
 }
 
-.menu a.active,.menu a:hover,.menu button:hover{
+.menu a.active,
+.menu a:hover,
+.menu button:hover {
     background:#24634e;
     color:white;
 }
 
-.menu button:disabled{
+.menu button:disabled {
     opacity:.45;
     cursor:not-allowed;
 }
 
-.menu-label{
+.menu-label {
     color:#83ad99;
     font-size:10px;
     font-weight:bold;
@@ -78,158 +111,223 @@ body{
     padding:18px 14px 8px;
 }
 
+body.sidebar-hidden .sidebar {
+    transform:translateX(-100%);
+}
+
 /* MAIN */
-.main{
+
+.main {
     margin-left:245px;
     min-height:100vh;
     transition:margin-left .3s ease;
 }
 
-body.sidebar-hidden .sidebar{
-    transform:translateX(-100%);
-}
-
-body.sidebar-hidden .main{
+body.sidebar-hidden .main {
     margin-left:0;
 }
 
 /* MOBILE OVERLAY */
-.mobile-overlay{
+
+.mobile-overlay {
     display:none;
 }
 
 /* TOPBAR */
-.topbar{
-    background:white;
+
+.topbar {
+    background:var(--surface);
+    color:var(--text);
     padding:17px 25px;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:12px;
     flex-wrap:wrap;
-    border-bottom:1px solid #e5ebe7;
+    border-bottom:1px solid var(--border);
 }
 
-.topbar-left{
+.topbar-left {
     display:flex;
     align-items:center;
     gap:18px;
 }
 
-.topbar h2{
+.topbar h2 {
     margin:0;
     font-size:20px;
 }
 
-/* HAMBURGER - SAMA SEPERTI DASHBOARD */
-.toggle-btn{
+/* HAMBURGER */
+
+.toggle-btn {
     width:42px;
     height:42px;
     flex-shrink:0;
     border:0;
     border-radius:9px;
-    background:white;
-    color:#176b50;
+    background:var(--surface);
+    color:var(--green);
     font-size:23px;
     cursor:pointer;
-    box-shadow:0 2px 10px #153d3210;
+    box-shadow:var(--shadow);
     display:flex;
     align-items:center;
     justify-content:center;
 }
 
-.toggle-btn:hover{
-    background:#e8f2ec;
+.toggle-btn:hover {
+    background:var(--soft);
 }
 
-.top-actions{
+/* DARK MODE BUTTON */
+
+.theme-btn {
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--surface);
+    color:var(--text);
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+.theme-btn:hover {
+    background:var(--soft);
+}
+
+.top-actions {
     display:flex;
     gap:8px;
     flex-wrap:wrap;
     align-items:center;
 }
 
-button,input,select{font:inherit}
+button,
+input,
+select {
+    font:inherit;
+}
 
-.btn{
+.btn {
     border:0;
     border-radius:7px;
     padding:10px 14px;
     cursor:pointer;
-    background:#e8f2ec;
-    color:#176b50;
+    background:var(--soft);
+    color:var(--green);
     font-weight:bold;
 }
 
-.btn.primary{background:#176b50;color:white}
-.btn.dark{background:#123d32;color:white}
-.btn.danger{background:#fde9e7;color:#b42318}
-.btn:disabled{opacity:.5;cursor:wait}
+.btn.primary {
+    background:#176b50;
+    color:white;
+}
+
+.btn.dark {
+    background:#123d32;
+    color:white;
+}
+
+.btn.danger {
+    background:#fde9e7;
+    color:#b42318;
+}
+
+.btn:disabled {
+    opacity:.5;
+    cursor:wait;
+}
 
 /* EDITOR */
-.editor{
+
+.editor {
     display:grid;
     grid-template-columns:245px minmax(0,1fr) 230px;
     min-height:calc(100vh - 68px);
 }
 
-.panel{
-    background:white;
+.panel {
+    background:var(--surface);
+    color:var(--text);
     padding:17px;
-    border-right:1px solid #e5ebe7;
+    border-right:1px solid var(--border);
     overflow-y:auto;
 }
 
-.panel.right{
+.panel.right {
     border-right:0;
-    border-left:1px solid #e5ebe7;
+    border-left:1px solid var(--border);
 }
 
-.panel h3{
+.panel h3 {
     font-size:15px;
     margin:3px 0 14px;
 }
 
-.section{
+.section {
     padding-bottom:18px;
     margin-bottom:18px;
-    border-bottom:1px solid #edf0ee;
+    border-bottom:1px solid var(--border);
 }
 
-.field{margin:10px 0}
+.field {
+    margin:10px 0;
+}
 
-.field label{
+.field label {
     display:block;
     font-size:12px;
-    color:#68776f;
+    color:var(--muted);
     margin-bottom:6px;
 }
 
-.field input,.field select{
+.field input,
+.field select {
     width:100%;
     padding:9px;
-    border:1px solid #dce4df;
+    border:1px solid var(--border);
     border-radius:7px;
+    background:var(--surface);
+    color:var(--text);
 }
 
-.gallery-grid{
+.field input[type="color"] {
+    padding:3px;
+    height:40px;
+}
+
+.field input[type="range"] {
+    padding:0;
+}
+
+.gallery-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:9px;
 }
 
-.media-item{
-    border:1px solid #e1e8e3;
+.media-item {
+    border:1px solid var(--border);
     border-radius:7px;
     overflow:hidden;
     cursor:grab;
-    background:#f8faf9;
+    background:var(--page-bg);
+    color:var(--text);
 }
 
-.media-item:active{cursor:grabbing}
-.media-item:hover{border:2px solid #176b50}
+.media-item:active {
+    cursor:grabbing;
+}
 
-.media-item img{
+.media-item:hover {
+    border:2px solid var(--green);
+}
+
+.media-item img {
     width:100%;
     height:85px;
     object-fit:cover;
@@ -237,14 +335,14 @@ button,input,select{font:inherit}
     pointer-events:none;
 }
 
-.media-item div{
+.media-item div {
     font-size:11px;
     padding:6px;
     overflow-wrap:anywhere;
     pointer-events:none;
 }
 
-.canvas-area{
+.canvas-area {
     padding:24px;
     display:flex;
     flex-direction:column;
@@ -253,14 +351,14 @@ button,input,select{font:inherit}
     gap:15px;
 }
 
-.canvas-toolbar{
+.canvas-toolbar {
     display:flex;
     gap:8px;
     flex-wrap:wrap;
     justify-content:center;
 }
 
-.canvas-shell{
+.canvas-shell {
     width:100%;
     max-width:1200px;
     background:#dce4df;
@@ -274,76 +372,92 @@ button,input,select{font:inherit}
     transition:background .2s ease;
 }
 
-.canvas-shell.drag-over{
+.canvas-shell.drag-over {
     background:#c4e6d2;
     outline:3px dashed #176b50;
     outline-offset:-8px;
 }
 
-.canvas-container{max-width:100%}
+.canvas-container {
+    max-width:100%;
+}
 
-.canvas-container canvas{
+.canvas-container canvas {
     max-width:100%;
     height:auto;
 }
 
-#designCanvas{
+#designCanvas {
     display:block;
+    background:#ffffff;
     box-shadow:0 4px 20px #0002;
 }
 
-.hint{
+.hint {
     font-size:12px;
-    color:#748279;
+    color:var(--muted);
     text-align:center;
+    line-height:1.6;
 }
 
-.empty{
+.empty {
     font-size:12px;
-    color:#78877f;
+    color:var(--muted);
     text-align:center;
     padding:15px 5px;
 }
 
-.status{
+.status {
     display:none;
     margin:12px 20px 0;
     padding:12px;
-    background:white;
+    background:var(--surface);
+    color:var(--text);
     border-radius:8px;
     white-space:pre-wrap;
     overflow-wrap:anywhere;
 }
 
+/* DARK MODE CANVAS */
+
+body.dark-mode .canvas-shell {
+    background:#26362f;
+}
+
+body.dark-mode .canvas-shell.drag-over {
+    background:#355b45;
+}
+
 /* TABLET */
-@media(max-width:1100px){
-    .editor{
+
+@media(max-width:1100px) {
+    .editor {
         grid-template-columns:210px minmax(0,1fr);
     }
 
-    .panel.right{
+    .panel.right {
         grid-column:1/-1;
         border-left:0;
-        border-top:1px solid #e5ebe7;
+        border-top:1px solid var(--border);
     }
 }
 
-/* MOBILE - SAMA SEPERTI DASHBOARD DAN MEDIA LIBRARY */
-@media(max-width:850px){
-    .sidebar{
+/* MOBILE */
+
+@media(max-width:850px) {
+    .sidebar {
         width:245px;
-        transform:translateX(-100%);
     }
 
-    .main{
+    .main {
         margin-left:0;
     }
 
-    body:not(.sidebar-hidden) .sidebar{
+    body:not(.sidebar-hidden) .sidebar {
         transform:translateX(0);
     }
 
-    body:not(.sidebar-hidden) .mobile-overlay{
+    body:not(.sidebar-hidden) .mobile-overlay {
         display:block;
         position:fixed;
         inset:0;
@@ -351,41 +465,51 @@ button,input,select{font:inherit}
         z-index:900;
     }
 
-    .editor{
+    .editor {
         display:flex;
         flex-direction:column;
     }
 
-    .panel{
+    .panel {
         border-right:0;
-        border-bottom:1px solid #e5ebe7;
+        border-bottom:1px solid var(--border);
     }
 
-    .canvas-area{padding:12px}
-    .canvas-shell{padding:8px;min-height:250px}
+    .panel.right {
+        border-left:0;
+    }
+
+    .canvas-area {
+        padding:12px;
+    }
+
+    .canvas-shell {
+        padding:8px;
+        min-height:250px;
+    }
 }
 
-@media(max-width:550px){
-    .topbar{
+@media(max-width:550px) {
+    .topbar {
         padding:13px;
     }
 
-    .topbar-left{
+    .topbar-left {
         gap:14px;
     }
 
-    .topbar h2{
+    .topbar h2 {
         font-size:20px;
     }
 
-    .top-actions{
+    .top-actions {
         width:100%;
     }
 }
 </style>
 </head>
 
-<body class="sidebar-hidden">
+<body>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
@@ -430,7 +554,7 @@ button,input,select{font:inherit}
             class="toggle-btn"
             id="toggleSidebarBtn"
             aria-label="Buka atau sembunyikan menu"
-            aria-expanded="false"
+            aria-expanded="true"
         >☰</button>
 
         <h2>Banner Builder</h2>
@@ -438,10 +562,15 @@ button,input,select{font:inherit}
     </div>
 
     <div class="top-actions">
+
+        <button class="theme-btn" id="themeToggle"
+            title="Tukar tema" aria-label="Tukar tema">🌙</button>
+
         <button class="btn" id="undoBtn">↶ Undo</button>
         <button class="btn" id="redoBtn">↷ Redo</button>
         <button class="btn primary" id="saveBtn">Simpan Projek</button>
         <button class="btn dark" id="exportBtn">Eksport PNG</button>
+
     </div>
 
 </header>
@@ -518,7 +647,7 @@ button,input,select{font:inherit}
         <h3>Media Library</h3>
 
         <input id="mediaSearch" placeholder="Cari gambar..."
-        style="width:100%;padding:9px;border:1px solid #dce4df;border-radius:7px;margin-bottom:10px">
+        style="width:100%;padding:9px;border:1px solid var(--border);border-radius:7px;margin-bottom:10px;background:var(--surface);color:var(--text)">
 
         <div class="gallery-grid" id="mediaGrid">
             <div class="empty">Memuatkan gambar...</div>
@@ -532,7 +661,7 @@ button,input,select{font:inherit}
     <div class="section">
         <h3>Buka Projek Terdahulu</h3>
 
-        <select id="projectSelect" style="width:100%;padding:9px;border:1px solid #dce4df;border-radius:7px">
+        <select id="projectSelect" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text)">
             <option value="">Pilih projek...</option>
         </select>
 
@@ -626,6 +755,7 @@ button,input,select{font:inherit}
 </main>
 
 <script type="module">
+
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
@@ -652,16 +782,46 @@ let history = [];
 let historyIndex = -1;
 let isRestoringHistory = false;
 
-function showStatus(message,error=false){
-    statusBox.style.display="block";
-    statusBox.style.color=error?"#b42318":"#176b50";
-    statusBox.textContent=message;
+/* DARK MODE */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.title = theme === "dark"
+        ? "Tukar ke Light Mode"
+        : "Tukar ke Dark Mode";
+
+    localStorage.setItem("felcra_theme", theme);
 }
 
-async function checkSession(){
+applyTheme(localStorage.getItem("felcra_theme") || "light");
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+});
+
+/* STATUS */
+
+function showStatus(message,error=false) {
+    statusBox.style.display = "block";
+    statusBox.style.color = error ? "#b42318" : "var(--green)";
+    statusBox.textContent = message;
+}
+
+/* AUTHENTICATION */
+
+async function checkSession() {
     const {data,error} = await supabase.auth.getSession();
 
-    if(error || !data.session){
+    if(error || !data.session) {
         window.location.replace("../index.html");
         throw new Error("Sesi tamat. Sila log masuk semula.");
     }
@@ -669,7 +829,7 @@ async function checkSession(){
     currentSession = data.session;
 }
 
-async function logout(){
+async function logout() {
     const button = document.getElementById("logoutBtn");
 
     if(!confirm("Anda pasti mahu log keluar?")) return;
@@ -677,14 +837,16 @@ async function logout(){
     button.disabled = true;
     button.textContent = "Sedang log keluar...";
 
-    try{
-        const {error} = await supabase.auth.signOut();
+    try {
+        const {error} = await supabase.auth.signOut({scope:"local"});
 
         if(error) throw error;
 
+        localStorage.removeItem("felcra_sidebar");
+
         window.location.replace("../index.html");
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
         showStatus("Gagal log keluar: "+error.message,true);
         button.disabled = false;
@@ -694,10 +856,10 @@ async function logout(){
 
 /* MEDIA LIBRARY */
 
-async function loadMedia(){
-    mediaGrid.innerHTML='<div class="empty">Memuatkan gambar...</div>';
+async function loadMedia() {
+    mediaGrid.innerHTML = '<div class="empty">Memuatkan gambar...</div>';
 
-    try{
+    try {
         const {data,error} = await supabase
             .from("media_library")
             .select("*")
@@ -708,46 +870,46 @@ async function loadMedia(){
         mediaItems = data || [];
         renderMedia(mediaItems);
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
-        mediaGrid.innerHTML='<div class="empty">Gagal memuatkan gambar.</div>';
+        mediaGrid.innerHTML = '<div class="empty">Gagal memuatkan gambar.</div>';
         showStatus("Gagal memuatkan gambar: "+error.message,true);
     }
 }
 
-function renderMedia(items){
-    mediaGrid.innerHTML="";
+function renderMedia(items) {
+    mediaGrid.innerHTML = "";
 
-    if(!items.length){
-        mediaGrid.innerHTML='<div class="empty">Tiada gambar dijumpai.</div>';
+    if(!items.length) {
+        mediaGrid.innerHTML = '<div class="empty">Tiada gambar dijumpai.</div>';
         return;
     }
 
-    items.forEach(item=>{
+    items.forEach(item => {
         const url = item.url || item.image_url || item.file_url;
         const name = item.file_name || item.name || "Gambar";
 
         if(!url) return;
 
         const div = document.createElement("div");
-        div.className="media-item";
-        div.draggable=true;
+        div.className = "media-item";
+        div.draggable = true;
 
         const img = document.createElement("img");
-        img.src=url;
-        img.alt=name;
+        img.src = url;
+        img.alt = name;
 
         const label = document.createElement("div");
-        label.textContent=name;
+        label.textContent = name;
 
         div.appendChild(img);
         div.appendChild(label);
 
-        div.addEventListener("click",()=>{
+        div.addEventListener("click",() => {
             addImageToCanvas(url,name);
         });
 
-        div.addEventListener("dragstart",event=>{
+        div.addEventListener("dragstart",event => {
             event.dataTransfer.setData("imageUrl",url);
             event.dataTransfer.setData("imageName",name);
         });
@@ -756,11 +918,11 @@ function renderMedia(items){
     });
 }
 
-document.getElementById("mediaSearch").addEventListener("input",event=>{
-    const keyword=event.target.value.toLowerCase();
+document.getElementById("mediaSearch").addEventListener("input",event => {
+    const keyword = event.target.value.toLowerCase();
 
-    const filtered=mediaItems.filter(item=>{
-        const name=(item.file_name || item.name || "").toLowerCase();
+    const filtered = mediaItems.filter(item => {
+        const name = (item.file_name || item.name || "").toLowerCase();
         return name.includes(keyword);
     });
 
@@ -769,17 +931,17 @@ document.getElementById("mediaSearch").addEventListener("input",event=>{
 
 /* IMAGE TO CANVAS */
 
-function addImageToCanvas(url,name="Gambar"){
-    fabric.Image.fromURL(url,img=>{
-        if(!img){
+function addImageToCanvas(url,name="Gambar") {
+    fabric.Image.fromURL(url,img => {
+        if(!img) {
             showStatus("Gagal memasukkan gambar.",true);
             return;
         }
 
-        const maxWidth=canvas.getWidth()*0.7;
-        const maxHeight=canvas.getHeight()*0.7;
+        const maxWidth = canvas.getWidth()*0.7;
+        const maxHeight = canvas.getHeight()*0.7;
 
-        const scale=Math.min(
+        const scale = Math.min(
             maxWidth/img.width,
             maxHeight/img.height,
             1
@@ -804,47 +966,47 @@ function addImageToCanvas(url,name="Gambar"){
     },{crossOrigin:"anonymous"});
 }
 
-canvasShell.addEventListener("dragover",event=>{
+canvasShell.addEventListener("dragover",event => {
     event.preventDefault();
     canvasShell.classList.add("drag-over");
 });
 
-canvasShell.addEventListener("dragleave",()=>{
+canvasShell.addEventListener("dragleave",() => {
     canvasShell.classList.remove("drag-over");
 });
 
-canvasShell.addEventListener("drop",event=>{
+canvasShell.addEventListener("drop",event => {
     event.preventDefault();
     canvasShell.classList.remove("drag-over");
 
-    const url=event.dataTransfer.getData("imageUrl");
-    const name=event.dataTransfer.getData("imageName");
+    const url = event.dataTransfer.getData("imageUrl");
+    const name = event.dataTransfer.getData("imageName");
 
     if(url) addImageToCanvas(url,name);
 });
 
 /* CANVAS FORMAT */
 
-function changeCanvasFormat(){
-    const format=formatSelect.value;
+function changeCanvasFormat() {
+    const format = formatSelect.value;
 
-    let width=1280;
-    let height=720;
+    let width = 1280;
+    let height = 720;
 
-    if(format==="square"){
-        width=1080;
-        height=1080;
+    if(format === "square") {
+        width = 1080;
+        height = 1080;
     }
 
-    if(format==="portrait"){
-        width=720;
-        height=1280;
+    if(format === "portrait") {
+        width = 720;
+        height = 1280;
     }
 
     canvas.setDimensions({width,height});
     canvas.setBackgroundColor("#ffffff",canvas.renderAll.bind(canvas));
 
-    canvasShell.style.minHeight="350px";
+    canvasShell.style.minHeight = "350px";
 
     saveHistory();
     showStatus("Format kanvas berjaya ditukar.");
@@ -854,8 +1016,8 @@ document.getElementById("newCanvasBtn").addEventListener("click",changeCanvasFor
 
 /* ADD ELEMENTS */
 
-function addText(){
-    const text=new fabric.IText("Masukkan Teks",{
+function addText() {
+    const text = new fabric.IText("Masukkan Teks",{
         left:canvas.getWidth()/2,
         top:canvas.getHeight()/2,
         originX:"center",
@@ -872,8 +1034,8 @@ function addText(){
     saveHistory();
 }
 
-function addRect(){
-    const rect=new fabric.Rect({
+function addRect() {
+    const rect = new fabric.Rect({
         left:canvas.getWidth()/2-100,
         top:canvas.getHeight()/2-60,
         width:200,
@@ -889,8 +1051,8 @@ function addRect(){
     saveHistory();
 }
 
-function addCircle(){
-    const circle=new fabric.Circle({
+function addCircle() {
+    const circle = new fabric.Circle({
         left:canvas.getWidth()/2-60,
         top:canvas.getHeight()/2-60,
         radius:60,
@@ -905,18 +1067,18 @@ function addCircle(){
 
 /* IMAGE SIZE */
 
-function getSelectedImage(){
-    const obj=canvas.getActiveObject();
+function getSelectedImage() {
+    const obj = canvas.getActiveObject();
 
-    if(obj && obj.type==="image") return obj;
+    if(obj && obj.type === "image") return obj;
 
     return null;
 }
 
-document.getElementById("originalSizeBtn").addEventListener("click",()=>{
-    const img=getSelectedImage();
+document.getElementById("originalSizeBtn").addEventListener("click",() => {
+    const img = getSelectedImage();
 
-    if(!img){
+    if(!img) {
         showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
         return;
     }
@@ -926,15 +1088,15 @@ document.getElementById("originalSizeBtn").addEventListener("click",()=>{
     saveHistory();
 });
 
-document.getElementById("fitSizeBtn").addEventListener("click",()=>{
-    const img=getSelectedImage();
+document.getElementById("fitSizeBtn").addEventListener("click",() => {
+    const img = getSelectedImage();
 
-    if(!img){
+    if(!img) {
         showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
         return;
     }
 
-    const scale=Math.min(
+    const scale = Math.min(
         canvas.getWidth()/img.width,
         canvas.getHeight()/img.height
     );
@@ -952,15 +1114,15 @@ document.getElementById("fitSizeBtn").addEventListener("click",()=>{
     saveHistory();
 });
 
-document.getElementById("fillSizeBtn").addEventListener("click",()=>{
-    const img=getSelectedImage();
+document.getElementById("fillSizeBtn").addEventListener("click",() => {
+    const img = getSelectedImage();
 
-    if(!img){
+    if(!img) {
         showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
         return;
     }
 
-    const scale=Math.max(
+    const scale = Math.max(
         canvas.getWidth()/img.width,
         canvas.getHeight()/img.height
     );
@@ -978,10 +1140,10 @@ document.getElementById("fillSizeBtn").addEventListener("click",()=>{
     saveHistory();
 });
 
-document.getElementById("deleteImageBtn").addEventListener("click",()=>{
-    const img=getSelectedImage();
+document.getElementById("deleteImageBtn").addEventListener("click",() => {
+    const img = getSelectedImage();
 
-    if(!img){
+    if(!img) {
         showStatus("Sila pilih gambar untuk dipadam.",true);
         return;
     }
@@ -996,51 +1158,51 @@ document.getElementById("deleteImageBtn").addEventListener("click",()=>{
 
 /* ELEMENT PROPERTIES */
 
-function updateProperties(){
-    const obj=canvas.getActiveObject();
+function updateProperties() {
+    const obj = canvas.getActiveObject();
 
     if(!obj) return;
 
-    document.getElementById("textValue").value=
+    document.getElementById("textValue").value =
         obj.text || "";
 
-    document.getElementById("fontFamilyValue").value=
+    document.getElementById("fontFamilyValue").value =
         obj.fontFamily || "Arial";
 
-    document.getElementById("colorValue").value=
-        obj.fill && typeof obj.fill==="string"
+    document.getElementById("colorValue").value =
+        obj.fill && typeof obj.fill === "string"
         ? obj.fill
         : "#176b50";
 
-    document.getElementById("fontSizeValue").value=
+    document.getElementById("fontSizeValue").value =
         obj.fontSize || 48;
 
-    document.getElementById("angleValue").value=
+    document.getElementById("angleValue").value =
         obj.angle || 0;
 
-    document.getElementById("opacityValue").value=
+    document.getElementById("opacityValue").value =
         Math.round((obj.opacity ?? 1)*100);
 }
 
 canvas.on("selection:created",updateProperties);
 canvas.on("selection:updated",updateProperties);
 
-document.getElementById("applyBtn").addEventListener("click",()=>{
-    const obj=canvas.getActiveObject();
+document.getElementById("applyBtn").addEventListener("click",() => {
+    const obj = canvas.getActiveObject();
 
-    if(!obj){
+    if(!obj) {
         showStatus("Sila pilih elemen pada kanvas.",true);
         return;
     }
 
-    if(obj.type==="i-text" || obj.type==="textbox" || obj.type==="text"){
+    if(obj.type === "i-text" || obj.type === "textbox" || obj.type === "text") {
         obj.set({
             text:document.getElementById("textValue").value,
             fontFamily:document.getElementById("fontFamilyValue").value,
             fill:document.getElementById("colorValue").value,
             fontSize:Number(document.getElementById("fontSizeValue").value)
         });
-    }else{
+    } else {
         obj.set({
             fill:document.getElementById("colorValue").value
         });
@@ -1059,59 +1221,60 @@ document.getElementById("applyBtn").addEventListener("click",()=>{
 
 /* HISTORY */
 
-function saveHistory(){
+function saveHistory() {
     if(isRestoringHistory) return;
 
-    const json=JSON.stringify(canvas.toJSON());
+    const json = JSON.stringify(canvas.toJSON());
 
-    history=history.slice(0,historyIndex+1);
+    history = history.slice(0,historyIndex+1);
     history.push(json);
 
-    historyIndex=history.length-1;
+    historyIndex = history.length-1;
 }
 
-function restoreHistory(index){
-    if(index<0 || index>=history.length) return;
+function restoreHistory(index) {
+    if(index < 0 || index >= history.length) return;
 
-    isRestoringHistory=true;
+    isRestoringHistory = true;
 
-    canvas.loadFromJSON(history[index],()=>{
+    canvas.loadFromJSON(history[index],() => {
         canvas.requestRenderAll();
-        historyIndex=index;
-        isRestoringHistory=false;
+        historyIndex = index;
+        isRestoringHistory = false;
     });
 }
 
-function undo(){
-    if(historyIndex>0){
+function undo() {
+    if(historyIndex > 0) {
         restoreHistory(historyIndex-1);
     }
 }
 
-function redo(){
-    if(historyIndex<history.length-1){
+function redo() {
+    if(historyIndex < history.length-1) {
         restoreHistory(historyIndex+1);
     }
 }
 
 canvas.on("object:modified",saveHistory);
-canvas.on("object:added",()=>{
+
+canvas.on("object:added",() => {
     if(!isRestoringHistory) saveHistory();
 });
 
 /* DELETE OBJECT */
 
-function deleteSelectedObject(){
-    const obj=canvas.getActiveObject();
+function deleteSelectedObject() {
+    const obj = canvas.getActiveObject();
 
-    if(!obj){
+    if(!obj) {
         showStatus("Sila pilih elemen untuk dipadam.",true);
         return false;
     }
 
-    if(obj.type==="activeSelection"){
-        obj.forEachObject(item=>canvas.remove(item));
-    }else{
+    if(obj.type === "activeSelection") {
+        obj.forEachObject(item => canvas.remove(item));
+    } else {
         canvas.remove(obj);
     }
 
@@ -1129,29 +1292,53 @@ function deleteSelectedObject(){
 const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
 const mobileOverlay = document.getElementById("mobileOverlay");
 
-function updateSidebarButton(){
+function updateSidebarButton() {
     const isOpen = !document.body.classList.contains("sidebar-hidden");
-    toggleSidebarBtn.setAttribute("aria-expanded", String(isOpen));
+
+    toggleSidebarBtn.setAttribute("aria-expanded",String(isOpen));
 }
 
-function refreshCanvasAfterSidebar(){
-    setTimeout(()=>{
+function refreshCanvasAfterSidebar() {
+    setTimeout(() => {
         canvas.calcOffset();
         canvas.requestRenderAll();
     },300);
 }
 
-toggleSidebarBtn.addEventListener("click",()=>{
-    document.body.classList.toggle("sidebar-hidden");
+function openSidebarOnPageLoad() {
+    document.body.classList.remove("sidebar-hidden");
+
+    toggleSidebarBtn.setAttribute("aria-expanded","true");
+
+    localStorage.setItem("felcra_sidebar","open");
+
+    refreshCanvasAfterSidebar();
+}
+
+function setSidebarState(isHidden) {
+    document.body.classList.toggle("sidebar-hidden",isHidden);
+
+    localStorage.setItem(
+        "felcra_sidebar",
+        isHidden ? "hidden" : "open"
+    );
+
     updateSidebarButton();
     refreshCanvasAfterSidebar();
+}
+
+toggleSidebarBtn.addEventListener("click",() => {
+    const isHidden = document.body.classList.contains("sidebar-hidden");
+
+    setSidebarState(!isHidden);
 });
 
-mobileOverlay.addEventListener("click",()=>{
-    document.body.classList.add("sidebar-hidden");
-    updateSidebarButton();
-    refreshCanvasAfterSidebar();
+mobileOverlay.addEventListener("click",() => {
+    setSidebarState(true);
 });
+
+// Sidebar sentiasa terbuka apabila masuk halaman.
+openSidebarOnPageLoad();
 
 document.getElementById("logoutBtn").addEventListener("click",logout);
 
@@ -1166,8 +1353,8 @@ document.getElementById("redoBtn").addEventListener("click",redo);
 
 document.getElementById("deleteBtn").addEventListener("click",deleteSelectedObject);
 
-document.getElementById("frontBtn").addEventListener("click",()=>{
-    const obj=canvas.getActiveObject();
+document.getElementById("frontBtn").addEventListener("click",() => {
+    const obj = canvas.getActiveObject();
 
     if(!obj) return;
 
@@ -1176,8 +1363,8 @@ document.getElementById("frontBtn").addEventListener("click",()=>{
     saveHistory();
 });
 
-document.getElementById("backBtn").addEventListener("click",()=>{
-    const obj=canvas.getActiveObject();
+document.getElementById("backBtn").addEventListener("click",() => {
+    const obj = canvas.getActiveObject();
 
     if(!obj) return;
 
@@ -1188,14 +1375,14 @@ document.getElementById("backBtn").addEventListener("click",()=>{
 
 /* SAVE PROJECT */
 
-async function saveProject(){
-    const button=document.getElementById("saveBtn");
+async function saveProject() {
+    const button = document.getElementById("saveBtn");
 
-    button.disabled=true;
-    button.textContent="Menyimpan...";
+    button.disabled = true;
+    button.textContent = "Menyimpan...";
 
-    try{
-        const payload={
+    try {
+        const payload = {
             title:projectTitle.value.trim() || "Banner Tanpa Tajuk",
             format:formatSelect.value,
             canvas_data:canvas.toJSON(),
@@ -1204,17 +1391,17 @@ async function saveProject(){
 
         let result;
 
-        if(currentProjectId){
-            result=await supabase
+        if(currentProjectId) {
+            result = await supabase
                 .from("banner_projects")
                 .update(payload)
                 .eq("id",currentProjectId)
                 .select()
                 .single();
-        }else{
-            payload.user_id=currentSession.user.id;
+        } else {
+            payload.user_id = currentSession.user.id;
 
-            result=await supabase
+            result = await supabase
                 .from("banner_projects")
                 .insert(payload)
                 .select()
@@ -1223,19 +1410,19 @@ async function saveProject(){
 
         if(result.error) throw result.error;
 
-        currentProjectId=result.data.id;
+        currentProjectId = result.data.id;
 
         await loadProjects();
 
         showStatus("Projek berjaya disimpan.");
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
         showStatus("Gagal menyimpan projek: "+error.message,true);
 
-    }finally{
-        button.disabled=false;
-        button.textContent="Simpan Projek";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Simpan Projek";
     }
 }
 
@@ -1243,45 +1430,45 @@ document.getElementById("saveBtn").addEventListener("click",saveProject);
 
 /* LOAD PROJECT LIST */
 
-async function loadProjects(){
-    const select=document.getElementById("projectSelect");
+async function loadProjects() {
+    const select = document.getElementById("projectSelect");
 
-    select.innerHTML='<option value="">Pilih projek...</option>';
+    select.innerHTML = '<option value="">Pilih projek...</option>';
 
-    try{
-        const {data,error}=await supabase
+    try {
+        const {data,error} = await supabase
             .from("banner_projects")
             .select("id,title,updated_at")
             .order("updated_at",{ascending:false});
 
         if(error) throw error;
 
-        (data || []).forEach(project=>{
-            const option=document.createElement("option");
+        (data || []).forEach(project => {
+            const option = document.createElement("option");
 
-            option.value=project.id;
-            option.textContent=project.title || "Tanpa Tajuk";
+            option.value = project.id;
+            option.textContent = project.title || "Tanpa Tajuk";
 
             select.appendChild(option);
         });
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
     }
 }
 
 /* OPEN PROJECT */
 
-async function loadProject(){
-    const id=document.getElementById("projectSelect").value;
+async function loadProject() {
+    const id = document.getElementById("projectSelect").value;
 
-    if(!id){
+    if(!id) {
         showStatus("Sila pilih projek terlebih dahulu.",true);
         return;
     }
 
-    try{
-        const {data,error}=await supabase
+    try {
+        const {data,error} = await supabase
             .from("banner_projects")
             .select("*")
             .eq("id",id)
@@ -1289,19 +1476,19 @@ async function loadProject(){
 
         if(error) throw error;
 
-        currentProjectId=data.id;
-        projectTitle.value=data.title || "Banner Tanpa Tajuk";
-        formatSelect.value=data.format || "landscape";
+        currentProjectId = data.id;
+        projectTitle.value = data.title || "Banner Tanpa Tajuk";
+        formatSelect.value = data.format || "landscape";
 
-        const canvasData=data.canvas_data;
+        const canvasData = data.canvas_data;
 
-        canvas.loadFromJSON(canvasData,()=>{
+        canvas.loadFromJSON(canvasData,() => {
             canvas.requestRenderAll();
             saveHistory();
             showStatus("Projek berjaya dibuka.");
         });
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
         showStatus("Gagal membuka projek: "+error.message,true);
     }
@@ -1311,22 +1498,22 @@ document.getElementById("loadProjectBtn").addEventListener("click",loadProject);
 
 /* EXPORT PNG */
 
-document.getElementById("exportBtn").addEventListener("click",()=>{
-    try{
-        const dataURL=canvas.toDataURL({
+document.getElementById("exportBtn").addEventListener("click",() => {
+    try {
+        const dataURL = canvas.toDataURL({
             format:"png",
             multiplier:1
         });
 
-        const link=document.createElement("a");
+        const link = document.createElement("a");
 
-        link.href=dataURL;
-        link.download=(projectTitle.value || "banner")+".png";
+        link.href = dataURL;
+        link.download = (projectTitle.value || "banner")+".png";
         link.click();
 
         showStatus("Banner berjaya dieksport sebagai PNG.");
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
         showStatus("Gagal mengeksport PNG: "+error.message,true);
     }
@@ -1334,20 +1521,20 @@ document.getElementById("exportBtn").addEventListener("click",()=>{
 
 /* KEYBOARD DELETE */
 
-document.addEventListener("keydown",event=>{
-    const tag=document.activeElement.tagName;
+document.addEventListener("keydown",event => {
+    const tag = document.activeElement.tagName;
 
-    if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-    if(event.key==="Delete" || event.key==="Backspace"){
+    if(event.key === "Delete" || event.key === "Backspace") {
         deleteSelectedObject();
     }
 });
 
 /* STARTUP */
 
-async function init(){
-    try{
+async function init() {
+    try {
         await checkSession();
 
         await loadMedia();
@@ -1355,7 +1542,7 @@ async function init(){
 
         saveHistory();
 
-    }catch(error){
+    } catch(error) {
         console.error(error);
     }
 }
