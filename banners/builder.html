@@ -22,22 +22,24 @@ body{
     color:#24352e;
 }
 
+/* SIDEBAR - SAMA SEPERTI DASHBOARD DAN MEDIA LIBRARY */
 .sidebar{
-    width:230px;
+    width:245px;
     background:#123d32;
     color:white;
     position:fixed;
     inset:0 auto 0 0;
-    padding:25px 16px;
-    z-index:5;
-    transition:transform .25s ease;
+    padding:28px 18px;
+    z-index:1000;
+    transition:transform .3s ease;
     overflow-y:auto;
 }
 
 .logo{
-    font-size:19px;
+    font-size:21px;
     font-weight:bold;
-    margin-bottom:35px;
+    margin-bottom:42px;
+    line-height:1.5;
 }
 
 .logo span{color:#9bd2ae}
@@ -48,12 +50,13 @@ body{
     text-align:left;
     color:#dce9e2;
     text-decoration:none;
-    padding:13px;
+    padding:14px;
     border:0;
     border-radius:8px;
-    margin-bottom:7px;
+    margin-bottom:8px;
     background:transparent;
     font:inherit;
+    font-size:14px;
     cursor:pointer;
 }
 
@@ -67,22 +70,35 @@ body{
     cursor:not-allowed;
 }
 
-.menu .menu-note{
+.menu-label{
+    color:#83ad99;
     font-size:10px;
-    color:#a9c6b7;
-    padding:0 13px 8px;
-    margin-top:-5px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
 }
 
+/* MAIN */
 .main{
-    margin-left:230px;
+    margin-left:245px;
     min-height:100vh;
-    transition:margin-left .25s ease;
+    transition:margin-left .3s ease;
 }
 
-body.sidebar-hidden .sidebar{transform:translateX(-100%)}
-body.sidebar-hidden .main{margin-left:0}
+body.sidebar-hidden .sidebar{
+    transform:translateX(-100%);
+}
 
+body.sidebar-hidden .main{
+    margin-left:0;
+}
+
+/* MOBILE OVERLAY */
+.mobile-overlay{
+    display:none;
+}
+
+/* TOPBAR */
 .topbar{
     background:white;
     padding:17px 25px;
@@ -94,7 +110,37 @@ body.sidebar-hidden .main{margin-left:0}
     border-bottom:1px solid #e5ebe7;
 }
 
-.topbar h2{margin:0;font-size:20px}
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.topbar h2{
+    margin:0;
+    font-size:20px;
+}
+
+/* HAMBURGER - SAMA SEPERTI DASHBOARD */
+.toggle-btn{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    border:0;
+    border-radius:9px;
+    background:white;
+    color:#176b50;
+    font-size:23px;
+    cursor:pointer;
+    box-shadow:0 2px 10px #153d3210;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.toggle-btn:hover{
+    background:#e8f2ec;
+}
 
 .top-actions{
     display:flex;
@@ -120,6 +166,7 @@ button,input,select{font:inherit}
 .btn.danger{background:#fde9e7;color:#b42318}
 .btn:disabled{opacity:.5;cursor:wait}
 
+/* EDITOR */
 .editor{
     display:grid;
     grid-template-columns:245px minmax(0,1fr) 230px;
@@ -138,7 +185,10 @@ button,input,select{font:inherit}
     border-left:1px solid #e5ebe7;
 }
 
-.panel h3{font-size:15px;margin:3px 0 14px}
+.panel h3{
+    font-size:15px;
+    margin:3px 0 14px;
+}
 
 .section{
     padding-bottom:18px;
@@ -265,8 +315,12 @@ button,input,select{font:inherit}
     overflow-wrap:anywhere;
 }
 
+/* TABLET */
 @media(max-width:1100px){
-    .editor{grid-template-columns:210px minmax(0,1fr)}
+    .editor{
+        grid-template-columns:210px minmax(0,1fr);
+    }
+
     .panel.right{
         grid-column:1/-1;
         border-left:0;
@@ -274,16 +328,33 @@ button,input,select{font:inherit}
     }
 }
 
-@media(max-width:750px){
+/* MOBILE - SAMA SEPERTI DASHBOARD DAN MEDIA LIBRARY */
+@media(max-width:850px){
     .sidebar{
-        position:fixed;
-        width:230px;
-        height:100vh;
+        width:245px;
+        transform:translateX(-100%);
     }
 
-    .main{margin:0}
-    body:not(.sidebar-hidden) .main{margin-left:0}
-    .editor{display:flex;flex-direction:column}
+    .main{
+        margin-left:0;
+    }
+
+    body:not(.sidebar-hidden) .sidebar{
+        transform:translateX(0);
+    }
+
+    body:not(.sidebar-hidden) .mobile-overlay{
+        display:block;
+        position:fixed;
+        inset:0;
+        background:#0006;
+        z-index:900;
+    }
+
+    .editor{
+        display:flex;
+        flex-direction:column;
+    }
 
     .panel{
         border-right:0;
@@ -292,47 +363,87 @@ button,input,select{font:inherit}
 
     .canvas-area{padding:12px}
     .canvas-shell{padding:8px;min-height:250px}
-    .topbar{padding:13px}
+}
+
+@media(max-width:550px){
+    .topbar{
+        padding:13px;
+    }
+
+    .topbar-left{
+        gap:14px;
+    }
+
+    .topbar h2{
+        font-size:20px;
+    }
+
+    .top-actions{
+        width:100%;
+    }
 }
 </style>
 </head>
 
 <body class="sidebar-hidden">
 
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
 <aside class="sidebar">
-    <div class="logo">FELCRA <span>Banner Builder</span></div>
+
+    <div class="logo">
+        FELCRA <span>Banner Builder</span>
+    </div>
 
     <nav class="menu">
+
         <a href="../dashboard.html">▦ &nbsp; Dashboard</a>
+
+        <div class="menu-label">PENGURUSAN MEDIA</div>
+
         <a href="../media-library.html">▣ &nbsp; Media Library</a>
         <a href="./builder.html" class="active">▤ &nbsp; Banner Builder</a>
+        <a href="../slideshow/index.html">▧ &nbsp; Slideshow Template</a>
+
+        <div class="menu-label">PENTADBIRAN</div>
 
         <button type="button" id="usersMenuBtn" disabled title="Modul belum dibangunkan">
             ♙ &nbsp; Pengurusan Pengguna
         </button>
-        <div class="menu-note">Akan Datang</div>
 
         <button type="button" id="settingsMenuBtn" disabled title="Modul belum dibangunkan">
             ⚙ &nbsp; Tetapan
         </button>
-        <div class="menu-note">Akan Datang</div>
 
         <button type="button" id="logoutBtn">↪ &nbsp; Log Keluar</button>
+
     </nav>
 </aside>
 
 <main class="main">
 
 <header class="topbar">
-    <h2>Banner Builder</h2>
+
+    <div class="topbar-left">
+
+        <button
+            class="toggle-btn"
+            id="toggleSidebarBtn"
+            aria-label="Buka atau sembunyikan menu"
+            aria-expanded="false"
+        >☰</button>
+
+        <h2>Banner Builder</h2>
+
+    </div>
 
     <div class="top-actions">
-        <button class="btn dark" id="toggleSidebarBtn">☰ Papar Menu</button>
         <button class="btn" id="undoBtn">↶ Undo</button>
         <button class="btn" id="redoBtn">↷ Redo</button>
         <button class="btn primary" id="saveBtn">Simpan Projek</button>
         <button class="btn dark" id="exportBtn">Eksport PNG</button>
     </div>
+
 </header>
 
 <div class="status" id="status"></div>
@@ -537,89 +648,14 @@ const canvasShell = document.getElementById("canvasShell");
 let currentSession = null;
 let currentProjectId = null;
 let mediaItems = [];
-let undoStack = [];
-let redoStack = [];
-let restoring = false;
-
-const fontList = [
-    "Arial","Arial Black","Roboto","Open Sans","Montserrat",
-    "Poppins","Lato","Oswald","Georgia","Times New Roman",
-    "Verdana","Tahoma"
-];
+let history = [];
+let historyIndex = -1;
+let isRestoringHistory = false;
 
 function showStatus(message,error=false){
-    statusBox.textContent = message;
-    statusBox.style.display = "block";
-    statusBox.style.background = error ? "#fff0ee" : "#ffffff";
-    statusBox.style.color = error ? "#b42318" : "#176b50";
-}
-
-function getFormatSize(format){
-    if(format==="square") return {width:1000,height:1000};
-    if(format==="portrait") return {width:720,height:1280};
-    return {width:1280,height:720};
-}
-
-function resizeCanvas(format){
-    const size = getFormatSize(format);
-
-    canvas.setDimensions(size);
-    canvas.setBackgroundColor("#ffffff",canvas.renderAll.bind(canvas));
-    canvas.requestRenderAll();
-
-    undoStack = [];
-    redoStack = [];
-    saveHistory();
-}
-
-function saveHistory(){
-    if(restoring) return;
-
-    const snapshot = JSON.stringify(canvas.toJSON());
-
-    if(undoStack[undoStack.length-1] === snapshot) return;
-
-    undoStack.push(snapshot);
-
-    if(undoStack.length>40) undoStack.shift();
-
-    redoStack = [];
-    updateHistoryButtons();
-}
-
-function updateHistoryButtons(){
-    document.getElementById("undoBtn").disabled = undoStack.length<=1;
-    document.getElementById("redoBtn").disabled = redoStack.length===0;
-}
-
-function restoreCanvas(json){
-    restoring = true;
-
-    canvas.loadFromJSON(json,()=>{
-        canvas.requestRenderAll();
-        restoring = false;
-        updateHistoryButtons();
-    });
-}
-
-function undo(){
-    if(undoStack.length<=1) return;
-
-    const current = undoStack.pop();
-    redoStack.push(current);
-
-    restoreCanvas(JSON.parse(undoStack[undoStack.length-1]));
-    updateHistoryButtons();
-}
-
-function redo(){
-    if(!redoStack.length) return;
-
-    const snapshot = redoStack.pop();
-    undoStack.push(snapshot);
-
-    restoreCanvas(JSON.parse(snapshot));
-    updateHistoryButtons();
+    statusBox.style.display="block";
+    statusBox.style.color=error?"#b42318":"#176b50";
+    statusBox.textContent=message;
 }
 
 async function checkSession(){
@@ -656,71 +692,177 @@ async function logout(){
     }
 }
 
+/* MEDIA LIBRARY */
+
 async function loadMedia(){
-    const {data,error} = await supabase
-        .from("media_library")
-        .select("id,name,url,created_at")
-        .order("created_at",{ascending:false});
+    mediaGrid.innerHTML='<div class="empty">Memuatkan gambar...</div>';
 
-    if(error) throw error;
+    try{
+        const {data,error} = await supabase
+            .from("media_library")
+            .select("*")
+            .order("created_at",{ascending:false});
 
-    mediaItems = data || [];
-    renderMedia();
+        if(error) throw error;
+
+        mediaItems = data || [];
+        renderMedia(mediaItems);
+
+    }catch(error){
+        console.error(error);
+        mediaGrid.innerHTML='<div class="empty">Gagal memuatkan gambar.</div>';
+        showStatus("Gagal memuatkan gambar: "+error.message,true);
+    }
 }
 
-function renderMedia(){
-    const search = document.getElementById("mediaSearch").value.toLowerCase();
+function renderMedia(items){
+    mediaGrid.innerHTML="";
 
-    const filtered = mediaItems.filter(item =>
-        (item.name || "").toLowerCase().includes(search)
-    );
-
-    mediaGrid.innerHTML = "";
-
-    if(!filtered.length){
-        mediaGrid.innerHTML = '<div class="empty">Tiada gambar ditemui.</div>';
+    if(!items.length){
+        mediaGrid.innerHTML='<div class="empty">Tiada gambar dijumpai.</div>';
         return;
     }
 
-    filtered.forEach(item=>{
-        const card = document.createElement("div");
-        card.className = "media-item";
-        card.draggable = true;
+    items.forEach(item=>{
+        const url = item.url || item.image_url || item.file_url;
+        const name = item.file_name || item.name || "Gambar";
+
+        if(!url) return;
+
+        const div = document.createElement("div");
+        div.className="media-item";
+        div.draggable=true;
 
         const img = document.createElement("img");
-        img.src = item.url;
-        img.alt = item.name;
-        img.draggable = false;
+        img.src=url;
+        img.alt=name;
 
-        const name = document.createElement("div");
-        name.textContent = item.name;
+        const label = document.createElement("div");
+        label.textContent=name;
 
-        card.append(img,name);
+        div.appendChild(img);
+        div.appendChild(label);
 
-        card.addEventListener("click",()=>{
-            addImage(item.url,item.name);
+        div.addEventListener("click",()=>{
+            addImageToCanvas(url,name);
         });
 
-        card.addEventListener("dragstart",event=>{
-            event.dataTransfer.setData("application/felcra-image",JSON.stringify({
-                url:item.url,
-                name:item.name
-            }));
-            event.dataTransfer.effectAllowed = "copy";
+        div.addEventListener("dragstart",event=>{
+            event.dataTransfer.setData("imageUrl",url);
+            event.dataTransfer.setData("imageName",name);
         });
 
-        mediaGrid.appendChild(card);
+        mediaGrid.appendChild(div);
     });
 }
 
+document.getElementById("mediaSearch").addEventListener("input",event=>{
+    const keyword=event.target.value.toLowerCase();
+
+    const filtered=mediaItems.filter(item=>{
+        const name=(item.file_name || item.name || "").toLowerCase();
+        return name.includes(keyword);
+    });
+
+    renderMedia(filtered);
+});
+
+/* IMAGE TO CANVAS */
+
+function addImageToCanvas(url,name="Gambar"){
+    fabric.Image.fromURL(url,img=>{
+        if(!img){
+            showStatus("Gagal memasukkan gambar.",true);
+            return;
+        }
+
+        const maxWidth=canvas.getWidth()*0.7;
+        const maxHeight=canvas.getHeight()*0.7;
+
+        const scale=Math.min(
+            maxWidth/img.width,
+            maxHeight/img.height,
+            1
+        );
+
+        img.set({
+            left:canvas.getWidth()/2,
+            top:canvas.getHeight()/2,
+            originX:"center",
+            originY:"center",
+            scaleX:scale,
+            scaleY:scale,
+            name:name
+        });
+
+        canvas.add(img);
+        canvas.setActiveObject(img);
+        canvas.requestRenderAll();
+        saveHistory();
+
+        showStatus("Gambar berjaya dimasukkan ke dalam kanvas.");
+    },{crossOrigin:"anonymous"});
+}
+
+canvasShell.addEventListener("dragover",event=>{
+    event.preventDefault();
+    canvasShell.classList.add("drag-over");
+});
+
+canvasShell.addEventListener("dragleave",()=>{
+    canvasShell.classList.remove("drag-over");
+});
+
+canvasShell.addEventListener("drop",event=>{
+    event.preventDefault();
+    canvasShell.classList.remove("drag-over");
+
+    const url=event.dataTransfer.getData("imageUrl");
+    const name=event.dataTransfer.getData("imageName");
+
+    if(url) addImageToCanvas(url,name);
+});
+
+/* CANVAS FORMAT */
+
+function changeCanvasFormat(){
+    const format=formatSelect.value;
+
+    let width=1280;
+    let height=720;
+
+    if(format==="square"){
+        width=1080;
+        height=1080;
+    }
+
+    if(format==="portrait"){
+        width=720;
+        height=1280;
+    }
+
+    canvas.setDimensions({width,height});
+    canvas.setBackgroundColor("#ffffff",canvas.renderAll.bind(canvas));
+
+    canvasShell.style.minHeight="350px";
+
+    saveHistory();
+    showStatus("Format kanvas berjaya ditukar.");
+}
+
+document.getElementById("newCanvasBtn").addEventListener("click",changeCanvasFormat);
+
+/* ADD ELEMENTS */
+
 function addText(){
-    const text = new fabric.Textbox("Masukkan teks anda",{
-        left:100,
-        top:100,
-        width:600,
+    const text=new fabric.IText("Masukkan Teks",{
+        left:canvas.getWidth()/2,
+        top:canvas.getHeight()/2,
+        originX:"center",
+        originY:"center",
+        fontFamily:"Arial",
         fontSize:48,
         fill:"#176b50",
-        fontFamily:"Arial",
         fontWeight:"bold"
     });
 
@@ -731,11 +873,11 @@ function addText(){
 }
 
 function addRect(){
-    const rect = new fabric.Rect({
-        left:120,
-        top:120,
-        width:300,
-        height:150,
+    const rect=new fabric.Rect({
+        left:canvas.getWidth()/2-100,
+        top:canvas.getHeight()/2-60,
+        width:200,
+        height:120,
         fill:"#176b50",
         rx:8,
         ry:8
@@ -748,10 +890,10 @@ function addRect(){
 }
 
 function addCircle(){
-    const circle = new fabric.Circle({
-        left:150,
-        top:150,
-        radius:75,
+    const circle=new fabric.Circle({
+        left:canvas.getWidth()/2-60,
+        top:canvas.getHeight()/2-60,
+        radius:60,
         fill:"#9bd2ae"
     });
 
@@ -761,360 +903,216 @@ function addCircle(){
     saveHistory();
 }
 
-function addImage(url,name,left=null,top=null){
-    fabric.Image.fromURL(url,image=>{
-        if(!image){
-            showStatus("Gambar gagal dimuatkan: "+name,true);
-            return;
-        }
+/* IMAGE SIZE */
 
-        image.set({
-            left:left===null ? canvas.getWidth()/2 : left,
-            top:top===null ? canvas.getHeight()/2 : top,
-            originX:"center",
-            originY:"center",
-            scaleX:1,
-            scaleY:1
-        });
+function getSelectedImage(){
+    const obj=canvas.getActiveObject();
 
-        canvas.add(image);
-        canvas.setActiveObject(image);
-        canvas.requestRenderAll();
-        saveHistory();
+    if(obj && obj.type==="image") return obj;
 
-        showStatus("Gambar berjaya dimasukkan: "+name);
-    },{crossOrigin:"anonymous"});
+    return null;
 }
 
-canvasShell.addEventListener("dragover",event=>{
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "copy";
-    canvasShell.classList.add("drag-over");
-});
+document.getElementById("originalSizeBtn").addEventListener("click",()=>{
+    const img=getSelectedImage();
 
-canvasShell.addEventListener("dragleave",event=>{
-    if(!canvasShell.contains(event.relatedTarget)){
-        canvasShell.classList.remove("drag-over");
-    }
-});
-
-canvasShell.addEventListener("drop",event=>{
-    event.preventDefault();
-    canvasShell.classList.remove("drag-over");
-
-    const raw = event.dataTransfer.getData("application/felcra-image");
-
-    if(!raw) return;
-
-    try{
-        const item = JSON.parse(raw);
-        const pointer = canvas.getPointer(event);
-
-        addImage(item.url,item.name,pointer.x,pointer.y);
-
-    }catch(error){
-        console.error(error);
-        showStatus("Gagal memasukkan gambar melalui Drag & Drop.",true);
-    }
-});
-
-function setSelectedImageSize(mode){
-    const image = canvas.getActiveObject();
-
-    if(!image || image.type!=="image"){
-        showStatus("Sila pilih gambar dalam kanvas dahulu.",true);
+    if(!img){
+        showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
         return;
     }
 
-    const width = image.width;
-    const height = image.height;
+    img.set({scaleX:1,scaleY:1});
+    canvas.requestRenderAll();
+    saveHistory();
+});
 
-    let scale = 1;
+document.getElementById("fitSizeBtn").addEventListener("click",()=>{
+    const img=getSelectedImage();
 
-    if(mode==="fit"){
-        scale = Math.min(canvas.getWidth()/width,canvas.getHeight()/height);
+    if(!img){
+        showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
+        return;
     }
 
-    if(mode==="fill"){
-        scale = Math.max(canvas.getWidth()/width,canvas.getHeight()/height);
-    }
+    const scale=Math.min(
+        canvas.getWidth()/img.width,
+        canvas.getHeight()/img.height
+    );
 
-    image.set({scaleX:scale,scaleY:scale});
+    img.set({
+        scaleX:scale,
+        scaleY:scale,
+        left:canvas.getWidth()/2,
+        top:canvas.getHeight()/2,
+        originX:"center",
+        originY:"center"
+    });
 
     canvas.requestRenderAll();
     saveHistory();
+});
 
-    showStatus("Saiz gambar berjaya dikemas kini.");
-}
+document.getElementById("fillSizeBtn").addEventListener("click",()=>{
+    const img=getSelectedImage();
 
-function deleteSelectedImage(){
-    const image = canvas.getActiveObject();
-
-    if(!image || image.type!=="image"){
-        showStatus("Sila pilih gambar yang ingin dipadam.",true);
+    if(!img){
+        showStatus("Sila pilih gambar pada kanvas terlebih dahulu.",true);
         return;
     }
 
-    if(!confirm("Padam gambar ini daripada kanvas? Fail asal dalam Media Library tidak akan dipadam.")) return;
+    const scale=Math.max(
+        canvas.getWidth()/img.width,
+        canvas.getHeight()/img.height
+    );
 
-    canvas.remove(image);
+    img.set({
+        scaleX:scale,
+        scaleY:scale,
+        left:canvas.getWidth()/2,
+        top:canvas.getHeight()/2,
+        originX:"center",
+        originY:"center"
+    });
+
+    canvas.requestRenderAll();
+    saveHistory();
+});
+
+document.getElementById("deleteImageBtn").addEventListener("click",()=>{
+    const img=getSelectedImage();
+
+    if(!img){
+        showStatus("Sila pilih gambar untuk dipadam.",true);
+        return;
+    }
+
+    canvas.remove(img);
     canvas.discardActiveObject();
     canvas.requestRenderAll();
     saveHistory();
 
-    showStatus("Gambar telah dibuang daripada kanvas sahaja.");
-}
+    showStatus("Gambar berjaya dibuang daripada kanvas.");
+});
+
+/* ELEMENT PROPERTIES */
 
 function updateProperties(){
-    const obj = canvas.getActiveObject();
+    const obj=canvas.getActiveObject();
 
     if(!obj) return;
 
-    const isText = [
-        "textbox","text","i-text"
-    ].includes(obj.type);
+    document.getElementById("textValue").value=
+        obj.text || "";
 
-    document.getElementById("textValue").value =
-        isText ? obj.text || "" : "";
+    document.getElementById("fontFamilyValue").value=
+        obj.fontFamily || "Arial";
 
-    document.getElementById("fontFamilyValue").value =
-        fontList.includes(obj.fontFamily) ? obj.fontFamily : "Arial";
+    document.getElementById("colorValue").value=
+        obj.fill && typeof obj.fill==="string"
+        ? obj.fill
+        : "#176b50";
 
-    document.getElementById("fontSizeValue").value =
+    document.getElementById("fontSizeValue").value=
         obj.fontSize || 48;
 
-    document.getElementById("colorValue").value =
-        typeof obj.fill==="string" && /^#[0-9a-f]{6}$/i.test(obj.fill)
-        ? obj.fill : "#176b50";
+    document.getElementById("angleValue").value=
+        obj.angle || 0;
 
-    document.getElementById("angleValue").value =
-        Math.round(obj.angle || 0);
-
-    document.getElementById("opacityValue").value =
+    document.getElementById("opacityValue").value=
         Math.round((obj.opacity ?? 1)*100);
 }
 
-function applyProperties(){
-    const obj = canvas.getActiveObject();
+canvas.on("selection:created",updateProperties);
+canvas.on("selection:updated",updateProperties);
+
+document.getElementById("applyBtn").addEventListener("click",()=>{
+    const obj=canvas.getActiveObject();
 
     if(!obj){
-        showStatus("Sila pilih elemen dahulu.",true);
+        showStatus("Sila pilih elemen pada kanvas.",true);
         return;
     }
 
-    const isText = [
-        "textbox","text","i-text"
-    ].includes(obj.type);
-
-    if(isText){
-        const text = document.getElementById("textValue").value;
-        const fontFamily = document.getElementById("fontFamilyValue").value;
-        const fontSize = Number(document.getElementById("fontSizeValue").value);
-
+    if(obj.type==="i-text" || obj.type==="textbox" || obj.type==="text"){
         obj.set({
-            text,
-            fontFamily,
-            fontSize:Math.max(8,Math.min(fontSize || 48,200))
+            text:document.getElementById("textValue").value,
+            fontFamily:document.getElementById("fontFamilyValue").value,
+            fill:document.getElementById("colorValue").value,
+            fontSize:Number(document.getElementById("fontSizeValue").value)
+        });
+    }else{
+        obj.set({
+            fill:document.getElementById("colorValue").value
         });
     }
 
-    const color = document.getElementById("colorValue").value;
-    const opacity = Number(document.getElementById("opacityValue").value)/100;
-    const angle = Number(document.getElementById("angleValue").value) || 0;
-
     obj.set({
-        fill:color,
-        opacity,
-        angle
+        angle:Number(document.getElementById("angleValue").value),
+        opacity:Number(document.getElementById("opacityValue").value)/100
     });
 
-    obj.setCoords();
     canvas.requestRenderAll();
     saveHistory();
 
-    showStatus("Tetapan elemen dikemas kini.");
+    showStatus("Tetapan elemen berjaya dikemaskini.");
+});
+
+/* HISTORY */
+
+function saveHistory(){
+    if(isRestoringHistory) return;
+
+    const json=JSON.stringify(canvas.toJSON());
+
+    history=history.slice(0,historyIndex+1);
+    history.push(json);
+
+    historyIndex=history.length-1;
 }
 
-async function waitForFonts(){
-    const families = ["Roboto","Open Sans","Montserrat","Poppins","Lato","Oswald"];
+function restoreHistory(index){
+    if(index<0 || index>=history.length) return;
 
-    await Promise.all(families.map(family =>
-        document.fonts.load(`16px "${family}"`)
-    ));
-}
+    isRestoringHistory=true;
 
-async function saveProject(){
-    const title = projectTitle.value.trim() || "Banner Tanpa Tajuk";
-    const format = formatSelect.value;
-
-    const design = {
-        version:1,
-        canvas:canvas.toJSON(),
-        width:canvas.getWidth(),
-        height:canvas.getHeight()
-    };
-
-    const button = document.getElementById("saveBtn");
-
-    button.disabled = true;
-    button.textContent = "Menyimpan...";
-
-    try{
-        await waitForFonts();
-
-        let result;
-
-        if(currentProjectId){
-            result = await supabase
-                .from("banner_projects")
-                .update({
-                    title,
-                    format,
-                    design,
-                    updated_at:new Date().toISOString()
-                })
-                .eq("id",currentProjectId)
-                .select()
-                .single();
-
-        }else{
-            result = await supabase
-                .from("banner_projects")
-                .insert({
-                    title,
-                    format,
-                    design,
-                    created_by:currentSession.user.id
-                })
-                .select()
-                .single();
-        }
-
-        if(result.error) throw result.error;
-
-        currentProjectId = result.data.id;
-
-        await loadProjects();
-
-        showStatus("Projek berjaya disimpan!");
-
-    }catch(error){
-        console.error(error);
-        showStatus("Gagal menyimpan projek: "+error.message,true);
-
-    }finally{
-        button.disabled = false;
-        button.textContent = "Simpan Projek";
-    }
-}
-
-async function loadProjects(){
-    const {data,error} = await supabase
-        .from("banner_projects")
-        .select("id,title,format,updated_at")
-        .order("updated_at",{ascending:false});
-
-    if(error) throw error;
-
-    const select = document.getElementById("projectSelect");
-
-    select.innerHTML = '<option value="">Pilih projek...</option>';
-
-    (data || []).forEach(project=>{
-        const option = document.createElement("option");
-
-        option.value = project.id;
-        option.textContent = project.title+" ("+project.format+")";
-
-        select.appendChild(option);
-    });
-
-    if(currentProjectId) select.value = currentProjectId;
-}
-
-async function openProject(){
-    const id = document.getElementById("projectSelect").value;
-
-    if(!id){
-        showStatus("Sila pilih projek untuk dibuka.",true);
-        return;
-    }
-
-    const {data,error} = await supabase
-        .from("banner_projects")
-        .select("*")
-        .eq("id",id)
-        .single();
-
-    if(error){
-        showStatus("Gagal membuka projek: "+error.message,true);
-        return;
-    }
-
-    currentProjectId = data.id;
-    projectTitle.value = data.title;
-    formatSelect.value = data.format;
-
-    const design = data.design;
-
-    restoring = true;
-
-    canvas.setDimensions({
-        width:design.width,
-        height:design.height
-    });
-
-    await waitForFonts();
-
-    canvas.loadFromJSON(design.canvas,()=>{
+    canvas.loadFromJSON(history[index],()=>{
         canvas.requestRenderAll();
-        restoring = false;
-
-        undoStack = [];
-        redoStack = [];
-
-        saveHistory();
-
-        showStatus("Projek berjaya dibuka!");
+        historyIndex=index;
+        isRestoringHistory=false;
     });
 }
 
-async function exportPNG(){
-    try{
-        await waitForFonts();
-
-        canvas.discardActiveObject();
-        canvas.requestRenderAll();
-
-        const data = canvas.toDataURL({
-            format:"png",
-            multiplier:1
-        });
-
-        const link = document.createElement("a");
-
-        link.href = data;
-        link.download = (projectTitle.value.trim() || "banner-felcra")+".png";
-        link.click();
-
-        showStatus("Banner berjaya dieksport sebagai PNG.");
-
-    }catch(error){
-        console.error(error);
-        showStatus("Eksport gagal: "+error.message,true);
+function undo(){
+    if(historyIndex>0){
+        restoreHistory(historyIndex-1);
     }
 }
+
+function redo(){
+    if(historyIndex<history.length-1){
+        restoreHistory(historyIndex+1);
+    }
+}
+
+canvas.on("object:modified",saveHistory);
+canvas.on("object:added",()=>{
+    if(!isRestoringHistory) saveHistory();
+});
+
+/* DELETE OBJECT */
 
 function deleteSelectedObject(){
-    const selected = canvas.getActiveObject();
+    const obj=canvas.getActiveObject();
 
-    if(!selected) return false;
-    if(selected.isEditing) return false;
+    if(!obj){
+        showStatus("Sila pilih elemen untuk dipadam.",true);
+        return false;
+    }
 
-    if(selected.type==="activeSelection"){
-        selected.forEachObject(obj=>canvas.remove(obj));
+    if(obj.type==="activeSelection"){
+        obj.forEachObject(item=>canvas.remove(item));
     }else{
-        canvas.remove(selected);
+        canvas.remove(obj);
     }
 
     canvas.discardActiveObject();
@@ -1128,18 +1126,31 @@ function deleteSelectedObject(){
 
 /* NAVIGATION DAN SIDEBAR */
 
-document.getElementById("toggleSidebarBtn").addEventListener("click",()=>{
-    document.body.classList.toggle("sidebar-hidden");
+const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+const mobileOverlay = document.getElementById("mobileOverlay");
 
-    const hidden = document.body.classList.contains("sidebar-hidden");
+function updateSidebarButton(){
+    const isOpen = !document.body.classList.contains("sidebar-hidden");
+    toggleSidebarBtn.setAttribute("aria-expanded", String(isOpen));
+}
 
-    document.getElementById("toggleSidebarBtn").textContent =
-        hidden ? "☰ Papar Menu" : "☰ Sorok Menu";
-
+function refreshCanvasAfterSidebar(){
     setTimeout(()=>{
         canvas.calcOffset();
         canvas.requestRenderAll();
     },300);
+}
+
+toggleSidebarBtn.addEventListener("click",()=>{
+    document.body.classList.toggle("sidebar-hidden");
+    updateSidebarButton();
+    refreshCanvasAfterSidebar();
+});
+
+mobileOverlay.addEventListener("click",()=>{
+    document.body.classList.add("sidebar-hidden");
+    updateSidebarButton();
+    refreshCanvasAfterSidebar();
 });
 
 document.getElementById("logoutBtn").addEventListener("click",logout);
@@ -1153,38 +1164,10 @@ document.getElementById("addCircleBtn").addEventListener("click",addCircle);
 document.getElementById("undoBtn").addEventListener("click",undo);
 document.getElementById("redoBtn").addEventListener("click",redo);
 
-document.getElementById("saveBtn").addEventListener("click",saveProject);
-document.getElementById("exportBtn").addEventListener("click",exportPNG);
-document.getElementById("loadProjectBtn").addEventListener("click",openProject);
-document.getElementById("applyBtn").addEventListener("click",applyProperties);
-
-document.getElementById("originalSizeBtn").addEventListener("click",()=>{
-    setSelectedImageSize("original");
-});
-
-document.getElementById("fitSizeBtn").addEventListener("click",()=>{
-    setSelectedImageSize("fit");
-});
-
-document.getElementById("fillSizeBtn").addEventListener("click",()=>{
-    setSelectedImageSize("fill");
-});
-
-document.getElementById("deleteImageBtn").addEventListener("click",deleteSelectedImage);
-
-document.getElementById("newCanvasBtn").addEventListener("click",()=>{
-    if(!confirm("Tukar format kanvas? Susun atur semasa mungkin tidak sesuai dengan format baharu.")) return;
-
-    resizeCanvas(formatSelect.value);
-    currentProjectId = null;
-
-    showStatus("Format kanvas telah ditukar. Simpan sebagai projek baharu.");
-});
-
 document.getElementById("deleteBtn").addEventListener("click",deleteSelectedObject);
 
 document.getElementById("frontBtn").addEventListener("click",()=>{
-    const obj = canvas.getActiveObject();
+    const obj=canvas.getActiveObject();
 
     if(!obj) return;
 
@@ -1194,7 +1177,7 @@ document.getElementById("frontBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("backBtn").addEventListener("click",()=>{
-    const obj = canvas.getActiveObject();
+    const obj=canvas.getActiveObject();
 
     if(!obj) return;
 
@@ -1203,63 +1186,182 @@ document.getElementById("backBtn").addEventListener("click",()=>{
     saveHistory();
 });
 
-document.addEventListener("keydown",event=>{
-    if(event.key!=="Delete" && event.key!=="Backspace") return;
+/* SAVE PROJECT */
 
-    const target = event.target;
-    const tag = target.tagName?.toLowerCase();
+async function saveProject(){
+    const button=document.getElementById("saveBtn");
 
-    if(
-        tag==="input" ||
-        tag==="textarea" ||
-        tag==="select" ||
-        target.isContentEditable
-    ) return;
+    button.disabled=true;
+    button.textContent="Menyimpan...";
 
-    const selected = canvas.getActiveObject();
+    try{
+        const payload={
+            title:projectTitle.value.trim() || "Banner Tanpa Tajuk",
+            format:formatSelect.value,
+            canvas_data:canvas.toJSON(),
+            updated_at:new Date().toISOString()
+        };
 
-    if(!selected || selected.isEditing) return;
+        let result;
 
-    event.preventDefault();
-    deleteSelectedObject();
-});
+        if(currentProjectId){
+            result=await supabase
+                .from("banner_projects")
+                .update(payload)
+                .eq("id",currentProjectId)
+                .select()
+                .single();
+        }else{
+            payload.user_id=currentSession.user.id;
 
-document.getElementById("mediaSearch").addEventListener("input",renderMedia);
+            result=await supabase
+                .from("banner_projects")
+                .insert(payload)
+                .select()
+                .single();
+        }
 
-canvas.on("selection:created",updateProperties);
-canvas.on("selection:updated",updateProperties);
+        if(result.error) throw result.error;
 
-canvas.on("object:modified",()=>{
-    updateProperties();
-    saveHistory();
-});
+        currentProjectId=result.data.id;
 
-canvas.on("text:changed",saveHistory);
+        await loadProjects();
 
-canvas.on("object:added",()=>{
-    if(!restoring) saveHistory();
-});
+        showStatus("Projek berjaya disimpan.");
 
-canvas.on("object:removed",()=>{
-    if(!restoring) saveHistory();
-});
+    }catch(error){
+        console.error(error);
+        showStatus("Gagal menyimpan projek: "+error.message,true);
 
-/* MULA EDITOR */
-
-try{
-    await checkSession();
-    await waitForFonts();
-    await loadMedia();
-    await loadProjects();
-
-    resizeCanvas("landscape");
-
-    showStatus("Banner Builder sedia digunakan.");
-
-}catch(error){
-    console.error(error);
-    showStatus("Gagal memulakan editor: "+error.message,true);
+    }finally{
+        button.disabled=false;
+        button.textContent="Simpan Projek";
+    }
 }
+
+document.getElementById("saveBtn").addEventListener("click",saveProject);
+
+/* LOAD PROJECT LIST */
+
+async function loadProjects(){
+    const select=document.getElementById("projectSelect");
+
+    select.innerHTML='<option value="">Pilih projek...</option>';
+
+    try{
+        const {data,error}=await supabase
+            .from("banner_projects")
+            .select("id,title,updated_at")
+            .order("updated_at",{ascending:false});
+
+        if(error) throw error;
+
+        (data || []).forEach(project=>{
+            const option=document.createElement("option");
+
+            option.value=project.id;
+            option.textContent=project.title || "Tanpa Tajuk";
+
+            select.appendChild(option);
+        });
+
+    }catch(error){
+        console.error(error);
+    }
+}
+
+/* OPEN PROJECT */
+
+async function loadProject(){
+    const id=document.getElementById("projectSelect").value;
+
+    if(!id){
+        showStatus("Sila pilih projek terlebih dahulu.",true);
+        return;
+    }
+
+    try{
+        const {data,error}=await supabase
+            .from("banner_projects")
+            .select("*")
+            .eq("id",id)
+            .single();
+
+        if(error) throw error;
+
+        currentProjectId=data.id;
+        projectTitle.value=data.title || "Banner Tanpa Tajuk";
+        formatSelect.value=data.format || "landscape";
+
+        const canvasData=data.canvas_data;
+
+        canvas.loadFromJSON(canvasData,()=>{
+            canvas.requestRenderAll();
+            saveHistory();
+            showStatus("Projek berjaya dibuka.");
+        });
+
+    }catch(error){
+        console.error(error);
+        showStatus("Gagal membuka projek: "+error.message,true);
+    }
+}
+
+document.getElementById("loadProjectBtn").addEventListener("click",loadProject);
+
+/* EXPORT PNG */
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+    try{
+        const dataURL=canvas.toDataURL({
+            format:"png",
+            multiplier:1
+        });
+
+        const link=document.createElement("a");
+
+        link.href=dataURL;
+        link.download=(projectTitle.value || "banner")+".png";
+        link.click();
+
+        showStatus("Banner berjaya dieksport sebagai PNG.");
+
+    }catch(error){
+        console.error(error);
+        showStatus("Gagal mengeksport PNG: "+error.message,true);
+    }
+});
+
+/* KEYBOARD DELETE */
+
+document.addEventListener("keydown",event=>{
+    const tag=document.activeElement.tagName;
+
+    if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+
+    if(event.key==="Delete" || event.key==="Backspace"){
+        deleteSelectedObject();
+    }
+});
+
+/* STARTUP */
+
+async function init(){
+    try{
+        await checkSession();
+
+        await loadMedia();
+        await loadProjects();
+
+        saveHistory();
+
+    }catch(error){
+        console.error(error);
+    }
+}
+
+init();
+
 </script>
 
 </body>
