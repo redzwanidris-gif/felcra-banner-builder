@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengurusan Projek Slideshow | FELCRA Banner Builder</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --page-bg:#f4f7f5;
+    --surface:#fff;
+    --text:#24352e;
+    --muted:#78877f;
+    --border:#e5ebe7;
+    --input:#fff;
+    --soft:#edf5ef;
+    --shadow:0 3px 15px #153d3208;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
+}
+
+body.dark-mode{
+    --page-bg:#151e1a;
+    --surface:#202c26;
+    --text:#e5eee8;
+    --muted:#a0b1a7;
+    --border:#35443b;
+    --input:#26342c;
+    --soft:#293a30;
+    --shadow:0 3px 15px #0003;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:245px;
+    background:#123d32;
+    position:fixed;
+    inset:0 auto 0 0;
+    padding:28px 18px;
+    z-index:1000;
+    transition:transform .3s ease;
+}
+
+.logo{
+    color:white;
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:42px;
+    line-height:1.5;
+}
+
+.logo span{color:#9bd2ae}
+
+.menu a{
+    display:block;
+    color:#dce9e2;
+    text-decoration:none;
+    padding:14px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#24634e;
+    color:white;
+}
+
+.menu-label{
+    color:#83ad99;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
+}
+
+body.sidebar-hidden .sidebar{
+    transform:translateX(-100%);
+}
+
+.overlay{display:none}
+
+/* MAIN */
+.main{
+    margin-left:245px;
+    min-height:100vh;
+    padding:28px 35px;
+    transition:margin-left .3s ease;
+}
+
+body.sidebar-hidden .main{margin-left:0}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.topbar h1{
+    font-size:25px;
+    margin:0 0 6px;
+}
+
+.subtitle{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.toggle-btn,
+.theme-btn{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:9px;
+    background:var(--surface);
+    color:#176b50;
+    font-size:21px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+.toggle-btn:hover,
+.theme-btn:hover{background:var(--soft)}
+
+.primary-btn{
+    border:0;
+    background:#176b50;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.primary-btn:hover{background:#12543e}
+
+/* CONTENT */
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+}
+
+.search-box{
+    width:100%;
+    max-width:350px;
+    padding:12px 15px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    font-size:13px;
+    outline:none;
+}
+
+.search-box:focus{border-color:#39966e}
+
+.project-count{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+}
+
+.project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.project-preview{
+    height:145px;
+    background:linear-gradient(135deg,#123d32,#39795c);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:35px;
+    position:relative;
+}
+
+.project-preview small{
+    position:absolute;
+    bottom:12px;
+    right:13px;
+    font-size:10px;
+    opacity:.8;
+}
+
+.project-content{padding:18px}
+
+.project-name{
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:8px;
+    overflow-wrap:anywhere;
+}
+
+.project-template{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:5px;
+    background:var(--soft);
+    color:#267052;
+    font-size:11px;
+    margin-bottom:12px;
+}
+
+body.dark-mode .project-template{color:#a9dec0}
+
+.project-meta{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+.project-actions{
+    display:flex;
+    gap:8px;
+    margin-top:17px;
+}
+
+.action-btn{
+    flex:1;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    border-radius:7px;
+    padding:10px 8px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.action-btn:hover{background:var(--soft)}
+
+.action-btn.edit{
+    background:#176b50;
+    color:white;
+    border-color:#176b50;
+}
+
+.action-btn.delete{
+    color:#d64c4c;
+}
+
+.empty-state{
+    background:var(--surface);
+    border:1px dashed var(--border);
+    border-radius:13px;
+    padding:55px 20px;
+    text-align:center;
+    grid-column:1/-1;
+}
+
+.empty-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.empty-state h3{
+    margin:0 0 10px;
+    font-size:18px;
+}
+
+.empty-state p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin:0 0 20px;
+}
+
+.loading,
+.error-state{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--muted);
+    font-size:13px;
+    grid-column:1/-1;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#176b50;
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+    font-size:13px;
+    z-index:2000;
+    box-shadow:0 5px 20px #0002;
+    display:none;
+    max-width:calc(100% - 40px);
+}
+
+.toast.error{background:#bd3e3e}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+    .sidebar{transform:translateX(-100%)}
+    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+    .main{margin-left:0;padding:22px}
+    body.sidebar-hidden .main{margin-left:0}
+    .overlay{
+        position:fixed;
+        inset:0;
+        background:#0006;
+        z-index:999;
+    }
+    body:not(.sidebar-hidden) .overlay{display:block}
+}
+
+@media(max-width:600px){
+    .main{padding:17px}
+    .topbar{align-items:flex-start}
+    .topbar h1{font-size:20px}
+    .subtitle{font-size:11px}
+    .topbar-left{gap:10px}
+    .project-grid{grid-template-columns:1fr}
+    .toolbar{align-items:stretch}
+    .search-box{max-width:none}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">FELCRA<br><span>Banner Builder</span></div>
+
+    <nav class="menu">
+        <a href="../dashboard.html">Dashboard</a>
+
+        <div class="menu-label">PENGURUSAN MEDIA</div>
+        <a href="../media-library.html">Media Library</a>
+        <a href="../banners/builder.html">Banner Builder</a>
+        <a href="index.html">Slideshow Template</a>
+        <a href="projects.html" class="active">Pengurusan Projek</a>
+
+        <div class="menu-label">PENTADBIRAN</div>
+        <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
+        <a href="#" onclick="comingSoon(event)">Tetapan</a>
+        <a href="#" onclick="logout()">Log Keluar</a>
+    </nav>
+</aside>
+
+<div class="overlay" onclick="setSidebarState(true)"></div>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="toggle-btn" id="toggleSidebarBtn"
+                aria-label="Buka atau tutup menu"
+                aria-expanded="true">☰</button>
+
+            <div>
+                <h1>Pengurusan Projek Slideshow</h1>
+                <div class="subtitle">
+                    Urus dan kemas kini projek paparan slideshow anda
+                </div>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <button class="theme-btn" id="themeToggle"
+                title="Tukar tema">🌙</button>
+
+            <a href="index.html" class="primary-btn">
+                + Projek Baharu
+            </a>
+        </div>
+    </header>
+
+    <section class="toolbar">
+        <input
+            type="search"
+            class="search-box"
+            id="searchInput"
+            placeholder="Cari nama projek atau template..."
+            oninput="filterProjects()"
+        >
+
+        <div class="project-count" id="projectCount">
+            Memuatkan projek...
+        </div>
+    </section>
+
+    <section class="project-grid" id="projectGrid">
+        <div class="loading">Sedang memuatkan projek slideshow...</div>
+    </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
+
+let allProjects = [];
+
+const templateNames = {
+    dynamic: "Dynamic Image Slider",
+    responsive: "Responsive jQuery Slider",
+    portfolio: "Portfolio Skin Gallery",
+    team: "Cool Team Slider",
+    hero: "Hero Slider",
+    split: "Split Slider",
+    masonry: "Masonry Gallery",
+    lightbox: "Lightbox Gallery",
+    horizontal: "Horizontal Slider",
+    promotional: "Promotional Slider",
+    news: "News Slider",
+    vertical: "Vertical Slider",
+    coverflow: "Coverflow Slider",
+    hipster: "Hipster Slider",
+    stacked: "Stacked Slider",
+    filmstrip: "Filmstrip Gallery"
+};
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function templateLabel(id){
+    const clean = String(id || "")
+        .replace(/^layout-/,"")
+        .toLowerCase();
+
+    return templateNames[clean] || clean || "Template Slideshow";
+}
+
+function formatDate(value){
+    if(!value) return "-";
+
+    return new Date(value).toLocaleString("ms-MY",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+}
+
+function showToast(message,isError=false){
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.toggle("error",isError);
+    toast.style.display = "block";
+
+    setTimeout(()=>{
+        toast.style.display = "none";
+    },3000);
+}
+
+async function checkSession(){
+    const {data,error} = await supabase.auth.getSession();
+
+    if(error || !data.session){
+        window.location.href = "../index.html";
+        return false;
+    }
+
+    return true;
+}
+
+async function loadProjects(){
+    const grid = document.getElementById("projectGrid");
+
+    grid.innerHTML = '<div class="loading">Sedang memuatkan projek...</div>';
+
+    const {data,error} = await supabase
+        .from("slideshow_projects")
+        .select("*")
+        .order("updated_at",{ascending:false});
+
+    if(error){
+        console.error(error);
+        grid.innerHTML = `
+            <div class="error-state">
+                Gagal memuatkan projek.<br><br>
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+        document.getElementById("projectCount").textContent =
+            "Tidak dapat memuatkan projek";
+        return;
+    }
+
+    allProjects = data || [];
+    renderProjects(allProjects);
+}
+
+function renderProjects(projects){
+    const grid = document.getElementById("projectGrid");
+
+    document.getElementById("projectCount").textContent =
+        `${projects.length} projek dijumpai`;
+
+    if(!projects.length){
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">🖼️</div>
+                <h3>Belum Ada Projek Slideshow</h3>
+                <p>
+                    Projek slideshow yang disimpan akan dipaparkan di sini.
+                    Mulakan dengan memilih template pilihan anda.
+                </p>
+                <a href="index.html" class="primary-btn">
+                    + Cipta Projek Pertama
+                </a>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = projects.map(project=>{
+        const imageCount = Array.isArray(project.images)
+            ? project.images.length
+            : 0;
+
+        return `
+            <article class="project-card">
+                <div class="project-preview">
+                    🖼️
+                    <small>${imageCount} gambar</small>
+                </div>
+
+                <div class="project-content">
+                    <div class="project-name">
+                        ${escapeHTML(project.name)}
+                    </div>
+
+                    <span class="project-template">
+                        ${escapeHTML(templateLabel(project.template_id))}
+                    </span>
+
+                    <div class="project-meta">
+                        Dicipta: ${formatDate(project.created_at)}<br>
+                        Dikemas kini: ${formatDate(project.updated_at)}
+                    </div>
+
+                    <div class="project-actions">
+                        <button class="action-btn edit"
+                            data-action="edit"
+                            data-id="${escapeHTML(project.id)}">
+                            ✏️ Edit
+                        </button>
+
+                        <button class="action-btn delete"
+                            data-action="delete"
+                            data-id="${escapeHTML(project.id)}">
+                            🗑 Padam
+                        </button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    grid.querySelectorAll("button[data-action]").forEach(button=>{
+        button.addEventListener("click",()=>{
+            const id = button.dataset.id;
+
+            if(button.dataset.action === "edit"){
+                editProject(id);
+            }else{
+                deleteProject(id);
+            }
+        });
+    });
+}
+
+function filterProjects(){
+    const keyword = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const filtered = allProjects.filter(project=>{
+        return (
+            String(project.name || "").toLowerCase().includes(keyword) ||
+            templateLabel(project.template_id).toLowerCase().includes(keyword)
+        );
+    });
+
+    renderProjects(filtered);
+}
+
+function editProject(id){
+    window.location.href =
+        `editor.html?id=${encodeURIComponent(id)}`;
+}
+
+async function deleteProject(id){
+    const project = allProjects.find(item=>item.id === id);
+
+    if(!project) return;
+
+    if(!confirm(`Anda pasti mahu memadam projek "${project.name}"?`)){
+        return;
+    }
+
+    const {error} = await supabase
+        .from("slideshow_projects")
+        .delete()
+        .eq("id",id);
+
+    if(error){
+        console.error(error);
+        showToast("Gagal memadam projek: " + error.message,true);
+        return;
+    }
+
+    showToast("Projek berjaya dipadam.");
+    await loadProjects();
+}
+
+function comingSoon(event){
+    event.preventDefault();
+    showToast("Fungsi ini akan dibangunkan kemudian.");
+}
+
+async function logout(){
+    if(!confirm("Anda pasti mahu log keluar?")) return;
+
+    await supabase.auth.signOut({scope:"local"});
+    sessionStorage.removeItem("felcra_selected_template");
+    localStorage.removeItem("felcra_sidebar");
+
+    window.location.href = "../index.html";
+}
+
+/* SIDEBAR */
+const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+
+function updateSidebarButton(){
+    const isOpen = !document.body.classList.contains("sidebar-hidden");
+    toggleSidebarBtn.setAttribute("aria-expanded",String(isOpen));
+}
+
+function setSidebarState(isHidden){
+    document.body.classList.toggle("sidebar-hidden",isHidden);
+    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
+    updateSidebarButton();
+}
+
+function openSidebarOnPageLoad(){
+    document.body.classList.remove("sidebar-hidden");
+    localStorage.setItem("felcra_sidebar","open");
+    updateSidebarButton();
+}
+
+toggleSidebarBtn.addEventListener("click",()=>{
+    const isHidden = document.body.classList.contains("sidebar-hidden");
+    setSidebarState(!isHidden);
+});
+
+openSidebarOnPageLoad();
+
+/* DARK MODE */
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme){
+    document.body.classList.toggle("dark-mode",theme === "dark");
+
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    themeToggle.title = theme === "dark"
+        ? "Tukar ke Light Mode"
+        : "Tukar ke Dark Mode";
+
+    localStorage.setItem("felcra_theme",theme);
+}
+
+applyTheme(localStorage.getItem("felcra_theme") || "light");
+
+themeToggle.addEventListener("click",()=>{
+    const nextTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+});
+
+/* EXPOSE INLINE FUNCTIONS */
+Object.assign(window,{
+    filterProjects,
+    comingSoon,
+    logout
+});
+
+/* START */
+if(await checkSession()){
+    await loadProjects();
+}
+</script>
+
+</body>
+</html>
