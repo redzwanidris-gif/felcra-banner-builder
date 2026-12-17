@@ -10,14 +10,13 @@
 * { box-sizing:border-box; }
 
 :root {
-  color-scheme: light;
+  color-scheme:light;
   --page-bg:#f4f7f5;
   --text:#24352e;
   --muted:#78877f;
-  --surface:#ffffff;
+  --surface:#fff;
   --border:#e5eee8;
   --green:#176b50;
-  --green-hover:#12543f;
   --soft:#e8f2ec;
   --shadow:0 2px 12px #153d3210;
 }
@@ -30,7 +29,6 @@ body.dark-mode {
   --surface:#1c2b25;
   --border:#34473d;
   --green:#79c99e;
-  --green-hover:#9bdab5;
   --soft:#293d32;
   --shadow:0 2px 12px #00000030;
 }
@@ -113,17 +111,14 @@ body.sidebar-hidden .main {
   gap:15px;
 }
 
-.topbar-left {
+.topbar-left,
+.topbar-right {
   display:flex;
   align-items:center;
   gap:18px;
 }
 
-.topbar-right {
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
+.topbar-right { gap:14px; }
 
 .toggle-btn {
   width:42px;
@@ -137,9 +132,7 @@ body.sidebar-hidden .main {
   box-shadow:var(--shadow);
 }
 
-.toggle-btn:hover {
-  background:var(--soft);
-}
+.toggle-btn:hover { background:var(--soft); }
 
 .theme-btn {
   width:42px;
@@ -153,9 +146,7 @@ body.sidebar-hidden .main {
   box-shadow:var(--shadow);
 }
 
-.theme-btn:hover {
-  background:var(--soft);
-}
+.theme-btn:hover { background:var(--soft); }
 
 h1 {
   margin:0 0 8px;
@@ -268,8 +259,6 @@ h2 { color:var(--text); }
     padding:22px;
   }
 
-  .sidebar { transform:translateX(-100%); }
-
   body:not(.sidebar-hidden) .sidebar {
     transform:translateX(0);
   }
@@ -294,30 +283,19 @@ h2 { color:var(--text); }
   .topbar-right { gap:7px; }
   .topbar-right strong { font-size:12px; }
 }
-
-/* DARK MODE FORM & TEXT */
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-  background:#1c2b25;
-  color:#e4eee8;
-  border-color:#465a4e;
-}
 </style>
 </head>
 
-<body class="sidebar-hidden">
+<body>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
-
   <div class="logo">
     FELCRA <span>Banner Builder</span>
   </div>
 
   <nav class="menu">
-
     <a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
 
     <div class="menu-label">PENGURUSAN MEDIA</div>
@@ -331,36 +309,28 @@ body.dark-mode textarea {
     <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
     <a href="#">⚙ &nbsp; Tetapan</a>
     <a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
-
   </nav>
 </aside>
 
 <main class="main">
 
   <div class="topbar">
-
     <div class="topbar-left">
-
       <button class="toggle-btn" id="toggleSidebar"
         aria-label="Buka atau sembunyikan menu"
-        aria-expanded="false">☰</button>
+        aria-expanded="true">☰</button>
 
       <div>
         <h1>Dashboard</h1>
         <div class="muted">Sistem Pengurusan Banner FELCRA</div>
       </div>
-
     </div>
 
     <div class="topbar-right">
-
       <button class="theme-btn" id="themeToggle"
         title="Tukar tema" aria-label="Tukar tema">🌙</button>
-
       <strong>Super Admin</strong>
-
     </div>
-
   </div>
 
   <h2>Selamat Datang!</h2>
@@ -370,7 +340,6 @@ body.dark-mode textarea {
   </p>
 
   <div class="cards">
-
     <div class="card">
       <div>▣ Jumlah Banner</div>
       <div class="number">12</div>
@@ -394,11 +363,9 @@ body.dark-mode textarea {
       <div class="number">5</div>
       <div class="muted">Admin berdaftar</div>
     </div>
-
   </div>
 
   <div class="section">
-
     <h2>Pengurusan Banner</h2>
 
     <p class="muted">
@@ -409,19 +376,16 @@ body.dark-mode textarea {
       <a class="btn" href="banners/builder.html">+ Cipta Banner Baharu</a>
       <a class="btn secondary" href="media-library.html">Buka Media Library</a>
     </div>
-
   </div>
 
   <div class="section">
-
-    <h2>Slideshow & Gallery</h2>
+    <h2>Slideshow &amp; Gallery</h2>
 
     <p class="muted">
       Pilih gaya paparan banner untuk Portal ePeserta menggunakan koleksi template yang disediakan.
     </p>
 
     <div class="feature-grid">
-
       <div class="feature">
         <h3>▧ Slideshow Template</h3>
         <p>
@@ -437,16 +401,12 @@ body.dark-mode textarea {
         </p>
         <a href="slideshow/editor.html">BUKA EDITOR →</a>
       </div>
-
     </div>
-
   </div>
 
   <div class="section">
-
     <h2>Aktiviti Terkini</h2>
     <p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
-
   </div>
 
 </main>
@@ -469,83 +429,102 @@ const themeToggle = document.getElementById("themeToggle");
 function applyTheme(theme) {
   document.body.classList.toggle("dark-mode", theme === "dark");
   themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-  themeToggle.title = theme === "dark" ? "Tukar ke Light Mode" : "Tukar ke Dark Mode";
+  themeToggle.title = theme === "dark"
+    ? "Tukar ke Light Mode"
+    : "Tukar ke Dark Mode";
+
   localStorage.setItem("felcra_theme", theme);
 }
 
-const savedTheme = localStorage.getItem("felcra_theme") || "light";
-applyTheme(savedTheme);
+applyTheme(localStorage.getItem("felcra_theme") || "light");
 
 themeToggle.addEventListener("click", () => {
   const nextTheme = document.body.classList.contains("dark-mode")
     ? "light"
     : "dark";
+
   applyTheme(nextTheme);
 });
 
-/* SIDEBAR */
-function updateSidebar() {
-  const isOpen = !document.body.classList.contains("sidebar-hidden");
-  toggleSidebar.setAttribute("aria-expanded", String(isOpen));
+/* SIDEBAR - STATUS DIKONGSI ANTARA SEMUA HALAMAN */
+function applySidebarState() {
+  let savedSidebar = localStorage.getItem("felcra_sidebar");
+
+  // Pengguna baharu: sidebar dibuka secara automatik.
+  if (savedSidebar === null) {
+    savedSidebar = "open";
+    localStorage.setItem("felcra_sidebar", "open");
+  }
+
+  const isHidden = savedSidebar === "hidden";
+
+  document.body.classList.toggle("sidebar-hidden", isHidden);
+
+  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
+}
+
+function setSidebarState(isHidden) {
+  document.body.classList.toggle("sidebar-hidden", isHidden);
+
+  localStorage.setItem(
+    "felcra_sidebar",
+    isHidden ? "hidden" : "open"
+  );
+
+  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
 }
 
 toggleSidebar.addEventListener("click", () => {
-  document.body.classList.toggle("sidebar-hidden");
-  updateSidebar();
+  const isHidden = document.body.classList.contains("sidebar-hidden");
+  setSidebarState(!isHidden);
 });
 
 mobileOverlay.addEventListener("click", () => {
-  document.body.classList.add("sidebar-hidden");
-  updateSidebar();
+  setSidebarState(true);
 });
+
+// Pulihkan status sidebar apabila halaman dibuka.
+applySidebarState();
 
 /* AUTHENTICATION */
 try {
-
   const { data: { session }, error } =
     await supabase.auth.getSession();
 
   if (error || !session) {
-
     window.location.replace("index.html");
 
   } else {
 
     logoutButton.addEventListener("click", async (event) => {
-
       event.preventDefault();
 
       logoutButton.textContent = "SEDANG LOG KELUAR...";
       logoutButton.style.pointerEvents = "none";
 
       try {
-
         await Promise.race([
           supabase.auth.signOut({ scope: "local" }),
           new Promise(resolve => setTimeout(resolve, 3000))
         ]);
-
       } catch (err) {
-
         console.error("Logout error:", err);
-
       }
 
       localStorage.removeItem(
         "sb-hvcqwxyeglhreyoqgmmq-auth-token"
       );
 
+      // Tetapkan sidebar terbuka untuk sesi login seterusnya.
+      localStorage.removeItem("felcra_sidebar");
+
       window.location.replace("index.html");
-
     });
-
   }
 
 } catch (err) {
-
   console.error("Session error:", err);
   window.location.replace("index.html");
-
 }
 
 </script>
