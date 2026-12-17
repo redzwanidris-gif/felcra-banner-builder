@@ -142,6 +142,7 @@ body.sidebar-hidden .main {
     font-size:23px;
     cursor:pointer;
     box-shadow:0 2px 10px #153d3210;
+    flex-shrink:0;
 }
 
 .toggle-btn:hover { background:var(--soft); }
@@ -444,38 +445,30 @@ const searchInput = document.getElementById("searchInput");
 const statusBox = document.getElementById("status");
 const logoutButton = document.getElementById("logoutButton");
 
-let images = [];
-
-/* SIDEBAR - SHARED ACROSS ALL PAGES */
+/* SIDEBAR */
 const sidebarToggle = document.getElementById("sidebarToggle");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
 
-function applySidebarState() {
-    let savedSidebar = localStorage.getItem("felcra_sidebar");
+/* SETIAP KALI MASUK PAGE, SIDEBAR SENTIASA TERBUKA */
+function openSidebarOnPageLoad() {
+    document.body.classList.remove("sidebar-hidden");
 
-    // Pengguna baharu: buka sidebar secara automatik.
-    if (savedSidebar === null) {
-        savedSidebar = "open";
-        localStorage.setItem("felcra_sidebar", "open");
-    }
+    sidebarToggle.setAttribute("aria-expanded", "true");
 
-    const isHidden = savedSidebar === "hidden";
-
-    document.body.classList.toggle("sidebar-hidden", isHidden);
-    sidebarToggle.setAttribute("aria-expanded", String(!isHidden));
+    localStorage.setItem("felcra_sidebar", "open");
 }
 
 function setSidebarState(isHidden) {
     document.body.classList.toggle("sidebar-hidden", isHidden);
 
-    localStorage.setItem(
-        "felcra_sidebar",
-        isHidden ? "hidden" : "open"
-    );
-
     sidebarToggle.setAttribute(
         "aria-expanded",
         String(!isHidden)
+    );
+
+    localStorage.setItem(
+        "felcra_sidebar",
+        isHidden ? "hidden" : "open"
     );
 }
 
@@ -488,15 +481,16 @@ sidebarOverlay.addEventListener("click", () => {
     setSidebarState(true);
 });
 
-applySidebarState();
+openSidebarOnPageLoad();
 
-/* DARK MODE - SHARED ACROSS ALL PAGES */
+/* DARK MODE */
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
     document.body.classList.toggle("dark-mode", theme === "dark");
 
     themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
     themeToggle.title = theme === "dark"
         ? "Tukar ke Light Mode"
         : "Tukar ke Dark Mode";
@@ -512,6 +506,9 @@ themeToggle.addEventListener("click", () => {
 
     applyTheme(current === "dark" ? "light" : "dark");
 });
+
+/* MEDIA DATA */
+let images = [];
 
 /* STATUS */
 function showStatus(message) {
@@ -839,8 +836,6 @@ logoutButton.addEventListener("click", async (event) => {
     }
 
     localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
-
-    // Reset status untuk login seterusnya.
     localStorage.removeItem("felcra_sidebar");
 
     window.location.replace("index.html");
