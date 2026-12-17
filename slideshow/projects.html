@@ -251,14 +251,45 @@ body.dark-mode .project-template{color:#a9dec0}
     line-height:1.8;
 }
 
+.publish-status{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:5px;
+    font-size:11px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.publish-status.published{
+    background:#e3f5e9;
+    color:#176b50;
+}
+
+.publish-status.unpublished{
+    background:#f0f0f0;
+    color:#777;
+}
+
+body.dark-mode .publish-status.published{
+    background:#263e30;
+    color:#a9dec0;
+}
+
+body.dark-mode .publish-status.unpublished{
+    background:#354039;
+    color:#b7c4bc;
+}
+
 .project-actions{
     display:flex;
     gap:8px;
     margin-top:17px;
+    flex-wrap:wrap;
 }
 
 .action-btn{
     flex:1;
+    min-width:90px;
     border:1px solid var(--border);
     background:var(--surface);
     color:var(--text);
@@ -270,6 +301,11 @@ body.dark-mode .project-template{color:#a9dec0}
 
 .action-btn:hover{background:var(--soft)}
 
+.action-btn:disabled{
+    opacity:.5;
+    cursor:wait;
+}
+
 .action-btn.edit{
     background:#176b50;
     color:white;
@@ -278,6 +314,39 @@ body.dark-mode .project-template{color:#a9dec0}
 
 .action-btn.delete{
     color:#d64c4c;
+}
+
+.action-btn.publish{
+    background:#e8f5ed;
+    color:#176b50;
+    border-color:#b9ddc6;
+}
+
+.action-btn.unpublish{
+    background:#fff3e6;
+    color:#a65b16;
+    border-color:#f0d0a8;
+}
+
+.action-btn.copy{
+    background:#edf2ff;
+    color:#385ca8;
+    border-color:#cbd7f5;
+}
+
+body.dark-mode .action-btn.publish{
+    background:#263e30;
+    color:#a9dec0;
+}
+
+body.dark-mode .action-btn.unpublish{
+    background:#493728;
+    color:#f2c28f;
+}
+
+body.dark-mode .action-btn.copy{
+    background:#293650;
+    color:#b7caff;
 }
 
 .empty-state{
@@ -373,6 +442,7 @@ body.dark-mode .project-template{color:#a9dec0}
         <a href="../banners/builder.html">Banner Builder</a>
         <a href="index.html">Slideshow Template</a>
         <a href="projects.html" class="active">Pengurusan Projek</a>
+        <a href="../embed-generator.html">HTML Embed Generator</a>
 
         <div class="menu-label">PENTADBIRAN</div>
         <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
@@ -440,6 +510,9 @@ const supabase = createClient(
 );
 
 let allProjects = [];
+
+const PUBLIC_VIEW_URL =
+    "https://redzwanidris-gif.github.io/felcra-banner-builder/slideshow/view.html";
 
 const templateNames = {
     dynamic: "Dynamic Image Slider",
@@ -536,7 +609,7 @@ async function loadProjects(){
     }
 
     allProjects = data || [];
-    renderProjects(allProjects);
+    filterProjects();
 }
 
 function renderProjects(projects){
@@ -567,6 +640,8 @@ function renderProjects(projects){
             ? project.images.length
             : 0;
 
+        const isPublished = project.is_published === true;
+
         return `
             <article class="project-card">
                 <div class="project-preview">
@@ -588,12 +663,32 @@ function renderProjects(projects){
                         Dikemas kini: ${formatDate(project.updated_at)}
                     </div>
 
+                    <div>
+                        <span class="publish-status ${isPublished ? "published" : "unpublished"}">
+                            ${isPublished ? "● Published" : "● Belum diterbitkan"}
+                        </span>
+                    </div>
+
                     <div class="project-actions">
                         <button class="action-btn edit"
                             data-action="edit"
                             data-id="${escapeHTML(project.id)}">
                             ✏️ Edit
                         </button>
+
+                        <button class="action-btn ${isPublished ? "unpublish" : "publish"}"
+                            data-action="publish"
+                            data-id="${escapeHTML(project.id)}">
+                            ${isPublished ? "🔒 Unpublish" : "🌐 Publish"}
+                        </button>
+
+                        ${isPublished && project.public_token ? `
+                            <button class="action-btn copy"
+                                data-action="copy"
+                                data-id="${escapeHTML(project.id)}">
+                                🔗 Salin Pautan
+                            </button>
+                        ` : ""}
 
                         <button class="action-btn delete"
                             data-action="delete"
@@ -607,13 +702,18 @@ function renderProjects(projects){
     }).join("");
 
     grid.querySelectorAll("button[data-action]").forEach(button=>{
-        button.addEventListener("click",()=>{
+        button.addEventListener("click",async()=>{
             const id = button.dataset.id;
+            const action = button.dataset.action;
 
-            if(button.dataset.action === "edit"){
+            if(action === "edit"){
                 editProject(id);
-            }else{
-                deleteProject(id);
+            }else if(action === "delete"){
+                await deleteProject(id);
+            }else if(action === "publish"){
+                await togglePublish(id,button);
+            }else if(action === "copy"){
+                await copyPublicLink(id);
             }
         });
     });
@@ -640,6 +740,91 @@ function editProject(id){
     window.location.href =
         `editor.html?id=${encodeURIComponent(id)}`;
 }
+
+/* PUBLISH / UNPUBLISH */
+
+async function togglePublish(id,button){
+
+    const project = allProjects.find(item=>item.id === id);
+
+    if(!project) return;
+
+    const newStatus = !project.is_published;
+
+    const actionText = newStatus ? "menerbitkan" : "menyahterbitkan";
+
+    if(!confirm(`Anda pasti mahu ${actionText} projek "${project.name}"?`)){
+        return;
+    }
+
+    button.disabled = true;
+
+    const updateData = {
+        is_published:newStatus
+    };
+
+    if(!project.public_token){
+        if(!crypto.randomUUID){
+            showToast("Pelayar tidak menyokong penjanaan token.",true);
+            button.disabled = false;
+            return;
+        }
+
+        updateData.public_token = crypto.randomUUID();
+    }
+
+    const {data,error} = await supabase
+        .from("slideshow_projects")
+        .update(updateData)
+        .eq("id",id)
+        .select("id,public_token,is_published")
+        .single();
+
+    if(error){
+        console.error(error);
+        showToast("Gagal mengemas kini penerbitan: " + error.message,true);
+        button.disabled = false;
+        return;
+    }
+
+    showToast(
+        newStatus
+            ? "Slideshow berjaya diterbitkan!"
+            : "Slideshow berjaya dinyahterbitkan."
+    );
+
+    await loadProjects();
+}
+
+/* SALIN PAUTAN AWAM */
+
+async function copyPublicLink(id){
+
+    const project = allProjects.find(item=>item.id === id);
+
+    if(!project || !project.public_token){
+        showToast("Token projek tidak dijumpai.",true);
+        return;
+    }
+
+    if(!project.is_published){
+        showToast("Terbitkan projek dahulu.",true);
+        return;
+    }
+
+    const url = PUBLIC_VIEW_URL +
+        "?token=" + encodeURIComponent(project.public_token);
+
+    try{
+        await navigator.clipboard.writeText(url);
+        showToast("Pautan slideshow berjaya disalin!");
+    }catch(error){
+        console.error(error);
+        window.prompt("Salin pautan slideshow ini:",url);
+    }
+}
+
+/* DELETE PROJECT */
 
 async function deleteProject(id){
     const project = allProjects.find(item=>item.id === id);
@@ -681,6 +866,7 @@ async function logout(){
 }
 
 /* SIDEBAR */
+
 const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
 
 function updateSidebarButton(){
@@ -708,6 +894,7 @@ toggleSidebarBtn.addEventListener("click",()=>{
 openSidebarOnPageLoad();
 
 /* DARK MODE */
+
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme){
@@ -732,13 +919,16 @@ themeToggle.addEventListener("click",()=>{
 });
 
 /* EXPOSE INLINE FUNCTIONS */
+
 Object.assign(window,{
     filterProjects,
     comingSoon,
-    logout
+    logout,
+    setSidebarState
 });
 
 /* START */
+
 if(await checkSession()){
     await loadProjects();
 }
