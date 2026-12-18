@@ -6,51 +6,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slideshow Gallery | FELCRA Banner Builder</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
 
 :root{
     color-scheme:light;
-    --ink:#17191d;
-    --navy:#183b63;
-    --navy-soft:#eaf0f7;
-    --page:#f5f6f8;
-    --surface:#fff;
-    --line:#e6e9ee;
-    --muted:#77808d;
-    --input:#fff;
-    --canvas-bg:#e9edf2;
-    --danger:#b13b32;
-    --danger-soft:#fff0ee;
-    --shadow:0 8px 24px rgba(19,31,48,.06);
+    --page-bg:#f5f6f8;
+    --surface:#ffffff;
+    --surface-2:#f8f9fb;
+    --text:#202632;
+    --muted:#77808e;
+    --border:#e5e8ed;
+    --field-bg:#ffffff;
+    --soft:#edf1f6;
+    --navy:#172b4d;
+    --navy-hover:#243d66;
+    --danger:#c03935;
+    --danger-soft:#fff0ef;
+    --sidebar:#151a23;
+    --sidebar-text:#c9ced8;
+    --sidebar-muted:#858e9e;
+    --shadow:0 3px 14px #172b4d0c;
 }
 
 body.dark-mode{
     color-scheme:dark;
-    --ink:#edf0f5;
-    --navy:#779dc7;
-    --navy-soft:#25374c;
-    --page:#15191f;
-    --surface:#1e242d;
-    --line:#343c48;
-    --muted:#a0aab8;
-    --input:#252c36;
-    --canvas-bg:#303844;
-    --danger:#ff8980;
-    --danger-soft:#472b2b;
-    --shadow:0 8px 24px rgba(0,0,0,.18);
+    --page-bg:#11151c;
+    --surface:#1c222d;
+    --surface-2:#202735;
+    --text:#edf0f5;
+    --muted:#a1aaba;
+    --border:#333d4d;
+    --field-bg:#202735;
+    --soft:#2a3444;
+    --navy:#7896c8;
+    --navy-hover:#91acd8;
+    --danger:#ff8882;
+    --danger-soft:#482c30;
+    --sidebar:#0c1017;
+    --sidebar-text:#d0d5df;
+    --sidebar-muted:#8d97a8;
+    --shadow:0 3px 14px #00000025;
 }
 
 body{
     margin:0;
-    font-family:Inter,Arial,sans-serif;
-    background:var(--page);
-    color:var(--ink);
-    font-size:14px;
+    font-family:Arial,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
+    transition:background .2s,color .2s;
 }
 
 button,input,select{font:inherit}
@@ -58,62 +62,96 @@ button,input,select{font:inherit}
 /* SIDEBAR */
 
 .sidebar{
-    width:252px;
-    background:#17191d;
-    color:#f7f8fa;
+    width:255px;
+    background:var(--sidebar);
+    color:white;
     position:fixed;
     inset:0 auto 0 0;
-    padding:25px 16px;
+    padding:28px 18px;
     z-index:1000;
-    transition:transform .28s ease;
     overflow-y:auto;
+    transition:transform .3s ease;
 }
 
 .logo{
     font-size:19px;
-    font-weight:800;
-    letter-spacing:-.4px;
-    margin:2px 8px 34px;
-    line-height:1.45;
+    font-weight:bold;
+    margin-bottom:42px;
+    line-height:1.5;
     color:#fff;
+    white-space:nowrap;
 }
 
 .logo span{
     display:block;
-    color:#aab7c8;
-    font-size:12px;
-    font-weight:600;
-    letter-spacing:1.1px;
-    text-transform:uppercase;
+    color:#91a9ce;
+    font-size:11px;
+    font-weight:normal;
+    letter-spacing:.3px;
+    margin-top:2px;
 }
 
-.menu a,.menu button{
+.menu-label{
+    color:var(--sidebar-muted);
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
+}
+
+.menu a{
     display:flex;
     align-items:center;
-    width:100%;
-    text-align:left;
-    color:#c7ced8;
+    gap:11px;
+    color:var(--sidebar-text);
     text-decoration:none;
-    padding:12px 13px;
-    border:0;
+    padding:13px 14px;
     border-radius:8px;
-    margin:3px 0;
+    margin-bottom:7px;
     font-size:13px;
-    background:transparent;
-    cursor:pointer;
-    transition:.18s;
+    transition:.2s;
+}
+
+.menu a:hover{
+    background:#ffffff12;
+    color:white;
 }
 
 .menu a.active{
-    background:#fff;
-    color:#15191f;
-    font-weight:700;
-    box-shadow:inset 3px 0 0 var(--navy);
+    background:var(--navy);
+    color:white;
 }
 
-.menu a:hover,.menu button:hover{
-    background:#2a303a;
-    color:#fff;
+body.dark-mode .menu a.active{
+    background:#30466a;
+}
+
+.menu-icon{
+    width:18px;
+    text-align:center;
+    font-size:16px;
+    flex-shrink:0;
+}
+
+.menu button{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    width:100%;
+    color:var(--sidebar-text);
+    text-align:left;
+    background:transparent;
+    border:0;
+    padding:13px 14px;
+    border-radius:8px;
+    margin-bottom:7px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.menu button:hover{
+    background:#ffffff12;
+    color:white;
 }
 
 .menu button:disabled{
@@ -121,23 +159,15 @@ button,input,select{font:inherit}
     cursor:not-allowed;
 }
 
-.menu .menu-label{
+.menu-note{
+    color:var(--sidebar-muted);
     font-size:10px;
-    font-weight:800;
-    letter-spacing:1.25px;
-    color:#7f8a99;
-    padding:20px 13px 7px;
-}
-
-.menu .menu-note{
-    font-size:10px;
-    color:#778394;
-    padding:1px 13px 7px;
-    margin-top:-1px;
+    padding:1px 14px 7px;
+    margin-top:-4px;
 }
 
 .sidebar-footer{
-    border-top:1px solid #303640;
+    border-top:1px solid #ffffff20;
     margin-top:35px;
     padding:18px 9px 5px;
     display:flex;
@@ -155,23 +185,23 @@ button,input,select{font:inherit}
     font-size:10px;
 }
 
+body.sidebar-hidden .sidebar{
+    transform:translateX(-100%);
+}
+
+.sidebar-overlay{display:none}
+
 /* MAIN */
 
 .main{
-    margin-left:252px;
+    margin-left:255px;
     min-height:100vh;
-    transition:margin-left .28s ease;
-}
-
-body.sidebar-hidden .sidebar{
-    transform:translateX(-100%);
+    transition:margin-left .3s ease;
 }
 
 body.sidebar-hidden .main{
     margin-left:0;
 }
-
-.mobile-overlay{display:none}
 
 /* TOPBAR */
 
@@ -179,93 +209,90 @@ body.sidebar-hidden .main{
     position:sticky;
     top:0;
     z-index:500;
-    background:rgba(255,255,255,.96);
-    backdrop-filter:blur(12px);
+    background:var(--surface);
     padding:13px 24px;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:15px;
     flex-wrap:wrap;
-    border-bottom:1px solid var(--line);
-}
-
-body.dark-mode .topbar{
-    background:rgba(30,36,45,.96);
+    border-bottom:1px solid var(--border);
+    box-shadow:var(--shadow);
 }
 
 .topbar-left{
     display:flex;
     align-items:center;
-    gap:15px;
+    gap:17px;
 }
 
 .page-heading h1{
-    margin:0;
-    font-size:19px;
-    letter-spacing:-.35px;
-    font-weight:750;
+    margin:0 0 6px;
+    font-size:21px;
+    color:var(--text);
 }
 
 .page-heading p{
-    margin:5px 0 0;
+    margin:0;
     color:var(--muted);
-    font-size:11px;
+    font-size:12px;
 }
-
-.toggle-btn{
-    width:39px;
-    height:39px;
-    border:1px solid var(--line);
-    border-radius:9px;
-    background:var(--surface);
-    color:var(--ink);
-    font-size:20px;
-    cursor:pointer;
-    flex-shrink:0;
-}
-
-.toggle-btn:hover{background:var(--canvas-bg)}
 
 .topbar-actions{
     display:flex;
-    gap:8px;
-    flex-wrap:wrap;
     align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
 }
 
-.theme-btn,.language-btn{
-    height:37px;
-    min-width:39px;
-    border:1px solid var(--line);
-    border-radius:8px;
+.toggle-btn,
+.theme-btn,
+.language-btn{
+    height:42px;
+    border:1px solid var(--border);
+    border-radius:9px;
     background:var(--surface);
-    color:var(--ink);
+    color:var(--text);
     cursor:pointer;
-    font-size:13px;
+    box-shadow:var(--shadow);
 }
 
-.theme-btn{font-size:17px}
+.toggle-btn{
+    width:42px;
+    font-size:21px;
+}
+
+.theme-btn{
+    width:42px;
+    font-size:18px;
+}
 
 .language-btn{
-    padding:0 11px;
-    font-weight:700;
+    min-width:54px;
+    padding:0 13px;
+    font-size:12px;
+    font-weight:bold;
+    color:var(--navy);
 }
 
-.theme-btn:hover,.language-btn:hover{
-    background:var(--canvas-bg);
+.toggle-btn:hover,
+.theme-btn:hover,
+.language-btn:hover{
+    background:var(--soft);
 }
+
+/* BUTTONS */
 
 .btn{
-    border:1px solid var(--line);
-    border-radius:7px;
-    padding:9px 13px;
+    background:var(--navy);
+    color:#fff;
+    border:0;
+    border-radius:8px;
+    padding:13px 18px;
     cursor:pointer;
-    background:var(--surface);
-    color:var(--ink);
-    font-weight:650;
-    font-size:12px;
-    transition:.18s;
+    font-size:13px;
+    font-weight:bold;
+    transition:.2s;
     text-decoration:none;
     display:inline-flex;
     align-items:center;
@@ -273,23 +300,17 @@ body.dark-mode .topbar{
     gap:6px;
 }
 
-.btn:hover{
-    border-color:#9ca9b8;
-    background:var(--canvas-bg);
-}
+.btn:hover{background:var(--navy-hover)}
 
-.btn.primary{
-    background:var(--navy);
-    border-color:var(--navy);
-    color:#fff;
+.btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
 }
-
-.btn.primary:hover{opacity:.88}
 
 /* PAGE CONTENT */
 
 .page-content{
-    padding:26px 27px 40px;
+    padding:30px 35px;
     max-width:1600px;
     margin:0 auto;
 }
@@ -297,15 +318,15 @@ body.dark-mode .topbar{
 .intro{margin-bottom:22px}
 
 .intro h2{
-    margin:0 0 7px;
-    font-size:21px;
-    letter-spacing:-.5px;
+    margin:0 0 8px;
+    font-size:22px;
+    color:var(--text);
 }
 
 .intro p{
     color:var(--muted);
     margin:0;
-    font-size:12px;
+    font-size:13px;
     line-height:1.7;
 }
 
@@ -318,12 +339,17 @@ body.dark-mode .topbar{
     gap:14px;
     flex-wrap:wrap;
     margin-bottom:20px;
+    background:var(--surface);
+    padding:17px;
+    border-radius:11px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
 }
 
 .search-wrap{
     position:relative;
     width:100%;
-    max-width:390px;
+    max-width:450px;
 }
 
 .search-wrap span{
@@ -337,12 +363,12 @@ body.dark-mode .topbar{
 
 .search-box{
     width:100%;
-    padding:12px 13px 12px 39px;
-    border:1px solid var(--line);
+    padding:13px 13px 13px 40px;
+    border:1px solid var(--border);
     border-radius:8px;
-    background:var(--input);
-    color:var(--ink);
-    font-size:12px;
+    background:var(--field-bg);
+    color:var(--text);
+    font-size:13px;
     outline:none;
 }
 
@@ -358,13 +384,13 @@ body.dark-mode .topbar{
 .project-grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:19px;
+    gap:18px;
 }
 
 .project-card{
     min-width:0;
     background:var(--surface);
-    border:1px solid var(--line);
+    border:1px solid var(--border);
     border-radius:11px;
     overflow:hidden;
     box-shadow:var(--shadow);
@@ -432,7 +458,7 @@ body.dark-mode .topbar{
 
 .project-name{
     font-size:14px;
-    font-weight:750;
+    font-weight:bold;
     line-height:1.5;
     margin-bottom:8px;
     overflow-wrap:anywhere;
@@ -443,16 +469,16 @@ body.dark-mode .topbar{
     align-items:center;
     padding:6px 9px;
     border-radius:5px;
-    background:var(--navy-soft);
+    background:var(--soft);
     color:var(--navy);
     font-size:10px;
-    font-weight:700;
+    font-weight:bold;
     margin-bottom:12px;
 }
 
 .project-meta{
     color:var(--muted);
-    font-size:10px;
+    font-size:11px;
     line-height:1.9;
 }
 
@@ -465,7 +491,7 @@ body.dark-mode .topbar{
     padding:6px 9px;
     border-radius:5px;
     font-size:10px;
-    font-weight:700;
+    font-weight:bold;
 }
 
 .publish-status.published{
@@ -500,19 +526,19 @@ body.dark-mode .publish-status.unpublished{
 .action-btn{
     min-width:0;
     padding:9px 6px;
-    border:1px solid var(--line);
+    border:1px solid var(--border);
     border-radius:6px;
     background:var(--surface);
-    color:var(--ink);
-    font-size:10px;
-    font-weight:650;
+    color:var(--text);
+    font-size:11px;
+    font-weight:bold;
     cursor:pointer;
     transition:.15s;
 }
 
 .action-btn:hover{
-    background:var(--canvas-bg);
-    border-color:#9eacbd;
+    background:var(--soft);
+    border-color:var(--navy);
 }
 
 .action-btn.edit{
@@ -524,7 +550,7 @@ body.dark-mode .publish-status.unpublished{
 .action-btn.edit:hover{opacity:.88}
 
 .action-btn.copy{
-    background:var(--navy-soft);
+    background:var(--soft);
     color:var(--navy);
     border-color:transparent;
 }
@@ -579,7 +605,7 @@ body.dark-mode .action-btn.delete{
 .empty-state,.loading-state,.error-state{
     grid-column:1/-1;
     background:var(--surface);
-    border:1px solid var(--line);
+    border:1px solid var(--border);
     border-radius:11px;
     padding:55px 20px;
     text-align:center;
@@ -591,14 +617,14 @@ body.dark-mode .action-btn.delete{
 }
 
 .empty-state h3{
-    color:var(--ink);
+    color:var(--text);
     font-size:16px;
     margin:0 0 9px;
 }
 
 .empty-state p{
     color:var(--muted);
-    font-size:12px;
+    font-size:13px;
     line-height:1.7;
     max-width:420px;
     margin:0 auto 18px;
@@ -606,7 +632,7 @@ body.dark-mode .action-btn.delete{
 
 .loading-state,.error-state{
     color:var(--muted);
-    font-size:12px;
+    font-size:13px;
     line-height:1.7;
 }
 
@@ -619,11 +645,11 @@ body.dark-mode .action-btn.delete{
     bottom:24px;
     right:24px;
     max-width:calc(100% - 40px);
-    background:#183b63;
+    background:var(--navy);
     color:#fff;
     padding:13px 18px;
     border-radius:8px;
-    font-size:12px;
+    font-size:13px;
     z-index:2000;
     box-shadow:0 5px 20px #0002;
     display:none;
@@ -636,18 +662,18 @@ body.dark-mode .action-btn.delete{
 
 @media(max-width:1200px){
     .project-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:1000px){
+    .project-grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
 }
 
 @media(max-width:850px){
-    .sidebar{width:252px}
-
-    body:not(.sidebar-hidden) .sidebar{
-        transform:translateX(0);
-    }
-
-    body:not(.sidebar-hidden) .mobile-overlay{
+    body:not(.sidebar-hidden) .sidebar-overlay{
         display:block;
         position:fixed;
         inset:0;
@@ -658,7 +684,7 @@ body.dark-mode .action-btn.delete{
     .main{margin-left:0}
     body.sidebar-hidden .main{margin-left:0}
 
-    .topbar{padding:12px 16px}
+    .topbar{padding:16px 22px}
     .page-content{padding:22px}
 }
 
@@ -674,13 +700,13 @@ body.dark-mode .action-btn.delete{
     .project-content{padding:12px}
     .project-name{font-size:12px}
     .project-template{font-size:9px}
-    .project-meta{font-size:9px}
+    .project-meta{font-size:10px}
     .action-btn{font-size:9px;padding:9px 4px}
 
-    .page-heading h1{font-size:17px}
-    .page-heading p{font-size:10px}
-    .intro h2{font-size:18px}
-    .intro p{font-size:11px}
+    .page-heading h1{font-size:19px}
+    .page-heading p{font-size:11px}
+    .intro h2{font-size:19px}
+    .intro p{font-size:12px}
 
     .toolbar{align-items:stretch}
     .search-wrap{max-width:none}
@@ -700,64 +726,70 @@ body.dark-mode .action-btn.delete{
 </style>
 </head>
 
-<body class="sidebar-hidden">
+<body>
 
-<div class="mobile-overlay" id="mobileOverlay"></div>
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
+<aside class="sidebar">
 
     <div class="logo">
-        FELCRA
-        <span>Banner Builder</span>
+        FELCRA Banner Builder
+        <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
     </div>
 
     <nav class="menu">
 
         <a href="../dashboard.html">
-            <span>▦ &nbsp;</span>
-            <span data-i18n="dashboard">Papan Pemuka</span>
+            <span class="menu-icon">▦</span>
+            <span data-i18n="dashboard">Dashboard</span>
         </a>
+
+        <div class="menu-label" data-i18n="galleryManagement">GALLERY MANAGEMENT</div>
 
         <a href="../media-library.html">
-            <span>▧ &nbsp;</span>
-            <span data-i18n="mediaLibrary">Perpustakaan Media</span>
+            <span class="menu-icon">▣</span>
+            <span data-i18n="mediaLibrary">Media Library</span>
         </a>
 
+        <div class="menu-label" data-i18n="designTools">DESIGN TOOLS</div>
+
         <a href="../banners/builder.html">
-            <span>✎ &nbsp;</span>
-            <span data-i18n="bannerBuilder">Pembina Banner</span>
+            <span class="menu-icon">▤</span>
+            <span data-i18n="bannerBuilder">Banner Builder</span>
         </a>
 
         <a href="index.html" class="active">
-            <span>▤ &nbsp;</span>
+            <span class="menu-icon">▧</span>
             <span data-i18n="slideshowBuilder">Slideshow Builder</span>
         </a>
 
         <a href="../embed-generator.html">
-            <span>⌘ &nbsp;</span>
-            <span data-i18n="embedGenerator">Penjana HTML Embed</span>
+            <span class="menu-icon">⌘</span>
+            <span data-i18n="embedGenerator">HTML Embed Generator</span>
         </a>
 
-        <div class="menu-label" data-i18n="administration">
-            PENTADBIRAN
-        </div>
+        <div class="menu-label" data-i18n="administration">ADMINISTRATION</div>
 
         <button type="button" disabled>
-            ♙ &nbsp; <span data-i18n="userManagement">Pengurusan Pengguna</span>
+            <span class="menu-icon">♙</span>
+            <span data-i18n="userManagement">User Management</span>
         </button>
 
         <div class="menu-note" data-i18n="comingSoon">Akan Datang</div>
 
         <button type="button" disabled>
-            ⚙ &nbsp; <span data-i18n="settings">Tetapan</span>
+            <span class="menu-icon">⚙</span>
+            <span data-i18n="settings">Settings</span>
         </button>
 
         <div class="menu-note" data-i18n="comingSoon">Akan Datang</div>
 
-        <button type="button" id="logoutButton">
-            ↪ &nbsp; <span data-i18n="logout">Log Keluar</span>
-        </button>
+        <a href="#" id="logoutButton">
+            <span class="menu-icon">↪</span>
+            <span data-i18n="logout">Log Out</span>
+        </a>
 
     </nav>
 
@@ -776,8 +808,8 @@ body.dark-mode .action-btn.delete{
         <div class="topbar-left">
 
             <button class="toggle-btn" id="sidebarToggle"
-                aria-label="Buka atau sembunyikan menu"
-                aria-expanded="false">☰</button>
+                aria-label="Toggle sidebar"
+                aria-expanded="true">☰</button>
 
             <div class="page-heading">
                 <h1 data-i18n="pageTitle">Slideshow Gallery</h1>
@@ -789,11 +821,11 @@ body.dark-mode .action-btn.delete{
         <div class="topbar-actions">
 
             <button class="theme-btn" id="themeToggle"
-                title="Tukar tema">🌙</button>
+                title="Dark Mode">🌙</button>
 
             <button class="language-btn" id="languageToggle">EN</button>
 
-            <a href="index.html" class="btn primary">
+            <a href="index.html" class="btn">
                 <span>＋</span>
                 <span data-i18n="createButton">Cipta Slideshow</span>
             </a>
@@ -869,6 +901,7 @@ const searchInput = document.getElementById("searchInput");
 const themeToggle = document.getElementById("themeToggle");
 const languageToggle = document.getElementById("languageToggle");
 const sidebarToggle = document.getElementById("sidebarToggle");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
 const logoutButton = document.getElementById("logoutButton");
 
 /* TEMPLATE NAMES */
@@ -896,17 +929,19 @@ const templateNames = {
 
 const translations = {
     ms:{
-        dashboard:"Papan Pemuka",
-        mediaLibrary:"Perpustakaan Media",
-        bannerBuilder:"Pembina Banner",
-        slideshowBuilder:"Pembina Slideshow",
-        embedGenerator:"Penjana HTML Embed",
-        administration:"PENTADBIRAN",
-        userManagement:"Pengurusan Pengguna",
-        settings:"Tetapan",
-        logout:"Log Keluar",
-        comingSoon:"Akan Datang",
         systemDescription:"Sistem Pengurusan Kandungan",
+        dashboard:"Dashboard",
+        galleryManagement:"GALLERY MANAGEMENT",
+        mediaLibrary:"Media Library",
+        designTools:"DESIGN TOOLS",
+        bannerBuilder:"Banner Builder",
+        slideshowBuilder:"Slideshow Builder",
+        embedGenerator:"HTML Embed Generator",
+        administration:"ADMINISTRATION",
+        userManagement:"User Management",
+        settings:"Settings",
+        logout:"Log Out",
+        comingSoon:"Akan Datang",
         pageTitle:"Slideshow Gallery",
         pageSubtitle:"Sistem Pengurusan Kandungan",
         galleryHeading:"Semua Slideshow",
@@ -952,8 +987,11 @@ const translations = {
     },
 
     en:{
+        systemDescription:"Content Management System",
         dashboard:"Dashboard",
+        galleryManagement:"GALLERY MANAGEMENT",
         mediaLibrary:"Media Library",
+        designTools:"DESIGN TOOLS",
         bannerBuilder:"Banner Builder",
         slideshowBuilder:"Slideshow Builder",
         embedGenerator:"HTML Embed Generator",
@@ -962,7 +1000,6 @@ const translations = {
         settings:"Settings",
         logout:"Log Out",
         comingSoon:"Coming Soon",
-        systemDescription:"Content Management System",
         pageTitle:"Slideshow Gallery",
         pageSubtitle:"Content Management System",
         galleryHeading:"All Slideshows",
@@ -1216,7 +1253,7 @@ function renderProjects(projects){
                 </p>
 
                 ${!isSearching ? `
-                    <a href="index.html" class="btn primary">
+                    <a href="index.html" class="btn">
                         ＋ ${escapeHTML(t("createFirst"))}
                     </a>
                 ` : ""}
@@ -1571,6 +1608,10 @@ function applyLanguage(){
     searchInput.placeholder = t("searchPlaceholder");
 
     filterProjects();
+
+    applyTheme(
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
 }
 
 languageToggle.addEventListener("click",()=>{
@@ -1646,18 +1687,27 @@ sidebarToggle.addEventListener("click",()=>{
 
 });
 
-document.getElementById("mobileOverlay")
-    .addEventListener("click",()=>{
-        setSidebarState(true);
-    });
+sidebarOverlay.addEventListener("click",()=>{
+    setSidebarState(true);
+});
 
 /* LOGOUT */
 
-async function logout(){
+async function logout(event){
+
+    event.preventDefault();
 
     if(!confirm(t("confirmLogout"))) return;
 
-    logoutButton.disabled = true;
+    logoutButton.style.pointerEvents = "none";
+
+    const label = logoutButton.querySelector("[data-i18n]");
+
+    if(label){
+        label.textContent = currentLanguage === "ms"
+            ? "Sedang log keluar..."
+            : "Logging out...";
+    }
 
     try{
 
@@ -1667,7 +1717,7 @@ async function logout(){
 
         if(error) throw error;
 
-        sessionStorage.removeItem("felcra_selected_template");
+        localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
         localStorage.removeItem("felcra_sidebar");
 
         window.location.replace("../index.html");
@@ -1677,7 +1727,9 @@ async function logout(){
         console.error(error);
 
         showToast(error.message,true);
-        logoutButton.disabled = false;
+        logoutButton.style.pointerEvents = "";
+
+        if(label) label.textContent = t("logout");
 
     }
 
@@ -1691,11 +1743,12 @@ applyLanguage();
 
 applyTheme(localStorage.getItem("felcra_theme") || "light");
 
-if(window.innerWidth <= 850){
-    setSidebarState(true);
-}else{
+/* Sama seperti Media Library: sidebar dibuka apabila halaman dimuatkan */
+function openSidebarOnPageLoad(){
     setSidebarState(false);
 }
+
+openSidebarOnPageLoad();
 
 /* START */
 
