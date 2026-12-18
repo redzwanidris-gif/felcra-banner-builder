@@ -25,7 +25,6 @@
     --muted:#77808d;
     --input:#fff;
     --canvas-bg:#e9edf2;
-    --shadow:0 5px 18px rgba(19,31,48,.04);
 }
 
 body.dark-mode{
@@ -40,7 +39,6 @@ body.dark-mode{
     --muted:#a0aab8;
     --input:#252c36;
     --canvas-bg:#303844;
-    --shadow:0 5px 18px rgba(0,0,0,.15);
 }
 
 *{box-sizing:border-box}
@@ -234,6 +232,28 @@ body.sidebar-hidden .main{margin-left:0}
     cursor:wait;
 }
 
+/* DARK MODE BUTTON - SELARAS DENGAN HALAMAN LAIN */
+
+.theme-toggle{
+    width:40px;
+    height:40px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--surface);
+    color:var(--ink);
+    font-size:18px;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.theme-toggle:hover{
+    background:var(--page);
+    border-color:#9ca9b8;
+}
+
 .workflow-bar{
     display:flex;
     align-items:center;
@@ -328,9 +348,7 @@ body.sidebar-hidden .main{margin-left:0}
     border-bottom:1px solid var(--line);
 }
 
-.section:last-child{
-    border-bottom:0;
-}
+.section:last-child{border-bottom:0}
 
 .field{margin:11px 0}
 
@@ -482,7 +500,11 @@ body.sidebar-hidden .main{margin-left:0}
 @media(max-width:850px){
     .main{margin-left:0}
     .sidebar{transform:translateX(-100%)}
-    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+
+    body:not(.sidebar-hidden) .sidebar{
+        transform:translateX(0);
+    }
+
     body:not(.sidebar-hidden) .mobile-overlay{
         display:block;
         position:fixed;
@@ -490,15 +512,19 @@ body.sidebar-hidden .main{margin-left:0}
         background:#0007;
         z-index:900;
     }
+
     .editor{display:flex;flex-direction:column}
+
     .panel{
         border-right:0;
         border-bottom:1px solid var(--line);
     }
+
     .panel.right{
         border-left:0;
         border-top:1px solid var(--line);
     }
+
     .canvas-area{padding:14px}
     .canvas-shell{padding:8px;min-height:250px}
     .topbar{padding:12px 14px}
@@ -518,7 +544,8 @@ body.sidebar-hidden .main{margin-left:0}
 </style>
 </head>
 
-<body class="sidebar-hidden">
+<!-- SIDEBAR DESKTOP TERBUKA SECARA DEFAULT -->
+<body>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
@@ -569,7 +596,7 @@ body.sidebar-hidden .main{margin-left:0}
 <header class="topbar">
 
     <div class="topbar-left">
-        <button class="toggle-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+        <button class="toggle-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
         <h2 data-i18n="pageTitle">Banner Builder</h2>
     </div>
 
@@ -578,7 +605,10 @@ body.sidebar-hidden .main{margin-left:0}
         <button class="btn" id="redoBtn">↷ Redo</button>
         <button class="btn primary" id="saveBtn" data-i18n="saveProject">Simpan Projek</button>
         <button class="btn dark" id="exportBtn" data-i18n="exportPNG">Eksport PNG</button>
-        <button class="btn" id="themeBtn">☾ Dark Mode</button>
+
+        <button class="theme-toggle" id="themeToggle" type="button"
+                title="Tukar ke Dark Mode" aria-label="Tukar tema">🌙</button>
+
         <button class="btn" id="languageBtn">EN</button>
     </div>
 
@@ -847,8 +877,6 @@ const translations = {
         pageTitle:"Banner Builder",
         saveProject:"Simpan Projek",
         exportPNG:"Eksport PNG",
-        themeDark:"☾ Dark Mode",
-        themeLight:"☀ Light Mode",
 
         stepDesign:"Reka Bentuk",
         stepSave:"Simpan Projek",
@@ -908,7 +936,7 @@ const translations = {
         imageLoadFailed:"Gambar gagal dimuatkan: ",
         formatConfirm:"Tukar format kanvas? Susun atur semasa mungkin tidak sesuai dengan format baharu.",
         formatChanged:"Format kanvas telah ditukar. Simpan sebagai projek baharu.",
-        deleteConfirm:"Anda pasti mahu log keluar?",
+        logoutConfirm:"Anda pasti mahu log keluar?",
         loggingOut:"Sedang log keluar...",
         logoutFailed:"Gagal log keluar: ",
         sessionExpired:"Sesi tamat. Sila log masuk semula.",
@@ -919,9 +947,7 @@ const translations = {
         exportFailed:"Eksport gagal: ",
         exportSuccess:"Banner berjaya dieksport sebagai PNG.",
         elementDeleted:"Elemen berjaya dipadam daripada kanvas.",
-        dropFailed:"Gagal memasukkan gambar melalui Drag & Drop.",
-        deleteElementConfirm:"Padam elemen yang dipilih?",
-        imageOnly:"Sila pilih gambar dalam kanvas dahulu."
+        dropFailed:"Gagal memasukkan gambar melalui Drag & Drop."
     },
 
     en:{
@@ -938,8 +964,6 @@ const translations = {
         pageTitle:"Banner Builder",
         saveProject:"Save Project",
         exportPNG:"Export PNG",
-        themeDark:"☾ Dark Mode",
-        themeLight:"☀ Light Mode",
 
         stepDesign:"Design",
         stepSave:"Save Project",
@@ -999,7 +1023,7 @@ const translations = {
         imageLoadFailed:"Failed to load image: ",
         formatConfirm:"Change canvas format? The current layout may not fit the new format.",
         formatChanged:"Canvas format changed. Save this as a new project.",
-        deleteConfirm:"Are you sure you want to log out?",
+        logoutConfirm:"Are you sure you want to log out?",
         loggingOut:"Logging out...",
         logoutFailed:"Failed to log out: ",
         sessionExpired:"Session expired. Please log in again.",
@@ -1010,15 +1034,15 @@ const translations = {
         exportFailed:"Export failed: ",
         exportSuccess:"Banner successfully exported as PNG.",
         elementDeleted:"Element successfully removed from canvas.",
-        dropFailed:"Failed to add image using Drag & Drop.",
-        deleteElementConfirm:"Delete the selected element?",
-        imageOnly:"Please select an image on the canvas first."
+        dropFailed:"Failed to add image using Drag & Drop."
     }
 };
 
 let currentLanguage = localStorage.getItem("felcra_language") || "ms";
 
-if(!translations[currentLanguage]) currentLanguage = "ms";
+if(!translations[currentLanguage]){
+    currentLanguage = "ms";
+}
 
 function t(key){
     return translations[currentLanguage][key] || translations.ms[key] || key;
@@ -1029,6 +1053,7 @@ function applyLanguage(){
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
         const key = element.dataset.i18n;
+
         if(translations[currentLanguage][key]){
             element.innerHTML = translations[currentLanguage][key];
         }
@@ -1036,6 +1061,7 @@ function applyLanguage(){
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
         const key = element.dataset.i18nPlaceholder;
+
         if(translations[currentLanguage][key]){
             element.placeholder = translations[currentLanguage][key];
         }
@@ -1044,36 +1070,40 @@ function applyLanguage(){
     document.getElementById("languageBtn").textContent =
         currentLanguage === "ms" ? "EN" : "BM";
 
-    document.getElementById("themeBtn").textContent =
-        document.body.classList.contains("dark-mode")
-        ? t("themeLight")
-        : t("themeDark");
-
     document.title = "Banner Builder | FELCRA Creative Studio";
 }
 
 function applyTheme(){
     const theme = localStorage.getItem("felcra_theme") || "light";
+    const isDark = theme === "dark";
 
-    document.body.classList.toggle("dark-mode",theme === "dark");
+    document.body.classList.toggle("dark-mode",isDark);
 
-    document.getElementById("themeBtn").textContent =
-        theme === "dark" ? t("themeLight") : t("themeDark");
+    const button = document.getElementById("themeToggle");
+
+    button.textContent = isDark ? "☀️" : "🌙";
+
+    button.title = isDark
+        ? "Tukar ke Light Mode"
+        : "Tukar ke Dark Mode";
+
+    button.setAttribute("aria-label",button.title);
 }
 
 document.getElementById("languageBtn").addEventListener("click",()=>{
     currentLanguage = currentLanguage === "ms" ? "en" : "ms";
+
     localStorage.setItem("felcra_language",currentLanguage);
+
     applyLanguage();
 });
 
-document.getElementById("themeBtn").addEventListener("click",()=>{
-    const isDark = document.body.classList.toggle("dark-mode");
+document.getElementById("themeToggle").addEventListener("click",()=>{
+    const isDark = !document.body.classList.contains("dark-mode");
 
     localStorage.setItem("felcra_theme",isDark ? "dark" : "light");
 
-    document.getElementById("themeBtn").textContent =
-        isDark ? t("themeLight") : t("themeDark");
+    applyTheme();
 });
 
 applyTheme();
@@ -1183,6 +1213,7 @@ function undo(){
     redoStack.push(current);
 
     restoreCanvas(JSON.parse(undoStack[undoStack.length-1]));
+
     updateHistoryButtons();
 }
 
@@ -1194,6 +1225,7 @@ function redo(){
     undoStack.push(snapshot);
 
     restoreCanvas(JSON.parse(snapshot));
+
     updateHistoryButtons();
 }
 
@@ -1216,7 +1248,7 @@ async function checkSession(){
 async function logout(){
     const button = document.getElementById("logoutBtn");
 
-    if(!confirm(t("deleteConfirm"))) return;
+    if(!confirm(t("logoutConfirm"))) return;
 
     button.disabled = true;
     button.textContent = t("loggingOut");
@@ -1812,17 +1844,16 @@ function updateSidebar(){
     toggleSidebarBtn.setAttribute("aria-expanded",String(isOpen));
 }
 
-function closeSidebarOnMobile(){
-    if(window.innerWidth <= 850){
-        document.body.classList.add("sidebar-hidden");
-        updateSidebar();
-    }
+/* Desktop: sidebar terbuka.
+   Mobile: sidebar tertutup secara default. */
 
-    setTimeout(()=>{
-        canvas.calcOffset();
-        canvas.requestRenderAll();
-    },300);
+if(window.innerWidth <= 850){
+    document.body.classList.add("sidebar-hidden");
+}else{
+    document.body.classList.remove("sidebar-hidden");
 }
+
+updateSidebar();
 
 toggleSidebarBtn.addEventListener("click",()=>{
     document.body.classList.toggle("sidebar-hidden");
@@ -1842,12 +1873,20 @@ mobileOverlay.addEventListener("click",()=>{
 });
 
 document.querySelectorAll(".menu a").forEach(link=>{
-    link.addEventListener("click",closeSidebarOnMobile);
+    link.addEventListener("click",()=>{
+        if(window.innerWidth <= 850){
+            document.body.classList.add("sidebar-hidden");
+            updateSidebar();
+        }
+
+        setTimeout(()=>{
+            canvas.calcOffset();
+            canvas.requestRenderAll();
+        },300);
+    });
 });
 
 document.getElementById("logoutBtn").addEventListener("click",logout);
-
-updateSidebar();
 
 
 /* =====================================
