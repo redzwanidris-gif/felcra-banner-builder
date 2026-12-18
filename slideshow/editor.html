@@ -5,627 +5,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Customize Template | FELCRA Banner Builder</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-    color-scheme:light;
-    --ink:#17191d;
-    --ink-soft:#252a33;
-    --navy:#183b63;
-    --navy-soft:#eaf0f7;
-    --page:#f5f6f8;
-    --surface:#fff;
-    --line:#e6e9ee;
-    --muted:#77808d;
-    --input:#fff;
-    --canvas-bg:#e9edf2;
-    --danger:#b13b32;
+ color-scheme:light;
+ --ink:#17191d;--ink-soft:#252a33;--navy:#183b63;--navy-soft:#eaf0f7;
+ --page:#f5f6f8;--surface:#fff;--line:#e6e9ee;--muted:#77808d;
+ --input:#fff;--canvas-bg:#e9edf2;--danger:#b13b32;
 }
-
 body.dark-mode{
-    color-scheme:dark;
-    --ink:#edf0f5;
-    --ink-soft:#252b35;
-    --navy:#779dc7;
-    --navy-soft:#25374c;
-    --page:#15191f;
-    --surface:#1e242d;
-    --line:#343c48;
-    --muted:#a0aab8;
-    --input:#252c36;
-    --canvas-bg:#303844;
+ color-scheme:dark;
+ --ink:#edf0f5;--ink-soft:#252b35;--navy:#779dc7;--navy-soft:#25374c;
+ --page:#15191f;--surface:#1e242d;--line:#343c48;--muted:#a0aab8;
+ --input:#252c36;--canvas-bg:#303844;
 }
-
 *{box-sizing:border-box}
-
-body{
-    margin:0;
-    font-family:Inter,Arial,sans-serif;
-    background:var(--page);
-    color:var(--ink);
-    font-size:14px;
-    transition:background .2s,color .2s;
-}
-
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--page);color:var(--ink);font-size:14px;transition:background .2s,color .2s}
 button,input,select{font:inherit}
-
-/* SIDEBAR */
-
-.sidebar{
-    width:252px;
-    background:#17191d;
-    color:#f7f8fa;
-    position:fixed;
-    inset:0 auto 0 0;
-    padding:25px 16px;
-    z-index:1000;
-    transition:transform .28s ease;
-    overflow-y:auto;
-}
-
-.logo{
-    font-size:19px;
-    font-weight:800;
-    letter-spacing:-.4px;
-    margin:2px 8px 34px;
-    line-height:1.45;
-    color:#fff;
-}
-
-.logo span{
-    display:block;
-    color:#aab7c8;
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.3px;
-    margin-top:3px;
-}
-
-.menu a,.menu button{
-    display:flex;
-    align-items:center;
-    width:100%;
-    text-align:left;
-    color:#c7ced8;
-    text-decoration:none;
-    padding:12px 13px;
-    border:0;
-    border-radius:8px;
-    margin:3px 0;
-    font-size:13px;
-    background:transparent;
-    cursor:pointer;
-    transition:.18s;
-}
-
-.menu a.active{
-    background:#fff;
-    color:#15191f;
-    font-weight:700;
-    box-shadow:inset 3px 0 0 #183b63;
-}
-
-.menu a:hover,.menu button:hover{
-    background:#2a303a;
-    color:#fff;
-}
-
-.menu button:disabled{
-    opacity:.45;
-    cursor:not-allowed;
-}
-
-.menu .menu-label{
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.25px;
-    color:#7f8a99;
-    padding:20px 13px 7px;
-}
-
-.menu .menu-note{
-    font-size:10px;
-    color:#778394;
-    padding:1px 13px 7px;
-    margin-top:-1px;
-}
-
+.sidebar{width:252px;background:#17191d;color:#f7f8fa;position:fixed;inset:0 auto 0 0;padding:25px 16px;z-index:1000;transition:transform .28s ease;overflow-y:auto}
+.logo{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:2px 8px 34px;line-height:1.45;color:#fff}
+.logo span{display:block;color:#aab7c8;font-size:11px;font-weight:600;letter-spacing:.3px;margin-top:3px}
+.menu a,.menu button{display:flex;align-items:center;width:100%;text-align:left;color:#c7ced8;text-decoration:none;padding:12px 13px;border:0;border-radius:8px;margin:3px 0;font-size:13px;background:transparent;cursor:pointer;transition:.18s}
+.menu a.active{background:#fff;color:#15191f;font-weight:700;box-shadow:inset 3px 0 0 #183b63}
+.menu a:hover,.menu button:hover{background:#2a303a;color:#fff}
+.menu button:disabled{opacity:.45;cursor:not-allowed}
+.menu .menu-label{font-size:10px;font-weight:800;letter-spacing:1.25px;color:#7f8a99;padding:20px 13px 7px}
+.menu .menu-note{font-size:10px;color:#778394;padding:1px 13px 7px;margin-top:-1px}
 body.sidebar-hidden .sidebar{transform:translateX(-100%)}
-
-/* MAIN */
-
-.main{
-    margin-left:252px;
-    min-height:100vh;
-    transition:margin-left .28s ease;
-}
-
+.main{margin-left:252px;min-height:100vh;transition:margin-left .28s ease}
 body.sidebar-hidden .main{margin-left:0}
-
-/* TOPBAR */
-
-.topbar{
-    position:sticky;
-    top:0;
-    z-index:500;
-    background:var(--surface);
-    padding:13px 24px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-    border-bottom:1px solid var(--line);
-}
-
-.topbar-left{
-    display:flex;
-    align-items:center;
-    gap:14px;
-}
-
-.topbar h2{
-    margin:0;
-    font-size:19px;
-    letter-spacing:-.35px;
-    color:var(--ink);
-}
-
-.toggle-btn{
-    width:38px;
-    height:38px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--surface);
-    color:var(--ink);
-    font-size:19px;
-    cursor:pointer;
-    flex-shrink:0;
-}
-
+.topbar{position:sticky;top:0;z-index:500;background:var(--surface);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.topbar h2{margin:0;font-size:19px;letter-spacing:-.35px;color:var(--ink)}
+.toggle-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:19px;cursor:pointer;flex-shrink:0}
 .toggle-btn:hover{background:var(--page)}
-
-.top-actions{
-    display:flex;
-    gap:7px;
-    flex-wrap:wrap;
-    align-items:center;
-}
-
-.btn{
-    border:1px solid var(--line);
-    border-radius:7px;
-    padding:9px 12px;
-    cursor:pointer;
-    background:var(--surface);
-    color:var(--ink);
-    font-weight:650;
-    font-size:12px;
-    transition:.18s;
-}
-
-.btn:hover{
-    border-color:#9ca9b8;
-    background:var(--page);
-}
-
-.btn.primary{
-    background:var(--navy);
-    border-color:var(--navy);
-    color:#fff;
-}
-
+.top-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);border-radius:7px;padding:9px 12px;cursor:pointer;background:var(--surface);color:var(--ink);font-weight:650;font-size:12px;transition:.18s}
+.btn:hover{border-color:#9ca9b8;background:var(--page)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.primary:hover{filter:brightness(.92)}
-
-.btn.danger{
-    background:transparent;
-    border-color:#e5c9c6;
-    color:#b13b32;
-}
-
-.btn:disabled{
-    opacity:.45;
-    cursor:wait;
-}
-
-.theme-toggle{
-    width:40px;
-    height:40px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--surface);
-    color:var(--ink);
-    font-size:18px;
-    cursor:pointer;
-    display:grid;
-    place-items:center;
-    transition:.2s;
-    flex-shrink:0;
-}
-
-.theme-toggle:hover{
-    background:var(--page);
-    border-color:#9ca9b8;
-}
-
-.status{
-    display:none;
-    margin:12px 20px 0;
-    padding:10px 13px;
-    background:var(--navy-soft);
-    border:1px solid var(--line);
-    border-left:3px solid var(--navy);
-    border-radius:6px;
-    color:var(--navy);
-    font-size:12px;
-    font-weight:600;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-}
-
-/* WORKFLOW */
-
-.workflow-bar{
-    display:flex;
-    align-items:center;
-    gap:0;
-    padding:12px 25px;
-    background:var(--surface);
-    border-bottom:1px solid var(--line);
-    color:var(--muted);
-    font-size:11px;
-    overflow-x:auto;
-}
-
-.workflow-step{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-weight:650;
-    white-space:nowrap;
-}
-
-.workflow-step strong{
-    display:grid;
-    place-items:center;
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    background:var(--page);
-    color:var(--muted);
-    font-size:10px;
-}
-
+.btn.danger{background:transparent;border-color:#e5c9c6;color:#b13b32}
+.btn:disabled{opacity:.45;cursor:wait}
+.theme-toggle{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.2s;flex-shrink:0}
+.theme-toggle:hover{background:var(--page);border-color:#9ca9b8}
+.status{display:none;margin:12px 20px 0;padding:10px 13px;background:var(--navy-soft);border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;color:var(--navy);font-size:12px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.workflow-bar{display:flex;align-items:center;gap:0;padding:12px 25px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto}
+.workflow-step{display:flex;align-items:center;gap:8px;font-weight:650;white-space:nowrap}
+.workflow-step strong{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--page);color:var(--muted);font-size:10px}
 .workflow-step.active{color:var(--navy)}
-
-.workflow-step.active strong{
-    background:var(--navy);
-    color:#fff;
-}
-
+.workflow-step.active strong{background:var(--navy);color:#fff}
 .workflow-step.completed{color:var(--navy)}
-
-.workflow-step.completed strong{
-    background:var(--navy-soft);
-    color:var(--navy);
-}
-
-.workflow-line{
-    height:1px;
-    width:44px;
-    background:var(--line);
-    margin:0 13px;
-    flex-shrink:0;
-}
-
-/* EDITOR LAYOUT */
-
-.editor{
-    display:grid;
-    grid-template-columns:270px minmax(0,1fr) 280px;
-    min-height:calc(100vh - 112px);
-}
-
-.panel{
-    background:var(--surface);
-    padding:19px 17px;
-    border-right:1px solid var(--line);
-    min-width:0;
-    overflow-y:auto;
-}
-
-.panel.right{
-    border-right:0;
-    border-left:1px solid var(--line);
-}
-
-.panel h3{
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.2px;
-    margin:2px 0 15px;
-    color:var(--ink);
-}
-
-.section{
-    padding-bottom:17px;
-    margin-bottom:17px;
-    border-bottom:1px solid var(--line);
-}
-
+.workflow-step.completed strong{background:var(--navy-soft);color:var(--navy)}
+.workflow-line{height:1px;width:44px;background:var(--line);margin:0 13px;flex-shrink:0}
+.editor{display:grid;grid-template-columns:270px minmax(0,1fr) 280px;min-height:calc(100vh - 112px)}
+.panel{background:var(--surface);padding:19px 17px;border-right:1px solid var(--line);min-width:0;overflow-y:auto}
+.panel.right{border-right:0;border-left:1px solid var(--line)}
+.panel h3{font-size:12px;font-weight:800;letter-spacing:.2px;margin:2px 0 15px;color:var(--ink)}
+.section{padding-bottom:17px;margin-bottom:17px;border-bottom:1px solid var(--line)}
 .section:last-child{border-bottom:0}
-
 .field{margin:11px 0}
-
-.field label{
-    display:block;
-    font-size:11px;
-    font-weight:700;
-    color:var(--muted);
-    margin-bottom:6px;
-}
-
-.field input,.field select,
-.panel input:not([type="color"]):not([type="range"]),
-.panel select{
-    width:100%;
-    padding:9px 10px;
-    border:1px solid var(--line);
-    border-radius:7px;
-    background:var(--input);
-    color:var(--ink);
-    outline:none;
-    font-size:12px;
-}
-
-.field input:focus,.field select:focus,
-.panel input:focus,.panel select:focus{
-    border-color:var(--navy);
-    box-shadow:0 0 0 3px #183b6312;
-}
-
-.hint{
-    font-size:10px;
-    line-height:1.7;
-    color:var(--muted);
-    margin:10px 0 0;
-}
-
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.panel input:not([type="color"]):not([type="range"]),.panel select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--input);color:var(--ink);outline:none;font-size:12px}
+.field input:focus,.field select:focus,.panel input:focus,.panel select:focus{border-color:var(--navy);box-shadow:0 0 0 3px #183b6312}
+.hint{font-size:10px;line-height:1.7;color:var(--muted);margin:10px 0 0}
 .panel .hint{text-align:left}
-
-/* MEDIA LIBRARY */
-
-.media-toolbar{
-    display:flex;
-    gap:7px;
-    margin-bottom:10px;
-}
-
-.media-toolbar input{
-    flex:1;
-    min-width:0;
-}
-
-.gallery-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    max-height:440px;
-    overflow-y:auto;
-}
-
-.media-item{
-    border:1px solid var(--line);
-    border-radius:7px;
-    overflow:hidden;
-    cursor:pointer;
-    background:var(--page);
-    transition:.18s;
-}
-
-.media-item:hover{
-    border-color:var(--navy);
-    box-shadow:0 3px 10px #183b6315;
-}
-
-.media-item img{
-    width:100%;
-    height:86px;
-    object-fit:cover;
-    display:block;
-}
-
-.media-item div{
-    font-size:10px;
-    padding:7px;
-    overflow-wrap:anywhere;
-    color:var(--ink);
-}
-
-.empty{
-    font-size:11px;
-    color:var(--muted);
-    text-align:center;
-    padding:18px 5px;
-    grid-column:1/-1;
-}
-
-.media-status{
-    font-size:10px;
-    color:var(--muted);
-    margin:7px 0;
-}
-
-/* IMAGE LIST */
-
-.image-list{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-}
-
-.image-item{
-    border:1px solid var(--line);
-    border-radius:7px;
-    padding:8px;
-    display:grid;
-    grid-template-columns:55px minmax(0,1fr) auto;
-    align-items:center;
-    gap:8px;
-}
-
-.image-item img{
-    width:55px;
-    height:43px;
-    object-fit:cover;
-    border-radius:5px;
-    background:var(--page);
-}
-
-.image-name{
-    font-size:10px;
-    font-weight:700;
-    overflow-wrap:anywhere;
-}
-
-.image-link{
-    font-size:9px;
-    color:var(--muted);
-    margin-top:4px;
-    overflow-wrap:anywhere;
-}
-
-.image-actions{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-}
-
-.image-actions button{
-    border:1px solid var(--line);
-    background:var(--surface);
-    color:var(--ink);
-    border-radius:5px;
-    padding:5px 7px;
-    font-size:10px;
-    cursor:pointer;
-}
-
+.media-toolbar{display:flex;gap:7px;margin-bottom:10px}
+.media-toolbar input{flex:1;min-width:0}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:440px;overflow-y:auto}
+.media-item{border:1px solid var(--line);border-radius:7px;overflow:hidden;cursor:pointer;background:var(--page);transition:.18s}
+.media-item:hover{border-color:var(--navy);box-shadow:0 3px 10px #183b6315}
+.media-item img{width:100%;height:86px;object-fit:cover;display:block}
+.media-item div{font-size:10px;padding:7px;overflow-wrap:anywhere;color:var(--ink)}
+.empty{font-size:11px;color:var(--muted);text-align:center;padding:18px 5px;grid-column:1/-1}
+.media-status{font-size:10px;color:var(--muted);margin:7px 0}
+.image-list{display:flex;flex-direction:column;gap:8px}
+.image-item{border:1px solid var(--line);border-radius:7px;padding:8px;display:grid;grid-template-columns:55px minmax(0,1fr) auto;align-items:center;gap:8px}
+.image-item img{width:55px;height:43px;object-fit:cover;border-radius:5px;background:var(--page)}
+.image-name{font-size:10px;font-weight:700;overflow-wrap:anywhere}
+.image-link{font-size:9px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.image-actions{display:flex;flex-direction:column;gap:4px}
+.image-actions button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;padding:5px 7px;font-size:10px;cursor:pointer}
 .image-actions button:hover{background:var(--page)}
-
-.image-actions button.delete{
-    color:var(--danger);
-}
-
-/* CANVAS / PREVIEW */
-
-.canvas-area{
-    padding:22px 24px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    min-width:0;
-    gap:13px;
-}
-
-.canvas-heading{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-
-.canvas-heading h3{
-    margin:0;
-    font-size:13px;
-    font-weight:800;
-}
-
-.canvas-heading span{
-    color:var(--muted);
-    font-size:10px;
-}
-
-.canvas-toolbar{
-    display:flex;
-    gap:7px;
-    flex-wrap:wrap;
-    justify-content:flex-end;
-    width:100%;
-}
-
-.canvas-shell{
-    width:100%;
-    max-width:1200px;
-    background:var(--canvas-bg);
-    border:1px solid var(--line);
-    border-radius:9px;
-    padding:18px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    min-height:300px;
-}
-
-.preview-stage{
-    width:100%;
-    min-height:250px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--surface);
-    border-radius:7px;
-    overflow:hidden;
-}
-
-.slideshow-preview{
-    width:100%;
-    height:var(--preview-height,320px);
-    background:var(--preview-bg,#fff);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:var(--preview-gap,10px);
-    padding:15px;
-    overflow:hidden;
-    position:relative;
-    font-family:Arial,sans-serif;
-}
-
-.slide-card{
-    flex:1;
-    min-width:0;
-    height:100%;
-    overflow:hidden;
-    border-radius:var(--preview-radius,7px);
-    position:relative;
-    background:#dce3ec;
-}
-
-.slide-card img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-}
-
-.slide-card a{
-    display:block;
-    width:100%;
-    height:100%;
-}
-
-.slideshow-preview.hero .slide-card{
-    flex:none;
-    width:100%;
-}
-
+.image-actions button.delete{color:var(--danger)}
+.canvas-area{padding:22px 24px;display:flex;flex-direction:column;align-items:center;min-width:0;gap:13px}
+.canvas-heading{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.canvas-heading h3{margin:0;font-size:13px;font-weight:800}
+.canvas-heading span{color:var(--muted);font-size:10px}
+.canvas-toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;width:100%}
+.canvas-shell{width:100%;max-width:1200px;background:var(--canvas-bg);border:1px solid var(--line);border-radius:9px;padding:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:300px}
+.preview-stage{width:100%;min-height:250px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:7px;overflow:hidden}
+.slideshow-preview{width:100%;height:var(--preview-height,320px);background:var(--preview-bg,#fff);display:flex;align-items:center;justify-content:center;gap:var(--preview-gap,10px);padding:15px;overflow:hidden;position:relative;font-family:Arial,sans-serif}
+.slide-card{flex:1;min-width:0;height:100%;overflow:hidden;border-radius:var(--preview-radius,7px);position:relative;background:#dce3ec}
+.slide-card img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-card a{display:block;width:100%;height:100%}
+.slideshow-preview.hero .slide-card{flex:none;width:100%}
 .slideshow-preview.split .slide-card{flex:1}
 .slideshow-preview.vertical{flex-direction:column}
 .slideshow-preview.vertical .slide-card{width:100%;min-height:60px}
@@ -633,482 +109,178 @@ body.sidebar-hidden .main{margin-left:0}
 .slideshow-preview.masonry .slide-card:nth-child(even){height:75%}
 .slideshow-preview.coverflow .slide-card:nth-child(2){flex:1.5}
 .slideshow-preview.filmstrip .slide-card{border:3px solid white}
-.slideshow-preview.stacked .slide-card{
-    position:absolute;
-    width:38%;
-    height:80%;
-    flex:none;
-}
+.slideshow-preview.stacked .slide-card{position:absolute;width:38%;height:80%;flex:none}
 .slideshow-preview.stacked .slide-card:nth-child(1){transform:translateX(-25px) rotate(-10deg)}
 .slideshow-preview.stacked .slide-card:nth-child(2){transform:translateX(25px) rotate(10deg)}
 .slideshow-preview.stacked .slide-card:nth-child(3){transform:translateY(-3px)}
 .slideshow-preview.team .slide-card{border-radius:50% 50% 8px 8px}
-
-.slide-caption{
-    position:absolute;
-    bottom:0;
-    left:0;
-    right:0;
-    padding:20px 10px 10px;
-    color:white;
-    font-size:11px;
-    font-weight:bold;
-    background:linear-gradient(transparent,#0009);
-}
-
-.preview-empty{
-    color:var(--muted);
-    font-size:12px;
-    text-align:center;
-    padding:20px;
-}
-
-/* SETTINGS */
-
-.setting-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-}
-
-.setting-row label{
-    font-size:11px;
-    color:var(--muted);
-    font-weight:700;
-}
-
+.slide-caption{position:absolute;bottom:0;left:0;right:0;padding:20px 10px 10px;color:white;font-size:11px;font-weight:bold;background:linear-gradient(transparent,#0009)}
+.preview-empty{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.setting-row label{font-size:11px;color:var(--muted);font-weight:700}
 .setting-row input[type=range]{width:115px}
-
-.setting-row input[type=color]{
-    width:40px;
-    height:30px;
-    border:0;
-    background:none;
-    cursor:pointer;
-}
-
-.setting-row select{
-    max-width:145px;
-    padding:7px;
-    border:1px solid var(--line);
-    border-radius:6px;
-    font-size:11px;
-    background:var(--input);
-    color:var(--ink);
-}
-
-.value-label{
-    font-size:10px;
-    color:var(--muted);
-    min-width:30px;
-    text-align:right;
-}
-
-.mode-bar{
-    display:flex;
-    gap:7px;
-    margin-bottom:15px;
-}
-
-.mode-btn{
-    flex:1;
-    padding:9px 10px;
-    border:1px solid var(--line);
-    background:var(--surface);
-    color:var(--muted);
-    border-radius:7px;
-    cursor:pointer;
-    font-size:11px;
-    font-weight:700;
-}
-
-.mode-btn.active{
-    background:var(--navy);
-    color:white;
-    border-color:var(--navy);
-}
-
+.setting-row input[type=color]{width:40px;height:30px;border:0;background:none;cursor:pointer}
+.setting-row select{max-width:145px;padding:7px;border:1px solid var(--line);border-radius:6px;font-size:11px;background:var(--input);color:var(--ink)}
+.value-label{font-size:10px;color:var(--muted);min-width:30px;text-align:right}
+.mode-bar{display:flex;gap:7px;margin-bottom:15px}
+.mode-btn{flex:1;padding:9px 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;cursor:pointer;font-size:11px;font-weight:700}
+.mode-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
 .hidden{display:none!important}
-
-.footer-actions{
-    display:flex;
-    gap:8px;
-    margin-top:15px;
-}
-
+.footer-actions{display:flex;gap:8px;margin-top:15px}
 .footer-actions button{flex:1}
-
 .mobile-overlay{display:none}
-
-.toast{
-    position:fixed;
-    bottom:24px;
-    right:24px;
-    background:#17191d;
-    color:white;
-    padding:13px 18px;
-    border-radius:8px;
-    font-size:12px;
-    display:none;
-    z-index:3000;
-    max-width:90%;
-    box-shadow:0 5px 20px #0002;
-}
-
+.toast{position:fixed;bottom:24px;right:24px;background:#17191d;color:white;padding:13px 18px;border-radius:8px;font-size:12px;display:none;z-index:3000;max-width:90%;box-shadow:0 5px 20px #0002}
 .toast.show{display:block}
-
-/* RESPONSIVE */
-
 @media(max-width:1250px){
-    .editor{grid-template-columns:240px minmax(0,1fr)}
-    .panel.right{
-        grid-column:1/-1;
-        border-left:0;
-        border-top:1px solid var(--line);
-    }
-    .panel.right .field{max-width:450px}
+ .editor{grid-template-columns:240px minmax(0,1fr)}
+ .panel.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+ .panel.right .field{max-width:450px}
 }
-
 @media(max-width:850px){
-    .main{margin-left:0}
-    .sidebar{transform:translateX(-100%)}
-
-    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
-
-    body:not(.sidebar-hidden) .mobile-overlay{
-        display:block;
-        position:fixed;
-        inset:0;
-        background:#0007;
-        z-index:900;
-    }
-
-    .editor{display:flex;flex-direction:column}
-
-    .panel{
-        border-right:0;
-        border-bottom:1px solid var(--line);
-    }
-
-    .panel.right{
-        border-left:0;
-        border-top:1px solid var(--line);
-    }
-
-    .canvas-area{padding:14px}
-    .canvas-shell{padding:8px;min-height:220px}
-    .topbar{padding:12px 14px}
-    .workflow-bar{padding:10px 15px}
+ .main{margin-left:0}.sidebar{transform:translateX(-100%)}
+ body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+ body:not(.sidebar-hidden) .mobile-overlay{display:block;position:fixed;inset:0;background:#0007;z-index:900}
+ .editor{display:flex;flex-direction:column}
+ .panel{border-right:0;border-bottom:1px solid var(--line)}
+ .panel.right{border-left:0;border-top:1px solid var(--line)}
+ .canvas-area{padding:14px}.canvas-shell{padding:8px;min-height:220px}
+ .topbar{padding:12px 14px}.workflow-bar{padding:10px 15px}
 }
-
 @media(max-width:550px){
-    .topbar{align-items:flex-start}
-    .topbar-left{gap:10px}
-    .topbar h2{font-size:17px}
-    .top-actions{width:100%}
-    .top-actions .btn{flex:1}
-    .workflow-line{width:20px;margin:0 7px}
-    .canvas-area{padding:10px}
-    .panel{padding:16px}
-    .canvas-heading{align-items:flex-start;flex-direction:column}
+ .topbar{align-items:flex-start}.topbar-left{gap:10px}.topbar h2{font-size:17px}
+ .top-actions{width:100%}.top-actions .btn{flex:1}
+ .workflow-line{width:20px;margin:0 7px}
+ .canvas-area{padding:10px}.panel{padding:16px}
+ .canvas-heading{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 
 <body class="sidebar-hidden">
-
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
-    <div class="logo">
-        FELCRA Banner Builder
-        <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
-    </div>
-
-    <nav class="menu">
-        <a href="../dashboard.html" data-i18n="dashboard">▦ &nbsp; Dashboard</a>
-
-        <div class="menu-label">GALLERY MANAGEMENT</div>
-        <a href="../media-library.html" data-i18n="mediaLibrary">▣ &nbsp; Media Library</a>
-
-        <div class="menu-label">DESIGN TOOLS</div>
-        <a href="../banners/builder.html" data-i18n="bannerBuilder">▤ &nbsp; Banner Builder</a>
-        <a href="index.html" class="active" data-i18n="slideshowBuilder">▧ &nbsp; Slideshow Builder</a>
-        <a href="../embed-generator.html" data-i18n="embedGenerator">⌘ &nbsp; HTML Embed Generator</a>
-
-        <div class="menu-label">ADMINISTRATION</div>
-        <button type="button" disabled data-i18n="userManagement">♙ &nbsp; User Management</button>
-        <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
-        <button type="button" disabled data-i18n="settings">⚙ &nbsp; Settings</button>
-        <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
-        <button type="button" id="logoutBtn" onclick="logout()">↪ &nbsp; Log Keluar</button>
-    </nav>
+ <div class="logo">FELCRA Banner Builder<span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span></div>
+ <nav class="menu">
+  <a href="../dashboard.html" data-i18n="dashboard">▦ &nbsp; Dashboard</a>
+  <div class="menu-label">GALLERY MANAGEMENT</div>
+  <a href="../media-library.html" data-i18n="mediaLibrary">▣ &nbsp; Media Library</a>
+  <div class="menu-label">DESIGN TOOLS</div>
+  <a href="../banners/builder.html" data-i18n="bannerBuilder">▤ &nbsp; Banner Builder</a>
+  <a href="index.html" class="active" data-i18n="slideshowBuilder">▧ &nbsp; Slideshow Builder</a>
+  <a href="../embed-generator.html" data-i18n="embedGenerator">⌘ &nbsp; HTML Embed Generator</a>
+  <div class="menu-label">ADMINISTRATION</div>
+  <button type="button" disabled data-i18n="userManagement">♙ &nbsp; User Management</button>
+  <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
+  <button type="button" disabled data-i18n="settings">⚙ &nbsp; Settings</button>
+  <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
+  <button type="button" id="logoutBtn" onclick="logout()">↪ &nbsp; Log Keluar</button>
+ </nav>
 </aside>
 
 <main class="main">
-
 <header class="topbar">
-    <div class="topbar-left">
-        <button class="toggle-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
-        <h2 data-i18n="pageTitle">Customize Template</h2>
-    </div>
-
-    <div class="top-actions">
-        <a href="index.html" class="btn" style="text-decoration:none" data-i18n="backTemplate">← Kembali ke Template</a>
-        <button class="btn primary" id="saveTopBtn" onclick="saveProject()" data-i18n="saveProject">Simpan Projek</button>
-        <button class="theme-toggle" id="themeToggle" type="button" title="Tukar ke Dark Mode">🌙</button>
-        <button class="btn" id="languageBtn" type="button">EN</button>
-    </div>
+ <div class="topbar-left">
+  <button class="toggle-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+  <h2 data-i18n="pageTitle">Customize Template</h2>
+ </div>
+ <div class="top-actions">
+  <a href="index.html" class="btn" style="text-decoration:none" data-i18n="backTemplate">← Kembali ke Template</a>
+  <button class="btn primary" id="saveTopBtn" onclick="saveProject()" data-i18n="saveProject">Simpan Projek</button>
+  <button class="theme-toggle" id="themeToggle" type="button" title="Tukar ke Dark Mode">🌙</button>
+  <button class="btn" id="languageBtn" type="button">EN</button>
+ </div>
 </header>
 
 <div class="workflow-bar" aria-label="Aliran kerja slideshow">
-    <div class="workflow-step completed">
-        <strong>1</strong>
-        <span data-i18n="step1">Pilih Template</span>
-    </div>
-    <div class="workflow-line"></div>
-    <div class="workflow-step active">
-        <strong>2</strong>
-        <span data-i18n="step2">Customize Template</span>
-    </div>
-    <div class="workflow-line"></div>
-    <div class="workflow-step">
-        <strong>3</strong>
-        <span data-i18n="step3">Upload & Urus Aset</span>
-    </div>
-    <div class="workflow-line"></div>
-    <div class="workflow-step">
-        <strong>4</strong>
-        <span data-i18n="step4">Embed Gallery</span>
-    </div>
+ <div class="workflow-step completed"><strong>1</strong><span data-i18n="step1">Pilih Template</span></div>
+ <div class="workflow-line"></div>
+ <div class="workflow-step active"><strong>2</strong><span data-i18n="step2">Customize Template</span></div>
+ <div class="workflow-line"></div>
+ <div class="workflow-step"><strong>3</strong><span data-i18n="step3">Upload & Urus Aset</span></div>
+ <div class="workflow-line"></div>
+ <div class="workflow-step"><strong>4</strong><span data-i18n="step4">Embed Gallery</span></div>
 </div>
 
 <div class="status" id="status"></div>
 
 <div class="editor">
-
-<!-- LEFT PANEL: MEDIA -->
-
 <aside class="panel">
+ <div class="section">
+  <h3 data-i18n="projectInfo">MAKLUMAT PROJEK</h3>
+  <div class="field"><label data-i18n="projectName">Nama Projek Slideshow</label><input id="projectName" type="text" placeholder="Contoh: Banner Utama Portal"></div>
+  <div class="field"><label data-i18n="saveName">Nama Simpanan</label><input id="saveName" type="text" placeholder="Nama projek saya"></div>
+ </div>
 
-    <div class="section">
-        <h3 data-i18n="projectInfo">MAKLUMAT PROJEK</h3>
+ <div class="section">
+  <h3 data-i18n="mediaLibrary">MEDIA LIBRARY</h3>
+  <div class="media-toolbar"><input type="search" id="mediaSearch" placeholder="Cari gambar..." data-i18n-placeholder="searchImage"></div>
+  <div class="media-status" id="mediaPickerStatus">Memuatkan gambar...</div>
+  <div class="gallery-grid" id="mediaGrid"><div class="empty" data-i18n="loadingImages">Memuatkan gambar...</div></div>
+  <p class="hint" data-i18n="mediaHint">Klik gambar untuk memasukkannya ke dalam slideshow.</p>
+ </div>
 
-        <div class="field">
-            <label data-i18n="projectName">Nama Projek Slideshow</label>
-            <input id="projectName" type="text" placeholder="Contoh: Banner Utama Portal">
-        </div>
+ <div class="section">
+  <h3 data-i18n="manualImage">TAMBAH MELALUI URL</h3>
+  <div class="field"><label data-i18n="imageUrl">URL Gambar</label><input id="imageUrl" type="url" placeholder="https://ik.imagekit.io/..."></div>
+  <div class="field"><label data-i18n="destinationLink">Pautan Destinasi (Pilihan)</label><input id="imageLink" type="url" placeholder="https://www.felcra.com.my"></div>
+  <button class="btn primary" id="addImageBtn" style="width:100%" onclick="addImage()" data-i18n="addImage">+ Tambah Gambar</button>
+ </div>
 
-        <div class="field">
-            <label data-i18n="saveName">Nama Simpanan</label>
-            <input id="saveName" type="text" placeholder="Nama projek saya">
-        </div>
-    </div>
-
-    <div class="section">
-        <h3 data-i18n="mediaLibrary">MEDIA LIBRARY</h3>
-
-        <div class="media-toolbar">
-            <input type="search" id="mediaSearch" placeholder="Cari gambar..." data-i18n-placeholder="searchImage">
-        </div>
-
-        <div class="media-status" id="mediaPickerStatus">Memuatkan gambar...</div>
-
-        <div class="gallery-grid" id="mediaGrid">
-            <div class="empty" data-i18n="loadingImages">Memuatkan gambar...</div>
-        </div>
-
-        <p class="hint" data-i18n="mediaHint">
-            Klik gambar untuk memasukkannya ke dalam slideshow.
-        </p>
-    </div>
-
-    <div class="section">
-        <h3 data-i18n="manualImage">TAMBAH MELALUI URL</h3>
-
-        <div class="field">
-            <label data-i18n="imageUrl">URL Gambar</label>
-            <input id="imageUrl" type="url" placeholder="https://ik.imagekit.io/...">
-        </div>
-
-        <div class="field">
-            <label data-i18n="destinationLink">Pautan Destinasi (Pilihan)</label>
-            <input id="imageLink" type="url" placeholder="https://www.felcra.com.my">
-        </div>
-
-        <button class="btn primary" id="addImageBtn" style="width:100%" onclick="addImage()" data-i18n="addImage">
-            + Tambah Gambar
-        </button>
-    </div>
-
-    <div class="section">
-        <h3 data-i18n="imageList">SENARAI GAMBAR SLIDESHOW</h3>
-        <div class="image-list" id="imageList">
-            <div class="empty" data-i18n="emptyImages">Belum ada gambar dimasukkan.</div>
-        </div>
-    </div>
-
+ <div class="section">
+  <h3 data-i18n="imageList">SENARAI GAMBAR SLIDESHOW</h3>
+  <div class="image-list" id="imageList"><div class="empty" data-i18n="emptyImages">Belum ada gambar dimasukkan.</div></div>
+ </div>
 </aside>
-
-<!-- CENTER PANEL: PREVIEW -->
 
 <section class="canvas-area">
-
-    <div class="canvas-heading">
-        <h3 data-i18n="livePreview">Live Preview</h3>
-        <span data-i18n="previewDescription">Pratonton paparan slideshow</span>
-    </div>
-
-    <div class="canvas-toolbar">
-        <button class="btn" onclick="setMode('easy')" id="easyModeBtn" data-i18n="easyMode">Easy Mode</button>
-        <button class="btn" onclick="setMode('advanced')" id="advancedModeBtn" data-i18n="advancedMode">Advanced Mode</button>
-        <button class="btn" onclick="updatePreview()" data-i18n="refreshPreview">↻ Refresh Preview</button>
-    </div>
-
-    <div class="canvas-shell">
-        <div class="preview-stage">
-            <div class="slideshow-preview" id="slideshowPreview">
-                <div class="preview-empty" data-i18n="previewEmpty">Preview akan dipaparkan di sini.</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="hint" data-i18n="previewHint">
-        Perubahan tetapan akan dipaparkan secara langsung dalam Live Preview.
-    </div>
-
+ <div class="canvas-heading"><h3 data-i18n="livePreview">Live Preview</h3><span data-i18n="previewDescription">Pratonton paparan slideshow</span></div>
+ <div class="canvas-toolbar">
+  <button class="btn" onclick="setMode('easy')" id="easyModeBtn" data-i18n="easyMode">Easy Mode</button>
+  <button class="btn" onclick="setMode('advanced')" id="advancedModeBtn" data-i18n="advancedMode">Advanced Mode</button>
+  <button class="btn" onclick="updatePreview()" data-i18n="refreshPreview">↻ Refresh Preview</button>
+ </div>
+ <div class="canvas-shell"><div class="preview-stage"><div class="slideshow-preview" id="slideshowPreview"><div class="preview-empty" data-i18n="previewEmpty">Preview akan dipaparkan di sini.</div></div></div></div>
+ <div class="hint" data-i18n="previewHint">Perubahan tetapan akan dipaparkan secara langsung dalam Live Preview.</div>
 </section>
 
-<!-- RIGHT PANEL: SETTINGS -->
-
 <aside class="panel right">
+ <div class="section">
+  <h3 data-i18n="displaySettings">TETAPAN PAPARAN</h3>
+  <div class="field"><label data-i18n="displayMode">Jenis Paparan</label>
+   <select id="displayMode" onchange="updatePreview()">
+    <option value="slider">Slider</option><option value="gallery">Gallery</option><option value="hero">Hero Banner</option><option value="vertical">Vertical Slider</option><option value="coverflow">3D Coverflow</option><option value="stacked">Stacked Cards</option><option value="filmstrip">Filmstrip</option><option value="team">Team Cards</option><option value="masonry">Masonry</option>
+   </select>
+  </div>
+  <div class="field"><label data-i18n="deviceMode">Format Preview</label>
+   <select id="deviceMode" onchange="updatePreview()"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select>
+  </div>
+ </div>
 
-    <div class="section">
-        <h3 data-i18n="displaySettings">TETAPAN PAPARAN</h3>
+ <div class="section" id="basicSettings">
+  <h3 data-i18n="basicSettings">TETAPAN ASAS</h3>
+  <div class="field"><label data-i18n="slideHeight">Tinggi Paparan</label><input type="range" id="slideHeight" min="120" max="600" value="260" oninput="updatePreview()"><div class="setting-row"><span class="hint">120px – 600px</span><span class="value-label" id="heightValue">260px</span></div></div>
+  <div class="field"><label data-i18n="slideGap">Jarak Gambar</label><input type="range" id="slideGap" min="0" max="40" value="10" oninput="updatePreview()"><div class="setting-row"><span class="hint">0px – 40px</span><span class="value-label" id="gapValue">10px</span></div></div>
+  <div class="field"><label data-i18n="slideRadius">Bucu Gambar</label><input type="range" id="slideRadius" min="0" max="40" value="7" oninput="updatePreview()"><div class="setting-row"><span class="hint">0px – 40px</span><span class="value-label" id="radiusValue">7px</span></div></div>
+ </div>
 
-        <div class="field">
-            <label data-i18n="displayMode">Jenis Paparan</label>
-            <select id="displayMode" onchange="updatePreview()">
-                <option value="slider">Slider</option>
-                <option value="gallery">Gallery</option>
-                <option value="hero">Hero Banner</option>
-                <option value="vertical">Vertical Slider</option>
-                <option value="coverflow">3D Coverflow</option>
-                <option value="stacked">Stacked Cards</option>
-                <option value="filmstrip">Filmstrip</option>
-                <option value="team">Team Cards</option>
-                <option value="masonry">Masonry</option>
-            </select>
-        </div>
+ <div class="section hidden" id="advancedSettings">
+  <h3 data-i18n="advancedSettings">ADVANCED SETTINGS</h3>
+  <div class="setting-row"><label data-i18n="backgroundColor">Warna Latar</label><input type="color" id="bgColor" value="#ffffff" oninput="updatePreview()"></div>
+  <div class="setting-row"><label data-i18n="themeColor">Warna Tema</label><input type="color" id="themeColor" value="#183b63" oninput="updatePreview()"></div>
+  <div class="setting-row"><label data-i18n="animationSpeed">Kelajuan Animasi</label><select id="animationSpeed"><option value="2000" data-i18n="fast">Pantas</option><option value="4000" selected data-i18n="medium">Sederhana</option><option value="7000" data-i18n="slow">Perlahan</option></select></div>
+  <div class="setting-row"><label data-i18n="animationType">Jenis Animasi</label><select id="animationType"><option value="slide">Slide</option><option value="fade">Fade</option><option value="zoom">Zoom</option></select></div>
+  <div class="setting-row"><label data-i18n="fontFamily">Font</label><select id="fontFamily" onchange="updatePreview()"><option value="Arial">Arial</option><option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option><option value="Georgia">Georgia</option></select></div>
+ </div>
 
-        <div class="field">
-            <label data-i18n="deviceMode">Format Preview</label>
-            <select id="deviceMode" onchange="updatePreview()">
-                <option value="desktop">Desktop</option>
-                <option value="tablet">Tablet</option>
-                <option value="mobile">Mobile</option>
-            </select>
-        </div>
-    </div>
-
-    <div class="section" id="basicSettings">
-        <h3 data-i18n="basicSettings">TETAPAN ASAS</h3>
-
-        <div class="field">
-            <label data-i18n="slideHeight">Tinggi Paparan</label>
-            <input type="range" id="slideHeight" min="120" max="600" value="260" oninput="updatePreview()">
-            <div class="setting-row">
-                <span class="hint">120px – 600px</span>
-                <span class="value-label" id="heightValue">260px</span>
-            </div>
-        </div>
-
-        <div class="field">
-            <label data-i18n="slideGap">Jarak Gambar</label>
-            <input type="range" id="slideGap" min="0" max="40" value="10" oninput="updatePreview()">
-            <div class="setting-row">
-                <span class="hint">0px – 40px</span>
-                <span class="value-label" id="gapValue">10px</span>
-            </div>
-        </div>
-
-        <div class="field">
-            <label data-i18n="slideRadius">Bucu Gambar</label>
-            <input type="range" id="slideRadius" min="0" max="40" value="7" oninput="updatePreview()">
-            <div class="setting-row">
-                <span class="hint">0px – 40px</span>
-                <span class="value-label" id="radiusValue">7px</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="section hidden" id="advancedSettings">
-        <h3 data-i18n="advancedSettings">ADVANCED SETTINGS</h3>
-
-        <div class="setting-row">
-            <label data-i18n="backgroundColor">Warna Latar</label>
-            <input type="color" id="bgColor" value="#ffffff" oninput="updatePreview()">
-        </div>
-
-        <div class="setting-row">
-            <label data-i18n="themeColor">Warna Tema</label>
-            <input type="color" id="themeColor" value="#183b63" oninput="updatePreview()">
-        </div>
-
-        <div class="setting-row">
-            <label data-i18n="animationSpeed">Kelajuan Animasi</label>
-            <select id="animationSpeed">
-                <option value="2000" data-i18n="fast">Pantas</option>
-                <option value="4000" selected data-i18n="medium">Sederhana</option>
-                <option value="7000" data-i18n="slow">Perlahan</option>
-            </select>
-        </div>
-
-        <div class="setting-row">
-            <label data-i18n="animationType">Jenis Animasi</label>
-            <select id="animationType">
-                <option value="slide">Slide</option>
-                <option value="fade">Fade</option>
-                <option value="zoom">Zoom</option>
-            </select>
-        </div>
-
-        <div class="setting-row">
-            <label data-i18n="fontFamily">Font</label>
-            <select id="fontFamily" onchange="updatePreview()">
-                <option value="Arial">Arial</option>
-                <option value="Verdana">Verdana</option>
-                <option value="Tahoma">Tahoma</option>
-                <option value="Georgia">Georgia</option>
-            </select>
-        </div>
-    </div>
-
-    <div class="section">
-        <h3 data-i18n="saveProjectHeading">SIMPAN PROJEK</h3>
-
-        <p class="hint" data-i18n="saveNote">
-            Projek akan disimpan ke Supabase dan boleh dibuka semula melalui Pengurusan Projek Slideshow.
-        </p>
-
-        <button class="btn primary" id="saveProjectBtn" style="width:100%;margin-top:12px" onclick="saveProject()" data-i18n="saveConfiguration">
-            Simpan Konfigurasi
-        </button>
-
-        <button class="btn" style="width:100%;margin-top:8px" onclick="loadProject()" data-i18n="reloadSave">
-            Muat Semula Simpanan
-        </button>
-
-        <div class="footer-actions">
-            <button class="btn danger" onclick="resetEditor()" data-i18n="reset">Reset</button>
-            <a href="projects.html" class="btn" style="text-decoration:none;text-align:center" data-i18n="projects">Projek</a>
-        </div>
-    </div>
-
+ <div class="section">
+  <h3 data-i18n="saveProjectHeading">SIMPAN PROJEK</h3>
+  <p class="hint" data-i18n="saveNote">Projek akan disimpan ke Supabase dan boleh dibuka semula melalui Pengurusan Projek Slideshow.</p>
+  <button class="btn primary" id="saveProjectBtn" style="width:100%;margin-top:12px" onclick="saveProject()" data-i18n="saveConfiguration">Simpan Konfigurasi</button>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="loadProject()" data-i18n="reloadSave">Muat Semula Simpanan</button>
+  <div class="footer-actions"><button class="btn danger" onclick="resetEditor()" data-i18n="reset">Reset</button><a href="projects.html" class="btn" style="text-decoration:none;text-align:center" data-i18n="projects">Projek</a></div>
+ </div>
 </aside>
-
 </div>
 </main>
 
@@ -1118,1049 +290,708 @@ body.sidebar-hidden .main{margin-left:0}
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase=createClient(
-    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
-    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+ "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+ "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
 );
 
-let selectedTemplate=null;
-let images=[];
-let currentMode="easy";
-let mediaLibraryImages=[];
-let toastTimer;
-let currentProjectId=null;
-let currentUser=null;
+let selectedTemplate=null,images=[],currentMode="easy",mediaLibraryImages=[];
+let toastTimer,currentProjectId=null,currentUser=null;
 let currentLanguage=localStorage.getItem("felcra_language")||"ms";
 
 const descriptions={
-    hero:"Slider gambar besar untuk paparan utama.",
-    responsive:"Paparan responsif untuk desktop, tablet dan telefon.",
-    split:"Gabungan imej dan teks dalam dua bahagian.",
-    grid:"Galeri imej dalam susunan grid.",
-    masonry:"Susunan gambar tidak seragam.",
-    cards:"Paparan imej berbentuk kad promosi.",
-    news:"Susun atur berita dan pengumuman.",
-    vertical:"Slider dengan susunan menegak.",
-    coverflow:"Gaya 3D dengan imej utama di tengah.",
-    team:"Kad profil untuk paparan ahli pasukan.",
-    stack:"Kad imej bertindih.",
-    film:"Paparan imej seperti jalur filem.",
-    horizontal:"Galeri imej melintang."
+ hero:"Slider gambar besar untuk paparan utama.",
+ responsive:"Paparan responsif untuk desktop, tablet dan telefon.",
+ split:"Gabungan imej dan teks dalam dua bahagian.",
+ grid:"Galeri imej dalam susunan grid.",
+ masonry:"Susunan gambar tidak seragam.",
+ cards:"Paparan imej berbentuk kad promosi.",
+ news:"Susun atur berita dan pengumuman.",
+ vertical:"Slider dengan susunan menegak.",
+ coverflow:"Gaya 3D dengan imej utama di tengah.",
+ team:"Kad profil untuk paparan ahli pasukan.",
+ stack:"Kad imej bertindih.",
+ film:"Paparan imej seperti jalur filem.",
+ horizontal:"Galeri imej melintang."
 };
 
 const translations={
-    ms:{
-        systemDescription:"Sistem Pengurusan Kandungan",
-        dashboard:"▦ &nbsp; Dashboard",
-        mediaLibrary:"▣ &nbsp; Media Library",
-        bannerBuilder:"▤ &nbsp; Banner Builder",
-        slideshowBuilder:"▧ &nbsp; Slideshow Builder",
-        embedGenerator:"⌘ &nbsp; HTML Embed Generator",
-        userManagement:"♙ &nbsp; User Management",
-        settings:"⚙ &nbsp; Settings",
-        logout:"↪ &nbsp; Log Keluar",
-        comingSoon:"Coming Soon",
-        pageTitle:"Customize Template",
-        backTemplate:"← Kembali ke Template",
-        saveProject:"Simpan Projek",
-        step1:"Pilih Template",
-        step2:"Customize Template",
-        step3:"Upload & Urus Aset",
-        step4:"Embed Gallery",
-        projectInfo:"MAKLUMAT PROJEK",
-        projectName:"Nama Projek Slideshow",
-        saveName:"Nama Simpanan",
-        mediaLibraryHeading:"MEDIA LIBRARY",
-        searchImage:"Cari gambar...",
-        loadingImages:"Memuatkan gambar...",
-        mediaHint:"Klik gambar untuk memasukkannya ke dalam slideshow.",
-        manualImage:"TAMBAH MELALUI URL",
-        imageUrl:"URL Gambar",
-        destinationLink:"Pautan Destinasi (Pilihan)",
-        addImage:"+ Tambah Gambar",
-        imageList:"SENARAI GAMBAR SLIDESHOW",
-        emptyImages:"Belum ada gambar dimasukkan.",
-        livePreview:"Live Preview",
-        previewDescription:"Pratonton paparan slideshow",
-        easyMode:"Easy Mode",
-        advancedMode:"Advanced Mode",
-        refreshPreview:"↻ Refresh Preview",
-        previewEmpty:"Preview akan dipaparkan di sini.",
-        previewHint:"Perubahan tetapan akan dipaparkan secara langsung dalam Live Preview.",
-        displaySettings:"TETAPAN PAPARAN",
-        displayMode:"Jenis Paparan",
-        deviceMode:"Format Preview",
-        basicSettings:"TETAPAN ASAS",
-        slideHeight:"Tinggi Paparan",
-        slideGap:"Jarak Gambar",
-        slideRadius:"Bucu Gambar",
-        advancedSettings:"ADVANCED SETTINGS",
-        backgroundColor:"Warna Latar",
-        themeColor:"Warna Tema",
-        animationSpeed:"Kelajuan Animasi",
-        fast:"Pantas",
-        medium:"Sederhana",
-        slow:"Perlahan",
-        animationType:"Jenis Animasi",
-        fontFamily:"Font",
-        saveProjectHeading:"SIMPAN PROJEK",
-        saveNote:"Projek akan disimpan ke Supabase dan boleh dibuka semula melalui Pengurusan Projek Slideshow.",
-        saveConfiguration:"Simpan Konfigurasi",
-        reloadSave:"Muat Semula Simpanan",
-        reset:"Reset",
-        projects:"Projek",
-        mediaLoading:"Memuatkan gambar daripada Media Library...",
-        noImagesFound:"Belum ada gambar dalam Media Library.",
-        noSearchResults:"Tiada gambar yang sepadan dengan carian.",
-        useImage:"Gunakan Gambar",
-        imageAlreadyAdded:"Gambar ini sudah dimasukkan.",
-        imageAdded:"Gambar berjaya dimasukkan.",
-        enterImageUrl:"Sila masukkan URL gambar.",
-        invalidImageUrl:"URL gambar tidak sah.",
-        invalidDestination:"Pautan destinasi tidak sah.",
-        imageLoadFailed:"Gambar tidak dapat dimuatkan. Semak URL.",
-        imageDeleted:"Gambar dipadam.",
-        selectTemplateFirst:"Sila pilih template dahulu.",
-        addAtLeastOne:"Masukkan sekurang-kurangnya satu gambar.",
-        saving:"Menyimpan...",
-        saved:"Projek berjaya disimpan ke Supabase.",
-        saveFailed:"Gagal menyimpan projek: ",
-        loadingProject:"Memuatkan projek...",
-        projectLoaded:"Projek berjaya dimuatkan.",
-        projectNotFound:"Projek tidak dijumpai.",
-        reloadSuccess:"Simpanan tempatan berjaya dimuatkan.",
-        noSave:"Tiada simpanan dijumpai.",
-        resetConfirm:"Anda pasti mahu reset semua tetapan dan gambar?",
-        resetDone:"Editor telah direset. Tekan Simpan untuk menyimpan perubahan.",
-        sessionExpired:"Sesi log masuk tamat. Sila log masuk semula.",
-        editorFailed:"Gagal memulakan editor: ",
-        logoutConfirm:"Anda pasti mahu log keluar?",
-        logoutFailed:"Gagal log keluar: ",
-        noTemplate:"Tiada Template Dipilih",
-        returnTemplate:"Sila kembali ke galeri dan pilih template dahulu.",
-        moduleComing:"Modul ini akan dibangunkan kemudian."
-    },
-    en:{
-        systemDescription:"Content Management System",
-        dashboard:"▦ &nbsp; Dashboard",
-        mediaLibrary:"▣ &nbsp; Media Library",
-        bannerBuilder:"▤ &nbsp; Banner Builder",
-        slideshowBuilder:"▧ &nbsp; Slideshow Builder",
-        embedGenerator:"⌘ &nbsp; HTML Embed Generator",
-        userManagement:"♙ &nbsp; User Management",
-        settings:"⚙ &nbsp; Settings",
-        logout:"↪ &nbsp; Log Out",
-        comingSoon:"Coming Soon",
-        pageTitle:"Customize Template",
-        backTemplate:"← Back to Templates",
-        saveProject:"Save Project",
-        step1:"Select Template",
-        step2:"Customize Template",
-        step3:"Upload & Manage Assets",
-        step4:"Embed Gallery",
-        projectInfo:"PROJECT INFORMATION",
-        projectName:"Slideshow Project Name",
-        saveName:"Save Name",
-        mediaLibraryHeading:"MEDIA LIBRARY",
-        searchImage:"Search images...",
-        loadingImages:"Loading images...",
-        mediaHint:"Click an image to add it to the slideshow.",
-        manualImage:"ADD IMAGE BY URL",
-        imageUrl:"Image URL",
-        destinationLink:"Destination Link (Optional)",
-        addImage:"+ Add Image",
-        imageList:"SLIDESHOW IMAGE LIST",
-        emptyImages:"No images have been added.",
-        livePreview:"Live Preview",
-        previewDescription:"Slideshow preview",
-        easyMode:"Easy Mode",
-        advancedMode:"Advanced Mode",
-        refreshPreview:"↻ Refresh Preview",
-        previewEmpty:"Preview will appear here.",
-        previewHint:"Changes to settings will appear live in the preview.",
-        displaySettings:"DISPLAY SETTINGS",
-        displayMode:"Display Type",
-        deviceMode:"Preview Format",
-        basicSettings:"BASIC SETTINGS",
-        slideHeight:"Display Height",
-        slideGap:"Image Spacing",
-        slideRadius:"Image Corners",
-        advancedSettings:"ADVANCED SETTINGS",
-        backgroundColor:"Background Color",
-        themeColor:"Theme Color",
-        animationSpeed:"Animation Speed",
-        fast:"Fast",
-        medium:"Medium",
-        slow:"Slow",
-        animationType:"Animation Type",
-        fontFamily:"Font",
-        saveProjectHeading:"SAVE PROJECT",
-        saveNote:"The project will be saved to Supabase and can be reopened through Slideshow Project Management.",
-        saveConfiguration:"Save Configuration",
-        reloadSave:"Reload Saved Project",
-        reset:"Reset",
-        projects:"Projects",
-        mediaLoading:"Loading images from Media Library...",
-        noImagesFound:"No images in Media Library.",
-        noSearchResults:"No matching images found.",
-        useImage:"Use Image",
-        imageAlreadyAdded:"This image has already been added.",
-        imageAdded:"Image successfully added.",
-        enterImageUrl:"Please enter an image URL.",
-        invalidImageUrl:"Invalid image URL.",
-        invalidDestination:"Invalid destination link.",
-        imageLoadFailed:"Image could not be loaded. Check the URL.",
-        imageDeleted:"Image deleted.",
-        selectTemplateFirst:"Please select a template first.",
-        addAtLeastOne:"Add at least one image.",
-        saving:"Saving...",
-        saved:"Project successfully saved to Supabase.",
-        saveFailed:"Failed to save project: ",
-        loadingProject:"Loading project...",
-        projectLoaded:"Project successfully loaded.",
-        projectNotFound:"Project not found.",
-        reloadSuccess:"Local save successfully loaded.",
-        noSave:"No saved project found.",
-        resetConfirm:"Are you sure you want to reset all settings and images?",
-        resetDone:"Editor has been reset. Press Save to save your changes.",
-        sessionExpired:"Your session has expired. Please log in again.",
-        editorFailed:"Failed to initialise editor: ",
-        logoutConfirm:"Are you sure you want to log out?",
-        logoutFailed:"Failed to log out: ",
-        noTemplate:"No Template Selected",
-        returnTemplate:"Please return to the gallery and select a template first.",
-        moduleComing:"This module will be developed later."
-    }
+ms:{
+ systemDescription:"Sistem Pengurusan Kandungan",dashboard:"▦ &nbsp; Dashboard",mediaLibrary:"▣ &nbsp; Media Library",
+ bannerBuilder:"▤ &nbsp; Banner Builder",slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
+ userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",logout:"↪ &nbsp; Log Keluar",comingSoon:"Coming Soon",
+ pageTitle:"Customize Template",backTemplate:"← Kembali ke Template",saveProject:"Simpan Projek",
+ step1:"Pilih Template",step2:"Customize Template",step3:"Upload & Urus Aset",step4:"Embed Gallery",
+ projectInfo:"MAKLUMAT PROJEK",projectName:"Nama Projek Slideshow",saveName:"Nama Simpanan",
+ mediaLibraryHeading:"MEDIA LIBRARY",searchImage:"Cari gambar...",loadingImages:"Memuatkan gambar...",
+ mediaHint:"Klik gambar untuk memasukkannya ke dalam slideshow.",manualImage:"TAMBAH MELALUI URL",
+ imageUrl:"URL Gambar",destinationLink:"Pautan Destinasi (Pilihan)",addImage:"+ Tambah Gambar",
+ imageList:"SENARAI GAMBAR SLIDESHOW",emptyImages:"Belum ada gambar dimasukkan.",
+ livePreview:"Live Preview",previewDescription:"Pratonton paparan slideshow",easyMode:"Easy Mode",
+ advancedMode:"Advanced Mode",refreshPreview:"↻ Refresh Preview",previewEmpty:"Preview akan dipaparkan di sini.",
+ previewHint:"Perubahan tetapan akan dipaparkan secara langsung dalam Live Preview.",
+ displaySettings:"TETAPAN PAPARAN",displayMode:"Jenis Paparan",deviceMode:"Format Preview",
+ basicSettings:"TETAPAN ASAS",slideHeight:"Tinggi Paparan",slideGap:"Jarak Gambar",slideRadius:"Bucu Gambar",
+ advancedSettings:"ADVANCED SETTINGS",backgroundColor:"Warna Latar",themeColor:"Warna Tema",
+ animationSpeed:"Kelajuan Animasi",fast:"Pantas",medium:"Sederhana",slow:"Perlahan",
+ animationType:"Jenis Animasi",fontFamily:"Font",saveProjectHeading:"SIMPAN PROJEK",
+ saveNote:"Projek akan disimpan ke Supabase dan boleh dibuka semula melalui Pengurusan Projek Slideshow.",
+ saveConfiguration:"Simpan Konfigurasi",reloadSave:"Muat Semula Simpanan",reset:"Reset",projects:"Projek",
+ mediaLoading:"Memuatkan gambar daripada Media Library...",noImagesFound:"Belum ada gambar dalam Media Library.",
+ noSearchResults:"Tiada gambar yang sepadan dengan carian.",useImage:"Gunakan Gambar",
+ imageAlreadyAdded:"Gambar ini sudah dimasukkan.",imageAdded:"Gambar berjaya dimasukkan.",
+ enterImageUrl:"Sila masukkan URL gambar.",invalidImageUrl:"URL gambar tidak sah.",
+ invalidDestination:"Pautan destinasi tidak sah.",imageLoadFailed:"Gambar tidak dapat dimuatkan. Semak URL.",
+ imageDeleted:"Gambar dipadam.",selectTemplateFirst:"Sila pilih template dahulu.",
+ addAtLeastOne:"Masukkan sekurang-kurangnya satu gambar.",saving:"Menyimpan...",
+ saved:"Projek berjaya disimpan ke Supabase.",saveFailed:"Gagal menyimpan projek: ",
+ loadingProject:"Memuatkan projek...",projectLoaded:"Projek berjaya dimuatkan.",
+ projectNotFound:"Projek tidak dijumpai.",reloadSuccess:"Simpanan tempatan berjaya dimuatkan.",
+ noSave:"Tiada simpanan dijumpai.",resetConfirm:"Anda pasti mahu reset semua tetapan dan gambar?",
+ resetDone:"Editor telah direset. Tekan Simpan untuk menyimpan perubahan.",
+ sessionExpired:"Sesi log masuk tamat. Sila log masuk semula.",
+ editorFailed:"Gagal memulakan editor: ",logoutConfirm:"Anda pasti mahu log keluar?",
+ logoutFailed:"Gagal log keluar: ",noTemplate:"Tiada Template Dipilih",
+ returnTemplate:"Sila kembali ke galeri dan pilih template dahulu.",
+ moduleComing:"Modul ini akan dibangunkan kemudian."
+},
+en:{
+ systemDescription:"Content Management System",dashboard:"▦ &nbsp; Dashboard",mediaLibrary:"▣ &nbsp; Media Library",
+ bannerBuilder:"▤ &nbsp; Banner Builder",slideshowBuilder:"▧ &nbsp; Slideshow Builder",
+ embedGenerator:"⌘ &nbsp; HTML Embed Generator",userManagement:"♙ &nbsp; User Management",
+ settings:"⚙ &nbsp; Settings",logout:"↪ &nbsp; Log Out",comingSoon:"Coming Soon",
+ pageTitle:"Customize Template",backTemplate:"← Back to Templates",saveProject:"Save Project",
+ step1:"Select Template",step2:"Customize Template",step3:"Upload & Manage Assets",step4:"Embed Gallery",
+ projectInfo:"PROJECT INFORMATION",projectName:"Slideshow Project Name",saveName:"Save Name",
+ mediaLibraryHeading:"MEDIA LIBRARY",searchImage:"Search images...",loadingImages:"Loading images...",
+ mediaHint:"Click an image to add it to the slideshow.",manualImage:"ADD IMAGE BY URL",
+ imageUrl:"Image URL",destinationLink:"Destination Link (Optional)",addImage:"+ Add Image",
+ imageList:"SLIDESHOW IMAGE LIST",emptyImages:"No images have been added.",
+ livePreview:"Live Preview",previewDescription:"Slideshow preview",easyMode:"Easy Mode",
+ advancedMode:"Advanced Mode",refreshPreview:"↻ Refresh Preview",previewEmpty:"Preview will appear here.",
+ previewHint:"Changes to settings will appear live in the preview.",
+ displaySettings:"DISPLAY SETTINGS",displayMode:"Display Type",deviceMode:"Preview Format",
+ basicSettings:"BASIC SETTINGS",slideHeight:"Display Height",slideGap:"Image Spacing",
+ slideRadius:"Image Corners",advancedSettings:"ADVANCED SETTINGS",
+ backgroundColor:"Background Color",themeColor:"Theme Color",animationSpeed:"Animation Speed",
+ fast:"Fast",medium:"Medium",slow:"Slow",animationType:"Animation Type",fontFamily:"Font",
+ saveProjectHeading:"SAVE PROJECT",
+ saveNote:"The project will be saved to Supabase and can be reopened through Slideshow Project Management.",
+ saveConfiguration:"Save Configuration",reloadSave:"Reload Saved Project",reset:"Reset",projects:"Projects",
+ mediaLoading:"Loading images from Media Library...",noImagesFound:"No images in Media Library.",
+ noSearchResults:"No matching images found.",useImage:"Use Image",
+ imageAlreadyAdded:"This image has already been added.",imageAdded:"Image successfully added.",
+ enterImageUrl:"Please enter an image URL.",invalidImageUrl:"Invalid image URL.",
+ invalidDestination:"Invalid destination link.",imageLoadFailed:"Image could not be loaded. Check the URL.",
+ imageDeleted:"Image deleted.",selectTemplateFirst:"Please select a template first.",
+ addAtLeastOne:"Add at least one image.",saving:"Saving...",
+ saved:"Project successfully saved to Supabase.",saveFailed:"Failed to save project: ",
+ loadingProject:"Loading project...",projectLoaded:"Project successfully loaded.",
+ projectNotFound:"Project not found.",reloadSuccess:"Local save successfully loaded.",
+ noSave:"No saved project found.",resetConfirm:"Are you sure you want to reset all settings and images?",
+ resetDone:"Editor has been reset. Press Save to save your changes.",
+ sessionExpired:"Your session has expired. Please log in again.",
+ editorFailed:"Failed to initialise editor: ",logoutConfirm:"Are you sure you want to log out?",
+ logoutFailed:"Failed to log out: ",noTemplate:"No Template Selected",
+ returnTemplate:"Please return to the gallery and select a template first.",
+ moduleComing:"This module will be developed later."
+}
 };
 
-function t(key){
-    return translations[currentLanguage]?.[key]||translations.ms[key]||key;
-}
+function t(key){return translations[currentLanguage]?.[key]||translations.ms[key]||key}
 
 function applyLanguage(){
-    document.documentElement.lang=currentLanguage;
-
-    document.querySelectorAll("[data-i18n]").forEach(el=>{
-        const key=el.dataset.i18n;
-        if(translations[currentLanguage][key]){
-            el.innerHTML=translations[currentLanguage][key];
-        }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-        const key=el.dataset.i18nPlaceholder;
-        if(translations[currentLanguage][key]){
-            el.placeholder=translations[currentLanguage][key];
-        }
-    });
-
-    document.getElementById("languageBtn").textContent=
-        currentLanguage==="ms"?"EN":"BM";
-
-    document.title=t("pageTitle")+" | FELCRA Banner Builder";
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[currentLanguage][key])el.innerHTML=translations[currentLanguage][key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.dataset.i18nPlaceholder;
+  if(translations[currentLanguage][key])el.placeholder=translations[currentLanguage][key];
+ });
+ document.getElementById("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
+ document.title=t("pageTitle")+" | FELCRA Banner Builder";
 }
-
 document.getElementById("languageBtn").addEventListener("click",()=>{
-    currentLanguage=currentLanguage==="ms"?"en":"ms";
-    localStorage.setItem("felcra_language",currentLanguage);
-    applyLanguage();
+ currentLanguage=currentLanguage==="ms"?"en":"ms";
+ localStorage.setItem("felcra_language",currentLanguage);
+ applyLanguage();
+ renderMediaPicker();
+ renderImageList();
+ updatePreview();
 });
 
 function applyTheme(){
-    const theme=localStorage.getItem("felcra_theme")||"light";
-    const dark=theme==="dark";
-
-    document.body.classList.toggle("dark-mode",dark);
-
-    const button=document.getElementById("themeToggle");
-    button.textContent=dark?"☀️":"🌙";
-    button.title=dark?"Tukar ke Light Mode":"Tukar ke Dark Mode";
+ const dark=localStorage.getItem("felcra_theme")==="dark";
+ document.body.classList.toggle("dark-mode",dark);
+ const button=document.getElementById("themeToggle");
+ button.textContent=dark?"☀️":"🌙";
+ button.title=dark?"Tukar ke Light Mode":"Tukar ke Dark Mode";
 }
-
 document.getElementById("themeToggle").addEventListener("click",()=>{
-    const dark=!document.body.classList.contains("dark-mode");
-    localStorage.setItem("felcra_theme",dark?"dark":"light");
-    applyTheme();
+ const dark=!document.body.classList.contains("dark-mode");
+ localStorage.setItem("felcra_theme",dark?"dark":"light");
+ applyTheme();
 });
-
 applyTheme();
 applyLanguage();
 
 /* TEMPLATE */
-
-function normaliseLayout(layout){
-    return String(layout||"").replace(/^layout-/,"").toLowerCase();
-}
-
-function getTemplateId(template){
-    return String(template?.id??template?.layout??"custom");
-}
-
-function getTemplateDescription(template){
-    return descriptions[normaliseLayout(template?.layout)]||
-        "Sesuaikan paparan slideshow anda.";
-}
+function normaliseLayout(layout){return String(layout||"").replace(/^layout-/,"").toLowerCase()}
+function getTemplateId(template){return String(template?.id??template?.layout??"custom")}
+function getTemplateDescription(template){return descriptions[normaliseLayout(template?.layout)]||"Sesuaikan paparan slideshow anda."}
 
 function updateTemplateInformation(){
-    if(!selectedTemplate)return;
-
-    document.getElementById("templateName").textContent=
-        selectedTemplate.name||"Template Slideshow";
+ if(!selectedTemplate)return;
+ // templateName tiada dalam HTML; elakkan ralat JavaScript.
+ const templateName=document.getElementById("templateName");
+ if(templateName)templateName.textContent=selectedTemplate.name||"Template Slideshow";
 }
 
 function applyTemplateLayout(){
-    if(!selectedTemplate)return;
-
-    const map={
-        hero:"hero",
-        responsive:"slider",
-        split:"split",
-        grid:"gallery",
-        masonry:"masonry",
-        cards:"gallery",
-        news:"split",
-        vertical:"vertical",
-        coverflow:"coverflow",
-        team:"team",
-        stack:"stacked",
-        film:"filmstrip",
-        horizontal:"gallery"
-    };
-
-    const layout=normaliseLayout(selectedTemplate.layout);
-    document.getElementById("displayMode").value=map[layout]||"slider";
+ if(!selectedTemplate)return;
+ const map={hero:"hero",responsive:"slider",split:"split",grid:"gallery",masonry:"masonry",cards:"gallery",news:"split",vertical:"vertical",coverflow:"coverflow",team:"team",stack:"stacked",film:"filmstrip",horizontal:"gallery"};
+ const layout=normaliseLayout(selectedTemplate.layout);
+ document.getElementById("displayMode").value=map[layout]||"slider";
 }
 
 /* SIDEBAR */
-
 function updateSidebar(){
-    const hidden=document.body.classList.contains("sidebar-hidden");
-    document.getElementById("toggleSidebarBtn")
-        .setAttribute("aria-expanded",String(!hidden));
+ const hidden=document.body.classList.contains("sidebar-hidden");
+ document.getElementById("toggleSidebarBtn").setAttribute("aria-expanded",String(!hidden));
 }
-
 function setSidebarState(hidden){
-    document.body.classList.toggle("sidebar-hidden",hidden);
-    localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
-    updateSidebar();
+ document.body.classList.toggle("sidebar-hidden",hidden);
+ localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
+ updateSidebar();
 }
-
-function toggleSidebar(){
-    setSidebarState(!document.body.classList.contains("sidebar-hidden"));
-}
-
+function toggleSidebar(){setSidebarState(!document.body.classList.contains("sidebar-hidden"))}
 document.getElementById("toggleSidebarBtn").addEventListener("click",toggleSidebar);
-document.getElementById("mobileOverlay").addEventListener("click",()=>{
-    setSidebarState(true);
-});
-
-if(window.innerWidth<=850){
-    setSidebarState(true);
-}else{
-    setSidebarState(false);
-}
-
+document.getElementById("mobileOverlay").addEventListener("click",()=>setSidebarState(true));
+if(window.innerWidth<=850)setSidebarState(true);else setSidebarState(false);
 window.addEventListener("resize",()=>{
-    if(window.innerWidth>850){
-        setSidebarState(false);
-    }else{
-        setSidebarState(true);
-    }
+ if(window.innerWidth>850)setSidebarState(false);
+ else setSidebarState(true);
 });
 
 /* SESSION */
-
 async function checkUserSession(){
-    const {data,error}=await supabase.auth.getSession();
-    if(error)throw error;
-
-    if(!data.session){
-        showToast(t("sessionExpired"));
-        setTimeout(()=>window.location.href="../index.html",1200);
-        return false;
-    }
-
-    currentUser=data.session.user;
-    return true;
+ const {data,error}=await supabase.auth.getSession();
+ if(error)throw error;
+ if(!data.session){
+  showToast(t("sessionExpired"));
+  setTimeout(()=>window.location.href="../index.html",1200);
+  return false;
+ }
+ currentUser=data.session.user;
+ return true;
 }
 
 /* INITIALISE */
-
 async function initialise(){
-    try{
-        const loggedIn=await checkUserSession();
-        if(!loggedIn)return;
+ try{
+  const loggedIn=await checkUserSession();
+  if(!loggedIn)return;
 
-        const params=new URLSearchParams(window.location.search);
-        const projectId=params.get("id");
+  // FIX: Muatkan Media Library secara automatik selepas sesi disahkan.
+  await loadMediaLibrary();
 
-        if(projectId){
-            await loadProjectFromSupabase(projectId);
-        }else{
-            try{
-                selectedTemplate=JSON.parse(
-                    sessionStorage.getItem("felcra_selected_template")
-                );
-            }catch(error){
-                selectedTemplate=null;
-            }
+  const params=new URLSearchParams(window.location.search);
+  const projectId=params.get("id");
 
-            if(!selectedTemplate){
-                document.getElementById("templateName").textContent=t("noTemplate");
-                showToast(t("returnTemplate"));
-            }else{
-                updateTemplateInformation();
-                applyTemplateLayout();
-            }
+  if(projectId){
+   await loadProjectFromSupabase(projectId);
+  }else{
+   try{
+    selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
+   }catch(error){selectedTemplate=null}
 
-            updatePreview();
-        }
-
-        renderImageList();
-
-    }catch(error){
-        console.error(error);
-        showToast(t("editorFailed")+error.message);
-    }
+   if(!selectedTemplate){
+    // FIX: Jangan akses templateName kerana elemen itu tiada dalam HTML.
+    showToast(t("returnTemplate"));
+   }else{
+    updateTemplateInformation();
+    applyTemplateLayout();
+   }
+   updatePreview();
+  }
+  renderImageList();
+ }catch(error){
+  console.error(error);
+  showToast(t("editorFailed")+error.message);
+ }
 }
 
 /* MODE */
-
 function setMode(mode){
-    currentMode=mode;
-
-    document.getElementById("easyModeBtn").classList.toggle("active",mode==="easy");
-    document.getElementById("advancedModeBtn").classList.toggle("active",mode==="advanced");
-
-    document.getElementById("advancedSettings").classList.toggle("hidden",mode!=="advanced");
+ currentMode=mode;
+ document.getElementById("easyModeBtn").classList.toggle("active",mode==="easy");
+ document.getElementById("advancedModeBtn").classList.toggle("active",mode==="advanced");
+ document.getElementById("advancedSettings").classList.toggle("hidden",mode!=="advanced");
 }
 
 /* MEDIA LIBRARY */
-
-async function openMediaPicker(){
-    await loadMediaLibrary();
-}
+async function openMediaPicker(){await loadMediaLibrary()}
 
 async function loadMediaLibrary(){
-    const status=document.getElementById("mediaPickerStatus");
-    const grid=document.getElementById("mediaGrid");
+ const status=document.getElementById("mediaPickerStatus");
+ const grid=document.getElementById("mediaGrid");
+ status.textContent=t("mediaLoading");
+ grid.innerHTML=`<div class="empty">${t("loadingImages")}</div>`;
 
-    status.textContent=t("mediaLoading");
-    grid.innerHTML="";
+ try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session){
+   status.textContent=t("sessionExpired");
+   return;
+  }
 
-    try{
-        const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
-        if(sessionError)throw sessionError;
+  const {data,error}=await supabase
+   .from("media_library")
+   .select("*")
+   .order("created_at",{ascending:false});
 
-        if(!sessionData.session){
-            status.textContent=t("sessionExpired");
-            return;
-        }
-
-        const {data,error}=await supabase
-            .from("media_library")
-            .select("*")
-            .order("created_at",{ascending:false});
-
-        if(error)throw error;
-
-        mediaLibraryImages=data||[];
-        renderMediaPicker();
-
-    }catch(error){
-        console.error(error);
-        status.textContent="Gagal memuatkan gambar: "+error.message;
-    }
+  if(error)throw error;
+  mediaLibraryImages=data||[];
+  renderMediaPicker();
+ }catch(error){
+  console.error("Media Library error:",error);
+  status.textContent="Gagal memuatkan gambar: "+error.message;
+  grid.innerHTML=`<div class="empty">${status.textContent}</div>`;
+ }
 }
 
 function renderMediaPicker(){
-    const grid=document.getElementById("mediaGrid");
-    const status=document.getElementById("mediaPickerStatus");
-    const search=document.getElementById("mediaSearch").value.trim().toLowerCase();
+ const grid=document.getElementById("mediaGrid");
+ const status=document.getElementById("mediaPickerStatus");
+ const search=document.getElementById("mediaSearch").value.trim().toLowerCase();
 
-    const filtered=mediaLibraryImages.filter(item=>
-        (item.name||"").toLowerCase().includes(search)
-    );
+ const filtered=mediaLibraryImages.filter(item=>(item.name||"").toLowerCase().includes(search));
+ grid.innerHTML="";
 
-    grid.innerHTML="";
+ if(!filtered.length){
+  status.textContent=mediaLibraryImages.length?t("noSearchResults"):t("noImagesFound");
+  grid.innerHTML=`<div class="empty">${status.textContent}</div>`;
+  return;
+ }
 
-    if(!filtered.length){
-        status.textContent=mediaLibraryImages.length
-            ?t("noSearchResults")
-            :t("noImagesFound");
+ status.textContent=filtered.length+" "+(currentLanguage==="ms"?"gambar dijumpai.":"images found.");
 
-        grid.innerHTML=`<div class="empty">${status.textContent}</div>`;
-        return;
-    }
+ filtered.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="media-item";
 
-    status.textContent=filtered.length+" "+(currentLanguage==="ms"?"gambar dijumpai.":"images found.");
+  const img=document.createElement("img");
+  img.src=item.url;
+  img.alt=item.name||"Image";
+  img.loading="lazy";
+  img.onerror=()=>{
+   img.alt="Image unavailable";
+   img.style.opacity=".35";
+  };
 
-    filtered.forEach(item=>{
-        const card=document.createElement("div");
-        card.className="media-item";
+  const name=document.createElement("div");
+  name.textContent=item.name||"Image";
 
-        const img=document.createElement("img");
-        img.src=item.url;
-        img.alt=item.name||"Image";
-        img.loading="lazy";
-
-        const name=document.createElement("div");
-        name.textContent=item.name||"Image";
-
-        card.append(img,name);
-        card.addEventListener("click",()=>selectMediaImage(item));
-
-        grid.append(card);
-    });
+  card.append(img,name);
+  card.addEventListener("click",()=>selectMediaImage(item));
+  grid.append(card);
+ });
 }
 
 document.getElementById("mediaSearch").addEventListener("input",renderMediaPicker);
 
 function selectMediaImage(item){
-    if(images.some(image=>image.url===item.url)){
-        showToast(t("imageAlreadyAdded"));
-        return;
-    }
-
-    images.push({
-        url:item.url,
-        link:"",
-        name:item.name||"Image "+(images.length+1)
-    });
-
-    renderImageList();
-    updatePreview();
-    showToast(t("imageAdded"));
+ if(images.some(image=>image.url===item.url)){
+  showToast(t("imageAlreadyAdded"));
+  return;
+ }
+ images.push({url:item.url,link:"",name:item.name||"Image "+(images.length+1)});
+ renderImageList();
+ updatePreview();
+ showToast(t("imageAdded"));
 }
 
 /* MANUAL IMAGE */
-
 function addImage(){
-    const url=document.getElementById("imageUrl").value.trim();
-    const link=document.getElementById("imageLink").value.trim();
+ const url=document.getElementById("imageUrl").value.trim();
+ const link=document.getElementById("imageLink").value.trim();
 
-    if(!url){
-        showToast(t("enterImageUrl"));
-        return;
-    }
+ if(!url){showToast(t("enterImageUrl"));return}
+ try{
+  const parsed=new URL(url);
+  if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+ }catch(error){showToast(t("invalidImageUrl"));return}
 
-    try{
-        const parsed=new URL(url);
-        if(!["http:","https:"].includes(parsed.protocol))throw new Error();
-    }catch(error){
-        showToast(t("invalidImageUrl"));
-        return;
-    }
+ if(link){
+  try{
+   const parsedLink=new URL(link);
+   if(!["http:","https:"].includes(parsedLink.protocol))throw new Error();
+  }catch(error){showToast(t("invalidDestination"));return}
+ }
 
-    if(link){
-        try{
-            const parsedLink=new URL(link);
-            if(!["http:","https:"].includes(parsedLink.protocol))throw new Error();
-        }catch(error){
-            showToast(t("invalidDestination"));
-            return;
-        }
-    }
-
-    const image=new Image();
-
-    image.onload=()=>{
-        images.push({
-            url,
-            link,
-            name:"Gambar "+(images.length+1)
-        });
-
-        document.getElementById("imageUrl").value="";
-        document.getElementById("imageLink").value="";
-
-        renderImageList();
-        updatePreview();
-        showToast(t("imageAdded"));
-    };
-
-    image.onerror=()=>showToast(t("imageLoadFailed"));
-
-    image.src=url;
+ const image=new Image();
+ image.onload=()=>{
+  images.push({url,link,name:"Gambar "+(images.length+1)});
+  document.getElementById("imageUrl").value="";
+  document.getElementById("imageLink").value="";
+  renderImageList();
+  updatePreview();
+  showToast(t("imageAdded"));
+ };
+ image.onerror=()=>showToast(t("imageLoadFailed"));
+ image.src=url;
 }
 
 /* IMAGE LIST */
-
 function renderImageList(){
-    const container=document.getElementById("imageList");
+ const container=document.getElementById("imageList");
+ if(!images.length){
+  container.innerHTML=`<div class="empty">${t("emptyImages")}</div>`;
+  return;
+ }
+ container.innerHTML="";
+ images.forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="image-item";
 
-    if(!images.length){
-        container.innerHTML=`<div class="empty">${t("emptyImages")}</div>`;
-        return;
-    }
+  const img=document.createElement("img");
+  img.src=item.url;
+  img.alt=item.name||"Image";
 
-    container.innerHTML="";
+  const details=document.createElement("div");
+  const name=document.createElement("div");
+  name.className="image-name";
+  name.textContent=item.name||"Image";
 
-    images.forEach((item,index)=>{
-        const row=document.createElement("div");
-        row.className="image-item";
+  const link=document.createElement("div");
+  link.className="image-link";
+  link.textContent=item.link||(currentLanguage==="ms"?"Tiada pautan destinasi":"No destination link");
+  details.append(name,link);
 
-        const img=document.createElement("img");
-        img.src=item.url;
-        img.alt=item.name||"Image";
+  const actions=document.createElement("div");
+  actions.className="image-actions";
 
-        const details=document.createElement("div");
+  const up=document.createElement("button");
+  up.textContent="↑";up.title="Move up";up.disabled=index===0;
+  up.onclick=()=>moveImage(index,-1);
 
-        const name=document.createElement("div");
-        name.className="image-name";
-        name.textContent=item.name||"Image";
+  const down=document.createElement("button");
+  down.textContent="↓";down.title="Move down";down.disabled=index===images.length-1;
+  down.onclick=()=>moveImage(index,1);
 
-        const link=document.createElement("div");
-        link.className="image-link";
-        link.textContent=item.link||"Tiada pautan destinasi";
+  const del=document.createElement("button");
+  del.textContent=currentLanguage==="ms"?"Padam":"Delete";
+  del.className="delete";
+  del.onclick=()=>deleteImage(index);
 
-        details.append(name,link);
-
-        const actions=document.createElement("div");
-        actions.className="image-actions";
-
-        const up=document.createElement("button");
-        up.textContent="↑";
-        up.title="Move up";
-        up.disabled=index===0;
-        up.onclick=()=>moveImage(index,-1);
-
-        const down=document.createElement("button");
-        down.textContent="↓";
-        down.title="Move down";
-        down.disabled=index===images.length-1;
-        down.onclick=()=>moveImage(index,1);
-
-        const del=document.createElement("button");
-        del.textContent=currentLanguage==="ms"?"Padam":"Delete";
-        del.className="delete";
-        del.onclick=()=>deleteImage(index);
-
-        actions.append(up,down,del);
-        row.append(img,details,actions);
-        container.append(row);
-    });
+  actions.append(up,down,del);
+  row.append(img,details,actions);
+  container.append(row);
+ });
 }
 
 function moveImage(index,direction){
-    const next=index+direction;
-    if(next<0||next>=images.length)return;
-
-    [images[index],images[next]]=[images[next],images[index]];
-
-    renderImageList();
-    updatePreview();
+ const next=index+direction;
+ if(next<0||next>=images.length)return;
+ [images[index],images[next]]=[images[next],images[index]];
+ renderImageList();
+ updatePreview();
 }
-
 function deleteImage(index){
-    images.splice(index,1);
-    renderImageList();
-    updatePreview();
-    showToast(t("imageDeleted"));
+ images.splice(index,1);
+ renderImageList();
+ updatePreview();
+ showToast(t("imageDeleted"));
 }
 
 /* LIVE PREVIEW */
-
 function updatePreview(){
-    const preview=document.getElementById("slideshowPreview");
-    const mode=document.getElementById("displayMode").value;
-    const device=document.getElementById("deviceMode").value;
+ const preview=document.getElementById("slideshowPreview");
+ const mode=document.getElementById("displayMode").value;
+ const device=document.getElementById("deviceMode").value;
+ const height=Number(document.getElementById("slideHeight").value);
+ const gap=Number(document.getElementById("slideGap").value);
+ const radius=Number(document.getElementById("slideRadius").value);
 
-    const height=Number(document.getElementById("slideHeight").value);
-    const gap=Number(document.getElementById("slideGap").value);
-    const radius=Number(document.getElementById("slideRadius").value);
+ document.getElementById("heightValue").textContent=height+"px";
+ document.getElementById("gapValue").textContent=gap+"px";
+ document.getElementById("radiusValue").textContent=radius+"px";
 
-    document.getElementById("heightValue").textContent=height+"px";
-    document.getElementById("gapValue").textContent=gap+"px";
-    document.getElementById("radiusValue").textContent=radius+"px";
+ let actualHeight=height;
+ if(device==="tablet")actualHeight=Math.min(height,220);
+ if(device==="mobile")actualHeight=Math.min(height,180);
 
-    let actualHeight=height;
+ preview.style.setProperty("--preview-height",actualHeight+"px");
+ preview.style.setProperty("--preview-bg",document.getElementById("bgColor").value);
+ preview.style.setProperty("--preview-gap",gap+"px");
+ preview.style.setProperty("--preview-radius",radius+"px");
+ preview.style.fontFamily=document.getElementById("fontFamily").value;
+ preview.className="slideshow-preview "+mode;
+ preview.innerHTML="";
 
-    if(device==="tablet")actualHeight=Math.min(height,220);
-    if(device==="mobile")actualHeight=Math.min(height,180);
+ if(!images.length){
+  const empty=document.createElement("div");
+  empty.className="preview-empty";
+  empty.textContent=t("previewEmpty");
+  preview.append(empty);
+  return;
+ }
 
-    preview.style.setProperty("--preview-height",actualHeight+"px");
-    preview.style.setProperty("--preview-bg",document.getElementById("bgColor").value);
-    preview.style.setProperty("--preview-gap",gap+"px");
-    preview.style.setProperty("--preview-radius",radius+"px");
-    preview.style.fontFamily=document.getElementById("fontFamily").value;
+ let visibleImages=images;
+ if(mode==="hero")visibleImages=images.slice(0,1);
+ if(mode==="coverflow"||mode==="stacked"||mode==="team")visibleImages=images.slice(0,3);
+ if(mode==="filmstrip")visibleImages=images.slice(0,5);
 
-    preview.className="slideshow-preview "+mode;
-    preview.innerHTML="";
+ visibleImages.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="slide-card";
 
-    if(!images.length){
-        const empty=document.createElement("div");
-        empty.className="preview-empty";
-        empty.textContent=t("previewEmpty");
-        preview.append(empty);
-        return;
-    }
+  const img=document.createElement("img");
+  img.src=item.url;
+  img.alt=item.name||"Image";
 
-    let visibleImages=images;
+  if(item.link){
+   const anchor=document.createElement("a");
+   anchor.href=item.link;
+   anchor.target="_blank";
+   anchor.rel="noopener noreferrer";
+   anchor.append(img);
+   card.append(anchor);
+  }else card.append(img);
 
-    if(mode==="hero")visibleImages=images.slice(0,1);
-    if(mode==="coverflow")visibleImages=images.slice(0,3);
-    if(mode==="stacked")visibleImages=images.slice(0,3);
-    if(mode==="team")visibleImages=images.slice(0,3);
-    if(mode==="filmstrip")visibleImages=images.slice(0,5);
-
-    visibleImages.forEach(item=>{
-        const card=document.createElement("div");
-        card.className="slide-card";
-
-        const img=document.createElement("img");
-        img.src=item.url;
-        img.alt=item.name||"Image";
-
-        if(item.link){
-            const anchor=document.createElement("a");
-            anchor.href=item.link;
-            anchor.target="_blank";
-            anchor.rel="noopener noreferrer";
-            anchor.append(img);
-            card.append(anchor);
-        }else{
-            card.append(img);
-        }
-
-        if(mode==="hero"||mode==="split"){
-            const caption=document.createElement("div");
-            caption.className="slide-caption";
-            caption.textContent=item.name||"";
-            card.append(caption);
-        }
-
-        preview.append(card);
-    });
+  if(mode==="hero"||mode==="split"){
+   const caption=document.createElement("div");
+   caption.className="slide-caption";
+   caption.textContent=item.name||"";
+   card.append(caption);
+  }
+  preview.append(card);
+ });
 }
 
 /* COLLECT SETTINGS */
-
 function collectProjectData(){
-    const projectName=document.getElementById("projectName").value.trim();
-    const saveName=document.getElementById("saveName").value.trim();
+ const projectName=document.getElementById("projectName").value.trim();
+ const saveName=document.getElementById("saveName").value.trim();
 
-    const settings={
-        displayMode:document.getElementById("displayMode").value,
-        deviceMode:document.getElementById("deviceMode").value,
-        bgColor:document.getElementById("bgColor").value,
-        themeColor:document.getElementById("themeColor").value,
-        slideHeight:document.getElementById("slideHeight").value,
-        slideGap:document.getElementById("slideGap").value,
-        slideRadius:document.getElementById("slideRadius").value,
-        animationSpeed:document.getElementById("animationSpeed").value,
-        animationType:document.getElementById("animationType").value,
-        fontFamily:document.getElementById("fontFamily").value,
-        mode:currentMode,
-        projectName,
-        saveName,
-        template:selectedTemplate
-    };
+ const settings={
+  displayMode:document.getElementById("displayMode").value,
+  deviceMode:document.getElementById("deviceMode").value,
+  bgColor:document.getElementById("bgColor").value,
+  themeColor:document.getElementById("themeColor").value,
+  slideHeight:document.getElementById("slideHeight").value,
+  slideGap:document.getElementById("slideGap").value,
+  slideRadius:document.getElementById("slideRadius").value,
+  animationSpeed:document.getElementById("animationSpeed").value,
+  animationType:document.getElementById("animationType").value,
+  fontFamily:document.getElementById("fontFamily").value,
+  mode:currentMode,projectName,saveName,template:selectedTemplate
+ };
 
-    return {
-        name:saveName||projectName||selectedTemplate.name||"Slideshow Tanpa Tajuk",
-        description:getTemplateDescription(selectedTemplate),
-        template_id:getTemplateId(selectedTemplate),
-        settings,
-        images
-    };
+ return {
+  name:saveName||projectName||selectedTemplate.name||"Slideshow Tanpa Tajuk",
+  description:getTemplateDescription(selectedTemplate),
+  template_id:getTemplateId(selectedTemplate),
+  settings,images
+ };
 }
 
 /* SAVE PROJECT */
-
 async function saveProject(){
-    if(!selectedTemplate){
-        showToast(t("selectTemplateFirst"));
-        return;
-    }
+ if(!selectedTemplate){showToast(t("selectTemplateFirst"));return}
+ if(!images.length){showToast(t("addAtLeastOne"));return}
 
-    if(!images.length){
-        showToast(t("addAtLeastOne"));
-        return;
-    }
+ const saveButton=document.getElementById("saveProjectBtn");
+ const topButton=document.getElementById("saveTopBtn");
+ saveButton.disabled=true;topButton.disabled=true;saveButton.textContent=t("saving");
 
-    const saveButton=document.getElementById("saveProjectBtn");
-    const topButton=document.getElementById("saveTopBtn");
+ try{
+  const loggedIn=await checkUserSession();
+  if(!loggedIn)return;
 
-    saveButton.disabled=true;
-    topButton.disabled=true;
-    saveButton.textContent=t("saving");
+  const project=collectProjectData();
+  let result;
 
-    try{
-        const loggedIn=await checkUserSession();
-        if(!loggedIn)return;
+  if(currentProjectId){
+   result=await supabase.from("slideshow_projects").update({
+    name:project.name,description:project.description,template_id:project.template_id,
+    settings:project.settings,images:project.images,updated_at:new Date().toISOString()
+   }).eq("id",currentProjectId).select().single();
+  }else{
+   result=await supabase.from("slideshow_projects").insert({
+    name:project.name,description:project.description,template_id:project.template_id,
+    settings:project.settings,images:project.images,created_by:currentUser.id
+   }).select().single();
+  }
 
-        const project=collectProjectData();
-        let result;
+  if(result.error)throw result.error;
+  currentProjectId=result.data.id;
 
-        if(currentProjectId){
-            result=await supabase
-                .from("slideshow_projects")
-                .update({
-                    name:project.name,
-                    description:project.description,
-                    template_id:project.template_id,
-                    settings:project.settings,
-                    images:project.images,
-                    updated_at:new Date().toISOString()
-                })
-                .eq("id",currentProjectId)
-                .select()
-                .single();
-        }else{
-            result=await supabase
-                .from("slideshow_projects")
-                .insert({
-                    name:project.name,
-                    description:project.description,
-                    template_id:project.template_id,
-                    settings:project.settings,
-                    images:project.images,
-                    created_by:currentUser.id
-                })
-                .select()
-                .single();
-        }
+  const newUrl=new URL(window.location.href);
+  newUrl.searchParams.set("id",currentProjectId);
+  window.history.replaceState({},"",newUrl);
 
-        if(result.error)throw result.error;
-
-        currentProjectId=result.data.id;
-
-        const newUrl=new URL(window.location.href);
-        newUrl.searchParams.set("id",currentProjectId);
-        window.history.replaceState({},"",newUrl);
-
-        localStorage.setItem(
-            "felcra_slideshow_project",
-            JSON.stringify({
-                template:selectedTemplate,
-                name:document.getElementById("projectName").value,
-                saveName:document.getElementById("saveName").value,
-                images,
-                mode:currentMode,
-                settings:project.settings
-            })
-        );
-
-        showToast(t("saved"));
-
-    }catch(error){
-        console.error("Save project error:",error);
-        showToast(t("saveFailed")+error.message);
-    }finally{
-        saveButton.disabled=false;
-        topButton.disabled=false;
-        saveButton.textContent=t("saveConfiguration");
-    }
+  localStorage.setItem("felcra_slideshow_project",JSON.stringify({
+   template:selectedTemplate,
+   name:document.getElementById("projectName").value,
+   saveName:document.getElementById("saveName").value,
+   images,mode:currentMode,settings:project.settings
+  }));
+  showToast(t("saved"));
+ }catch(error){
+  console.error("Save project error:",error);
+  showToast(t("saveFailed")+error.message);
+ }finally{
+  saveButton.disabled=false;topButton.disabled=false;
+  saveButton.textContent=t("saveConfiguration");
+ }
 }
 
 /* LOAD PROJECT */
-
 async function loadProjectFromSupabase(projectId){
-    showToast(t("loadingProject"));
+ showToast(t("loadingProject"));
 
-    const {data,error}=await supabase
-        .from("slideshow_projects")
-        .select("*")
-        .eq("id",projectId)
-        .single();
+ const {data,error}=await supabase.from("slideshow_projects")
+  .select("*").eq("id",projectId).single();
+ if(error)throw error;
+ if(!data){showToast(t("projectNotFound"));return}
 
-    if(error)throw error;
+ currentProjectId=data.id;
+ const settings=data.settings||{};
 
-    if(!data){
-        showToast(t("projectNotFound"));
-        return;
-    }
+ if(settings.template)selectedTemplate=settings.template;
+ else{
+  let savedTemplate=null;
+  try{savedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"))}catch(error){}
+  selectedTemplate=savedTemplate||{
+   id:data.template_id,name:data.name||"Template Slideshow",layout:data.template_id
+  };
+ }
 
-    currentProjectId=data.id;
-    const settings=data.settings||{};
+ updateTemplateInformation();
+ images=Array.isArray(data.images)?data.images:[];
 
-    if(settings.template){
-        selectedTemplate=settings.template;
-    }else{
-        let savedTemplate=null;
+ document.getElementById("projectName").value=settings.projectName||data.name||"";
+ document.getElementById("saveName").value=settings.saveName||data.name||"";
 
-        try{
-            savedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
-        }catch(error){}
+ const settingIds=[
+  "displayMode","deviceMode","bgColor","themeColor","slideHeight","slideGap",
+  "slideRadius","animationSpeed","animationType","fontFamily"
+ ];
+ settingIds.forEach(key=>{
+  const element=document.getElementById(key);
+  if(element&&settings[key]!==undefined&&settings[key]!==null)element.value=settings[key];
+ });
 
-        selectedTemplate=savedTemplate||{
-            id:data.template_id,
-            name:data.name||"Template Slideshow",
-            layout:data.template_id
-        };
-    }
+ setMode(settings.mode||"easy");
+ renderImageList();
+ updatePreview();
 
-    updateTemplateInformation();
-
-    images=Array.isArray(data.images)?data.images:[];
-
-    document.getElementById("projectName").value=
-        settings.projectName||data.name||"";
-
-    document.getElementById("saveName").value=
-        settings.saveName||data.name||"";
-
-    const settingIds=[
-        "displayMode","deviceMode","bgColor","themeColor",
-        "slideHeight","slideGap","slideRadius",
-        "animationSpeed","animationType","fontFamily"
-    ];
-
-    settingIds.forEach(key=>{
-        const element=document.getElementById(key);
-        if(element&&settings[key]!==undefined&&settings[key]!==null){
-            element.value=settings[key];
-        }
-    });
-
-    setMode(settings.mode||"easy");
-    renderImageList();
-    updatePreview();
-
-    localStorage.setItem(
-        "felcra_slideshow_project",
-        JSON.stringify({
-            template:selectedTemplate,
-            name:document.getElementById("projectName").value,
-            saveName:document.getElementById("saveName").value,
-            images,
-            mode:currentMode,
-            settings
-        })
-    );
-
-    showToast(t("projectLoaded"));
+ localStorage.setItem("felcra_slideshow_project",JSON.stringify({
+  template:selectedTemplate,
+  name:document.getElementById("projectName").value,
+  saveName:document.getElementById("saveName").value,
+  images,mode:currentMode,settings
+ }));
+ showToast(t("projectLoaded"));
 }
 
 async function loadProject(){
-    try{
-        if(currentProjectId){
-            await loadProjectFromSupabase(currentProjectId);
-            return;
-        }
+ try{
+  if(currentProjectId){
+   await loadProjectFromSupabase(currentProjectId);
+   return;
+  }
+  const saved=localStorage.getItem("felcra_slideshow_project");
+  if(!saved){showToast(t("noSave"));return}
 
-        const saved=localStorage.getItem("felcra_slideshow_project");
+  const project=JSON.parse(saved);
+  selectedTemplate=project.template;
+  images=project.images||[];
+  updateTemplateInformation();
 
-        if(!saved){
-            showToast(t("noSave"));
-            return;
-        }
+  document.getElementById("projectName").value=project.name||"";
+  document.getElementById("saveName").value=project.saveName||"";
 
-        const project=JSON.parse(saved);
+  if(project.settings){
+   Object.entries(project.settings).forEach(([key,value])=>{
+    const element=document.getElementById(key);
+    if(element&&value!==undefined&&value!==null)element.value=value;
+   });
+  }
 
-        selectedTemplate=project.template;
-        images=project.images||[];
-
-        updateTemplateInformation();
-
-        document.getElementById("projectName").value=project.name||"";
-        document.getElementById("saveName").value=project.saveName||"";
-
-        if(project.settings){
-            Object.entries(project.settings).forEach(([key,value])=>{
-                const element=document.getElementById(key);
-                if(element&&value!==undefined&&value!==null){
-                    element.value=value;
-                }
-            });
-        }
-
-        setMode(project.mode||"easy");
-        renderImageList();
-        updatePreview();
-
-        showToast(t("reloadSuccess"));
-
-    }catch(error){
-        console.error(error);
-        showToast("Gagal memuatkan simpanan: "+error.message);
-    }
+  setMode(project.mode||"easy");
+  renderImageList();
+  updatePreview();
+  showToast(t("reloadSuccess"));
+ }catch(error){
+  console.error(error);
+  showToast("Gagal memuatkan simpanan: "+error.message);
+ }
 }
 
 /* RESET */
-
 function resetEditor(){
-    if(!confirm(t("resetConfirm")))return;
+ if(!confirm(t("resetConfirm")))return;
+ images=[];
+ renderImageList();
 
-    images=[];
-    renderImageList();
+ document.getElementById("projectName").value="";
+ document.getElementById("saveName").value="";
+ document.getElementById("displayMode").value="slider";
+ document.getElementById("deviceMode").value="desktop";
+ document.getElementById("bgColor").value="#ffffff";
+ document.getElementById("themeColor").value="#183b63";
+ document.getElementById("slideHeight").value=260;
+ document.getElementById("slideGap").value=10;
+ document.getElementById("slideRadius").value=7;
+ document.getElementById("animationSpeed").value="4000";
+ document.getElementById("animationType").value="slide";
+ document.getElementById("fontFamily").value="Arial";
 
-    document.getElementById("projectName").value="";
-    document.getElementById("saveName").value="";
-    document.getElementById("displayMode").value="slider";
-    document.getElementById("deviceMode").value="desktop";
-    document.getElementById("bgColor").value="#ffffff";
-    document.getElementById("themeColor").value="#183b63";
-    document.getElementById("slideHeight").value=260;
-    document.getElementById("slideGap").value=10;
-    document.getElementById("slideRadius").value=7;
-    document.getElementById("animationSpeed").value="4000";
-    document.getElementById("animationType").value="slide";
-    document.getElementById("fontFamily").value="Arial";
-
-    if(selectedTemplate)applyTemplateLayout();
-
-    setMode("easy");
-    updatePreview();
-
-    showToast(t("resetDone"));
+ if(selectedTemplate)applyTemplateLayout();
+ setMode("easy");
+ updatePreview();
+ showToast(t("resetDone"));
 }
 
 /* NOTIFICATIONS */
-
 function showToast(message){
-    const toast=document.getElementById("toast");
-    toast.textContent=message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },3500);
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
 /* ADMIN */
-
 function comingSoon(event){
-    event.preventDefault();
-    showToast(t("moduleComing"));
+ event.preventDefault();
+ showToast(t("moduleComing"));
 }
-
 async function logout(){
-    if(!confirm(t("logoutConfirm")))return;
-
-    try{
-        await supabase.auth.signOut({scope:"local"});
-    }catch(error){
-        console.error("Logout error:",error);
-        showToast(t("logoutFailed")+error.message);
-    }
-
-    sessionStorage.removeItem("felcra_selected_template");
-    localStorage.removeItem("felcra_sidebar");
-
-    window.location.href="../index.html";
+ if(!confirm(t("logoutConfirm")))return;
+ try{
+  await supabase.auth.signOut({scope:"local"});
+ }catch(error){
+  console.error("Logout error:",error);
+  showToast(t("logoutFailed")+error.message);
+ }
+ sessionStorage.removeItem("felcra_selected_template");
+ localStorage.removeItem("felcra_sidebar");
+ window.location.href="../index.html";
 }
 
 /* EXPOSE FUNCTIONS */
-
 Object.assign(window,{
-    toggleSidebar,
-    setMode,
-    addImage,
-    updatePreview,
-    saveProject,
-    loadProject,
-    resetEditor,
-    logout,
-    comingSoon
+ toggleSidebar,setMode,addImage,updatePreview,saveProject,
+ loadProject,resetEditor,logout,comingSoon
 });
 
 /* START */
-
 initialise();
 </script>
-
 </body>
 </html>
