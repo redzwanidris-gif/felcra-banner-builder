@@ -78,10 +78,15 @@ body.sidebar-hidden .main{margin-left:0}
  display:flex;align-items:center;padding:12px 25px;background:var(--surface);
  border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
 }
-.workflow-step{display:flex;align-items:center;gap:8px;font-weight:650;white-space:nowrap}
+.workflow-step{
+ display:flex;align-items:center;gap:8px;font-weight:650;
+ white-space:nowrap;text-decoration:none;color:var(--muted);
+ cursor:pointer;transition:.2s
+}
+.workflow-step:hover{color:var(--navy)}
 .workflow-step strong{
  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
- background:var(--page);color:var(--muted);font-size:10px
+ background:var(--page);color:var(--muted);font-size:10px;transition:.2s
 }
 .workflow-step.active{color:var(--navy)}
 .workflow-step.active strong{background:var(--navy);color:#fff}
@@ -309,14 +314,33 @@ body.sidebar-hidden .main{margin-left:0}
  </div>
 </header>
 
+<!-- WIZARD NAVIGATION -->
 <div class="workflow-bar">
- <div class="workflow-step completed"><strong>1</strong><span data-i18n="step1">Pilih Template</span></div>
+ <a href="index.html" class="workflow-step completed">
+  <strong>1</strong>
+  <span data-i18n="step1">Pilih Template</span>
+ </a>
+
  <div class="workflow-line"></div>
- <div class="workflow-step active"><strong>2</strong><span data-i18n="step2">Customize Template</span></div>
+
+ <a href="editor.html" class="workflow-step active">
+  <strong>2</strong>
+  <span data-i18n="step2">Customize Template</span>
+ </a>
+
  <div class="workflow-line"></div>
- <div class="workflow-step"><strong>3</strong><span data-i18n="step3">Upload & Urus Aset</span></div>
+
+ <a href="view.html" class="workflow-step">
+  <strong>3</strong>
+  <span data-i18n="step3">Upload & Urus Aset</span>
+ </a>
+
  <div class="workflow-line"></div>
- <div class="workflow-step"><strong>4</strong><span data-i18n="step4">Embed Gallery</span></div>
+
+ <a href="../embed-generator.html" class="workflow-step">
+  <strong>4</strong>
+  <span data-i18n="step4">Embed Gallery</span>
+ </a>
 </div>
 
 <div class="status" id="status"></div>
@@ -363,7 +387,7 @@ body.sidebar-hidden .main{margin-left:0}
 
     <div class="preview-controls">
      <span class="preview-state" id="previewState">Demo Preview</span>
-     <button class="btn" onclick="restartPlayback" data-i18n="restart">↻ Restart</button>
+     <button class="btn" onclick="restartPlayback()" data-i18n="restart">↻ Restart</button>
     </div>
 
     <div class="preview-note" data-i18n="demoNote">
