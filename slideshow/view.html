@@ -6,107 +6,600 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pengurusan Slideshow | FELCRA Banner Builder</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
+
 :root{
- --navy:#183b63;--navy2:#244d78;--bg:#f4f7f5;
- --surface:#fff;--text:#24352e;--muted:#78877f;
- --border:#e3eae5;--green:#198754;--red:#dc3545;
- --sidebar:#172b40;--shadow:0 5px 20px rgba(25,45,35,.06);
+ --navy:#183b63;
+ --navy2:#244d78;
+ --page-bg:#f4f7f5;
+ --surface:#ffffff;
+ --text:#24352e;
+ --muted:#78877f;
+ --border:#e3eae5;
+ --sidebar:#172b40;
+ --sidebar-hover:#29445f;
+ --green:#198754;
+ --red:#dc3545;
+ --shadow:0 5px 20px rgba(25,45,35,.06);
 }
+
 body.dark{
- --bg:#111a23;--surface:#1b2834;--text:#e6edf2;
- --muted:#a4b2bd;--border:#344452;
+ --page-bg:#111a23;
+ --surface:#1b2834;
+ --text:#e6edf2;
+ --muted:#a4b2bd;
+ --border:#344452;
+ --sidebar:#101d2a;
+ --sidebar-hover:#29445f;
  --shadow:0 5px 20px rgba(0,0,0,.18);
 }
-body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ background:var(--page-bg);
+ color:var(--text);
+ font-size:13px;
+}
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+a{color:inherit}
+
 .app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
 .sidebar{
- width:252px;background:var(--sidebar);color:#fff;padding:25px 17px;
- position:fixed;inset:0 auto 0 0;z-index:20;
- display:flex;flex-direction:column;
+ width:252px;
+ background:var(--sidebar);
+ color:#fff;
+ padding:25px 17px;
+ position:fixed;
+ inset:0 auto 0 0;
+ z-index:30;
+ display:flex;
+ flex-direction:column;
+ transition:.2s;
 }
-.brand{font-size:18px;font-weight:800;letter-spacing:.3px;padding:5px 12px 27px;line-height:1.4}
-.brand small{display:block;color:#aebdca;font-size:11px;font-weight:500;margin-top:5px}
-.nav-label{color:#8296a8;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;padding:14px 12px 8px}
-.nav-link{display:flex;align-items:center;gap:11px;padding:12px;margin:3px 0;color:#d4dee6;text-decoration:none;border-radius:8px;font-size:13px}
-.nav-link:hover,.nav-link.active{background:#29445f;color:#fff}
-.sidebar-bottom{margin-top:auto;padding:12px;color:#aebdca;font-size:11px;line-height:1.6}
-.main{margin-left:252px;width:calc(100% - 252px);min-height:100vh}
+
+.brand{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.3px;
+ padding:5px 12px 27px;
+ line-height:1.4;
+}
+
+.brand small{
+ display:block;
+ color:#aebdca;
+ font-size:11px;
+ font-weight:500;
+ margin-top:5px;
+}
+
+.nav-label{
+ color:#8296a8;
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:1.2px;
+ padding:14px 12px 8px;
+}
+
+.nav-link{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:12px;
+ margin:3px 0;
+ color:#d4dee6;
+ text-decoration:none;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:500;
+ transition:.2s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+ background:var(--sidebar-hover);
+ color:#fff;
+}
+
+.nav-icon{
+ width:19px;
+ text-align:center;
+ font-size:15px;
+}
+
+.sidebar-bottom{
+ margin-top:auto;
+ padding:12px;
+ color:#aebdca;
+ font-size:11px;
+ line-height:1.7;
+ border-top:1px solid rgba(255,255,255,.1);
+}
+
+/* MAIN */
+.main{
+ margin-left:252px;
+ width:calc(100% - 252px);
+ min-height:100vh;
+}
+
 .topbar{
- height:70px;background:var(--surface);border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 32px;position:sticky;top:0;z-index:10;
+ height:70px;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 32px;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
-.topbar-title{font-size:14px;font-weight:700}
-.top-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:8px 11px}
-.content{max-width:1120px;margin:0 auto;padding:30px 30px 55px}
-.back-link{color:var(--muted);font-size:12px;text-decoration:none;display:inline-block;margin-bottom:16px}
-h1{font-size:25px;margin:0 0 8px}
-.subtitle{font-size:13px;color:var(--muted);margin:0 0 25px}
-.steps{display:flex;gap:10px;margin-bottom:25px}
-.step{flex:1;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:13px;display:flex;gap:10px;align-items:center}
-.step-number{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#edf1f5;color:#637486;font-size:12px;font-weight:700;flex-shrink:0}
-.step.done .step-number,.step.active .step-number{background:var(--navy);color:white}
+
+.topbar-title{
+ font-size:14px;
+ font-weight:700;
+}
+
+.top-actions{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
+.icon-btn{
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--text);
+ border-radius:8px;
+ padding:8px 12px;
+ font-size:11px;
+ font-weight:600;
+ transition:.2s;
+}
+
+.icon-btn:hover{border-color:var(--navy)}
+
+.mobile-menu{
+ display:none;
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--text);
+ border-radius:8px;
+ padding:8px 11px;
+}
+
+/* CONTENT */
+.content{
+ max-width:1120px;
+ margin:0 auto;
+ padding:30px 30px 55px;
+}
+
+.back-link{
+ color:var(--muted);
+ font-size:12px;
+ text-decoration:none;
+ display:inline-block;
+ margin-bottom:17px;
+}
+
+.back-link:hover{color:var(--navy)}
+
+h1{
+ font-size:24px;
+ font-weight:800;
+ margin:0 0 8px;
+ letter-spacing:-.5px;
+}
+
+.subtitle{
+ font-size:12px;
+ color:var(--muted);
+ margin:0 0 25px;
+ line-height:1.6;
+}
+
+/* STEPS */
+.steps{
+ display:flex;
+ gap:10px;
+ margin-bottom:25px;
+}
+
+.step{
+ flex:1;
+ border:1px solid var(--border);
+ background:var(--surface);
+ border-radius:10px;
+ padding:13px;
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+
+.step-number{
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#edf1f5;
+ color:#637486;
+ font-size:12px;
+ font-weight:700;
+ flex-shrink:0;
+}
+
+body.dark .step-number{background:#344452;color:#c6d2dc}
+
+.step.done .step-number,
+.step.active .step-number{
+ background:var(--navy);
+ color:white;
+}
+
 .step.active{border-color:var(--navy)}
-.step strong{display:block;font-size:12px}
-.step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
-.panel-head{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.panel-head h2{font-size:15px;margin:0}
-.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+
+.step strong{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+}
+
+.step small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:4px;
+}
+
+/* PANELS */
+.panel{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:12px;
+ box-shadow:var(--shadow);
+ margin-bottom:18px;
+ overflow:hidden;
+}
+
+.panel-head{
+ padding:19px 22px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+
+.panel-head h2{
+ font-size:13px;
+ font-weight:700;
+ margin:0;
+}
+
+.panel-head p{
+ font-size:11px;
+ color:var(--muted);
+ margin:5px 0 0;
+ line-height:1.5;
+}
+
 .panel-body{padding:22px}
-.btn{border:0;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn-primary{background:var(--navy);color:#fff}
+
+/* BUTTONS */
+.btn{
+ border:0;
+ border-radius:8px;
+ padding:10px 15px;
+ font-size:11px;
+ font-weight:700;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ transition:.2s;
+}
+
+.btn-primary{
+ background:var(--navy);
+ color:#fff;
+}
+
 .btn-primary:hover{background:var(--navy2)}
-.btn-light{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-.btn-danger{background:#fff0f0;color:var(--red);border:1px solid #ffd6d6}
+
+.btn-light{
+ background:var(--page-bg);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+
+.btn-light:hover{border-color:var(--navy)}
+
+.btn-danger{
+ background:#fff0f0;
+ color:var(--red);
+ border:1px solid #ffd6d6;
+}
+
 .btn-success{background:var(--green);color:white}
+
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.form-label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-input,textarea,select{width:100%;border:1px solid var(--border);border-radius:8px;padding:11px 12px;background:var(--surface);color:var(--text);outline:none;font-size:12px}
-input:focus,textarea:focus,select:focus{border-color:var(--navy)}
+
+/* FORM */
+.form-label{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+ margin-bottom:8px;
+}
+
+input,textarea,select{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:11px 12px;
+ background:var(--surface);
+ color:var(--text);
+ outline:none;
+ font-size:12px;
+ transition:.2s;
+}
+
+input:focus,textarea:focus,select:focus{
+ border-color:var(--navy);
+ box-shadow:0 0 0 3px rgba(24,59,99,.08);
+}
+
 textarea{resize:vertical;min-height:75px}
-.upload-zone{border:2px dashed var(--border);border-radius:12px;padding:35px 20px;text-align:center;background:var(--bg);transition:.2s}
-.upload-zone.dragover{border-color:var(--navy);background:#eaf1f8}
-.upload-icon{font-size:30px;margin-bottom:10px}
-.upload-zone strong{font-size:13px;display:block}
-.upload-zone p{font-size:11px;color:var(--muted);margin:7px 0 15px}
-.upload-hint{font-size:10px;color:var(--muted);margin-top:12px}
-.image-list{display:flex;flex-direction:column;gap:13px}
-.image-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
-.image-thumb{width:150px;height:115px;object-fit:cover;border-radius:8px;background:var(--bg)}
+
+/* UPLOAD */
+.upload-zone{
+ border:2px dashed var(--border);
+ border-radius:11px;
+ padding:36px 20px;
+ text-align:center;
+ background:var(--page-bg);
+ transition:.2s;
+}
+
+.upload-zone.dragover{
+ border-color:var(--navy);
+ background:rgba(24,59,99,.06);
+}
+
+.upload-icon{
+ font-size:29px;
+ margin-bottom:12px;
+}
+
+.upload-zone strong{
+ font-size:12px;
+ display:block;
+}
+
+.upload-zone p{
+ font-size:11px;
+ color:var(--muted);
+ margin:8px 0 16px;
+}
+
+.upload-hint{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:12px;
+}
+
+/* IMAGE LIST */
+.image-list{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+}
+
+.image-card{
+ display:grid;
+ grid-template-columns:150px minmax(0,1fr);
+ gap:18px;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:var(--surface);
+ transition:.2s;
+}
+
+.image-card:hover{border-color:#b9c9d8}
+
+.image-thumb{
+ width:150px;
+ height:115px;
+ object-fit:cover;
+ border-radius:8px;
+ background:var(--page-bg);
+}
+
 .image-fields{min-width:0}
-.image-title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.image-title{font-size:12px;font-weight:800}
-.image-order{font-size:10px;color:var(--muted)}
-.image-field-grid{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px}
-.image-actions{display:flex;gap:7px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.move-btn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:7px;padding:7px 10px;font-size:11px}
-.position-help{font-size:10px;color:var(--muted);margin-top:6px}
-.empty-state{padding:35px 15px;text-align:center;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:12px}
-.footer-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
-.status{padding:10px 13px;border-radius:8px;font-size:11px;margin-bottom:15px;display:none;line-height:1.6;overflow-wrap:anywhere}
+
+.image-title-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:13px;
+}
+
+.image-title{
+ font-size:12px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
+
+.image-order{
+ font-size:10px;
+ color:var(--muted);
+ white-space:nowrap;
+}
+
+.image-field-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 190px;
+ gap:13px;
+}
+
+.image-actions{
+ display:flex;
+ gap:7px;
+ align-items:center;
+ margin-top:12px;
+ flex-wrap:wrap;
+}
+
+.move-btn{
+ border:1px solid var(--border);
+ background:var(--page-bg);
+ color:var(--text);
+ border-radius:7px;
+ padding:8px 11px;
+ font-size:10px;
+ font-weight:600;
+}
+
+.move-btn:hover{border-color:var(--navy)}
+
+.position-help{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:6px;
+ line-height:1.5;
+}
+
+.empty-state{
+ padding:40px 15px;
+ text-align:center;
+ border:1px dashed var(--border);
+ border-radius:10px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+}
+
+/* FOOTER */
+.footer-actions{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-top:22px;
+}
+
+/* STATUS */
+.status{
+ padding:12px 14px;
+ border-radius:8px;
+ font-size:11px;
+ margin-bottom:17px;
+ display:none;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
 .status.error{display:block;background:#fff0f0;color:#a62929}
 .status.success{display:block;background:#eaf8ef;color:#176c39}
 .status.info{display:block;background:#edf4fb;color:#244d78}
-.progress{height:5px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:12px;display:none}
-.progress-bar{height:100%;width:0;background:var(--navy);transition:width .2s}
-.public-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:15px;background:#fff;color:#222}
+
+body.dark .status.error{background:#482a2d;color:#ffc5c5}
+body.dark .status.success{background:#1c3e30;color:#b4edc9}
+body.dark .status.info{background:#243c54;color:#c7e0fa}
+
+/* PROGRESS */
+.progress{
+ height:5px;
+ background:var(--border);
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+ display:none;
+}
+
+.progress-bar{
+ height:100%;
+ width:0;
+ background:var(--navy);
+ transition:width .2s;
+}
+
+/* PUBLIC */
+.public-shell{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ background:#fff;
+ color:#222;
+}
+
 .public-stage{width:100%;max-width:1200px;position:relative}
 .public-track{display:flex;overflow:hidden;position:relative;width:100%}
 .public-slide{display:none;position:relative;width:100%;flex-shrink:0}
 .public-slide.active{display:block}
-.public-slide img{display:block;width:100%;height:var(--slide-height,300px);object-fit:var(--image-fit,cover);border-radius:var(--slide-radius,7px)}
-.public-caption{padding:12px 8px;text-align:center;font-family:var(--caption-font,Arial,sans-serif)}
+
+.public-slide img{
+ display:block;
+ width:100%;
+ height:var(--slide-height,300px);
+ object-fit:var(--image-fit,cover);
+ border-radius:var(--slide-radius,7px);
+}
+
+.public-caption{
+ padding:12px 8px;
+ text-align:center;
+ font-family:var(--caption-font,Arial,sans-serif);
+}
+
 .public-description{font-size:14px;line-height:1.5;margin:0 0 10px}
-.public-cta{display:inline-block;text-decoration:none;background:var(--theme-color,#183b63);color:white;border-radius:6px;padding:9px 17px;font-size:12px;font-weight:700}
-.public-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:38px;height:38px;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:3}
+
+.public-cta{
+ display:inline-block;
+ text-decoration:none;
+ background:var(--theme-color,#183b63);
+ color:white;
+ border-radius:6px;
+ padding:9px 17px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.public-arrow{
+ position:absolute;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ border-radius:50%;
+ width:38px;
+ height:38px;
+ background:rgba(0,0,0,.55);
+ color:#fff;
+ font-size:20px;
+ z-index:3;
+}
+
 .public-prev{left:12px}
 .public-next{right:12px}
 .public-dots{display:flex;justify-content:center;gap:7px;padding:12px}
@@ -114,24 +607,38 @@ textarea{resize:vertical;min-height:75px}
 .public-dot.active{background:var(--theme-color,#183b63)}
 .public-hidden{display:none!important}
 .public-error{font-family:Arial,sans-serif;text-align:center;padding:40px;color:#555}
-@media(max-width:850px){
- .sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px)}
- .content{padding:25px 18px}.topbar{padding:0 18px}
+
+/* MOBILE */
+@media(max-width:900px){
+ .sidebar{width:220px}
+ .main{margin-left:220px;width:calc(100% - 220px)}
+ .content{padding:25px 18px}
+ .topbar{padding:0 20px}
  .image-card{grid-template-columns:120px minmax(0,1fr)}
- .image-thumb{width:120px;height:105px}.image-field-grid{grid-template-columns:1fr}
+ .image-thumb{width:120px;height:105px}
+ .image-field-grid{grid-template-columns:1fr}
 }
+
 @media(max-width:650px){
- .sidebar{display:none}.main{margin:0;width:100%}
- .topbar{height:60px}.content{padding:20px 13px}
- .steps{gap:5px}.step{padding:9px 7px}
- .step small{display:none}.step strong{font-size:10px}
- .step-number{width:24px;height:24px}
- h1{font-size:21px}.panel-body{padding:15px}.panel-head{padding:16px}
+ .sidebar{display:none}
+ .main{margin:0;width:100%}
+ .topbar{height:60px;padding:0 14px}
+ .content{padding:20px 13px 40px}
+ .steps{gap:5px}
+ .step{padding:9px 7px;gap:6px}
+ .step small{display:none}
+ .step strong{font-size:10px}
+ .step-number{width:24px;height:24px;font-size:10px}
+ h1{font-size:21px}
+ .panel-body{padding:15px}
+ .panel-head{padding:16px}
  .image-card{grid-template-columns:1fr}
  .image-thumb{width:100%;height:180px}
  .image-field-grid{grid-template-columns:1fr}
  .footer-actions{flex-direction:column-reverse;align-items:stretch}
+ .footer-actions>div{display:grid!important;grid-template-columns:1fr 1fr}
  .footer-actions .btn{width:100%}
+ .footer-actions>#backBtn{width:100%}
 }
 </style>
 </head>
@@ -140,14 +647,23 @@ textarea{resize:vertical;min-height:75px}
 
 <div id="managementApp" class="app">
  <aside class="sidebar">
-  <div class="brand">FELCRA<small>Banner Builder</small></div>
+  <div class="brand">
+   FELCRA
+   <small>Banner Builder</small>
+  </div>
+
   <div class="nav-label">Menu Utama</div>
-  <a class="nav-link" href="../dashboard.html">⌂ Dashboard</a>
-  <a class="nav-link" href="../media-library.html">▧ Media Library</a>
+  <a class="nav-link" href="../dashboard.html"><span class="nav-icon">⌂</span> Dashboard</a>
+  <a class="nav-link" href="../media-library.html"><span class="nav-icon">▧</span> Media Library</a>
+
   <div class="nav-label">Slideshow</div>
-  <a class="nav-link" href="index.html">＋ Cipta Slideshow</a>
-  <a class="nav-link active" href="projects.html">▤ Projek Slideshow</a>
-  <div class="sidebar-bottom">FELCRA Banner Builder<br>Bahagian Pengurusan Peserta</div>
+  <a class="nav-link" href="index.html"><span class="nav-icon">＋</span> Cipta Slideshow</a>
+  <a class="nav-link active" href="projects.html"><span class="nav-icon">▤</span> Projek Slideshow</a>
+
+  <div class="sidebar-bottom">
+   FELCRA Banner Builder<br>
+   Bahagian Pengurusan Peserta
+  </div>
  </aside>
 
  <main class="main">
@@ -155,25 +671,40 @@ textarea{resize:vertical;min-height:75px}
    <div class="topbar-title">Pengurusan Projek Slideshow</div>
    <div class="top-actions">
     <button class="icon-btn" id="languageBtn">EN</button>
-    <button class="icon-btn" id="themeBtn">◐</button>
+    <button class="icon-btn" id="themeBtn">◐ Dark Mode</button>
    </div>
   </header>
 
   <div class="content">
    <a href="projects.html" class="back-link">← Kembali ke Projek Slideshow</a>
+
    <h1>Pengurusan Kandungan Slideshow</h1>
    <p class="subtitle" id="projectSubtitle">Urus gambar dan kandungan slideshow anda.</p>
 
    <div class="steps">
-    <div class="step done"><div class="step-number">✓</div><div><strong>Step 1</strong><small>Pilih Template</small></div></div>
-    <div class="step done"><div class="step-number">✓</div><div><strong>Step 2</strong><small>Customize Template</small></div></div>
-    <div class="step active"><div class="step-number">3</div><div><strong>Step 3</strong><small>Urus Gambar</small></div></div>
+    <div class="step done">
+     <div class="step-number">✓</div>
+     <div><strong>Step 1</strong><small>Pilih Template</small></div>
+    </div>
+    <div class="step done">
+     <div class="step-number">✓</div>
+     <div><strong>Step 2</strong><small>Customize Template</small></div>
+    </div>
+    <div class="step active">
+     <div class="step-number">3</div>
+     <div><strong>Step 3</strong><small>Urus Gambar</small></div>
+    </div>
    </div>
 
    <div id="statusBox" class="status"></div>
 
    <section class="panel">
-    <div class="panel-head"><div><h2>Maklumat Projek</h2><p>Nama projek slideshow yang sedang diuruskan.</p></div></div>
+    <div class="panel-head">
+     <div>
+      <h2>Maklumat Projek</h2>
+      <p>Nama projek slideshow yang sedang diuruskan.</p>
+     </div>
+    </div>
     <div class="panel-body">
      <label class="form-label" for="projectName">Nama Projek</label>
      <input id="projectName" type="text" placeholder="Nama projek slideshow">
@@ -182,9 +713,13 @@ textarea{resize:vertical;min-height:75px}
 
    <section class="panel">
     <div class="panel-head">
-     <div><h2>Muat Naik Gambar</h2><p>Muat naik gambar yang ingin dipaparkan dalam slideshow.</p></div>
+     <div>
+      <h2>Muat Naik Gambar</h2>
+      <p>Muat naik gambar yang ingin dipaparkan dalam slideshow.</p>
+     </div>
      <span id="imageCount" style="font-size:11px;color:var(--muted)">0 gambar</span>
     </div>
+
     <div class="panel-body">
      <div class="upload-zone" id="uploadZone">
       <div class="upload-icon">☁</div>
@@ -194,15 +729,25 @@ textarea{resize:vertical;min-height:75px}
       <input id="fileInput" type="file" accept="image/*" multiple hidden>
       <div class="upload-hint">Format gambar: JPG, JPEG, PNG, WEBP</div>
      </div>
-     <div class="progress" id="uploadProgress"><div class="progress-bar" id="uploadProgressBar"></div></div>
+
+     <div class="progress" id="uploadProgress">
+      <div class="progress-bar" id="uploadProgressBar"></div>
+     </div>
     </div>
    </section>
 
    <section class="panel">
-    <div class="panel-head"><div><h2>Susunan dan Kandungan Gambar</h2><p>Susunan di bawah menentukan urutan paparan gambar dalam slideshow.</p></div></div>
+    <div class="panel-head">
+     <div>
+      <h2>Susunan dan Kandungan Gambar</h2>
+      <p>Susunan di bawah menentukan urutan paparan gambar dalam slideshow.</p>
+     </div>
+    </div>
     <div class="panel-body">
      <div id="imageList" class="image-list"></div>
-     <div id="emptyImages" class="empty-state">Belum ada gambar. Sila muat naik gambar untuk memulakan slideshow.</div>
+     <div id="emptyImages" class="empty-state">
+      Belum ada gambar.<br>Sila muat naik gambar untuk memulakan slideshow.
+     </div>
     </div>
    </section>
 
@@ -239,7 +784,6 @@ const publicToken=params.get("token");
 const isPublicMode=Boolean(publicToken);
 
 let supabase=null;
-
 const $=id=>document.getElementById(id);
 
 function showStatus(message,type="info"){
@@ -248,37 +792,37 @@ function showStatus(message,type="info"){
  box.textContent=message;
  box.className="status "+type;
 }
-
 function hideStatus(){
  const box=$("statusBox");
  if(box)box.className="status";
 }
-
+function safeURL(value){
+ try{
+  const url=new URL(value,location.href);
+  return ["https:","http:"].includes(url.protocol)?url.href:"";
+ }catch(e){return ""}
+}
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  }[char]));
 }
 
-function safeURL(value){
- try{
-  const url=new URL(value,location.href);
-  return ["https:","http:"].includes(url.protocol)?url.href:"";
- }catch(e){return "";}
-}
-
-function getTheme(){return localStorage.getItem("felcra_theme")||"light"}
-function applyTheme(){document.body.classList.toggle("dark",getTheme()==="dark")}
-
+/* LANGUAGE AND THEME */
 let currentLanguage=localStorage.getItem("felcra_language")||"ms";
 
-function applyLanguage(){
- const btn=$("languageBtn");
- if(btn)btn.textContent=currentLanguage==="ms"?"EN":"BM";
+function applyTheme(){
+ const dark=localStorage.getItem("felcra_theme")==="dark";
+ document.body.classList.toggle("dark",dark);
+ $("themeBtn").textContent=dark?"☀ Light Mode":"◐ Dark Mode";
 }
 function toggleTheme(){
- localStorage.setItem("felcra_theme",getTheme()==="dark"?"light":"dark");
+ const next=document.body.classList.contains("dark")?"light":"dark";
+ localStorage.setItem("felcra_theme",next);
  applyTheme();
+}
+function applyLanguage(){
+ $("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
 }
 function toggleLanguage(){
  currentLanguage=currentLanguage==="ms"?"en":"ms";
@@ -286,7 +830,7 @@ function toggleLanguage(){
  applyLanguage();
 }
 
-/* STATE */
+/* GLOBAL STATE */
 let project=null;
 let images=[];
 let settings={};
@@ -297,11 +841,11 @@ let autoplayTimer=null;
 /* SUPABASE INITIALIZATION */
 try{
  if(!window.supabase||typeof window.supabase.createClient!=="function"){
-  throw new Error("Pustaka Supabase gagal dimuatkan. Sila refresh halaman.");
+  throw new Error("Pustaka Supabase gagal dimuatkan.");
  }
  supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 }catch(error){
- console.error("Supabase initialization error:",error);
+ console.error(error);
 }
 
 /* STEP 2 SETTINGS */
@@ -347,7 +891,7 @@ async function loadProject(){
   return;
  }
 
- showStatus("Sedang mendapatkan maklumat projek...","info");
+ showStatus("Sedang memuatkan maklumat projek...","info");
 
  try{
   const {data,error}=await supabase
@@ -369,8 +913,8 @@ async function loadProject(){
   hideStatus();
 
  }catch(error){
-  console.error("Load project error:",error);
-  showStatus("Gagal mendapatkan maklumat projek: "+(error.message||"Ralat tidak diketahui"),"error");
+  console.error(error);
+  showStatus("Gagal memuatkan projek: "+error.message,"error");
  }
 }
 
@@ -389,7 +933,7 @@ async function getImageKitAuth(){
  if(error)throw new Error(error.message||"Gagal mendapatkan pengesahan ImageKit.");
 
  if(!data||!data.token||!data.signature||!data.expire||!data.publicKey){
-  throw new Error("Respons imagekit-auth tidak lengkap. Semak Edge Function imagekit-auth.");
+  throw new Error("Respons imagekit-auth tidak lengkap.");
  }
  return data;
 }
@@ -445,11 +989,11 @@ async function uploadFiles(fileList){
 
  for(const file of files){
   try{
-   const item=await uploadSingleImage(file);
-   images.push(item);
+   images.push(await uploadSingleImage(file));
   }catch(error){
    errors.push(file.name+": "+error.message);
   }
+
   completed++;
   $("uploadProgressBar").style.width=(completed/files.length*100)+"%";
   renderImages();
@@ -573,12 +1117,7 @@ async function deleteImage(index){
  const item=images[index];
  if(!item)return;
 
- const confirmDelete=confirm(
-  "Padam gambar ini daripada slideshow?\n\n"+
-  "Gambar: "+(item.name||"Tanpa nama")+
-  "\n\nTindakan ini tidak boleh dibatalkan."
- );
- if(!confirmDelete)return;
+ if(!confirm("Padam gambar ini daripada slideshow?\n\nGambar: "+(item.name||"Tanpa nama")+"\n\nTindakan ini tidak boleh dibatalkan."))return;
 
  const fileId=item.imagekit_file_id||item.fileId;
 
@@ -606,7 +1145,7 @@ async function deleteImage(index){
  showStatus("Gambar dibuang daripada senarai. Klik Simpan Perubahan untuk menyimpan.","success");
 }
 
-/* SAVE PROJECT */
+/* SAVE */
 async function saveProject(){
  if(uploading){
   showStatus("Sila tunggu sehingga proses muat naik selesai.","info");
@@ -639,10 +1178,11 @@ async function saveProject(){
   project.name=name;
   project.images=images;
   project.settings=settings;
+
   showStatus("Perubahan berjaya disimpan.","success");
 
  }catch(error){
-  console.error("Save project error:",error);
+  console.error(error);
   showStatus("Gagal menyimpan projek: "+error.message,"error");
  }finally{
   $("saveBtn").disabled=false;
@@ -652,7 +1192,7 @@ async function saveProject(){
 
 /* PREVIEW */
 function previewProject(){
- const previewData={
+ const data={
   images:images,
   settings:settings,
   name:$("projectName").value
@@ -664,7 +1204,7 @@ function previewProject(){
   return;
  }
 
- win.document.write(buildPreviewDocument(previewData));
+ win.document.write(buildPreviewDocument(data));
  win.document.close();
 }
 
@@ -719,7 +1259,7 @@ list.forEach((item,i)=>{
  if(mode==="url"&&href){
   button=document.createElement("a");
   button.className="cta";
-  button.textContent="Ketahui Lanjut";
+  button.textContent=action?.title||"Ketahui Lanjut";
   button.href=href;
   button.target="_blank";
   button.rel="noopener";
@@ -749,16 +1289,13 @@ if(s.autoPlay&&list.length>1)setInterval(()=>go(current+1),s.animationSpeed||400
 <\/script></body></html>`;
 }
 
-/* PUBLIC SLIDESHOW */
+/* PUBLIC MODE */
 async function loadPublicSlideshow(){
  $("managementApp").style.display="none";
  $("publicApp").style.display="flex";
 
  try{
-  const {data,error}=await supabase.rpc("get_public_slideshow",{
-   p_token:publicToken
-  });
-
+  const {data,error}=await supabase.rpc("get_public_slideshow",{p_token:publicToken});
   if(error)throw error;
   if(!data)throw new Error("Slideshow tidak dijumpai atau pautan tidak sah.");
 
@@ -772,9 +1309,7 @@ async function loadPublicSlideshow(){
 
   setInterval(async()=>{
    try{
-    const {data:newData}=await supabase.rpc("get_public_slideshow",{
-     p_token:publicToken
-    });
+    const {data:newData}=await supabase.rpc("get_public_slideshow",{p_token:publicToken});
     if(newData){
      const latest=Array.isArray(newData)?newData[0]:newData;
      if(latest){
@@ -784,13 +1319,11 @@ async function loadPublicSlideshow(){
       renderPublicSlideshow();
      }
     }
-   }catch(error){
-    console.error("Public refresh error:",error);
-   }
+   }catch(error){console.error(error)}
   },30000);
 
  }catch(error){
-  console.error("Public slideshow error:",error);
+  console.error(error);
   $("publicStage").innerHTML='<div class="public-error">'+escapeHTML(error.message)+'</div>';
  }
 }
@@ -807,11 +1340,10 @@ function renderPublicSlideshow(){
  }
 
  const s=settings;
- const bg=s.bgColor||"#ffffff";
  const opacity=Math.max(0,Math.min(100,Number(s.bgTransparency??100)))/100;
 
  stage.style.maxWidth=s.previewWidth==="100%"?"1200px":s.previewWidth;
- stage.style.background=hexToRGBA(bg,opacity);
+ stage.style.background=hexToRGBA(s.bgColor||"#ffffff",opacity);
  stage.style.padding=(s.slideGap||0)+"px";
  stage.style.setProperty("--slide-height",(s.slideHeight||300)+"px");
  stage.style.setProperty("--image-fit",s.imageFit||"cover");
@@ -824,6 +1356,7 @@ function renderPublicSlideshow(){
  track.style.display="flex";
  track.style.gridTemplateColumns="";
  track.style.gap="";
+ track.style.overflow="hidden";
 
  images.forEach((item,index)=>{
   const slide=document.createElement("div");
@@ -869,7 +1402,6 @@ function renderPublicSlideshow(){
  if(["gallery","vertical","stacked","masonry","team"].includes(displayMode)){
   renderStaticMode(displayMode);
  }else{
-  track.style.overflow="hidden";
   document.querySelectorAll(".public-slide").forEach(slide=>{
    slide.style.display="";
    slide.style.width="100%";
@@ -891,10 +1423,7 @@ function hexToRGBA(hex,alpha){
 function getActionForImage(item,index){
  const s=settings;
  let action=null;
-
- if(s.enableIndividualActions){
-  action=s.individualActions?.[index]||null;
- }
+ if(s.enableIndividualActions)action=s.individualActions?.[index]||null;
 
  const actionType=action?.action||item.action||s.globalAction||"none";
  const url=action?.url||item.link||s.globalUrl||"";
@@ -963,9 +1492,7 @@ function renderStaticMode(mode){
 function bindEvents(){
  $("chooseFilesBtn").addEventListener("click",()=>$("fileInput").click());
 
- $("fileInput").addEventListener("change",e=>{
-  uploadFiles(e.target.files);
- });
+ $("fileInput").addEventListener("change",e=>uploadFiles(e.target.files));
 
  const zone=$("uploadZone");
 
@@ -973,9 +1500,7 @@ function bindEvents(){
   e.preventDefault();
   zone.classList.add("dragover");
  });
- zone.addEventListener("dragleave",()=>{
-  zone.classList.remove("dragover");
- });
+ zone.addEventListener("dragleave",()=>zone.classList.remove("dragover"));
  zone.addEventListener("drop",e=>{
   e.preventDefault();
   zone.classList.remove("dragover");
@@ -984,14 +1509,14 @@ function bindEvents(){
 
  $("saveBtn").addEventListener("click",saveProject);
  $("previewBtn").addEventListener("click",previewProject);
- $("backBtn").addEventListener("click",()=>{location.href="projects.html"});
+ $("backBtn").addEventListener("click",()=>location.href="projects.html");
  $("themeBtn").addEventListener("click",toggleTheme);
  $("languageBtn").addEventListener("click",toggleLanguage);
  $("publicPrev").addEventListener("click",()=>goToSlide(currentSlide-1));
  $("publicNext").addEventListener("click",()=>goToSlide(currentSlide+1));
 }
 
-/* INIT */
+/* INITIALIZE */
 async function init(){
  applyTheme();
 
@@ -1011,7 +1536,7 @@ async function init(){
  bindEvents();
 
  if(!supabase){
-  showStatus("Pustaka Supabase gagal dimuatkan. Sila refresh halaman atau cuba semula sebentar lagi.","error");
+  showStatus("Pustaka Supabase gagal dimuatkan. Sila refresh halaman.","error");
   return;
  }
 
@@ -1020,16 +1545,12 @@ async function init(){
 
 window.addEventListener("error",event=>{
  console.error("JavaScript error:",event.error||event.message);
- if(!isPublicMode){
-  showStatus("Ralat JavaScript: "+(event.message||"Sila refresh halaman."),"error");
- }
+ if(!isPublicMode)showStatus("Ralat JavaScript: "+(event.message||"Sila refresh halaman."),"error");
 });
 
 window.addEventListener("unhandledrejection",event=>{
  console.error("Unhandled promise rejection:",event.reason);
- if(!isPublicMode){
-  showStatus("Ralat sistem: "+(event.reason?.message||String(event.reason)),"error");
- }
+ if(!isPublicMode)showStatus("Ralat sistem: "+(event.reason?.message||String(event.reason)),"error");
 });
 
 init();
