@@ -4,1659 +4,997 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slideshow Template | FELCRA Banner Builder</title>
+<title>HTML Embed Generator | FELCRA Banner Builder</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
-    color-scheme:light;
-    --ink:#17191d;
-    --ink-soft:#252a33;
-    --navy:#183b63;
-    --navy-soft:#eaf0f7;
-    --page:#f5f6f8;
-    --surface:#ffffff;
-    --line:#e6e9ee;
-    --muted:#77808d;
-    --input:#ffffff;
-    --canvas-bg:#e9edf2;
-    --shadow:0 2px 10px rgba(20,30,45,.045);
+    --page-bg:#f4f7f5;
+    --surface:#fff;
+    --text:#24352e;
+    --muted:#78877f;
+    --border:#e5ebe7;
+    --input:#fff;
+    --soft:#edf5ef;
+    --shadow:0 3px 15px #153d3208;
 }
 
 body.dark-mode{
-    color-scheme:dark;
-    --ink:#edf0f5;
-    --ink-soft:#252b35;
-    --navy:#779dc7;
-    --navy-soft:#25374c;
-    --page:#15191f;
-    --surface:#1e242d;
-    --line:#343c48;
-    --muted:#a0aab8;
-    --input:#252c36;
-    --canvas-bg:#303844;
-    --shadow:0 3px 14px rgba(0,0,0,.15);
+    --page-bg:#151e1a;
+    --surface:#202c26;
+    --text:#e5eee8;
+    --muted:#a0b1a7;
+    --border:#35443b;
+    --input:#26342c;
+    --soft:#293a30;
+    --shadow:0 3px 15px #0003;
 }
 
 body{
     margin:0;
-    font-family:Inter,Arial,sans-serif;
-    background:var(--page);
-    color:var(--ink);
-    font-size:14px;
-    transition:background .2s,color .2s;
+    font-family:Arial,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
 }
 
-button,input,select{font:inherit}
-
 /* SIDEBAR */
-
 .sidebar{
-    width:252px;
-    background:#17191d;
-    color:#f7f8fa;
+    width:245px;
+    background:#123d32;
     position:fixed;
     inset:0 auto 0 0;
-    padding:25px 16px;
+    padding:28px 18px;
     z-index:1000;
-    transition:transform .28s ease;
+    transition:transform .3s ease;
     overflow-y:auto;
 }
 
 .logo{
-    font-size:19px;
-    font-weight:800;
-    letter-spacing:-.4px;
-    margin:2px 8px 34px;
-    line-height:1.45;
-    color:#fff;
+    color:white;
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:42px;
+    line-height:1.5;
 }
 
-.logo span{
+.logo span{color:#9bd2ae}
+
+.menu a{
     display:block;
-    color:#aab7c8;
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.3px;
-    text-transform:none;
-    margin-top:3px;
-}
-
-.menu a,.menu button{
-    display:flex;
-    align-items:center;
-    width:100%;
-    text-align:left;
-    color:#c7ced8;
+    color:#dce9e2;
     text-decoration:none;
-    padding:12px 13px;
-    border:0;
+    padding:14px;
     border-radius:8px;
-    margin:3px 0;
-    font-size:13px;
-    background:transparent;
-    cursor:pointer;
-    transition:.18s;
+    margin-bottom:8px;
+    font-size:14px;
 }
 
-.menu a.active{
-    background:#fff;
-    color:#15191f;
-    font-weight:700;
-    box-shadow:inset 3px 0 0 #183b63;
+.menu a:hover,.menu a.active{
+    background:#24634e;
+    color:white;
 }
 
-.menu a:hover,.menu button:hover{
-    background:#2a303a;
-    color:#fff;
-}
-
-.menu button:disabled{
-    opacity:.45;
-    cursor:not-allowed;
-}
-
-.menu .menu-label{
+.menu-label{
+    color:#83ad99;
     font-size:10px;
-    font-weight:800;
-    letter-spacing:1.25px;
-    color:#7f8a99;
-    padding:20px 13px 7px;
-}
-
-.menu .menu-note{
-    font-size:10px;
-    color:#778394;
-    padding:1px 13px 7px;
-    margin-top:-1px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
 }
 
 body.sidebar-hidden .sidebar{
     transform:translateX(-100%);
 }
 
-.mobile-overlay{display:none}
+.overlay{display:none}
 
 /* MAIN */
-
 .main{
-    margin-left:252px;
+    margin-left:245px;
     min-height:100vh;
-    transition:margin-left .28s ease;
+    padding:28px 35px;
+    transition:margin-left .3s ease;
 }
 
 body.sidebar-hidden .main{margin-left:0}
 
-/* TOPBAR */
-
 .topbar{
-    position:sticky;
-    top:0;
-    z-index:500;
-    background:var(--surface);
-    padding:13px 24px;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:15px;
-    flex-wrap:wrap;
-    border-bottom:1px solid var(--line);
+    margin-bottom:30px;
 }
 
 .topbar-left{
     display:flex;
     align-items:center;
-    gap:14px;
-}
-
-.page-title{
-    margin:0;
-    font-size:19px;
-    letter-spacing:-.35px;
-    color:var(--ink);
-    font-weight:700;
-}
-
-.page-subtitle{
-    font-size:11px;
-    color:var(--muted);
-    margin-top:4px;
-}
-
-.topbar-right{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    flex-wrap:wrap;
-}
-
-.toggle-btn{
-    width:38px;
-    height:38px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--surface);
-    color:var(--ink);
-    font-size:19px;
-    cursor:pointer;
-    flex-shrink:0;
-}
-
-.toggle-btn:hover{background:var(--page)}
-
-.theme-toggle{
-    width:40px;
-    height:40px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--surface);
-    color:var(--ink);
-    font-size:18px;
-    cursor:pointer;
-    display:grid;
-    place-items:center;
-    transition:.2s;
-    flex-shrink:0;
-}
-
-.language-toggle{
-    height:40px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--surface);
-    color:var(--ink);
-    padding:0 13px;
-    font-size:12px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.theme-toggle:hover,
-.language-toggle:hover{
-    background:var(--page);
-    border-color:#9ca9b8;
-}
-
-/* CONTENT */
-
-.content{padding:25px 32px 50px}
-
-/* WIZARD STEPS */
-
-.wizard-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:21px 23px;
-    margin-bottom:22px;
-    box-shadow:var(--shadow);
-}
-
-.wizard-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin-bottom:20px;
-}
-
-.wizard-heading h2{
-    font-size:15px;
-    margin:0;
-    color:var(--ink);
-}
-
-.wizard-heading span{
-    font-size:11px;
-    color:var(--navy);
-    font-weight:700;
-}
-
-.steps{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-}
-
-.step{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    min-width:0;
-    position:relative;
-    text-decoration:none;
-    cursor:pointer;
-    padding:8px;
-    margin:-8px;
-    border-radius:8px;
-    transition:background .2s;
-}
-
-.step:hover{background:var(--page)}
-
-.step:focus-visible{
-    outline:2px solid var(--navy);
-    outline-offset:3px;
-}
-
-.step-number{
-    width:30px;
-    height:30px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--page);
-    color:var(--muted);
-    font-size:12px;
-    font-weight:700;
-    flex-shrink:0;
-}
-
-.step.active .step-number{
-    background:var(--navy);
-    color:#fff;
-}
-
-.step.done .step-number{
-    background:#dce8f4;
-    color:#183b63;
-}
-
-body.dark-mode .step.done .step-number{
-    background:#304963;
-    color:#dceafa;
-}
-
-.step-text{min-width:0}
-
-.step-text strong{
-    display:block;
-    font-size:11px;
-    line-height:1.4;
-    color:var(--ink);
-}
-
-.step-text small{
-    display:block;
-    font-size:10px;
-    color:var(--muted);
-    margin-top:3px;
-}
-
-.step:not(:last-child):after{
-    content:"";
-    height:1px;
-    background:var(--line);
-    position:absolute;
-    right:-7px;
-    width:8px;
-    pointer-events:none;
-}
-
-/* INTRO */
-
-.page-intro{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:21px 23px;
-    margin-bottom:22px;
-    box-shadow:var(--shadow);
-}
-
-.page-intro h2{
-    margin:0 0 8px;
-    font-size:17px;
-    color:var(--ink);
-}
-
-.page-intro p{
-    margin:0;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.7;
-}
-
-/* TOOLBAR */
-
-.toolbar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:17px;
-}
-
-.search-box{
-    flex:1;
-    min-width:220px;
-    max-width:360px;
-}
-
-.search-box input{
-    width:100%;
-    padding:11px 13px;
-    border:1px solid var(--line);
-    border-radius:7px;
-    background:var(--input);
-    color:var(--ink);
-    font-size:12px;
-    outline:none;
-}
-
-.search-box input:focus{
-    border-color:var(--navy);
-    box-shadow:0 0 0 3px #183b6312;
-}
-
-.filters{
-    display:flex;
-    gap:7px;
-    flex-wrap:wrap;
-}
-
-.filter-btn{
-    border:1px solid var(--line);
-    background:var(--surface);
-    color:var(--muted);
-    padding:10px 14px;
-    border-radius:7px;
-    font-size:11px;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active{
-    background:var(--navy);
-    color:#fff;
-    border-color:var(--navy);
-}
-
-.result-count{
-    font-size:11px;
-    color:var(--muted);
-    margin-bottom:14px;
-}
-
-/* TEMPLATE GRID */
-
-.template-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
     gap:18px;
 }
 
-.template-card{
-    background:var(--surface);
-    border:1px solid var(--line);
+.topbar h1{
+    font-size:25px;
+    margin:0 0 6px;
+}
+
+.subtitle{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.top-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.toggle-btn,.theme-btn{
+    width:42px;
+    height:42px;
+    border:0;
     border-radius:9px;
-    overflow:hidden;
+    background:var(--surface);
+    color:#176b50;
+    font-size:21px;
+    cursor:pointer;
     box-shadow:var(--shadow);
-    transition:transform .2s,box-shadow .2s;
 }
 
-.template-card:hover{
-    transform:translateY(-3px);
-    box-shadow:0 8px 22px rgba(20,30,45,.10);
+/* CONTENT */
+.content-grid{
+    display:grid;
+    grid-template-columns:minmax(280px,420px) minmax(0,1fr);
+    gap:22px;
+    align-items:start;
 }
 
-.preview{
-    height:170px;
-    background:#e9edf2;
-    padding:12px;
-    overflow:hidden;
+.panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+    box-shadow:var(--shadow);
+    min-width:0;
 }
 
-body.dark-mode .preview{background:#303844}
-
-.preview-inner{
-    width:100%;
-    height:100%;
-    border-radius:6px;
-    overflow:hidden;
-    position:relative;
-    background:#d3dce8;
+.panel h2{
+    font-size:17px;
+    margin:0 0 7px;
 }
 
-.mock-image{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(135deg,#8ea9c5,#3d6288);
+.panel-description{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:22px;
 }
 
-.mock-image.alt{background:linear-gradient(135deg,#b8c9d9,#6685a5)}
-.mock-image.blue{background:linear-gradient(135deg,#9bb8d0,#456f91)}
-.mock-image.gold{background:linear-gradient(135deg,#d9c49c,#9a7d4d)}
-.mock-image.pink{background:linear-gradient(135deg,#d1b0b2,#8d707d)}
+.field{margin-bottom:18px}
 
-.mock-overlay{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(90deg,rgba(0,0,0,.55),transparent);
-}
-
-.mock-text{
-    position:absolute;
-    left:15px;
-    bottom:15px;
-    color:white;
+.field label{
+    display:block;
     font-size:12px;
     font-weight:bold;
-    text-shadow:0 1px 4px #000;
+    margin-bottom:8px;
 }
 
-.mock-small{
-    font-size:8px;
-    margin-top:5px;
-    font-weight:normal;
+.field input,.field select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    outline:none;
+    font-size:13px;
 }
 
-.mock-dots{
-    position:absolute;
-    bottom:7px;
-    right:10px;
-    display:flex;
-    gap:4px;
+.field input:focus,.field select:focus{
+    border-color:#39966e;
 }
 
-.mock-dots span{
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:#ffffff99;
+.field small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+    line-height:1.5;
 }
 
-.mock-dots span:first-child{background:white}
-
-/* PREVIEW LAYOUTS */
-
-.layout-split{
+.dimensions{
     display:grid;
     grid-template-columns:1fr 1fr;
-}
-
-.layout-split .mock-image{position:relative}
-
-.layout-split .split-text{
-    background:#fff;
-    padding:18px 10px;
-    color:#29415b;
-    font-size:10px;
-    font-weight:bold;
-}
-
-.layout-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    grid-template-rows:repeat(2,1fr);
-    gap:4px;
-    padding:4px;
-    background:#fff;
-}
-
-.layout-grid .mock-image{
-    position:relative;
-    border-radius:3px;
-}
-
-.layout-horizontal{
-    display:flex;
-    gap:5px;
-    padding:8px;
-    background:#fff;
-}
-
-.layout-horizontal .mock-image{
-    position:relative;
-    min-width:34%;
-    border-radius:5px;
-}
-
-.layout-cards{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-}
-
-.layout-cards .mock-image{
-    position:relative;
-    width:27%;
-    height:75%;
-    border-radius:7px;
-}
-
-.layout-cards .mock-image:nth-child(2){
-    height:92%;
-    width:34%;
-}
-
-.layout-vertical{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    padding:7px;
-    background:#fff;
-}
-
-.layout-vertical .mock-image{
-    position:relative;
-    height:50%;
-    border-radius:4px;
-}
-
-.layout-team{
-    display:flex;
-    justify-content:center;
-    align-items:center;
     gap:12px;
 }
 
-.team-person{
-    width:52px;
-    height:85px;
-    border-radius:30px 30px 5px 5px;
-    background:linear-gradient(#d5b79c 0 30%,#426e55 30%);
-    position:relative;
-}
-
-.team-person:nth-child(2){
-    height:105px;
-    background:linear-gradient(#d5b79c 0 30%,#8d6b45 30%);
-}
-
-.team-person:nth-child(3){
-    background:linear-gradient(#d5b79c 0 30%,#547b8a 30%);
-}
-
-.layout-film{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    padding:12px;
-    background:#27313e;
-}
-
-.layout-film .mock-image{
-    position:relative;
-    min-width:27%;
-    height:75%;
-    border-radius:3px;
-}
-
-.layout-film .mock-image:nth-child(2){height:95%}
-
-.layout-masonry{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    grid-template-rows:1fr 1fr;
-    gap:4px;
-    padding:5px;
-    background:white;
-}
-
-.layout-masonry .mock-image{
-    position:relative;
-    border-radius:3px;
-}
-
-.layout-masonry .mock-image:first-child{grid-row:span 2}
-
-.layout-news{
-    display:grid;
-    grid-template-columns:1.2fr 1fr;
-    background:white;
-}
-
-.layout-news .mock-image{position:relative}
-
-.news-text{
-    padding:12px 8px;
-    color:#29415b;
-    font-size:10px;
-    font-weight:bold;
-}
-
-.layout-coverflow{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-}
-
-.layout-coverflow .mock-image{
-    position:relative;
-    width:25%;
-    height:65%;
-    border-radius:5px;
-}
-
-.layout-coverflow .mock-image:nth-child(2){
-    height:95%;
-    width:34%;
-}
-
-.layout-stack{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.stack-card{
-    position:absolute;
-    width:48%;
-    height:76%;
+.primary-btn{
+    border:0;
+    background:#176b50;
+    color:white;
+    padding:13px 18px;
     border-radius:8px;
-    background:linear-gradient(135deg,#a6b9ce,#4d6f91);
-    box-shadow:0 3px 8px #0003;
-}
-
-.stack-card:nth-child(1){transform:rotate(-10deg) translateX(-20px)}
-.stack-card:nth-child(2){transform:rotate(8deg) translateX(18px)}
-.stack-card:nth-child(3){
-    transform:rotate(0);
-    background:linear-gradient(135deg,#d5c18e,#9c7542);
-}
-
-/* CARD DETAILS */
-
-.card-content{padding:16px}
-
-.card-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:8px;
-    margin-bottom:9px;
-}
-
-.card-heading h3{
     font-size:13px;
-    margin:0;
-    line-height:1.4;
-    color:var(--ink);
-}
-
-.category-tag{
-    font-size:9px;
-    font-weight:bold;
-    background:var(--navy-soft);
-    color:var(--navy);
-    padding:5px 8px;
-    border-radius:20px;
-    white-space:nowrap;
-}
-
-.card-content p{
-    font-size:11px;
-    line-height:1.6;
-    color:var(--muted);
-    min-height:36px;
-    margin:0 0 14px;
-}
-
-.card-actions{display:flex;gap:8px}
-
-.btn{
-    border:0;
-    border-radius:7px;
-    padding:10px 12px;
-    font-size:11px;
     font-weight:bold;
     cursor:pointer;
-    transition:.18s;
 }
 
-.btn-preview{
-    background:var(--navy-soft);
-    color:var(--navy);
-    flex:1;
-}
+.primary-btn:hover{background:#12543e}
 
-.btn-use{
-    background:var(--navy);
-    color:white;
-    flex:1;
-}
-
-.btn:hover{opacity:.85}
-
-/* NO RESULTS */
-
-.no-results{
-    display:none;
-    text-align:center;
+.secondary-btn{
+    border:1px solid var(--border);
     background:var(--surface);
-    padding:45px 20px;
-    border:1px solid var(--line);
-    border-radius:9px;
-    color:var(--muted);
+    color:var(--text);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:12px;
+    cursor:pointer;
 }
 
-.no-results h3{
-    color:var(--ink);
-    font-size:15px;
-}
+.full-btn{width:100%}
 
-/* MODAL */
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.65);
-    z-index:2000;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.modal.show{display:flex}
-
-.modal-box{
+.code-area{
     width:100%;
-    max-width:650px;
-    background:var(--surface);
-    color:var(--ink);
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 15px 50px #0003;
+    min-height:190px;
+    resize:vertical;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    font-family:Consolas,monospace;
+    font-size:12px;
+    line-height:1.6;
+    outline:none;
 }
 
-.modal-header{
+.preview-frame{
+    width:100%;
+    min-height:250px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.preview-frame iframe{
+    width:100%;
+    border:0;
+    display:block;
+}
+
+.preview-heading{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:17px 21px;
-    border-bottom:1px solid var(--line);
+    gap:10px;
+    margin-bottom:14px;
 }
 
-.modal-header h3{margin:0;font-size:16px}
+.preview-heading h2{
+    font-size:16px;
+    margin:0;
+}
 
-.close-modal{
-    border:0;
-    background:transparent;
+.preview-note{
     color:var(--muted);
-    font-size:25px;
+    font-size:11px;
+}
+
+.status{
+    padding:12px;
+    background:var(--soft);
+    border-radius:8px;
+    color:#267052;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+body.dark-mode .status{color:#a9dec0}
+
+.empty-message{
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.section-title{
+    font-size:12px;
+    font-weight:bold;
+    margin:25px 0 15px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+}
+
+.check-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.check-row input{
+    width:16px;
+    height:16px;
+    accent-color:#176b50;
+}
+
+.color-field{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.color-field input[type="color"]{
+    width:48px;
+    height:40px;
+    padding:3px;
     cursor:pointer;
 }
 
-.modal-preview{
-    height:270px;
-    padding:20px;
-    background:var(--canvas-bg);
+.color-value{
+    flex:1;
 }
-
-.modal-preview .preview-inner{height:100%}
-
-.modal-info{padding:18px 21px}
-
-.modal-info p{
-    font-size:12px;
-    line-height:1.7;
-    color:var(--muted);
-}
-
-.modal-footer{
-    display:flex;
-    justify-content:flex-end;
-    gap:10px;
-    padding:0 21px 21px;
-}
-
-.btn-cancel{
-    background:var(--navy-soft);
-    color:var(--ink);
-}
-
-.btn-primary{
-    background:var(--navy);
-    color:white;
-}
-
-/* TOAST */
 
 .toast{
     position:fixed;
     bottom:25px;
     right:25px;
-    background:#17191d;
+    background:#176b50;
     color:white;
-    padding:13px 19px;
+    padding:14px 20px;
     border-radius:8px;
-    font-size:12px;
-    box-shadow:0 5px 20px #0002;
-    opacity:0;
-    transform:translateY(15px);
-    transition:.3s;
-    pointer-events:none;
-    z-index:3000;
+    font-size:13px;
+    z-index:2000;
+    display:none;
 }
 
-.toast.show{
-    opacity:1;
-    transform:translateY(0);
-}
+.toast.error{background:#bd3e3e}
 
 /* RESPONSIVE */
-
-@media(max-width:1100px){
-    .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1000px){
+    .content-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:850px){
-    .main{margin-left:0}
     .sidebar{transform:translateX(-100%)}
-
     body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
-
-    body:not(.sidebar-hidden) .mobile-overlay{
-        display:block;
+    .main{margin-left:0;padding:22px}
+    body.sidebar-hidden .main{margin-left:0}
+    .overlay{
         position:fixed;
         inset:0;
-        background:#0007;
-        z-index:900;
+        background:#0006;
+        z-index:999;
     }
-
-    .content{padding:20px}
-    .topbar{padding:12px 14px}
+    body:not(.sidebar-hidden) .overlay{display:block}
 }
 
-@media(max-width:650px){
-    .steps{
-        grid-template-columns:repeat(2,1fr);
-        row-gap:17px;
-    }
-
-    .step:not(:last-child):after{display:none}
-
-    .step{margin:-5px;padding:5px}
-}
-
-@media(max-width:580px){
-    .template-grid{grid-template-columns:1fr}
-    .content{padding:15px}
-    .page-title{font-size:17px}
-    .page-subtitle{font-size:10px}
-    .toolbar{align-items:stretch}
-    .search-box{max-width:none}
-    .filters{width:100%}
-
-    .filter-btn{
-        flex:1;
-        padding:9px 8px;
-    }
-
-    .wizard-card{padding:17px}
-    .page-intro{padding:18px}
-    .topbar-right{gap:6px}
-    .language-toggle{padding:0 9px}
-
-    .wizard-heading{
-        align-items:flex-start;
-        flex-direction:column;
-    }
+@media(max-width:600px){
+    .main{padding:17px}
+    .topbar{align-items:flex-start}
+    .topbar h1{font-size:20px}
+    .topbar-left{gap:10px}
+    .panel{padding:17px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="mobile-overlay" id="mobileOverlay"></div>
-
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-    <div class="logo">
-        FELCRA Banner Builder
-        <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
-    </div>
+<aside class="sidebar">
+    <div class="logo">FELCRA<br><span>Banner Builder</span></div>
 
     <nav class="menu">
-        <a href="../dashboard.html" data-i18n="dashboard">▦ &nbsp; Dashboard</a>
+        <a href="dashboard.html">Dashboard</a>
 
-        <div class="menu-label" data-i18n="galleryManagement">GALLERY MANAGEMENT</div>
-        <a href="../media-library.html" data-i18n="mediaLibrary">▣ &nbsp; Media Library</a>
+        <div class="menu-label">PENGURUSAN MEDIA</div>
+        <a href="media-library.html">Media Library</a>
+        <a href="banners/builder.html">Banner Builder</a>
+        <a href="slideshow/index.html">Slideshow Template</a>
+        <a href="slideshow/projects.html">Pengurusan Projek Slideshow</a>
+        <a href="embed-generator.html" class="active">HTML Embed Generator</a>
 
-        <div class="menu-label" data-i18n="designTools">DESIGN TOOLS</div>
-        <a href="../banners/builder.html" data-i18n="bannerBuilder">▤ &nbsp; Banner Builder</a>
-        <a href="index.html" class="active" data-i18n="slideshowBuilder">▧ &nbsp; Slideshow Builder</a>
-        <a href="../embed-generator.html" data-i18n="embedGenerator">⌘ &nbsp; HTML Embed Generator</a>
-
-        <div class="menu-label" data-i18n="administration">ADMINISTRATION</div>
-
-        <button type="button" disabled title="Modul belum dibangunkan" data-i18n="userManagement">
-            ♙ &nbsp; User Management
-        </button>
-        <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
-
-        <button type="button" disabled title="Modul belum dibangunkan" data-i18n="settings">
-            ⚙ &nbsp; Settings
-        </button>
-        <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
-
-        <button type="button" id="logoutBtn" data-i18n="logout">↪ &nbsp; Log Out</button>
+        <div class="menu-label">PENTADBIRAN</div>
+        <a href="#" onclick="comingSoon(event)">Pengurusan Pengguna</a>
+        <a href="#" onclick="comingSoon(event)">Tetapan</a>
+        <a href="#" onclick="logout()">Log Keluar</a>
     </nav>
 </aside>
+
+<div class="overlay" onclick="setSidebarState(true)"></div>
 
 <main class="main">
 
 <header class="topbar">
     <div class="topbar-left">
-        <button class="toggle-btn" id="toggleSidebarBtn"
-            aria-label="Toggle sidebar" aria-expanded="true">☰</button>
-
+        <button class="toggle-btn" id="toggleSidebarBtn">☰</button>
         <div>
-            <h2 class="page-title" data-i18n="pageTitle">Slideshow Template</h2>
-            <div class="page-subtitle" data-i18n="pageSubtitle">
-                Pilih reka bentuk paparan banner Portal ePeserta
+            <h1>HTML Embed Generator</h1>
+            <div class="subtitle">
+                Jana kod HTML untuk paparan slideshow Portal ePeserta
             </div>
         </div>
     </div>
 
-    <div class="topbar-right">
-        <button class="theme-toggle" id="themeToggle"
-            type="button" title="Tukar ke Dark Mode" aria-label="Tukar tema">🌙</button>
-
-        <button class="language-toggle" id="languageToggle" type="button">EN</button>
+    <div class="top-actions">
+        <button class="theme-btn" id="themeToggle">🌙</button>
     </div>
 </header>
 
-<div class="content">
+<div class="content-grid">
 
-<!-- WIZARD STEPS -->
-<section class="wizard-card">
-    <div class="wizard-heading">
-        <h2 data-i18n="wizardTitle">Proses Penyediaan Slideshow</h2>
-        <span data-i18n="stepIndicator">LANGKAH 1 DARIPADA 4</span>
+<section class="panel">
+
+    <h2>Tetapan Embed</h2>
+    <div class="panel-description">
+        Pilih projek dan sesuaikan paparan slideshow mengikut portal serta peranti.
     </div>
 
-    <div class="steps">
-
-        <a href="index.html" class="step active"
-           aria-current="step" title="Pilih Template">
-            <div class="step-number">1</div>
-            <div class="step-text">
-                <strong data-i18n="step1">Pilih Template</strong>
-                <small data-i18n="step1Sub">Pilih reka bentuk</small>
-            </div>
-        </a>
-
-        <a href="editor.html" class="step" title="Customize Template">
-            <div class="step-number">2</div>
-            <div class="step-text">
-                <strong data-i18n="step2">Customize Template</strong>
-                <small data-i18n="step2Sub">Sesuaikan paparan</small>
-            </div>
-        </a>
-
-        <a href="view.html" class="step" title="Upload & Manage Assets">
-            <div class="step-number">3</div>
-            <div class="step-text">
-                <strong data-i18n="step3">Upload &amp; Manage Assets</strong>
-                <small data-i18n="step3Sub">Urus bahan media</small>
-            </div>
-        </a>
-
-        <a href="../embed-generator.html" class="step" title="Embed Gallery">
-            <div class="step-number">4</div>
-            <div class="step-text">
-                <strong data-i18n="step4">Embed Gallery</strong>
-                <small data-i18n="step4Sub">Jana kod paparan</small>
-            </div>
-        </a>
-
+    <div class="status">
+        <strong>Info:</strong> Projek perlu diterbitkan terlebih dahulu
+        melalui halaman Pengurusan Projek Slideshow.
     </div>
+
+    <div class="field">
+        <label>Pilih Projek Slideshow</label>
+        <select id="projectSelect">
+            <option value="">Memuatkan projek...</option>
+        </select>
+        <small>Hanya projek yang telah diterbitkan akan dipaparkan.</small>
+    </div>
+
+    <div class="section-title">SAIZ DAN RESPONSIF</div>
+
+    <div class="field">
+        <label>Jenis Ketinggian</label>
+        <select id="heightMode">
+            <option value="responsive">Responsif - ikut saiz peranti</option>
+            <option value="fixed">Ketinggian tetap</option>
+        </select>
+        <small>
+            Responsif akan menyesuaikan ketinggian mengikut lebar paparan.
+        </small>
+    </div>
+
+    <div class="field" id="fixedHeightField" style="display:none">
+        <label>Preset Saiz Paparan</label>
+        <select id="sizePreset">
+            <option value="350">Standard - 350px</option>
+            <option value="400">Besar - 400px</option>
+            <option value="450">Lebih Besar - 450px</option>
+            <option value="500">Banner Tinggi - 500px</option>
+            <option value="600">Paparan Penuh - 600px</option>
+            <option value="custom">Saiz Sendiri</option>
+        </select>
+    </div>
+
+    <div class="dimensions">
+        <div class="field">
+            <label>Lebar</label>
+            <input id="embedWidth" value="100%" type="text">
+            <small>Contoh: 100% atau 800px</small>
+        </div>
+
+        <div class="field" id="heightInputField" style="display:none">
+            <label>Tinggi (px)</label>
+            <input id="embedHeight" value="350" type="number" min="100" max="2000">
+        </div>
+    </div>
+
+    <div class="section-title">PAPARAN GAMBAR</div>
+
+    <div class="field">
+        <label>Mod Paparan Gambar</label>
+        <select id="imageFit">
+            <option value="contain">Paparan Penuh - keseluruhan gambar</option>
+            <option value="cover">Full - memenuhi ruang paparan</option>
+        </select>
+        <small>
+            Paparan penuh tidak memotong gambar. Mod Full memenuhi ruang tetapi
+            mungkin memotong bahagian tepi.
+        </small>
+    </div>
+
+    <div class="field">
+        <label>Warna Latar / Ruang Lebihan</label>
+        <div class="color-field">
+            <input type="color" id="backgroundColor" value="#ffffff">
+            <input class="color-value" type="text" id="backgroundHex" value="#ffffff">
+        </div>
+        <small>Digunakan sebagai latar apabila gambar tidak memenuhi ruang.</small>
+    </div>
+
+    <div class="section-title">BORDER DAN KEMASAN</div>
+
+    <label class="check-row">
+        <input type="checkbox" id="borderEnabled" checked>
+        Aktifkan border gambar
+    </label>
+
+    <div class="field">
+        <label>Warna Border</label>
+        <div class="color-field">
+            <input type="color" id="borderColor" value="#ffffff">
+            <input class="color-value" type="text" id="borderHex" value="#ffffff">
+        </div>
+    </div>
+
+    <div class="dimensions">
+        <div class="field">
+            <label>Ketebalan Border (px)</label>
+            <input type="number" id="borderWidth" min="0" max="20" value="2">
+        </div>
+
+        <div class="field">
+            <label>Jarak Dalaman (px)</label>
+            <input type="number" id="imagePadding" min="0" max="40" value="0">
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Sudut Bucu Gambar (px)</label>
+        <input type="number" id="imageRadius" min="0" max="60" value="0">
+    </div>
+
+    <div class="section-title">MAKLUMAT PAPARAN</div>
+
+    <div class="field">
+        <label>Nama Paparan</label>
+        <input id="embedTitle" value="FELCRA Slideshow" type="text">
+    </div>
+
+    <button class="primary-btn full-btn" id="generateBtn">
+        ⚙️ Jana Kod HTML
+    </button>
+
+    <div style="height:22px"></div>
+
+    <div class="field">
+        <label>Kod HTML Untuk Portal ePeserta</label>
+        <textarea class="code-area" id="embedCode"
+            readonly placeholder="Kod HTML akan dijana di sini..."></textarea>
+    </div>
+
+    <button class="primary-btn full-btn" id="copyBtn">
+        📋 Salin HTML
+    </button>
+
+    <div style="height:10px"></div>
+
+    <button class="secondary-btn full-btn" id="openLinkBtn">
+        ↗ Buka Pautan Slideshow
+    </button>
+
 </section>
 
-<!-- INTRO -->
-<section class="page-intro">
-    <h2 data-i18n="introTitle">Pilih Template Slideshow</h2>
-    <p data-i18n="introDescription">
-        Pilih reka bentuk paparan yang sesuai untuk memaparkan banner,
-        promosi, pengumuman dan maklumat di Portal ePeserta.
-        Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.
-    </p>
+<section class="panel">
+
+    <div class="preview-heading">
+        <h2>Pratonton Slideshow</h2>
+        <span class="preview-note">Live Preview</span>
+    </div>
+
+    <div class="preview-frame" id="previewFrame">
+        <div class="empty-message">
+            Pilih projek slideshow untuk melihat pratonton di sini.
+        </div>
+    </div>
+
+    <div style="height:20px"></div>
+
+    <div class="status">
+        <strong>Cara penggunaan:</strong><br>
+        1. Pilih projek yang telah diterbitkan.<br>
+        2. Pilih saiz responsif atau tetap.<br>
+        3. Tetapkan cara gambar dipaparkan.<br>
+        4. Pilih border dan kemasan yang dikehendaki.<br>
+        5. Jana dan salin kod HTML ke Portal ePeserta.
+    </div>
+
 </section>
-
-<!-- TOOLBAR -->
-<div class="toolbar">
-    <div class="search-box">
-        <input type="text" id="searchInput"
-            placeholder="Cari template..."
-            data-i18n-placeholder="searchPlaceholder">
-    </div>
-
-    <div class="filters">
-        <button class="filter-btn active" data-filter="all" data-i18n="all">Semua</button>
-        <button class="filter-btn" data-filter="slider">Slider</button>
-        <button class="filter-btn" data-filter="gallery">Gallery</button>
-        <button class="filter-btn" data-filter="team">Team</button>
-        <button class="filter-btn" data-filter="creative">Creative</button>
-    </div>
-</div>
-
-<div class="result-count" id="resultCount">Memaparkan 16 template</div>
-
-<div class="template-grid" id="templateGrid"></div>
-
-<div class="no-results" id="noResults">
-    <h3 data-i18n="noResultsTitle">Template tidak dijumpai</h3>
-    <p data-i18n="noResultsDescription">
-        Cuba gunakan kata carian atau kategori yang lain.
-    </p>
-</div>
 
 </div>
 </main>
 
-<!-- PREVIEW MODAL -->
-<div class="modal" id="previewModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <h3 id="modalTitle">Template Preview</h3>
-            <button class="close-modal" id="closeModalBtn">×</button>
-        </div>
-
-        <div class="modal-preview">
-            <div class="preview-inner" id="modalPreview"></div>
-        </div>
-
-        <div class="modal-info">
-            <span class="category-tag" id="modalCategory"></span>
-            <p id="modalDescription"></p>
-        </div>
-
-        <div class="modal-footer">
-            <button class="btn btn-cancel" id="cancelModalBtn" data-i18n="close">Tutup</button>
-            <button class="btn btn-primary" id="modalUseBtn" data-i18n="useTemplate">Gunakan Template</button>
-        </div>
-    </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
-<script>
-/* TEMPLATE DATA */
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
-const templates = [
-    {id:1,name:"Dynamic Image Slider",category:"Slider",description:"Slider imej dinamik dengan paparan besar dan navigasi ringkas.",layout:"hero"},
-    {id:2,name:"Responsive jQuery Slider",category:"Slider",description:"Reka bentuk slider responsif untuk desktop, tablet dan telefon.",layout:"responsive"},
-    {id:3,name:"Full Width Hero Slider",category:"Slider",description:"Slider lebar penuh yang sesuai untuk banner utama portal.",layout:"hero"},
-    {id:4,name:"Split Image Slider",category:"Slider",description:"Gabungan imej dan teks dalam susun atur dua bahagian.",layout:"split"},
-    {id:5,name:"Portfolio Skin Gallery",category:"Gallery",description:"Galeri portfolio berbentuk grid untuk koleksi banner dan aktiviti.",layout:"grid"},
-    {id:6,name:"Masonry Gallery",category:"Gallery",description:"Galeri susunan tidak sekata untuk paparan koleksi yang menarik.",layout:"masonry"},
-    {id:7,name:"Lightbox Gallery",category:"Gallery",description:"Galeri imej yang boleh dibesarkan untuk melihat paparan penuh.",layout:"grid"},
-    {id:8,name:"Horizontal Gallery",category:"Gallery",description:"Galeri imej melintang untuk paparan beberapa banner serentak.",layout:"horizontal"},
-    {id:9,name:"Promotional Card Slider",category:"Creative",description:"Slider berbentuk kad untuk promosi produk dan hebahan.",layout:"cards"},
-    {id:10,name:"News & Announcement Slider",category:"Slider",description:"Reka bentuk khas untuk berita, pengumuman dan hebahan rasmi.",layout:"news"},
-    {id:11,name:"Vertical Slider",category:"Slider",description:"Slider menegak untuk paparan kandungan secara berturutan.",layout:"vertical"},
-    {id:12,name:"3D Coverflow Slider",category:"Creative",description:"Gaya paparan 3D dengan imej utama dan imej sokongan di sisi.",layout:"coverflow"},
-    {id:13,name:"Cool Team Slider",category:"Team",description:"Slider profil kakitangan atau ahli pasukan dalam bentuk kad.",layout:"team"},
-    {id:14,name:"Hipster Meet the Team",category:"Team",description:"Reka bentuk kreatif untuk memperkenalkan warga kerja dan pasukan.",layout:"team"},
-    {id:15,name:"Stacked Card Slider",category:"Creative",description:"Susunan kad bertindih dengan penekanan pada kad utama.",layout:"stack"},
-    {id:16,name:"Filmstrip Slider",category:"Creative",description:"Gaya jalur filem untuk paparan beberapa imej secara berterusan.",layout:"film"}
-];
+const supabase=createClient(
+    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
+    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+);
 
-/* LANGUAGE */
+const VIEW_URL=
+"https://redzwanidris-gif.github.io/felcra-banner-builder/slideshow/view.html";
 
-const translations = {
-    ms:{
-        systemDescription:"Sistem Pengurusan Kandungan",
-        dashboard:"▦ &nbsp; Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        mediaLibrary:"▣ &nbsp; Media Library",
-        designTools:"DESIGN TOOLS",
-        bannerBuilder:"▤ &nbsp; Banner Builder",
-        slideshowBuilder:"▧ &nbsp; Slideshow Builder",
-        embedGenerator:"⌘ &nbsp; HTML Embed Generator",
-        administration:"ADMINISTRATION",
-        userManagement:"♙ &nbsp; User Management",
-        settings:"⚙ &nbsp; Settings",
-        logout:"↪ &nbsp; Log Keluar",
-        comingSoon:"Coming Soon",
-        pageTitle:"Slideshow Template",
-        pageSubtitle:"Pilih reka bentuk paparan banner Portal ePeserta",
-        wizardTitle:"Proses Penyediaan Slideshow",
-        stepIndicator:"LANGKAH 1 DARIPADA 4",
-        step1:"Pilih Template",
-        step1Sub:"Pilih reka bentuk",
-        step2:"Customize Template",
-        step2Sub:"Sesuaikan paparan",
-        step3:"Upload & Manage Assets",
-        step3Sub:"Urus bahan media",
-        step4:"Embed Gallery",
-        step4Sub:"Jana kod paparan",
-        introTitle:"Pilih Template Slideshow",
-        introDescription:"Pilih reka bentuk paparan yang sesuai untuk memaparkan banner, promosi, pengumuman dan maklumat di Portal ePeserta. Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.",
-        searchPlaceholder:"Cari template...",
-        all:"Semua",
-        noResultsTitle:"Template tidak dijumpai",
-        noResultsDescription:"Cuba gunakan kata carian atau kategori yang lain.",
-        close:"Tutup",
-        useTemplate:"Gunakan Template",
-        preview:"Preview",
-        use:"Gunakan",
-        result:"Memaparkan",
-        of:"daripada",
-        templates:"template",
-        adminComing:"Fungsi ini akan dibangunkan kemudian.",
-        logoutConfirm:"Adakah anda pasti ingin log keluar?",
-        selected:"Template dipilih",
-        lightMode:"Tukar ke Light Mode",
-        darkMode:"Tukar ke Dark Mode"
-    },
+let projects=[];
+let selectedProject=null;
+let previewTimer=null;
 
-    en:{
-        systemDescription:"Content Management System",
-        dashboard:"▦ &nbsp; Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        mediaLibrary:"▣ &nbsp; Media Library",
-        designTools:"DESIGN TOOLS",
-        bannerBuilder:"▤ &nbsp; Banner Builder",
-        slideshowBuilder:"▧ &nbsp; Slideshow Builder",
-        embedGenerator:"⌘ &nbsp; HTML Embed Generator",
-        administration:"ADMINISTRATION",
-        userManagement:"♙ &nbsp; User Management",
-        settings:"⚙ &nbsp; Settings",
-        logout:"↪ &nbsp; Log Out",
-        comingSoon:"Coming Soon",
-        pageTitle:"Slideshow Template",
-        pageSubtitle:"Choose a banner display design for the ePeserta Portal",
-        wizardTitle:"Slideshow Setup Process",
-        stepIndicator:"STEP 1 OF 4",
-        step1:"Select Template",
-        step1Sub:"Choose a design",
-        step2:"Customize Template",
-        step2Sub:"Customize display",
-        step3:"Upload & Manage Assets",
-        step3Sub:"Manage media assets",
-        step4:"Embed Gallery",
-        step4Sub:"Generate embed code",
-        introTitle:"Select Slideshow Template",
-        introDescription:"Choose a suitable display design for banners, promotions, announcements and information on the ePeserta Portal. Each template can be customized on the Slideshow Editor page.",
-        searchPlaceholder:"Search templates...",
-        all:"All",
-        noResultsTitle:"No templates found",
-        noResultsDescription:"Try another search term or category.",
-        close:"Close",
-        useTemplate:"Use Template",
-        preview:"Preview",
-        use:"Use",
-        result:"Showing",
-        of:"of",
-        templates:"templates",
-        adminComing:"This feature will be developed later.",
-        logoutConfirm:"Are you sure you want to log out?",
-        selected:"Selected template",
-        lightMode:"Switch to Light Mode",
-        darkMode:"Switch to Dark Mode"
-    }
-};
+const $=id=>document.getElementById(id);
 
-let currentFilter = "all";
-let currentLanguage = localStorage.getItem("felcra_language") || "ms";
-let toastTimer;
-
-if(!translations[currentLanguage]) currentLanguage = "ms";
-
-function t(key){
-    return translations[currentLanguage][key] ||
-        translations.ms[key] || key;
+function showToast(message,isError=false){
+    const toast=$("toast");
+    toast.textContent=message;
+    toast.classList.toggle("error",isError);
+    toast.style.display="block";
+    setTimeout(()=>toast.style.display="none",3000);
 }
 
-function applyLanguage(){
-    document.documentElement.lang = currentLanguage;
+function escapeAttribute(value){
+    return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+}
 
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(translations[currentLanguage][key]){
-            element.innerHTML = t(key);
+async function checkSession(){
+    const {data,error}=await supabase.auth.getSession();
+
+    if(error || !data.session){
+        window.location.href="index.html";
+        return false;
+    }
+    return true;
+}
+
+async function loadProjects(){
+    const select=$("projectSelect");
+    select.innerHTML='<option value="">Sedang memuatkan...</option>';
+
+    const {data,error}=await supabase
+        .from("slideshow_projects")
+        .select("id,name,public_token,is_published,images")
+        .eq("is_published",true)
+        .order("updated_at",{ascending:false});
+
+    if(error){
+        console.error(error);
+        select.innerHTML='<option value="">Gagal memuatkan projek</option>';
+        showToast("Gagal memuatkan projek: "+error.message,true);
+        return;
+    }
+
+    projects=(data||[]).filter(project=>project.public_token);
+
+    if(!projects.length){
+        select.innerHTML='<option value="">Tiada projek diterbitkan</option>';
+        return;
+    }
+
+    select.innerHTML='<option value="">-- Pilih Projek --</option>';
+
+    projects.forEach(project=>{
+        const option=document.createElement("option");
+        option.value=project.id;
+        option.textContent=project.name;
+        select.appendChild(option);
+    });
+}
+
+function getHeight(){
+    const value=parseInt($("embedHeight").value,10);
+    if(!Number.isFinite(value)) return 350;
+    return Math.max(100,Math.min(2000,value));
+}
+
+function getWidth(){
+    let width=$("embedWidth").value.trim();
+
+    if(!width) return "100%";
+    if(/^\d+$/.test(width)) width+="px";
+
+    if(!/^(100%|\d+(px|%))$/.test(width)){
+        showToast("Format lebar tidak sah. Gunakan 100%, 800px atau 800.",true);
+        return null;
+    }
+
+    return width;
+}
+
+function getOptions(){
+    const width=getWidth();
+    if(!width) return null;
+
+    const responsive=$("heightMode").value==="responsive";
+    const height=getHeight();
+
+    const borderEnabled=$("borderEnabled").checked;
+    const borderWidth=Math.max(0,Math.min(20,Number($("borderWidth").value)||0));
+    const padding=Math.max(0,Math.min(40,Number($("imagePadding").value)||0));
+    const radius=Math.max(0,Math.min(60,Number($("imageRadius").value)||0));
+
+    const borderColor=$("borderHex").value.trim().replace("#","");
+    const background=$("backgroundHex").value.trim().replace("#","");
+
+    if(!/^[0-9a-fA-F]{6}$/.test(borderColor) ||
+       !/^[0-9a-fA-F]{6}$/.test(background)){
+        showToast("Sila masukkan kod warna yang sah.",true);
+        return null;
+    }
+
+    return {
+        width,
+        responsive,
+        height,
+        fit:$("imageFit").value,
+        border:borderEnabled,
+        borderColor,
+        borderWidth,
+        padding,
+        radius,
+        background
+    };
+}
+
+function getProjectUrl(){
+    if(!selectedProject) return "";
+
+    const options=getOptions();
+    if(!options) return "";
+
+    const params=new URLSearchParams({
+        token:selectedProject.public_token,
+        fit:options.fit,
+        border:options.border?"1":"0",
+        borderColor:options.borderColor,
+        borderWidth:String(options.borderWidth),
+        padding:String(options.padding),
+        radius:String(options.radius),
+        responsive:options.responsive?"1":"0",
+        bg:options.background
+    });
+
+    return VIEW_URL+"?"+params.toString();
+}
+
+function getIframeHeight(options){
+    return options.responsive
+        ? "clamp(220px, 35vw, 500px)"
+        : options.height+"px";
+}
+
+function updatePreview(){
+    const preview=$("previewFrame");
+
+    if(!selectedProject){
+        preview.innerHTML=
+            '<div class="empty-message">Pilih projek slideshow dahulu.</div>';
+        return;
+    }
+
+    const options=getOptions();
+    if(!options) return;
+
+    const iframe=document.createElement("iframe");
+    iframe.src=getProjectUrl();
+    iframe.title=$("embedTitle").value||"FELCRA Slideshow";
+    iframe.style.width="100%";
+    iframe.style.height=getIframeHeight(options);
+    iframe.style.border="0";
+    iframe.setAttribute("loading","lazy");
+    iframe.setAttribute("allowfullscreen","");
+
+    preview.innerHTML="";
+    preview.appendChild(iframe);
+}
+
+function schedulePreview(){
+    clearTimeout(previewTimer);
+    previewTimer=setTimeout(updatePreview,250);
+}
+
+function selectProject(){
+    const id=$("projectSelect").value;
+    selectedProject=projects.find(project=>project.id===id)||null;
+    $("embedCode").value="";
+
+    if(!selectedProject){
+        $("previewFrame").innerHTML=
+            '<div class="empty-message">Pilih projek slideshow untuk melihat pratonton di sini.</div>';
+        return;
+    }
+
+    updatePreview();
+}
+
+function generateCode(){
+    if(!selectedProject){
+        showToast("Sila pilih projek slideshow dahulu.",true);
+        return;
+    }
+
+    const options=getOptions();
+    if(!options) return;
+
+    const title=escapeAttribute($("embedTitle").value||"FELCRA Slideshow");
+    const url=escapeAttribute(getProjectUrl());
+    const heightAttr=options.responsive?400:options.height;
+    const heightStyle=getIframeHeight(options);
+
+    const code=`<iframe
+    src="${url}"
+    title="${title}"
+    width="100%"
+    height="${heightAttr}"
+    style="width:100%; max-width:100%; height:${heightStyle}; border:0; display:block;"
+    loading="lazy"
+    allowfullscreen>
+</iframe>`;
+
+    $("embedCode").value=code;
+    updatePreview();
+    showToast("Kod HTML berjaya dijana!");
+}
+
+async function copyCode(){
+    const code=$("embedCode").value;
+
+    if(!code){
+        showToast("Jana kod HTML dahulu.",true);
+        return;
+    }
+
+    try{
+        await navigator.clipboard.writeText(code);
+        showToast("Kod HTML berjaya disalin!");
+    }catch(error){
+        const textarea=$("embedCode");
+        textarea.focus();
+        textarea.select();
+
+        try{
+            document.execCommand("copy");
+            showToast("Kod HTML berjaya disalin!");
+        }catch(copyError){
+            showToast("Sila salin kod secara manual.",true);
+        }
+    }
+}
+
+function openPublicLink(){
+    if(!selectedProject){
+        showToast("Sila pilih projek dahulu.",true);
+        return;
+    }
+
+    const url=VIEW_URL+"?token="+encodeURIComponent(selectedProject.public_token);
+    window.open(url,"_blank","noopener");
+}
+
+/* HEIGHT MODE */
+function updateHeightMode(){
+    const responsive=$("heightMode").value==="responsive";
+
+    $("fixedHeightField").style.display=responsive?"none":"block";
+    $("heightInputField").style.display=responsive?"none":"block";
+
+    schedulePreview();
+}
+
+/* PRESET */
+$("sizePreset").addEventListener("change",event=>{
+    if(event.target.value==="custom") return;
+
+    $("embedHeight").value=event.target.value;
+    schedulePreview();
+});
+
+/* COLOR SYNCHRONISATION */
+function syncColors(colorId,textId){
+    $(colorId).addEventListener("input",()=>{
+        $(textId).value=$(colorId).value;
+        schedulePreview();
+    });
+
+    $(textId).addEventListener("change",()=>{
+        let value=$(textId).value.trim();
+        if(!value.startsWith("#")) value="#"+value;
+
+        if(/^#[0-9a-fA-F]{6}$/.test(value)){
+            $(colorId).value=value;
+            $(textId).value=value;
+            schedulePreview();
+        }else{
+            showToast("Kod warna tidak sah.",true);
         }
     });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
-        element.placeholder = t(element.dataset.i18nPlaceholder);
-    });
-
-    document.getElementById("languageToggle").textContent =
-        currentLanguage === "ms" ? "EN" : "BM";
-
-    updateThemeButton();
 }
 
-function toggleLanguage(){
-    currentLanguage = currentLanguage === "ms" ? "en" : "ms";
-    localStorage.setItem("felcra_language",currentLanguage);
-    applyLanguage();
-    renderTemplates();
-    filterTemplates();
-}
+syncColors("backgroundColor","backgroundHex");
+syncColors("borderColor","borderHex");
 
-document.getElementById("languageToggle")
-    .addEventListener("click",toggleLanguage);
+/* EVENTS */
+$("projectSelect").addEventListener("change",selectProject);
+$("generateBtn").addEventListener("click",generateCode);
+$("copyBtn").addEventListener("click",copyCode);
+$("openLinkBtn").addEventListener("click",openPublicLink);
+$("heightMode").addEventListener("change",updateHeightMode);
 
-/* DARK MODE */
-
-const themeToggle = document.getElementById("themeToggle");
-
-function applyTheme(theme){
-    document.body.classList.toggle("dark-mode",theme === "dark");
-    localStorage.setItem("felcra_theme",theme);
-    updateThemeButton();
-}
-
-function updateThemeButton(){
-    const isDark = document.body.classList.contains("dark-mode");
-    themeToggle.textContent = isDark ? "☀️" : "🌙";
-    themeToggle.title = isDark ? t("lightMode") : t("darkMode");
-    themeToggle.setAttribute("aria-label",themeToggle.title);
-}
-
-themeToggle.addEventListener("click",()=>{
-    const nextTheme = document.body.classList.contains("dark-mode")
-        ? "light" : "dark";
-    applyTheme(nextTheme);
+[
+    "embedWidth","embedHeight","embedTitle",
+    "imageFit","borderEnabled","borderWidth",
+    "imagePadding","imageRadius"
+].forEach(id=>{
+    $(id).addEventListener("input",schedulePreview);
+    $(id).addEventListener("change",schedulePreview);
 });
 
 /* SIDEBAR */
-
-const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
-const mobileOverlay = document.getElementById("mobileOverlay");
+const toggleSidebarBtn=$("toggleSidebarBtn");
 
 function updateSidebarButton(){
-    const hidden = document.body.classList.contains("sidebar-hidden");
-    toggleSidebarBtn.setAttribute("aria-expanded",String(!hidden));
+    const isOpen=!document.body.classList.contains("sidebar-hidden");
+    toggleSidebarBtn.setAttribute("aria-expanded",String(isOpen));
 }
 
 function setSidebarState(isHidden){
     document.body.classList.toggle("sidebar-hidden",isHidden);
+    localStorage.setItem("felcra_sidebar",isHidden?"hidden":"open");
     updateSidebarButton();
-    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
-}
-
-function toggleSidebar(){
-    const hidden = document.body.classList.contains("sidebar-hidden");
-    setSidebarState(!hidden);
 }
 
 function openSidebarOnPageLoad(){
-    if(window.innerWidth <= 850){
-        document.body.classList.add("sidebar-hidden");
-    }else{
-        document.body.classList.remove("sidebar-hidden");
-    }
+    document.body.classList.remove("sidebar-hidden");
+    localStorage.setItem("felcra_sidebar","open");
     updateSidebarButton();
 }
 
-toggleSidebarBtn.addEventListener("click",toggleSidebar);
-
-mobileOverlay.addEventListener("click",()=>{
-    setSidebarState(true);
+toggleSidebarBtn.addEventListener("click",()=>{
+    const isHidden=document.body.classList.contains("sidebar-hidden");
+    setSidebarState(!isHidden);
 });
 
-document.querySelectorAll(".menu a").forEach(link=>{
-    link.addEventListener("click",()=>{
-        if(window.innerWidth <= 850) setSidebarState(true);
-    });
-});
-
-/* PREVIEW HTML */
-
-function createPreview(template){
-    const layout = template.layout;
-
-    if(layout === "split"){
-        return `<div class="preview-inner layout-split">
-            <div class="mock-image"></div>
-            <div class="split-text">INFORMASI TERKINI<br><br><small>Ketahui maklumat lanjut</small></div>
-        </div>`;
-    }
-
-    if(layout === "grid"){
-        return `<div class="preview-inner layout-grid">
-            <div class="mock-image"></div><div class="mock-image alt"></div>
-            <div class="mock-image blue"></div><div class="mock-image gold"></div>
-            <div class="mock-image pink"></div><div class="mock-image"></div>
-        </div>`;
-    }
-
-    if(layout === "masonry"){
-        return `<div class="preview-inner layout-masonry">
-            <div class="mock-image"></div><div class="mock-image blue"></div>
-            <div class="mock-image gold"></div><div class="mock-image pink"></div>
-            <div class="mock-image alt"></div>
-        </div>`;
-    }
-
-    if(layout === "horizontal"){
-        return `<div class="preview-inner layout-horizontal">
-            <div class="mock-image"></div><div class="mock-image blue"></div>
-            <div class="mock-image gold"></div>
-        </div>`;
-    }
-
-    if(layout === "cards"){
-        return `<div class="preview-inner layout-cards">
-            <div class="mock-image blue"></div><div class="mock-image gold"></div>
-            <div class="mock-image"></div>
-        </div>`;
-    }
-
-    if(layout === "vertical"){
-        return `<div class="preview-inner layout-vertical">
-            <div class="mock-image"></div><div class="mock-image gold"></div>
-        </div>`;
-    }
-
-    if(layout === "team"){
-        return `<div class="preview-inner layout-team">
-            <div class="team-person"></div><div class="team-person"></div>
-            <div class="team-person"></div>
-        </div>`;
-    }
-
-    if(layout === "film"){
-        return `<div class="preview-inner layout-film">
-            <div class="mock-image blue"></div><div class="mock-image"></div>
-            <div class="mock-image gold"></div>
-        </div>`;
-    }
-
-    if(layout === "coverflow"){
-        return `<div class="preview-inner layout-coverflow">
-            <div class="mock-image blue"></div><div class="mock-image"></div>
-            <div class="mock-image gold"></div>
-        </div>`;
-    }
-
-    if(layout === "stack"){
-        return `<div class="preview-inner layout-stack">
-            <div class="stack-card"></div><div class="stack-card"></div>
-            <div class="stack-card"></div>
-        </div>`;
-    }
-
-    const color = template.id === 2 ? "blue" :
-        template.id === 3 ? "gold" : "";
-
-    const subtitle = currentLanguage === "ms"
-        ? "Paparan imej dinamik" : "Dynamic image display";
-
-    return `<div class="preview-inner">
-        <div class="mock-image ${color}"></div>
-        <div class="mock-overlay"></div>
-        <div class="mock-text">${template.name.toUpperCase()}
-            <div class="mock-small">${subtitle}</div>
-        </div>
-        <div class="mock-dots"><span></span><span></span><span></span></div>
-    </div>`;
-}
-
-/* RENDER TEMPLATE CARDS */
-
-function renderTemplates(){
-    const grid = document.getElementById("templateGrid");
-
-    grid.innerHTML = templates.map(template=>`
-        <article class="template-card"
-            data-id="${template.id}"
-            data-category="${template.category.toLowerCase()}"
-            data-name="${template.name.toLowerCase()}">
-
-            <div class="preview">${createPreview(template)}</div>
-
-            <div class="card-content">
-                <div class="card-heading">
-                    <h3>${template.name}</h3>
-                    <span class="category-tag">${template.category.toUpperCase()}</span>
-                </div>
-
-                <p>${template.description}</p>
-
-                <div class="card-actions">
-                    <button class="btn btn-preview"
-                        data-action="preview" data-id="${template.id}">
-                        ${t("preview")}
-                    </button>
-
-                    <button class="btn btn-use"
-                        data-action="use" data-id="${template.id}">
-                        ${t("use")}
-                    </button>
-                </div>
-            </div>
-        </article>
-    `).join("");
-}
-
-/* FILTER */
-
-function setFilter(category,button){
-    currentFilter = category;
-
-    document.querySelectorAll(".filter-btn").forEach(btn=>{
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    filterTemplates();
-}
-
-function filterTemplates(){
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase().trim();
-
-    const cards = document.querySelectorAll(".template-card");
-    let visible = 0;
-
-    cards.forEach(card=>{
-        const category = card.dataset.category;
-        const name = card.dataset.name;
-
-        const matchCategory =
-            currentFilter === "all" || category === currentFilter;
-
-        const matchSearch = name.includes(search);
-        const show = matchCategory && matchSearch;
-
-        card.style.display = show ? "" : "none";
-        if(show) visible++;
-    });
-
-    document.getElementById("resultCount").textContent =
-        `${t("result")} ${visible} ${t("of")} ${cards.length} ${t("templates")}`;
-
-    document.getElementById("noResults").style.display =
-        visible === 0 ? "block" : "none";
-}
-
-/* PREVIEW MODAL */
-
-function previewTemplate(id){
-    const template = templates.find(item=>item.id === id);
-    if(!template) return;
-
-    const card = document.querySelector(
-        `.template-card[data-id="${id}"]`
-    );
-
-    if(!card) return;
-
-    const preview = card.querySelector(".preview-inner");
-
-    document.getElementById("modalTitle").textContent = template.name;
-    document.getElementById("modalCategory").textContent = template.category;
-    document.getElementById("modalDescription").textContent = template.description;
-
-    const modalPreview = document.getElementById("modalPreview");
-    modalPreview.className = preview.className;
-    modalPreview.innerHTML = preview.innerHTML;
-
-    document.getElementById("modalUseBtn").onclick = ()=>{
-        selectTemplate(id);
-    };
-
-    document.getElementById("previewModal").classList.add("show");
-}
-
-function closeModal(){
-    document.getElementById("previewModal").classList.remove("show");
-}
-
-document.getElementById("closeModalBtn").addEventListener("click",closeModal);
-document.getElementById("cancelModalBtn").addEventListener("click",closeModal);
-
-document.getElementById("previewModal").addEventListener("click",event=>{
-    if(event.target.id === "previewModal") closeModal();
-});
-
-/* SELECT TEMPLATE */
-
-function selectTemplate(id){
-    const template = templates.find(item=>item.id === id);
-    if(!template) return;
-
-    sessionStorage.setItem(
-        "felcra_selected_template",
-        JSON.stringify(template)
-    );
-
-    window.location.href = "editor.html";
-}
-
-/* TEMPLATE CARD ACTIONS */
-
-document.getElementById("templateGrid").addEventListener("click",event=>{
-    const button = event.target.closest("button[data-action]");
-    if(!button) return;
-
-    const id = Number(button.dataset.id);
-
-    if(button.dataset.action === "preview") previewTemplate(id);
-    if(button.dataset.action === "use") selectTemplate(id);
-});
-
-/* SEARCH AND FILTER EVENTS */
-
-document.getElementById("searchInput").addEventListener("input",filterTemplates);
-
-document.querySelectorAll(".filter-btn").forEach(button=>{
-    button.addEventListener("click",()=>{
-        setFilter(button.dataset.filter,button);
-    });
-});
-
-/* TOAST */
-
-function showToast(message){
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(()=>{
-        toast.classList.remove("show");
-    },2500);
-}
-
-/* LOGOUT */
-
-function logout(){
-    if(confirm(t("logoutConfirm"))){
-        sessionStorage.removeItem("felcra_selected_template");
-        localStorage.removeItem("felcra_sidebar");
-        window.location.href = "../index.html";
-    }
-}
-
-document.getElementById("logoutBtn").addEventListener("click",logout);
-
-/* INITIALISE */
-
-applyTheme(localStorage.getItem("felcra_theme") || "light");
-applyLanguage();
-renderTemplates();
 openSidebarOnPageLoad();
-filterTemplates();
 
-document.addEventListener("keydown",event=>{
-    if(event.key === "Escape") closeModal();
+/* DARK MODE */
+const themeToggle=$("themeToggle");
+
+function applyTheme(theme){
+    document.body.classList.toggle("dark-mode",theme==="dark");
+    themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+    localStorage.setItem("felcra_theme",theme);
+}
+
+applyTheme(localStorage.getItem("felcra_theme")||"light");
+
+themeToggle.addEventListener("click",()=>{
+    const nextTheme=document.body.classList.contains("dark-mode")
+        ?"light":"dark";
+    applyTheme(nextTheme);
 });
 
-window.addEventListener("resize",()=>{
-    if(window.innerWidth > 850){
-        document.body.classList.remove("sidebar-hidden");
-    }else{
-        document.body.classList.add("sidebar-hidden");
-    }
-    updateSidebarButton();
+/* OTHER */
+function comingSoon(event){
+    event.preventDefault();
+    showToast("Fungsi ini akan dibangunkan kemudian.");
+}
+
+async function logout(){
+    if(!confirm("Anda pasti mahu log keluar?")) return;
+
+    await supabase.auth.signOut({scope:"local"});
+    sessionStorage.removeItem("felcra_selected_template");
+    localStorage.removeItem("felcra_sidebar");
+    window.location.href="index.html";
+}
+
+Object.assign(window,{
+    comingSoon,
+    logout,
+    setSidebarState
 });
+
+/* START */
+if(await checkSession()){
+    await loadProjects();
+}
 </script>
 
 </body>
