@@ -7,33 +7,41 @@
 <title>Dashboard | FELCRA Banner Builder</title>
 
 <style>
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
 
-:root {
+:root{
   color-scheme:light;
-  --page-bg:#f4f7f5;
-  --text:#24352e;
-  --muted:#78877f;
-  --surface:#fff;
-  --border:#e5eee8;
-  --green:#176b50;
-  --soft:#e8f2ec;
-  --shadow:0 2px 12px #153d3210;
+  --page-bg:#f5f6f8;
+  --surface:#ffffff;
+  --surface-soft:#f8fafc;
+  --text:#171c27;
+  --muted:#7b8494;
+  --border:#e7eaf0;
+  --navy:#172b4d;
+  --navy-hover:#243e67;
+  --navy-soft:#edf2fa;
+  --success:#16845b;
+  --success-soft:#e9f7f0;
+  --shadow:0 3px 15px rgba(20,35,60,.045);
 }
 
-body.dark-mode {
+body.dark-mode{
   color-scheme:dark;
-  --page-bg:#111b18;
-  --text:#e4eee8;
-  --muted:#9aada3;
-  --surface:#1c2b25;
-  --border:#34473d;
-  --green:#79c99e;
-  --soft:#293d32;
-  --shadow:0 2px 12px #00000030;
+  --page-bg:#10141c;
+  --surface:#191f2b;
+  --surface-soft:#202735;
+  --text:#edf1f7;
+  --muted:#9ba6b7;
+  --border:#303949;
+  --navy:#8ba9df;
+  --navy-hover:#a8c0eb;
+  --navy-soft:#25334a;
+  --success:#65c99a;
+  --success-soft:#203b31;
+  --shadow:0 3px 15px rgba(0,0,0,.15);
 }
 
-body {
+body{
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--page-bg);
@@ -42,246 +50,426 @@ body {
 }
 
 /* SIDEBAR */
-.sidebar {
-  width:245px;
-  background:#123d32;
-  color:white;
+.sidebar{
+  width:255px;
+  background:#151a23;
+  color:#fff;
   position:fixed;
   inset:0 auto 0 0;
-  padding:28px 18px;
+  padding:25px 17px;
   overflow-y:auto;
   transition:transform .3s ease;
   z-index:1000;
 }
 
-.logo {
-  font-size:21px;
-  font-weight:bold;
-  margin-bottom:42px;
-  line-height:1.5;
+.logo{
+  font-size:20px;
+  font-weight:800;
+  line-height:1.4;
+  padding:5px 12px 25px;
+  border-bottom:1px solid #303744;
+  margin-bottom:20px;
+  letter-spacing:-.5px;
 }
 
-.logo span { color:#9bd2ae; }
-
-.menu a {
+.logo span{
   display:block;
-  color:#dce9e2;
-  text-decoration:none;
-  padding:14px;
-  border-radius:8px;
-  margin-bottom:8px;
-  font-size:14px;
+  color:#9eb5df;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-.menu a.active,
-.menu a:hover {
-  background:#24634e;
-  color:white;
-}
-
-.menu-label {
-  color:#83ad99;
+.menu-label{
+  color:#78859a;
   font-size:10px;
   font-weight:bold;
-  letter-spacing:1px;
-  padding:18px 14px 8px;
+  letter-spacing:1.2px;
+  padding:19px 13px 9px;
 }
 
-body.sidebar-hidden .sidebar {
+.menu a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#c5ccd7;
+  text-decoration:none;
+  padding:12px 13px;
+  border-radius:7px;
+  margin-bottom:4px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.menu a:hover{
+  background:#252e3d;
+  color:#fff;
+}
+
+.menu a.active{
+  background:#263c60;
+  color:#fff;
+  box-shadow:inset 3px 0 #91addd;
+}
+
+.menu-icon{
+  width:19px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-footer{
+  border-top:1px solid #303744;
+  margin-top:25px;
+  padding:18px 12px 0;
+  color:#8995a6;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.sidebar-footer strong{
+  display:block;
+  color:#dce3ee;
+  font-size:12px;
+}
+
+/* SIDEBAR TOGGLE */
+body.sidebar-hidden .sidebar{
   transform:translateX(-100%);
 }
 
-/* MAIN */
-.main {
-  margin-left:245px;
-  padding:30px 35px;
+.main{
+  margin-left:255px;
+  min-height:100vh;
+  padding:28px 38px 45px;
   transition:margin-left .3s ease;
 }
 
-body.sidebar-hidden .main {
+body.sidebar-hidden .main{
   margin-left:0;
 }
 
 /* TOPBAR */
-.topbar {
+.topbar{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
+  gap:18px;
   margin-bottom:35px;
+}
+
+.topbar-left,.topbar-right{
+  display:flex;
+  align-items:center;
   gap:15px;
 }
 
-.topbar-left,
-.topbar-right {
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
-
-.topbar-right { gap:14px; }
-
-.toggle-btn {
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:9px;
-  background:var(--surface);
-  color:var(--green);
-  font-size:23px;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-}
-
-.toggle-btn:hover { background:var(--soft); }
-
-.theme-btn {
-  width:42px;
-  height:42px;
+.toggle-btn,.theme-btn{
+  width:41px;
+  height:41px;
   border:1px solid var(--border);
-  border-radius:9px;
+  border-radius:8px;
   background:var(--surface);
   color:var(--text);
-  font-size:20px;
   cursor:pointer;
+  font-size:19px;
   box-shadow:var(--shadow);
 }
 
-.theme-btn:hover { background:var(--soft); }
-
-h1 {
-  margin:0 0 8px;
-  font-size:28px;
+.toggle-btn:hover,.theme-btn:hover{
+  background:var(--navy-soft);
 }
 
-h2 { color:var(--text); }
-
-.muted { color:var(--muted); }
-
-/* CARDS */
-.cards {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-  margin:28px 0;
+.page-heading h1{
+  margin:0 0 5px;
+  font-size:23px;
+  letter-spacing:-.4px;
 }
 
-.card {
-  background:var(--surface);
-  padding:23px;
-  border-radius:12px;
-  box-shadow:var(--shadow);
-  transition:background .25s;
+.page-heading p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
 }
 
-.number {
-  font-size:30px;
-  font-weight:bold;
-  margin:12px 0 5px;
-  color:var(--green);
-}
-
-.section {
-  background:var(--surface);
-  padding:25px;
-  border-radius:12px;
-  margin-top:22px;
-  box-shadow:var(--shadow);
-}
-
-.actions {
+.admin-profile{
   display:flex;
-  gap:12px;
-  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  font-weight:bold;
 }
 
-.btn {
-  display:inline-block;
-  background:#176b50;
-  color:white;
-  padding:13px 18px;
-  border-radius:8px;
-  text-decoration:none;
+.admin-avatar{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:var(--navy-soft);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
   font-size:14px;
 }
 
-.btn:hover { background:#12543f; }
-
-.btn.secondary {
-  background:var(--soft);
-  color:var(--green);
-}
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin-top:20px;
-}
-
-.feature {
+/* WELCOME */
+.welcome{
+  background:var(--surface);
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:20px;
+  border-radius:12px;
+  padding:27px 29px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
 }
 
-.feature h3 {
-  margin:0 0 10px;
-  color:var(--green);
-  font-size:17px;
+.welcome:after{
+  content:"";
+  position:absolute;
+  right:-35px;
+  top:-65px;
+  width:190px;
+  height:190px;
+  border:28px solid var(--navy-soft);
+  border-radius:50%;
+  opacity:.8;
 }
 
-.feature p {
+.welcome h2{
+  margin:0 0 9px;
+  font-size:22px;
+}
+
+.welcome p{
+  margin:0;
   color:var(--muted);
   font-size:13px;
   line-height:1.6;
-  min-height:40px;
+  max-width:570px;
 }
 
-.feature a {
-  color:var(--green);
-  font-size:13px;
+.welcome-tag{
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 11px;
+  background:var(--navy-soft);
+  color:var(--navy);
+  border-radius:5px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.5px;
+}
+
+/* SECTION */
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:12px;
+  margin:31px 0 15px;
+}
+
+.section-heading h2{
+  margin:0 0 5px;
+  font-size:16px;
+}
+
+.section-heading p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* MODULE CARDS */
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.module-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+  min-width:0;
+}
+
+.module-card:hover{
+  transform:translateY(-3px);
+  border-color:#a9bad7;
+}
+
+.module-icon{
+  width:39px;
+  height:39px;
+  border-radius:9px;
+  background:var(--navy-soft);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  margin-bottom:16px;
+}
+
+.module-card h3{
+  margin:0 0 8px;
+  font-size:14px;
+}
+
+.module-card p{
+  margin:0;
+  min-height:48px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.module-card a{
+  display:inline-block;
+  margin-top:16px;
+  color:var(--navy);
+  font-size:11px;
   font-weight:bold;
   text-decoration:none;
 }
 
-/* MOBILE */
-.mobile-overlay { display:none; }
-
-@media(max-width:1000px) {
-  .cards { grid-template-columns:repeat(2,1fr); }
+.module-card a:hover{
+  text-decoration:underline;
 }
 
-@media(max-width:850px) {
-  .sidebar { width:245px; }
+/* QUICK ACTIONS */
+.content-grid{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:17px;
+  margin-top:25px;
+}
 
-  .main {
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+
+.panel h2{
+  margin:0 0 7px;
+  font-size:15px;
+}
+
+.panel-description{
+  margin:0 0 18px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.action-list{
+  display:grid;
+  gap:9px;
+}
+
+.action-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:12px;
+  transition:.2s;
+}
+
+.action-item:hover{
+  background:var(--surface-soft);
+  border-color:#a9bad7;
+}
+
+.action-item span:last-child{
+  color:var(--navy);
+  font-weight:bold;
+  font-size:16px;
+}
+
+.status-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+  background:var(--success-soft);
+  border-radius:8px;
+  color:var(--success);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--success);
+}
+
+.note{
+  margin-top:13px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* MOBILE */
+.mobile-overlay{display:none}
+
+@media(max-width:1150px){
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:850px){
+  .sidebar{width:255px}
+
+  .main{
     margin-left:0;
     padding:22px;
   }
 
-  body:not(.sidebar-hidden) .sidebar {
+  body:not(.sidebar-hidden) .sidebar{
     transform:translateX(0);
   }
 
-  body:not(.sidebar-hidden) .mobile-overlay {
+  body:not(.sidebar-hidden) .mobile-overlay{
     display:block;
     position:fixed;
     inset:0;
-    background:#0006;
+    background:#0008;
     z-index:900;
   }
 }
 
-@media(max-width:550px) {
-  .main { padding:18px; }
-  .cards { grid-template-columns:repeat(2,1fr); }
-  .feature-grid { grid-template-columns:1fr; }
-  .topbar { align-items:flex-start; }
-  h1 { font-size:23px; }
-  .card { padding:15px; }
-  .number { font-size:24px; }
-  .topbar-right { gap:7px; }
-  .topbar-right strong { font-size:12px; }
+@media(max-width:650px){
+  .main{padding:17px}
+  .topbar{align-items:flex-start;margin-bottom:23px}
+  .page-heading h1{font-size:19px}
+  .page-heading p{font-size:11px}
+  .admin-profile strong{display:none}
+  .welcome{padding:22px}
+  .welcome h2{font-size:19px}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .module-card{padding:14px}
+  .module-card p{min-height:65px}
+  .content-grid{grid-template-columns:1fr}
+  .section-heading{align-items:flex-start}
+}
+
+@media(max-width:380px){
+  .module-grid{grid-template-columns:1fr}
+  .module-card p{min-height:0}
 }
 </style>
 </head>
@@ -291,123 +479,221 @@ h2 { color:var(--text); }
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
+
   <div class="logo">
-    FELCRA <span>Banner Builder</span>
+    FELCRA
+    <span>Banner Builder</span>
   </div>
 
   <nav class="menu">
-    <a href="dashboard.html" class="active">▦ &nbsp; Dashboard</a>
 
-    <div class="menu-label">PENGURUSAN MEDIA</div>
+    <a href="dashboard.html" class="active">
+      <span class="menu-icon">▦</span>
+      Dashboard
+    </a>
 
-    <a href="media-library.html">▣ &nbsp; Media Library</a>
-    <a href="banners/builder.html">▤ &nbsp; Banner Builder</a>
-    <a href="slideshow/index.html">▧ &nbsp; Slideshow Template</a>
+    <div class="menu-label">GALLERY MANAGEMENT</div>
 
-    <div class="menu-label">PENTADBIRAN</div>
+    <a href="slideshow/projects.html">
+      <span class="menu-icon">▤</span>
+      All Galleries
+    </a>
 
-    <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
-    <a href="#">⚙ &nbsp; Tetapan</a>
-    <a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
+    <a href="slideshow/index.html">
+      <span class="menu-icon">＋</span>
+      Create New Gallery
+    </a>
+
+    <a href="media-library.html">
+      <span class="menu-icon">▧</span>
+      Media Library
+    </a>
+
+    <div class="menu-label">DESIGN TOOLS</div>
+
+    <a href="banners/builder.html">
+      <span class="menu-icon">✎</span>
+      Banner Builder
+    </a>
+
+    <a href="slideshow/editor.html">
+      <span class="menu-icon">⚙</span>
+      Slideshow Editor
+    </a>
+
+    <a href="embed-generator.html">
+      <span class="menu-icon">⌘</span>
+      HTML Embed Generator
+    </a>
+
+    <div class="menu-label">ADMINISTRATION</div>
+
+    <a href="#" onclick="return false;">
+      <span class="menu-icon">♙</span>
+      User Management
+    </a>
+
+    <a href="#" onclick="return false;">
+      <span class="menu-icon">⚙</span>
+      Settings
+    </a>
+
+    <a href="#" id="logoutButton">
+      <span class="menu-icon">↪</span>
+      Log Out
+    </a>
+
   </nav>
+
+  <div class="sidebar-footer">
+    <strong>FELCRA Banner Builder</strong>
+    Content Management System
+  </div>
+
 </aside>
 
 <main class="main">
 
-  <div class="topbar">
+  <header class="topbar">
+
     <div class="topbar-left">
+
       <button class="toggle-btn" id="toggleSidebar"
         aria-label="Buka atau sembunyikan menu"
         aria-expanded="true">☰</button>
 
-      <div>
+      <div class="page-heading">
         <h1>Dashboard</h1>
-        <div class="muted">Sistem Pengurusan Banner FELCRA</div>
+        <p>Content Management System</p>
       </div>
+
     </div>
 
     <div class="topbar-right">
+
       <button class="theme-btn" id="themeToggle"
         title="Tukar tema" aria-label="Tukar tema">🌙</button>
-      <strong>Super Admin</strong>
-    </div>
-  </div>
 
-  <h2>Selamat Datang!</h2>
-
-  <p class="muted">
-    Urus dan pantau semua banner Portal ePeserta di sini.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <div>▣ Jumlah Banner</div>
-      <div class="number">12</div>
-      <div class="muted">Keseluruhan banner</div>
-    </div>
-
-    <div class="card">
-      <div>🌐 Diterbitkan</div>
-      <div class="number">8</div>
-      <div class="muted">Banner aktif</div>
-    </div>
-
-    <div class="card">
-      <div>✎ Draf</div>
-      <div class="number">4</div>
-      <div class="muted">Belum diterbitkan</div>
-    </div>
-
-    <div class="card">
-      <div>♙ Pengguna</div>
-      <div class="number">5</div>
-      <div class="muted">Admin berdaftar</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Pengurusan Banner</h2>
-
-    <p class="muted">
-      Cipta reka bentuk banner atau urus koleksi media untuk Portal ePeserta.
-    </p>
-
-    <div class="actions">
-      <a class="btn" href="banners/builder.html">+ Cipta Banner Baharu</a>
-      <a class="btn secondary" href="media-library.html">Buka Media Library</a>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Slideshow &amp; Gallery</h2>
-
-    <p class="muted">
-      Pilih gaya paparan banner untuk Portal ePeserta menggunakan koleksi template yang disediakan.
-    </p>
-
-    <div class="feature-grid">
-      <div class="feature">
-        <h3>▧ Slideshow Template</h3>
-        <p>
-          Pilih pelbagai gaya slideshow, image slider, portfolio gallery dan promotional slider.
-        </p>
-        <a href="slideshow/index.html">BUKA TEMPLATE LIBRARY →</a>
+      <div class="admin-profile">
+        <div class="admin-avatar">SA</div>
+        <strong>Super Admin</strong>
       </div>
 
-      <div class="feature">
-        <h3>⚙ Template Editor</h3>
-        <p>
-          Ubah warna, saiz, jarak, font dan kelajuan animasi menggunakan Easy Mode atau Advanced Mode.
-        </p>
-        <a href="slideshow/editor.html">BUKA EDITOR →</a>
-      </div>
+    </div>
+
+  </header>
+
+  <!-- WELCOME -->
+
+  <section class="welcome">
+
+    <h2>Selamat Datang!</h2>
+
+    <p>
+      Urus semua banner, slideshow dan galeri digital Portal ePeserta
+      melalui satu platform pengurusan kandungan FELCRA.
+    </p>
+
+    <span class="welcome-tag">FELCRA CONTENT MANAGEMENT SYSTEM</span>
+
+  </section>
+
+  <!-- MODULES -->
+
+  <div class="section-heading">
+    <div>
+      <h2>Pengurusan Kandungan</h2>
+      <p>Pilih modul untuk mula mengurus kandungan digital.</p>
     </div>
   </div>
 
-  <div class="section">
-    <h2>Aktiviti Terkini</h2>
-    <p class="muted">Belum ada aktiviti untuk dipaparkan.</p>
-  </div>
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">▤</div>
+      <h3>All Galleries</h3>
+      <p>Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.</p>
+      <a href="slideshow/projects.html">BUKA GALERI →</a>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">＋</div>
+      <h3>Create New Gallery</h3>
+      <p>Pilih template dan mulakan projek slideshow atau galeri baharu.</p>
+      <a href="slideshow/index.html">CIPTA GALERI →</a>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">▧</div>
+      <h3>Media Library</h3>
+      <p>Simpan dan urus koleksi imej untuk digunakan dalam projek.</p>
+      <a href="media-library.html">BUKA MEDIA →</a>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">✎</div>
+      <h3>Banner Builder</h3>
+      <p>Bina dan sunting reka bentuk banner untuk Portal ePeserta.</p>
+      <a href="banners/builder.html">BUKA BUILDER →</a>
+    </div>
+
+  </section>
+
+  <!-- LOWER CONTENT -->
+
+  <section class="content-grid">
+
+    <div class="panel">
+
+      <h2>Quick Access</h2>
+
+      <p class="panel-description">
+        Akses pantas kepada fungsi utama sistem.
+      </p>
+
+      <div class="action-list">
+
+        <a class="action-item" href="slideshow/editor.html">
+          <span>Slideshow Editor</span>
+          <span>→</span>
+        </a>
+
+        <a class="action-item" href="embed-generator.html">
+          <span>HTML Embed Generator</span>
+          <span>→</span>
+        </a>
+
+        <a class="action-item" href="slideshow/projects.html">
+          <span>Pengurusan Projek Slideshow</span>
+          <span>→</span>
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>System Information</h2>
+
+      <p class="panel-description">
+        Status paparan sistem pengurusan kandungan.
+      </p>
+
+      <div class="status-row">
+        <span class="status-dot"></span>
+        Sistem Dashboard Aktif
+      </div>
+
+      <p class="note">
+        Maklumat statistik projek dan aktiviti pengguna akan
+        disambungkan kepada pangkalan data pada fasa pembangunan
+        seterusnya.
+      </p>
+
+    </div>
+
+  </section>
 
 </main>
 
@@ -425,86 +711,104 @@ const toggleSidebar = document.getElementById("toggleSidebar");
 const mobileOverlay = document.getElementById("mobileOverlay");
 const themeToggle = document.getElementById("themeToggle");
 
-/* DARK MODE */
-function applyTheme(theme) {
-  document.body.classList.toggle("dark-mode", theme === "dark");
+/* THEME */
 
-  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+function applyTheme(theme){
 
-  themeToggle.title = theme === "dark"
-    ? "Tukar ke Light Mode"
-    : "Tukar ke Dark Mode";
+  document.body.classList.toggle("dark-mode",theme==="dark");
 
-  localStorage.setItem("felcra_theme", theme);
+  themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+
+  themeToggle.title=theme==="dark"
+    ?"Tukar ke Light Mode"
+    :"Tukar ke Dark Mode";
+
+  localStorage.setItem("felcra_theme",theme);
 }
 
-applyTheme(localStorage.getItem("felcra_theme") || "light");
+applyTheme(localStorage.getItem("felcra_theme")||"light");
 
-themeToggle.addEventListener("click", () => {
-  const nextTheme = document.body.classList.contains("dark-mode")
-    ? "light"
-    : "dark";
+themeToggle.addEventListener("click",()=>{
+
+  const nextTheme=document.body.classList.contains("dark-mode")
+    ?"light"
+    :"dark";
 
   applyTheme(nextTheme);
+
 });
 
-/* SIDEBAR - SENTIASA TERBUKA APABILA HALAMAN DIBUKA */
+/* SIDEBAR */
 
-function openSidebarOnPageLoad() {
+function openSidebarOnPageLoad(){
+
   document.body.classList.remove("sidebar-hidden");
 
-  toggleSidebar.setAttribute("aria-expanded", "true");
+  toggleSidebar.setAttribute("aria-expanded","true");
 
-  localStorage.setItem("felcra_sidebar", "open");
+  localStorage.setItem("felcra_sidebar","open");
+
 }
 
-function setSidebarState(isHidden) {
-  document.body.classList.toggle("sidebar-hidden", isHidden);
+function setSidebarState(isHidden){
 
-  toggleSidebar.setAttribute("aria-expanded", String(!isHidden));
+  document.body.classList.toggle("sidebar-hidden",isHidden);
+
+  toggleSidebar.setAttribute("aria-expanded",String(!isHidden));
 
   localStorage.setItem(
     "felcra_sidebar",
-    isHidden ? "hidden" : "open"
+    isHidden?"hidden":"open"
   );
+
 }
 
-toggleSidebar.addEventListener("click", () => {
-  const isHidden = document.body.classList.contains("sidebar-hidden");
+toggleSidebar.addEventListener("click",()=>{
+
+  const isHidden=document.body.classList.contains("sidebar-hidden");
 
   setSidebarState(!isHidden);
+
 });
 
-mobileOverlay.addEventListener("click", () => {
+mobileOverlay.addEventListener("click",()=>{
+
   setSidebarState(true);
+
 });
 
-// Buka sidebar setiap kali Dashboard dimasuki.
 openSidebarOnPageLoad();
 
 /* AUTHENTICATION */
-try {
-  const { data: { session }, error } =
-    await supabase.auth.getSession();
 
-  if (error || !session) {
+try{
+
+  const {data:{session},error}=await supabase.auth.getSession();
+
+  if(error||!session){
+
     window.location.replace("index.html");
 
-  } else {
+  }else{
 
-    logoutButton.addEventListener("click", async (event) => {
+    logoutButton.addEventListener("click",async(event)=>{
+
       event.preventDefault();
 
-      logoutButton.textContent = "SEDANG LOG KELUAR...";
-      logoutButton.style.pointerEvents = "none";
+      logoutButton.textContent="Sedang log keluar...";
+      logoutButton.style.pointerEvents="none";
 
-      try {
+      try{
+
         await Promise.race([
-          supabase.auth.signOut({ scope: "local" }),
-          new Promise(resolve => setTimeout(resolve, 3000))
+          supabase.auth.signOut({scope:"local"}),
+          new Promise(resolve=>setTimeout(resolve,3000))
         ]);
-      } catch (err) {
-        console.error("Logout error:", err);
+
+      }catch(err){
+
+        console.error("Logout error:",err);
+
       }
 
       localStorage.removeItem(
@@ -514,12 +818,17 @@ try {
       localStorage.removeItem("felcra_sidebar");
 
       window.location.replace("index.html");
+
     });
+
   }
 
-} catch (err) {
-  console.error("Session error:", err);
+}catch(err){
+
+  console.error("Session error:",err);
+
   window.location.replace("index.html");
+
 }
 
 </script>
