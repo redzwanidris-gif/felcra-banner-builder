@@ -50,9 +50,7 @@ body{
 
 button,input,select{font:inherit}
 
-/* =====================================
-   SIDEBAR
-===================================== */
+/* SIDEBAR */
 
 .sidebar{
     width:252px;
@@ -140,9 +138,7 @@ body.sidebar-hidden .sidebar{
 
 .mobile-overlay{display:none}
 
-/* =====================================
-   MAIN LAYOUT
-===================================== */
+/* MAIN */
 
 .main{
     margin-left:252px;
@@ -150,13 +146,9 @@ body.sidebar-hidden .sidebar{
     transition:margin-left .28s ease;
 }
 
-body.sidebar-hidden .main{
-    margin-left:0;
-}
+body.sidebar-hidden .main{margin-left:0}
 
-/* =====================================
-   TOPBAR
-===================================== */
+/* TOPBAR */
 
 .topbar{
     position:sticky;
@@ -247,17 +239,11 @@ body.sidebar-hidden .main{
     border-color:#9ca9b8;
 }
 
-/* =====================================
-   PAGE CONTENT
-===================================== */
+/* CONTENT */
 
-.content{
-    padding:25px 32px 50px;
-}
+.content{padding:25px 32px 50px}
 
-/* =====================================
-   WIZARD STEPS
-===================================== */
+/* WIZARD STEPS */
 
 .wizard-card{
     background:var(--surface);
@@ -300,6 +286,19 @@ body.sidebar-hidden .main{
     gap:10px;
     min-width:0;
     position:relative;
+    text-decoration:none;
+    cursor:pointer;
+    padding:8px;
+    margin:-8px;
+    border-radius:8px;
+    transition:background .2s;
+}
+
+.step:hover{background:var(--page)}
+
+.step:focus-visible{
+    outline:2px solid var(--navy);
+    outline-offset:3px;
 }
 
 .step-number{
@@ -354,11 +353,10 @@ body.dark-mode .step.done .step-number{
     position:absolute;
     right:-7px;
     width:8px;
+    pointer-events:none;
 }
 
-/* =====================================
-   INTRO
-===================================== */
+/* INTRO */
 
 .page-intro{
     background:var(--surface);
@@ -382,9 +380,7 @@ body.dark-mode .step.done .step-number{
     line-height:1.7;
 }
 
-/* =====================================
-   TOOLBAR
-===================================== */
+/* TOOLBAR */
 
 .toolbar{
     display:flex;
@@ -447,9 +443,7 @@ body.dark-mode .step.done .step-number{
     margin-bottom:14px;
 }
 
-/* =====================================
-   TEMPLATE GRID
-===================================== */
+/* TEMPLATE GRID */
 
 .template-grid{
     display:grid;
@@ -478,9 +472,7 @@ body.dark-mode .step.done .step-number{
     overflow:hidden;
 }
 
-body.dark-mode .preview{
-    background:#303844;
-}
+body.dark-mode .preview{background:#303844}
 
 .preview-inner{
     width:100%;
@@ -497,21 +489,10 @@ body.dark-mode .preview{
     background:linear-gradient(135deg,#8ea9c5,#3d6288);
 }
 
-.mock-image.alt{
-    background:linear-gradient(135deg,#b8c9d9,#6685a5);
-}
-
-.mock-image.blue{
-    background:linear-gradient(135deg,#9bb8d0,#456f91);
-}
-
-.mock-image.gold{
-    background:linear-gradient(135deg,#d9c49c,#9a7d4d);
-}
-
-.mock-image.pink{
-    background:linear-gradient(135deg,#d1b0b2,#8d707d);
-}
+.mock-image.alt{background:linear-gradient(135deg,#b8c9d9,#6685a5)}
+.mock-image.blue{background:linear-gradient(135deg,#9bb8d0,#456f91)}
+.mock-image.gold{background:linear-gradient(135deg,#d9c49c,#9a7d4d)}
+.mock-image.pink{background:linear-gradient(135deg,#d1b0b2,#8d707d)}
 
 .mock-overlay{
     position:absolute;
@@ -552,9 +533,7 @@ body.dark-mode .preview{
 
 .mock-dots span:first-child{background:white}
 
-/* =====================================
-   PREVIEW LAYOUTS
-===================================== */
+/* PREVIEW LAYOUTS */
 
 .layout-split{
     display:grid;
@@ -737,22 +716,14 @@ body.dark-mode .preview{
     box-shadow:0 3px 8px #0003;
 }
 
-.stack-card:nth-child(1){
-    transform:rotate(-10deg) translateX(-20px);
-}
-
-.stack-card:nth-child(2){
-    transform:rotate(8deg) translateX(18px);
-}
-
+.stack-card:nth-child(1){transform:rotate(-10deg) translateX(-20px)}
+.stack-card:nth-child(2){transform:rotate(8deg) translateX(18px)}
 .stack-card:nth-child(3){
     transform:rotate(0);
     background:linear-gradient(135deg,#d5c18e,#9c7542);
 }
 
-/* =====================================
-   CARD DETAILS
-===================================== */
+/* CARD DETAILS */
 
 .card-content{padding:16px}
 
@@ -789,10 +760,7 @@ body.dark-mode .preview{
     margin:0 0 14px;
 }
 
-.card-actions{
-    display:flex;
-    gap:8px;
-}
+.card-actions{display:flex;gap:8px}
 
 .btn{
     border:0;
@@ -818,9 +786,7 @@ body.dark-mode .preview{
 
 .btn:hover{opacity:.85}
 
-/* =====================================
-   NO RESULTS
-===================================== */
+/* NO RESULTS */
 
 .no-results{
     display:none;
@@ -837,9 +803,7 @@ body.dark-mode .preview{
     font-size:15px;
 }
 
-/* =====================================
-   MODAL
-===================================== */
+/* MODAL */
 
 .modal{
     display:none;
@@ -872,10 +836,7 @@ body.dark-mode .preview{
     border-bottom:1px solid var(--line);
 }
 
-.modal-header h3{
-    margin:0;
-    font-size:16px;
-}
+.modal-header h3{margin:0;font-size:16px}
 
 .close-modal{
     border:0;
@@ -918,9 +879,7 @@ body.dark-mode .preview{
     color:white;
 }
 
-/* =====================================
-   TOAST
-===================================== */
+/* TOAST */
 
 .toast{
     position:fixed;
@@ -944,24 +903,17 @@ body.dark-mode .preview{
     transform:translateY(0);
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+/* RESPONSIVE */
 
 @media(max-width:1100px){
-    .template-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:850px){
     .main{margin-left:0}
-
     .sidebar{transform:translateX(-100%)}
 
-    body:not(.sidebar-hidden) .sidebar{
-        transform:translateX(0);
-    }
+    body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
 
     body:not(.sidebar-hidden) .mobile-overlay{
         display:block;
@@ -972,7 +924,6 @@ body.dark-mode .preview{
     }
 
     .content{padding:20px}
-
     .topbar{padding:12px 14px}
 }
 
@@ -983,20 +934,17 @@ body.dark-mode .preview{
     }
 
     .step:not(:last-child):after{display:none}
+
+    .step{margin:-5px;padding:5px}
 }
 
 @media(max-width:580px){
     .template-grid{grid-template-columns:1fr}
-
     .content{padding:15px}
-
     .page-title{font-size:17px}
     .page-subtitle{font-size:10px}
-
     .toolbar{align-items:stretch}
-
     .search-box{max-width:none}
-
     .filters{width:100%}
 
     .filter-btn{
@@ -1006,7 +954,6 @@ body.dark-mode .preview{
 
     .wizard-card{padding:17px}
     .page-intro{padding:18px}
-
     .topbar-right{gap:6px}
     .language-toggle{padding:0 9px}
 
@@ -1024,220 +971,152 @@ body.dark-mode .preview{
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-
     <div class="logo">
         FELCRA Banner Builder
         <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
     </div>
 
     <nav class="menu">
+        <a href="../dashboard.html" data-i18n="dashboard">▦ &nbsp; Dashboard</a>
 
-        <a href="../dashboard.html" data-i18n="dashboard">
-            ▦ &nbsp; Dashboard
-        </a>
+        <div class="menu-label" data-i18n="galleryManagement">GALLERY MANAGEMENT</div>
+        <a href="../media-library.html" data-i18n="mediaLibrary">▣ &nbsp; Media Library</a>
 
-        <div class="menu-label" data-i18n="galleryManagement">
-            GALLERY MANAGEMENT
-        </div>
+        <div class="menu-label" data-i18n="designTools">DESIGN TOOLS</div>
+        <a href="../banners/builder.html" data-i18n="bannerBuilder">▤ &nbsp; Banner Builder</a>
+        <a href="index.html" class="active" data-i18n="slideshowBuilder">▧ &nbsp; Slideshow Builder</a>
+        <a href="../embed-generator.html" data-i18n="embedGenerator">⌘ &nbsp; HTML Embed Generator</a>
 
-        <a href="../media-library.html" data-i18n="mediaLibrary">
-            ▣ &nbsp; Media Library
-        </a>
+        <div class="menu-label" data-i18n="administration">ADMINISTRATION</div>
 
-        <div class="menu-label" data-i18n="designTools">
-            DESIGN TOOLS
-        </div>
-
-        <a href="../banners/builder.html" data-i18n="bannerBuilder">
-            ▤ &nbsp; Banner Builder
-        </a>
-
-        <a href="index.html" class="active" data-i18n="slideshowBuilder">
-            ▧ &nbsp; Slideshow Builder
-        </a>
-
-        <a href="../embed-generator.html" data-i18n="embedGenerator">
-            ⌘ &nbsp; HTML Embed Generator
-        </a>
-
-        <div class="menu-label" data-i18n="administration">
-            ADMINISTRATION
-        </div>
-
-        <button type="button" disabled title="Modul belum dibangunkan"
-            data-i18n="userManagement">
+        <button type="button" disabled title="Modul belum dibangunkan" data-i18n="userManagement">
             ♙ &nbsp; User Management
         </button>
-
         <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
 
-        <button type="button" disabled title="Modul belum dibangunkan"
-            data-i18n="settings">
+        <button type="button" disabled title="Modul belum dibangunkan" data-i18n="settings">
             ⚙ &nbsp; Settings
         </button>
-
         <div class="menu-note" data-i18n="comingSoon">Coming Soon</div>
 
-        <button type="button" id="logoutBtn" data-i18n="logout">
-            ↪ &nbsp; Log Out
-        </button>
-
+        <button type="button" id="logoutBtn" data-i18n="logout">↪ &nbsp; Log Out</button>
     </nav>
 </aside>
 
 <main class="main">
 
-    <!-- TOPBAR -->
-    <header class="topbar">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="toggle-btn" id="toggleSidebarBtn"
+            aria-label="Toggle sidebar" aria-expanded="true">☰</button>
 
-        <div class="topbar-left">
-
-            <button class="toggle-btn" id="toggleSidebarBtn"
-                aria-label="Toggle sidebar" aria-expanded="true">☰</button>
-
-            <div>
-                <h2 class="page-title" data-i18n="pageTitle">
-                    Slideshow Template
-                </h2>
-
-                <div class="page-subtitle" data-i18n="pageSubtitle">
-                    Pilih reka bentuk paparan banner Portal ePeserta
-                </div>
+        <div>
+            <h2 class="page-title" data-i18n="pageTitle">Slideshow Template</h2>
+            <div class="page-subtitle" data-i18n="pageSubtitle">
+                Pilih reka bentuk paparan banner Portal ePeserta
             </div>
-
         </div>
+    </div>
 
-        <div class="topbar-right">
+    <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle"
+            type="button" title="Tukar ke Dark Mode" aria-label="Tukar tema">🌙</button>
 
-            <button class="theme-toggle" id="themeToggle"
-                type="button" title="Tukar ke Dark Mode"
-                aria-label="Tukar tema">🌙</button>
+        <button class="language-toggle" id="languageToggle" type="button">EN</button>
+    </div>
+</header>
 
-            <button class="language-toggle" id="languageToggle"
-                type="button">EN</button>
+<div class="content">
 
-        </div>
+<!-- WIZARD STEPS -->
+<section class="wizard-card">
+    <div class="wizard-heading">
+        <h2 data-i18n="wizardTitle">Proses Penyediaan Slideshow</h2>
+        <span data-i18n="stepIndicator">LANGKAH 1 DARIPADA 4</span>
+    </div>
 
-    </header>
+    <div class="steps">
 
-    <div class="content">
-
-        <!-- WIZARD STEPS -->
-        <section class="wizard-card">
-
-            <div class="wizard-heading">
-                <h2 data-i18n="wizardTitle">
-                    Proses Penyediaan Slideshow
-                </h2>
-
-                <span data-i18n="stepIndicator">
-                    LANGKAH 1 DARIPADA 4
-                </span>
+        <a href="index.html" class="step active"
+           aria-current="step" title="Pilih Template">
+            <div class="step-number">1</div>
+            <div class="step-text">
+                <strong data-i18n="step1">Pilih Template</strong>
+                <small data-i18n="step1Sub">Pilih reka bentuk</small>
             </div>
+        </a>
 
-            <div class="steps">
-
-                <div class="step active">
-                    <div class="step-number">1</div>
-                    <div class="step-text">
-                        <strong data-i18n="step1">Pilih Template</strong>
-                        <small data-i18n="step1Sub">Pilih reka bentuk</small>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-text">
-                        <strong data-i18n="step2">Customize Template</strong>
-                        <small data-i18n="step2Sub">Sesuaikan paparan</small>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-text">
-                        <strong data-i18n="step3">Upload &amp; Manage Assets</strong>
-                        <small data-i18n="step3Sub">Urus bahan media</small>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-text">
-                        <strong data-i18n="step4">Embed Gallery</strong>
-                        <small data-i18n="step4Sub">Jana kod paparan</small>
-                    </div>
-                </div>
-
+        <a href="editor.html" class="step" title="Customize Template">
+            <div class="step-number">2</div>
+            <div class="step-text">
+                <strong data-i18n="step2">Customize Template</strong>
+                <small data-i18n="step2Sub">Sesuaikan paparan</small>
             </div>
-        </section>
+        </a>
 
-        <!-- INTRO -->
-        <section class="page-intro">
-
-            <h2 data-i18n="introTitle">
-                Pilih Template Slideshow
-            </h2>
-
-            <p data-i18n="introDescription">
-                Pilih reka bentuk paparan yang sesuai untuk memaparkan banner,
-                promosi, pengumuman dan maklumat di Portal ePeserta.
-                Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.
-            </p>
-
-        </section>
-
-        <!-- TOOLBAR -->
-        <div class="toolbar">
-
-            <div class="search-box">
-                <input type="text" id="searchInput"
-                    placeholder="Cari template..."
-                    data-i18n-placeholder="searchPlaceholder">
+        <a href="view.html" class="step" title="Upload & Manage Assets">
+            <div class="step-number">3</div>
+            <div class="step-text">
+                <strong data-i18n="step3">Upload &amp; Manage Assets</strong>
+                <small data-i18n="step3Sub">Urus bahan media</small>
             </div>
+        </a>
 
-            <div class="filters">
-
-                <button class="filter-btn active"
-                    data-filter="all" data-i18n="all">Semua</button>
-
-                <button class="filter-btn"
-                    data-filter="slider">Slider</button>
-
-                <button class="filter-btn"
-                    data-filter="gallery">Gallery</button>
-
-                <button class="filter-btn"
-                    data-filter="team">Team</button>
-
-                <button class="filter-btn"
-                    data-filter="creative">Creative</button>
-
+        <a href="../embed-generator.html" class="step" title="Embed Gallery">
+            <div class="step-number">4</div>
+            <div class="step-text">
+                <strong data-i18n="step4">Embed Gallery</strong>
+                <small data-i18n="step4Sub">Jana kod paparan</small>
             </div>
-
-        </div>
-
-        <div class="result-count" id="resultCount">
-            Memaparkan 16 template
-        </div>
-
-        <div class="template-grid" id="templateGrid"></div>
-
-        <div class="no-results" id="noResults">
-            <h3 data-i18n="noResultsTitle">Template tidak dijumpai</h3>
-            <p data-i18n="noResultsDescription">
-                Cuba gunakan kata carian atau kategori yang lain.
-            </p>
-        </div>
+        </a>
 
     </div>
+</section>
+
+<!-- INTRO -->
+<section class="page-intro">
+    <h2 data-i18n="introTitle">Pilih Template Slideshow</h2>
+    <p data-i18n="introDescription">
+        Pilih reka bentuk paparan yang sesuai untuk memaparkan banner,
+        promosi, pengumuman dan maklumat di Portal ePeserta.
+        Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.
+    </p>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+    <div class="search-box">
+        <input type="text" id="searchInput"
+            placeholder="Cari template..."
+            data-i18n-placeholder="searchPlaceholder">
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="all">Semua</button>
+        <button class="filter-btn" data-filter="slider">Slider</button>
+        <button class="filter-btn" data-filter="gallery">Gallery</button>
+        <button class="filter-btn" data-filter="team">Team</button>
+        <button class="filter-btn" data-filter="creative">Creative</button>
+    </div>
+</div>
+
+<div class="result-count" id="resultCount">Memaparkan 16 template</div>
+
+<div class="template-grid" id="templateGrid"></div>
+
+<div class="no-results" id="noResults">
+    <h3 data-i18n="noResultsTitle">Template tidak dijumpai</h3>
+    <p data-i18n="noResultsDescription">
+        Cuba gunakan kata carian atau kategori yang lain.
+    </p>
+</div>
+
+</div>
 </main>
 
 <!-- PREVIEW MODAL -->
 <div class="modal" id="previewModal">
-
     <div class="modal-box">
-
         <div class="modal-header">
             <h3 id="modalTitle">Template Preview</h3>
             <button class="close-modal" id="closeModalBtn">×</button>
@@ -1253,23 +1132,16 @@ body.dark-mode .preview{
         </div>
 
         <div class="modal-footer">
-            <button class="btn btn-cancel" id="cancelModalBtn"
-                data-i18n="close">Tutup</button>
-
-            <button class="btn btn-primary" id="modalUseBtn"
-                data-i18n="useTemplate">Gunakan Template</button>
+            <button class="btn btn-cancel" id="cancelModalBtn" data-i18n="close">Tutup</button>
+            <button class="btn btn-primary" id="modalUseBtn" data-i18n="useTemplate">Gunakan Template</button>
         </div>
-
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* =====================================
-   TEMPLATE DATA
-   ID, NAME, CATEGORY DAN LAYOUT DIKEKALKAN
-===================================== */
+/* TEMPLATE DATA */
 
 const templates = [
     {id:1,name:"Dynamic Image Slider",category:"Slider",description:"Slider imej dinamik dengan paparan besar dan navigasi ringkas.",layout:"hero"},
@@ -1290,14 +1162,11 @@ const templates = [
     {id:16,name:"Filmstrip Slider",category:"Creative",description:"Gaya jalur filem untuk paparan beberapa imej secara berterusan.",layout:"film"}
 ];
 
-/* =====================================
-   LANGUAGE TRANSLATIONS
-===================================== */
+/* LANGUAGE */
 
 const translations = {
     ms:{
         systemDescription:"Sistem Pengurusan Kandungan",
-
         dashboard:"▦ &nbsp; Dashboard",
         galleryManagement:"GALLERY MANAGEMENT",
         mediaLibrary:"▣ &nbsp; Media Library",
@@ -1310,54 +1179,40 @@ const translations = {
         settings:"⚙ &nbsp; Settings",
         logout:"↪ &nbsp; Log Keluar",
         comingSoon:"Coming Soon",
-
         pageTitle:"Slideshow Template",
         pageSubtitle:"Pilih reka bentuk paparan banner Portal ePeserta",
-
         wizardTitle:"Proses Penyediaan Slideshow",
         stepIndicator:"LANGKAH 1 DARIPADA 4",
-
         step1:"Pilih Template",
         step1Sub:"Pilih reka bentuk",
-
         step2:"Customize Template",
         step2Sub:"Sesuaikan paparan",
-
         step3:"Upload & Manage Assets",
         step3Sub:"Urus bahan media",
-
         step4:"Embed Gallery",
         step4Sub:"Jana kod paparan",
-
         introTitle:"Pilih Template Slideshow",
         introDescription:"Pilih reka bentuk paparan yang sesuai untuk memaparkan banner, promosi, pengumuman dan maklumat di Portal ePeserta. Setiap template boleh disesuaikan semula melalui halaman Slideshow Editor.",
-
         searchPlaceholder:"Cari template...",
         all:"Semua",
-
         noResultsTitle:"Template tidak dijumpai",
         noResultsDescription:"Cuba gunakan kata carian atau kategori yang lain.",
-
         close:"Tutup",
         useTemplate:"Gunakan Template",
         preview:"Preview",
         use:"Gunakan",
-
         result:"Memaparkan",
         of:"daripada",
         templates:"template",
-
         adminComing:"Fungsi ini akan dibangunkan kemudian.",
         logoutConfirm:"Adakah anda pasti ingin log keluar?",
         selected:"Template dipilih",
-
         lightMode:"Tukar ke Light Mode",
         darkMode:"Tukar ke Dark Mode"
     },
 
     en:{
         systemDescription:"Content Management System",
-
         dashboard:"▦ &nbsp; Dashboard",
         galleryManagement:"GALLERY MANAGEMENT",
         mediaLibrary:"▣ &nbsp; Media Library",
@@ -1370,47 +1225,34 @@ const translations = {
         settings:"⚙ &nbsp; Settings",
         logout:"↪ &nbsp; Log Out",
         comingSoon:"Coming Soon",
-
         pageTitle:"Slideshow Template",
         pageSubtitle:"Choose a banner display design for the ePeserta Portal",
-
         wizardTitle:"Slideshow Setup Process",
         stepIndicator:"STEP 1 OF 4",
-
         step1:"Select Template",
         step1Sub:"Choose a design",
-
         step2:"Customize Template",
         step2Sub:"Customize display",
-
         step3:"Upload & Manage Assets",
         step3Sub:"Manage media assets",
-
         step4:"Embed Gallery",
         step4Sub:"Generate embed code",
-
         introTitle:"Select Slideshow Template",
         introDescription:"Choose a suitable display design for banners, promotions, announcements and information on the ePeserta Portal. Each template can be customized on the Slideshow Editor page.",
-
         searchPlaceholder:"Search templates...",
         all:"All",
-
         noResultsTitle:"No templates found",
         noResultsDescription:"Try another search term or category.",
-
         close:"Close",
         useTemplate:"Use Template",
         preview:"Preview",
         use:"Use",
-
         result:"Showing",
         of:"of",
         templates:"templates",
-
         adminComing:"This feature will be developed later.",
         logoutConfirm:"Are you sure you want to log out?",
         selected:"Selected template",
-
         lightMode:"Switch to Light Mode",
         darkMode:"Switch to Dark Mode"
     }
@@ -1420,18 +1262,11 @@ let currentFilter = "all";
 let currentLanguage = localStorage.getItem("felcra_language") || "ms";
 let toastTimer;
 
-if(!translations[currentLanguage]){
-    currentLanguage = "ms";
-}
-
-/* =====================================
-   LANGUAGE
-===================================== */
+if(!translations[currentLanguage]) currentLanguage = "ms";
 
 function t(key){
     return translations[currentLanguage][key] ||
-        translations.ms[key] ||
-        key;
+        translations.ms[key] || key;
 }
 
 function applyLanguage(){
@@ -1439,7 +1274,6 @@ function applyLanguage(){
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
         const key = element.dataset.i18n;
-
         if(translations[currentLanguage][key]){
             element.innerHTML = t(key);
         }
@@ -1457,75 +1291,56 @@ function applyLanguage(){
 
 function toggleLanguage(){
     currentLanguage = currentLanguage === "ms" ? "en" : "ms";
-
     localStorage.setItem("felcra_language",currentLanguage);
-
     applyLanguage();
     renderTemplates();
     filterTemplates();
 }
 
-/* =====================================
-   DARK MODE
-===================================== */
+document.getElementById("languageToggle")
+    .addEventListener("click",toggleLanguage);
+
+/* DARK MODE */
 
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme){
     document.body.classList.toggle("dark-mode",theme === "dark");
-
     localStorage.setItem("felcra_theme",theme);
-
     updateThemeButton();
 }
 
 function updateThemeButton(){
     const isDark = document.body.classList.contains("dark-mode");
-
     themeToggle.textContent = isDark ? "☀️" : "🌙";
-
-    themeToggle.title = isDark
-        ? t("lightMode")
-        : t("darkMode");
-
+    themeToggle.title = isDark ? t("lightMode") : t("darkMode");
     themeToggle.setAttribute("aria-label",themeToggle.title);
 }
 
 themeToggle.addEventListener("click",()=>{
     const nextTheme = document.body.classList.contains("dark-mode")
-        ? "light"
-        : "dark";
-
+        ? "light" : "dark";
     applyTheme(nextTheme);
 });
 
-/* =====================================
-   SIDEBAR
-===================================== */
+/* SIDEBAR */
 
 const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
 const mobileOverlay = document.getElementById("mobileOverlay");
 
 function updateSidebarButton(){
     const hidden = document.body.classList.contains("sidebar-hidden");
-
     toggleSidebarBtn.setAttribute("aria-expanded",String(!hidden));
 }
 
 function setSidebarState(isHidden){
     document.body.classList.toggle("sidebar-hidden",isHidden);
-
     updateSidebarButton();
-
-    localStorage.setItem(
-        "felcra_sidebar",
-        isHidden ? "hidden" : "open"
-    );
+    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
 }
 
 function toggleSidebar(){
     const hidden = document.body.classList.contains("sidebar-hidden");
-
     setSidebarState(!hidden);
 }
 
@@ -1535,7 +1350,6 @@ function openSidebarOnPageLoad(){
     }else{
         document.body.classList.remove("sidebar-hidden");
     }
-
     updateSidebarButton();
 }
 
@@ -1547,15 +1361,11 @@ mobileOverlay.addEventListener("click",()=>{
 
 document.querySelectorAll(".menu a").forEach(link=>{
     link.addEventListener("click",()=>{
-        if(window.innerWidth <= 850){
-            setSidebarState(true);
-        }
+        if(window.innerWidth <= 850) setSidebarState(true);
     });
 });
 
-/* =====================================
-   PREVIEW HTML
-===================================== */
+/* PREVIEW HTML */
 
 function createPreview(template){
     const layout = template.layout;
@@ -1635,8 +1445,7 @@ function createPreview(template){
         template.id === 3 ? "gold" : "";
 
     const subtitle = currentLanguage === "ms"
-        ? "Paparan imej dinamik"
-        : "Dynamic image display";
+        ? "Paparan imej dinamik" : "Dynamic image display";
 
     return `<div class="preview-inner">
         <div class="mock-image ${color}"></div>
@@ -1648,9 +1457,7 @@ function createPreview(template){
     </div>`;
 }
 
-/* =====================================
-   RENDER TEMPLATE CARDS
-===================================== */
+/* RENDER TEMPLATE CARDS */
 
 function renderTemplates(){
     const grid = document.getElementById("templateGrid");
@@ -1661,12 +1468,9 @@ function renderTemplates(){
             data-category="${template.category.toLowerCase()}"
             data-name="${template.name.toLowerCase()}">
 
-            <div class="preview">
-                ${createPreview(template)}
-            </div>
+            <div class="preview">${createPreview(template)}</div>
 
             <div class="card-content">
-
                 <div class="card-heading">
                     <h3>${template.name}</h3>
                     <span class="category-tag">${template.category.toUpperCase()}</span>
@@ -1675,28 +1479,22 @@ function renderTemplates(){
                 <p>${template.description}</p>
 
                 <div class="card-actions">
-
                     <button class="btn btn-preview"
-                        data-action="preview"
-                        data-id="${template.id}">
+                        data-action="preview" data-id="${template.id}">
                         ${t("preview")}
                     </button>
 
                     <button class="btn btn-use"
-                        data-action="use"
-                        data-id="${template.id}">
+                        data-action="use" data-id="${template.id}">
                         ${t("use")}
                     </button>
-
                 </div>
             </div>
         </article>
     `).join("");
 }
 
-/* =====================================
-   FILTER
-===================================== */
+/* FILTER */
 
 function setFilter(category,button){
     currentFilter = category;
@@ -1706,7 +1504,6 @@ function setFilter(category,button){
     });
 
     button.classList.add("active");
-
     filterTemplates();
 }
 
@@ -1715,7 +1512,6 @@ function filterTemplates(){
         .value.toLowerCase().trim();
 
     const cards = document.querySelectorAll(".template-card");
-
     let visible = 0;
 
     cards.forEach(card=>{
@@ -1726,12 +1522,10 @@ function filterTemplates(){
             currentFilter === "all" || category === currentFilter;
 
         const matchSearch = name.includes(search);
-
         const show = matchCategory && matchSearch;
 
         card.style.display = show ? "" : "none";
-
-        if(show)visible++;
+        if(show) visible++;
     });
 
     document.getElementById("resultCount").textContent =
@@ -1741,20 +1535,17 @@ function filterTemplates(){
         visible === 0 ? "block" : "none";
 }
 
-/* =====================================
-   PREVIEW MODAL
-===================================== */
+/* PREVIEW MODAL */
 
 function previewTemplate(id){
     const template = templates.find(item=>item.id === id);
-
-    if(!template)return;
+    if(!template) return;
 
     const card = document.querySelector(
         `.template-card[data-id="${id}"]`
     );
 
-    if(!card)return;
+    if(!card) return;
 
     const preview = card.querySelector(".preview-inner");
 
@@ -1763,7 +1554,6 @@ function previewTemplate(id){
     document.getElementById("modalDescription").textContent = template.description;
 
     const modalPreview = document.getElementById("modalPreview");
-
     modalPreview.className = preview.className;
     modalPreview.innerHTML = preview.innerHTML;
 
@@ -1778,29 +1568,18 @@ function closeModal(){
     document.getElementById("previewModal").classList.remove("show");
 }
 
-function closeModalOutside(event){
-    if(event.target.id === "previewModal"){
-        closeModal();
-    }
-}
-
 document.getElementById("closeModalBtn").addEventListener("click",closeModal);
 document.getElementById("cancelModalBtn").addEventListener("click",closeModal);
 
 document.getElementById("previewModal").addEventListener("click",event=>{
-    if(event.target.id === "previewModal"){
-        closeModal();
-    }
+    if(event.target.id === "previewModal") closeModal();
 });
 
-/* =====================================
-   SELECT TEMPLATE
-===================================== */
+/* SELECT TEMPLATE */
 
 function selectTemplate(id){
     const template = templates.find(item=>item.id === id);
-
-    if(!template)return;
+    if(!template) return;
 
     sessionStorage.setItem(
         "felcra_selected_template",
@@ -1810,29 +1589,19 @@ function selectTemplate(id){
     window.location.href = "editor.html";
 }
 
-/* =====================================
-   TEMPLATE CARD ACTIONS
-===================================== */
+/* TEMPLATE CARD ACTIONS */
 
 document.getElementById("templateGrid").addEventListener("click",event=>{
     const button = event.target.closest("button[data-action]");
-
-    if(!button)return;
+    if(!button) return;
 
     const id = Number(button.dataset.id);
 
-    if(button.dataset.action === "preview"){
-        previewTemplate(id);
-    }
-
-    if(button.dataset.action === "use"){
-        selectTemplate(id);
-    }
+    if(button.dataset.action === "preview") previewTemplate(id);
+    if(button.dataset.action === "use") selectTemplate(id);
 });
 
-/* =====================================
-   SEARCH AND FILTER EVENTS
-===================================== */
+/* SEARCH AND FILTER EVENTS */
 
 document.getElementById("searchInput").addEventListener("input",filterTemplates);
 
@@ -1842,13 +1611,10 @@ document.querySelectorAll(".filter-btn").forEach(button=>{
     });
 });
 
-/* =====================================
-   TOAST
-===================================== */
+/* TOAST */
 
 function showToast(message){
     const toast = document.getElementById("toast");
-
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -1859,49 +1625,28 @@ function showToast(message){
     },2500);
 }
 
-/* =====================================
-   ADMIN
-===================================== */
-
-function comingSoon(event){
-    event.preventDefault();
-
-    showToast(t("adminComing"));
-}
-
-/* =====================================
-   LOGOUT
-===================================== */
+/* LOGOUT */
 
 function logout(){
     if(confirm(t("logoutConfirm"))){
         sessionStorage.removeItem("felcra_selected_template");
         localStorage.removeItem("felcra_sidebar");
-
         window.location.href = "../index.html";
     }
 }
 
 document.getElementById("logoutBtn").addEventListener("click",logout);
 
-/* =====================================
-   INITIALISE
-===================================== */
+/* INITIALISE */
 
 applyTheme(localStorage.getItem("felcra_theme") || "light");
-
 applyLanguage();
-
 renderTemplates();
-
 openSidebarOnPageLoad();
-
 filterTemplates();
 
 document.addEventListener("keydown",event=>{
-    if(event.key === "Escape"){
-        closeModal();
-    }
+    if(event.key === "Escape") closeModal();
 });
 
 window.addEventListener("resize",()=>{
@@ -1910,7 +1655,6 @@ window.addEventListener("resize",()=>{
     }else{
         document.body.classList.add("sidebar-hidden");
     }
-
     updateSidebarButton();
 });
 </script>
