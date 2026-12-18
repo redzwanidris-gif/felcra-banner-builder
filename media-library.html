@@ -631,6 +631,14 @@ input[type="search"]:focus{
         justify-content:flex-end;
     }
 }
+
+#createFolderButton{
+    background:var(--surface);
+    color:var(--navy);
+    border:1px solid var(--navy);
+}
+#createFolderButton:hover{background:var(--soft)}
+
 </style>
 </head>
 
@@ -736,6 +744,10 @@ input[type="search"]:focus{
                 EN
             </button>
 
+            <button class="btn" id="createFolderButton" data-i18n="createFolder">
+                + Folder Baharu
+            </button>
+
             <button class="btn" id="uploadButton">
                 + Upload Gambar
             </button>
@@ -766,7 +778,6 @@ input[type="search"]:focus{
                 <div class="folder-breadcrumb" id="folderBreadcrumb"></div>
             </div>
             <div class="folder-actions">
-                <button class="folder-btn primary" id="createFolderButton" data-i18n="createFolder">+ Folder Baharu</button>
                 <button class="folder-btn" id="renameFolderButton" disabled data-i18n="renameFolder">Namakan Semula</button>
                 <button class="folder-btn danger" id="deleteFolderButton" disabled data-i18n="deleteFolder">Padam Folder</button>
             </div>
@@ -865,6 +876,7 @@ let currentFolderId = null;
 let selectedIds = new Set();
 let isBulkDeleting = false;
 let isFolderBusy = false;
+let folderSchemaAvailable = true;
 
 /* LANGUAGE */
 const translations = {
@@ -930,7 +942,8 @@ const translations = {
         selectAllLabel:"Pilih semua gambar",
         languageLabel:"Tukar bahasa",
         foldersTitle:"Folder Gambar",
-        createFolder:"+ Folder Baharu",
+        createFolder:"+ Create Folder",
+        folderSchemaMissing:"Folder setup belum tersedia dalam Supabase. Jalankan SQL folder terlebih dahulu. Semua gambar sedia ada masih dipaparkan.",
         renameFolder:"Namakan Semula",
         deleteFolder:"Padam Folder",
         allFiles:"Semua Fail",
@@ -1020,7 +1033,8 @@ const translations = {
         selectAllLabel:"Select all images",
         languageLabel:"Change language",
         foldersTitle:"Image Folders",
-        createFolder:"+ New Folder",
+        createFolder:"+ Create Folder",
+        folderSchemaMissing:"Folder setup is not available in Supabase yet. Run the folder SQL first. Your existing images are still displayed.",
         renameFolder:"Rename",
         deleteFolder:"Delete Folder",
         allFiles:"All Files",
@@ -1189,25 +1203,45 @@ async function getImageKitAuth(){
 
     return data;
 }
-    /* LOAD FOLDERS AND IMAGES */
+/* LOAD IMAGES AND FOLDERS SAFELY */
 async function loadImages(){
     try{
         await getSession();
 
-        const [folderResult,imageResult] = await Promise.all([
-            supabase.from("media_folders").select("*").order("name",{ascending:true}),
-            supabase.from("media_library").select("*").order("created_at",{ascending:false})
-        ]);
+        // Load the original media library first. A missing folder table
+        // must never prevent existing images from appearing.
+        const {data:imageData,error:imageError} = await supabase
+            .from("media_library")
+            .select("*")
+            .order("created_at",{ascending:false});
 
-        if(folderResult.error) throw folderResult.error;
-        if(imageResult.error) throw imageResult.error;
+        if(imageError) throw imageError;
 
-        folders = folderResult.data || [];
-        images = imageResult.data || [];
+        images = imageData || [];
         selectedIds.clear();
+        currentFolderId = null;
+
+        // Folder support is optional until the SQL setup is applied.
+        const {data:folderData,error:folderError} = await supabase
+            .from("media_folders")
+            .select("*")
+            .order("name",{ascending:true});
+
+        if(folderError){
+            console.warn("Folder table is not available:",folderError);
+            folderSchemaAvailable = false;
+            folders = [];
+        }else{
+            folderSchemaAvailable = true;
+            folders = folderData || [];
+        }
 
         renderFolders();
         renderGallery();
+
+        if(!folderSchemaAvailable){
+            showStatus(t("folderSchemaMissing"));
+        }
 
     }catch(error){
         console.error(error);
@@ -1228,9 +1262,8 @@ async function reloadFolderData(){
 function getVisibleImages(){
     const search = searchInput.value.toLowerCase().trim();
     return images.filter(item=>{
-        const inFolder = currentFolderId
-            ? item.folder_id === currentFolderId
-            : !item.folder_id;
+        // All Files shows every image, including images already assigned to folders.
+        const inFolder = !currentFolderId || item.folder_id === currentFolderId;
         return inFolder && (item.name || "").toLowerCase().includes(search);
     });
 }
@@ -1299,6 +1332,11 @@ function escapeHtml(value){
 }
 
 async function createFolder(){
+    if(!folderSchemaAvailable){
+        showStatus(t("folderSchemaMissing"));
+        return;
+    }
+
     const name = prompt(t("folderPrompt"));
     if(name === null) return;
     const cleanName = name.trim();
@@ -1332,6 +1370,10 @@ async function createFolder(){
 }
 
 async function renameCurrentFolder(){
+    if(!folderSchemaAvailable){
+        showStatus(t("folderSchemaMissing"));
+        return;
+    }
     const folder = folders.find(item=>item.id === currentFolderId);
     if(!folder) return;
     const name = prompt(t("renamePrompt"),folder.name);
@@ -1361,6 +1403,10 @@ async function renameCurrentFolder(){
 }
 
 async function deleteCurrentFolder(){
+    if(!folderSchemaAvailable){
+        showStatus(t("folderSchemaMissing"));
+        return;
+    }
     const folder = folders.find(item=>item.id === currentFolderId);
     if(!folder || isFolderBusy) return;
     const contents = images.filter(item=>item.folder_id === folder.id);
@@ -1421,6 +1467,10 @@ async function deleteCurrentFolder(){
 }
 
 async function moveSelectedImages(){
+    if(!folderSchemaAvailable){
+        showStatus(t("folderSchemaMissing"));
+        return;
+    }
     const destinationValue = moveFolderSelect.value;
     const destinationId = destinationValue === "__root__" ? null : destinationValue;
     const selectedImages = getVisibleImages().filter(item=>selectedIds.has(item.id));
@@ -1504,15 +1554,21 @@ async function uploadImage(file){
 
     const session = await getSession();
 
+    const mediaRecord = {
+        imagekit_file_id:result.fileId,
+        name:result.name,
+        url:result.url,
+        created_by:session.user.id
+    };
+
+    // Only send folder_id when the folder schema is installed.
+    if(folderSchemaAvailable && currentFolderId){
+        mediaRecord.folder_id = currentFolderId;
+    }
+
     const {data,error} = await supabase
         .from("media_library")
-        .insert({
-            imagekit_file_id:result.fileId,
-            name:result.name,
-            url:result.url,
-            created_by:session.user.id,
-            folder_id:currentFolderId
-        })
+        .insert(mediaRecord)
         .select()
         .single();
 
