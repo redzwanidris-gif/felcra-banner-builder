@@ -66,38 +66,28 @@ body{
     color:white;
     position:fixed;
     inset:0 auto 0 0;
-    padding:25px 17px;
+    padding:28px 18px;
     z-index:1000;
     overflow-y:auto;
     transition:transform .3s ease;
 }
 
 .logo{
-    font-size:20px;
-    font-weight:800;
-    line-height:1.4;
-    padding:5px 12px 25px;
-    border-bottom:1px solid #303744;
-    margin-bottom:20px;
-    letter-spacing:-.5px;
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:42px;
+    line-height:1.5;
     color:#fff;
 }
 
-.logo span{
-    display:block;
-    color:#9eb5df;
-    font-size:12px;
-    font-weight:500;
-    letter-spacing:1.5px;
-    text-transform:uppercase;
-}
+.logo span{color:#91a9ce}
 
 .menu-label{
-    color:#78859a;
+    color:var(--sidebar-muted);
     font-size:10px;
     font-weight:bold;
-    letter-spacing:1.2px;
-    padding:19px 13px 9px;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
 }
 
 .menu a{
@@ -106,9 +96,9 @@ body{
     gap:11px;
     color:var(--sidebar-text);
     text-decoration:none;
-    padding:12px 13px;
-    border-radius:7px;
-    margin-bottom:4px;
+    padding:13px 14px;
+    border-radius:8px;
+    margin-bottom:7px;
     font-size:13px;
     transition:.2s;
 }
@@ -119,30 +109,18 @@ body{
 }
 
 .menu a.active{
-    background:#263c60;
-    color:#fff;
-    box-shadow:inset 3px 0 #91addd;
+    background:var(--navy);
+    color:white;
+}
+
+body.dark-mode .menu a.active{
+    background:#30466a;
 }
 
 .menu-icon{
     width:18px;
     text-align:center;
     font-size:16px;
-}
-
-.sidebar-footer{
-    border-top:1px solid #303744;
-    margin-top:25px;
-    padding:18px 12px 0;
-    color:#8995a6;
-    font-size:11px;
-    line-height:1.6;
-}
-
-.sidebar-footer strong{
-    display:block;
-    color:#dce3ee;
-    font-size:12px;
 }
 
 body.sidebar-hidden .sidebar{
@@ -316,43 +294,6 @@ input[type="search"]{
 
 input[type="search"]:focus{
     border-color:var(--navy);
-}
-
-/* TOTAL IMAGE COUNT */
-.total-card{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:11px;
-    padding:18px 21px;
-    margin-bottom:17px;
-    box-shadow:var(--shadow);
-}
-.total-card-label{
-    color:var(--muted);
-    font-size:12px;
-    margin-bottom:6px;
-}
-.total-card-number{
-    color:var(--text);
-    font-size:27px;
-    font-weight:800;
-    letter-spacing:-.5px;
-    line-height:1.2;
-}
-.total-card-icon{
-    width:43px;
-    height:43px;
-    border-radius:9px;
-    display:grid;
-    place-items:center;
-    background:var(--soft);
-    color:var(--navy);
-    font-size:21px;
-    flex-shrink:0;
 }
 
 /* STICKY SELECTION BAR */
@@ -617,71 +558,57 @@ input[type="search"]:focus{
     <nav class="menu">
         <a href="dashboard.html">
             <span class="menu-icon">▦</span>
-            <span data-i18n="dashboard">Papan Pemuka</span>
+            <span data-i18n="dashboard">Dashboard</span>
         </a>
 
         <div class="menu-label" data-i18n="galleryManagement">
-            PENGURUSAN GALERI
+            GALLERY MANAGEMENT
         </div>
 
-        <a href="slideshow/projects.html">
+        <a href="media-library.html" class="active">
+            <span class="menu-icon">▣</span>
+            <span data-i18n="mediaLibrary">Media Library</span>
+        </a>
+
+        <a href="banners/builder.html">
             <span class="menu-icon">▤</span>
-            <span data-i18n="allGalleries">Semua Galeri</span>
+            <span data-i18n="bannerBuilder">Banner Builder</span>
         </a>
 
         <a href="slideshow/index.html">
-            <span class="menu-icon">＋</span>
-            <span data-i18n="createGallery">Cipta Galeri Baharu</span>
-        </a>
-
-        <a href="media-library.html" class="active">
             <span class="menu-icon">▧</span>
-            <span data-i18n="mediaLibrary">Perpustakaan Media</span>
+            <span data-i18n="slideshow">Slideshow Template</span>
         </a>
 
-        <div class="menu-label" data-i18n="designTools">
-            ALAT REKA BENTUK
-        </div>
-
-        <a href="banners/builder.html">
-            <span class="menu-icon">✎</span>
-            <span data-i18n="bannerBuilder">Pembina Banner</span>
-        </a>
-
-        <a href="slideshow/editor.html">
-            <span class="menu-icon">⚙</span>
-            <span data-i18n="slideshowEditor">Editor Slideshow</span>
+        <a href="slideshow/projects.html">
+            <span class="menu-icon">▤</span>
+            <span data-i18n="projects">All Galleries</span>
         </a>
 
         <a href="embed-generator.html">
             <span class="menu-icon">⌘</span>
-            <span data-i18n="embedGenerator">Penjana HTML Embed</span>
+            <span data-i18n="embedGenerator">HTML Embed Generator</span>
         </a>
 
         <div class="menu-label" data-i18n="administration">
-            PENTADBIRAN
+            ADMINISTRATION
         </div>
 
-        <a href="#" onclick="return false;">
+        <a href="#">
             <span class="menu-icon">♙</span>
-            <span data-i18n="userManagement">Pengurusan Pengguna</span>
+            <span data-i18n="userManagement">User Management</span>
         </a>
 
-        <a href="#" onclick="return false;">
+        <a href="#">
             <span class="menu-icon">⚙</span>
-            <span data-i18n="settings">Tetapan</span>
+            <span data-i18n="settings">Settings</span>
         </a>
 
         <a href="#" id="logoutButton">
             <span class="menu-icon">↪</span>
-            <span data-i18n="logout">Log Keluar</span>
+            <span data-i18n="logout">Log Out</span>
         </a>
     </nav>
-
-    <div class="sidebar-footer">
-        <strong>FELCRA Banner Builder</strong>
-        <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
-    </div>
 </aside>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -734,15 +661,6 @@ input[type="search"]:focus{
                 placeholder="Cari nama gambar...">
         </div>
     </div>
-
-    <!-- TOTAL IMAGE COUNT -->
-    <section class="total-card" aria-live="polite">
-        <div>
-            <div class="total-card-label" data-i18n="totalImagesLabel">Jumlah Keseluruhan Gambar</div>
-            <div class="total-card-number" id="totalImageCount">0</div>
-        </div>
-        <div class="total-card-icon" aria-hidden="true">▧</div>
-    </section>
 
     <!-- STICKY SELECTION TOOLBAR -->
     <div class="selection-toolbar">
@@ -798,7 +716,6 @@ const supabase = createClient(
 const fileInput = document.getElementById("fileInput");
 const uploadButton = document.getElementById("uploadButton");
 const gallery = document.getElementById("gallery");
-const totalImageCount = document.getElementById("totalImageCount");
 const searchInput = document.getElementById("searchInput");
 const statusBox = document.getElementById("status");
 const logoutButton = document.getElementById("logoutButton");
@@ -821,21 +738,17 @@ let isBulkDeleting = false;
 /* LANGUAGE */
 const translations = {
     ms:{
-        dashboard:"Papan Pemuka",
+        dashboard:"Dashboard",
         galleryManagement:"PENGURUSAN GALERI",
-        allGalleries:"Semua Galeri",
-        createGallery:"Cipta Galeri Baharu",
-        mediaLibrary:"Perpustakaan Media",
-        designTools:"ALAT REKA BENTUK",
-        bannerBuilder:"Pembina Banner",
-        slideshowEditor:"Editor Slideshow",
-        embedGenerator:"Penjana HTML Embed",
-        totalImagesLabel:"Jumlah Keseluruhan Gambar",
+        mediaLibrary:"Media Library",
+        bannerBuilder:"Banner Builder",
+        slideshow:"Slideshow Template",
+        projects:"Semua Galeri",
+        embedGenerator:"HTML Embed Generator",
         administration:"PENTADBIRAN",
         userManagement:"Pengurusan Pengguna",
         settings:"Tetapan",
         logout:"Log Keluar",
-        systemDescription:"Sistem Pengurusan Kandungan",
         pageTitle:"Media Library",
         pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
         selectAll:"Pilih Semua",
@@ -887,19 +800,15 @@ const translations = {
     en:{
         dashboard:"Dashboard",
         galleryManagement:"GALLERY MANAGEMENT",
-        allGalleries:"All Galleries",
-        createGallery:"Create New Gallery",
         mediaLibrary:"Media Library",
-        designTools:"DESIGN TOOLS",
         bannerBuilder:"Banner Builder",
-        slideshowEditor:"Slideshow Editor",
+        slideshow:"Slideshow Template",
+        projects:"All Galleries",
         embedGenerator:"HTML Embed Generator",
-        totalImagesLabel:"Total Images",
         administration:"ADMINISTRATION",
         userManagement:"User Management",
         settings:"Settings",
         logout:"Log Out",
-        systemDescription:"Content Management System",
         pageTitle:"Media Library",
         pageDescription:"Store and manage all FELCRA banner images.",
         selectAll:"Select All",
@@ -1090,13 +999,6 @@ async function getImageKitAuth(){
     return data;
 }
 
-/* TOTAL IMAGE COUNT */
-function updateTotalImageCount(){
-    totalImageCount.textContent = images.length.toLocaleString(
-        currentLanguage === "ms" ? "ms-MY" : "en-US"
-    );
-}
-
 /* LOAD IMAGES */
 async function loadImages(){
     try{
@@ -1249,9 +1151,10 @@ async function deleteImage(item,button){
 function updateSelectionUI(){
     const count = selectedIds.size;
     const total = images.length;
+    const remaining = Math.max(0, total - count);
 
     selectionCount.innerHTML =
-        `<strong>${count}</strong> ${t("selected")}`;
+        `<strong>${remaining}</strong> ${t("selected")}`;
 
     deleteSelectedButton.textContent =
         `${t("deleteSelected")} (${count})`;
@@ -1371,8 +1274,6 @@ deleteSelectedButton.addEventListener("click",async()=>{
 
 /* RENDER GALLERY */
 function renderGallery(){
-    updateTotalImageCount();
-
     const search = searchInput.value.toLowerCase().trim();
 
     const filtered = images.filter(item=>
