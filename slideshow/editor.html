@@ -104,8 +104,48 @@ body.sidebar-hidden .main{margin-left:0}
 .panel{
  width:100%;min-width:0;background:var(--surface);
  border:1px solid var(--line);border-radius:10px;
- padding:22px;margin-bottom:18px
+ padding:22px;margin-bottom:18px;
+
+ /* LAYOUT DUA COLUMN */
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(340px,420px);
+ column-gap:24px;
+ align-items:start;
 }
+
+/* Semua tetapan berada di column kiri */
+.panel > .section:not(:first-child){
+ grid-column:1;
+ min-width:0;
+}
+
+/* Live Preview berada di column kanan dan kekal terapung */
+.panel > .section:first-child{
+ grid-column:2;
+ grid-row:1 / span 7;
+ position:sticky;
+ top:86px;
+ align-self:start;
+ min-width:0;
+ max-height:calc(100vh - 105px);
+ overflow-y:auto;
+ overflow-x:hidden;
+ padding:15px;
+ margin:0;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:var(--surface);
+}
+
+/* Scrollbar kecil untuk panel preview */
+.panel > .section:first-child::-webkit-scrollbar{
+ width:5px;
+}
+.panel > .section:first-child::-webkit-scrollbar-thumb{
+ background:var(--line);
+ border-radius:10px;
+}
+
 .panel h3{font-size:12px;font-weight:800;letter-spacing:.3px;margin:0 0 16px;color:var(--ink)}
 .section{padding-bottom:21px;margin-bottom:21px;border-bottom:1px solid var(--line)}
 .section:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
@@ -136,11 +176,11 @@ body.sidebar-hidden .main{margin-left:0}
 .canvas-heading h3{margin:0;font-size:13px;font-weight:800}
 .canvas-heading span{font-size:10px;color:var(--muted)}
 .preview-toolbar{display:flex;gap:6px;flex-wrap:wrap}
-.preview-toolbar .btn{min-width:100px}
+.preview-toolbar .btn{min-width:0;flex:1;padding:9px 8px}
 .canvas-shell{
  width:100%;background:var(--canvas-bg);border:1px solid var(--line);
- border-radius:9px;padding:15px;display:flex;justify-content:center;
- overflow:hidden;min-height:220px
+ border-radius:9px;padding:12px;display:flex;justify-content:center;
+ overflow:hidden;min-height:180px
 }
 .preview-stage{
  width:100%;max-width:1100px;display:flex;align-items:center;
@@ -245,6 +285,26 @@ body.sidebar-hidden .main{margin-left:0}
 .toast.show{display:block}
 .mobile-overlay{display:none}
 
+/* TABLET DAN TELEFON: KEMBALI SATU COLUMN */
+@media(max-width:1100px){
+ .panel{
+  display:block;
+ }
+ .panel > .section:first-child{
+  position:relative;
+  top:auto;
+  grid-column:auto;
+  grid-row:auto;
+  max-height:none;
+  overflow:visible;
+  margin-bottom:21px;
+ }
+ .panel > .section:not(:first-child){
+  grid-column:auto;
+ }
+ .canvas-shell{min-height:200px}
+}
+
 @media(max-width:850px){
  .main{margin-left:0}
  .sidebar{transform:translateX(-100%)}
@@ -314,29 +374,22 @@ body.sidebar-hidden .main{margin-left:0}
  </div>
 </header>
 
-<!-- WIZARD NAVIGATION -->
 <div class="workflow-bar">
  <a href="index.html" class="workflow-step completed">
   <strong>1</strong>
   <span data-i18n="step1">Pilih Template</span>
  </a>
-
  <div class="workflow-line"></div>
-
  <a href="editor.html" class="workflow-step active">
   <strong>2</strong>
   <span data-i18n="step2">Customize Template</span>
  </a>
-
  <div class="workflow-line"></div>
-
  <a href="view.html" class="workflow-step">
   <strong>3</strong>
   <span data-i18n="step3">Upload & Urus Aset</span>
  </a>
-
  <div class="workflow-line"></div>
-
  <a href="../embed-generator.html" class="workflow-step">
   <strong>4</strong>
   <span data-i18n="step4">Embed Gallery</span>
@@ -582,7 +635,6 @@ body.sidebar-hidden .main{margin-left:0}
    </div>
 
    <div id="individualActionList" class="hidden">
-
     <div class="action-card">
      <div class="action-slot-title"><h4 data-i18n="slideSlot1">GAMBAR / SLIDE 1</h4><span class="action-badge">SLOT 01</span></div>
      <div class="action-card-grid">
