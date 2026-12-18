@@ -468,6 +468,7 @@ body.sidebar-hidden .main{
 
 @media(max-width:650px){
   .main{padding:17px}
+
   .topbar{
     align-items:flex-start;
     margin-bottom:23px;
@@ -520,60 +521,50 @@ body.sidebar-hidden .main{
     </a>
 
     <div class="menu-label" data-i18n="galleryManagement">
-      PENGURUSAN GALERI
+      GALLERY MANAGEMENT
     </div>
-
-    <a href="slideshow/projects.html">
-      <span class="menu-icon">▤</span>
-      <span data-i18n="allGalleries">Semua Galeri</span>
-    </a>
-
-    <a href="slideshow/index.html">
-      <span class="menu-icon">＋</span>
-      <span data-i18n="createGallery">Cipta Galeri Baharu</span>
-    </a>
 
     <a href="media-library.html">
       <span class="menu-icon">▧</span>
-      <span data-i18n="mediaLibrary">Perpustakaan Media</span>
+      <span data-i18n="mediaLibrary">Media Library</span>
     </a>
 
     <div class="menu-label" data-i18n="designTools">
-      ALAT REKA BENTUK
+      DESIGN TOOLS
     </div>
 
     <a href="banners/builder.html">
       <span class="menu-icon">✎</span>
-      <span data-i18n="bannerBuilder">Pembina Banner</span>
+      <span data-i18n="bannerBuilder">Banner Builder</span>
     </a>
 
-    <a href="slideshow/editor.html">
-      <span class="menu-icon">⚙</span>
-      <span data-i18n="slideshowEditor">Editor Slideshow</span>
+    <a href="slideshow/index.html">
+      <span class="menu-icon">▤</span>
+      <span data-i18n="slideshowBuilder">Slideshow Builder</span>
     </a>
 
     <a href="embed-generator.html">
       <span class="menu-icon">⌘</span>
-      <span data-i18n="embedGenerator">Penjana HTML Embed</span>
+      <span data-i18n="embedGenerator">HTML Embed Generator</span>
     </a>
 
     <div class="menu-label" data-i18n="administration">
-      PENTADBIRAN
+      ADMINISTRATION
     </div>
 
     <a href="#" onclick="return false;">
       <span class="menu-icon">♙</span>
-      <span data-i18n="userManagement">Pengurusan Pengguna</span>
+      <span data-i18n="userManagement">User Management</span>
     </a>
 
     <a href="#" onclick="return false;">
       <span class="menu-icon">⚙</span>
-      <span data-i18n="settings">Tetapan</span>
+      <span data-i18n="settings">Settings</span>
     </a>
 
     <a href="#" id="logoutButton">
       <span class="menu-icon">↪</span>
-      <span data-i18n="logout">Log Keluar</span>
+      <span data-i18n="logout">Log Out</span>
     </a>
 
   </nav>
@@ -626,7 +617,7 @@ body.sidebar-hidden .main{
     <h2 data-i18n="welcomeTitle">Selamat Datang!</h2>
 
     <p data-i18n="welcomeDescription">
-      Urus semua banner, slideshow dan galeri digital Portal ePeserta
+      Urus semua banner, slideshow dan kandungan digital Portal ePeserta
       melalui satu platform pengurusan kandungan FELCRA.
     </p>
 
@@ -649,27 +640,33 @@ body.sidebar-hidden .main{
 
   <section class="module-grid">
 
+    <!-- ALL SLIDESHOW -->
+
     <div class="module-card">
       <div class="module-icon">▤</div>
-      <h3 data-i18n="allGalleries">Semua Galeri</h3>
-      <p data-i18n="allGalleriesDesc">
+      <h3 data-i18n="allSlideshow">Semua Slideshow</h3>
+      <p data-i18n="allSlideshowDesc">
         Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.
       </p>
-      <a href="slideshow/projects.html" data-i18n="openGallery">
-        BUKA GALERI →
+      <a href="slideshow/projects.html" data-i18n="openSlideshow">
+        BUKA SLIDESHOW →
       </a>
     </div>
 
+    <!-- CREATE NEW SLIDESHOW -->
+
     <div class="module-card">
       <div class="module-icon">＋</div>
-      <h3 data-i18n="createGallery">Cipta Galeri Baharu</h3>
-      <p data-i18n="createGalleryDesc">
-        Pilih template dan mulakan projek slideshow atau galeri baharu.
+      <h3 data-i18n="createSlideshow">Cipta Slideshow Baharu</h3>
+      <p data-i18n="createSlideshowDesc">
+        Pilih template dan mulakan projek slideshow baharu.
       </p>
-      <a href="slideshow/index.html" data-i18n="createGalleryAction">
-        CIPTA GALERI →
+      <a href="slideshow/index.html" data-i18n="createSlideshowAction">
+        CIPTA SLIDESHOW →
       </a>
     </div>
+
+    <!-- MEDIA LIBRARY -->
 
     <div class="module-card">
       <div class="module-icon">▧</div>
@@ -681,6 +678,8 @@ body.sidebar-hidden .main{
         BUKA MEDIA →
       </a>
     </div>
+
+    <!-- BANNER BUILDER -->
 
     <div class="module-card">
       <div class="module-icon">✎</div>
@@ -709,8 +708,8 @@ body.sidebar-hidden .main{
 
       <div class="action-list">
 
-        <a class="action-item" href="slideshow/editor.html">
-          <span data-i18n="slideshowEditor">Editor Slideshow</span>
+        <a class="action-item" href="slideshow/index.html">
+          <span data-i18n="slideshowBuilder">Slideshow Builder</span>
           <span>→</span>
         </a>
 
@@ -720,7 +719,7 @@ body.sidebar-hidden .main{
         </a>
 
         <a class="action-item" href="slideshow/projects.html">
-          <span data-i18n="projectManagement">Pengurusan Projek Slideshow</span>
+          <span data-i18n="allSlideshow">Semua Slideshow</span>
           <span>→</span>
         </a>
 
@@ -775,78 +774,102 @@ const translations = {
   ms: {
     dashboard:"Papan Pemuka",
     pageSubtitle:"Sistem Pengurusan Kandungan",
-    galleryManagement:"PENGURUSAN GALERI",
-    allGalleries:"Semua Galeri",
-    createGallery:"Cipta Galeri Baharu",
-    mediaLibrary:"Perpustakaan Media",
-    designTools:"ALAT REKA BENTUK",
-    bannerBuilder:"Pembina Banner",
-    slideshowEditor:"Editor Slideshow",
-    embedGenerator:"Penjana HTML Embed",
-    administration:"PENTADBIRAN",
-    userManagement:"Pengurusan Pengguna",
-    settings:"Tetapan",
-    logout:"Log Keluar",
+
+    galleryManagement:"GALLERY MANAGEMENT",
+    mediaLibrary:"Media Library",
+
+    designTools:"DESIGN TOOLS",
+    bannerBuilder:"Banner Builder",
+    slideshowBuilder:"Slideshow Builder",
+    embedGenerator:"HTML Embed Generator",
+
+    administration:"ADMINISTRATION",
+    userManagement:"User Management",
+    settings:"Settings",
+    logout:"Log Out",
+
     systemDescription:"Sistem Pengurusan Kandungan",
+
     welcomeTitle:"Selamat Datang!",
-    welcomeDescription:"Urus semua banner, slideshow dan galeri digital Portal ePeserta melalui satu platform pengurusan kandungan FELCRA.",
+    welcomeDescription:"Urus semua banner, slideshow dan kandungan digital Portal ePeserta melalui satu platform pengurusan kandungan FELCRA.",
     welcomeTag:"SISTEM PENGURUSAN KANDUNGAN FELCRA",
+
     contentManagement:"Pengurusan Kandungan",
     contentSubtitle:"Pilih modul untuk mula mengurus kandungan digital.",
-    allGalleriesDesc:"Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.",
-    openGallery:"BUKA GALERI →",
-    createGalleryDesc:"Pilih template dan mulakan projek slideshow atau galeri baharu.",
-    createGalleryAction:"CIPTA GALERI →",
+
+    allSlideshow:"Semua Slideshow",
+    allSlideshowDesc:"Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.",
+    openSlideshow:"BUKA SLIDESHOW →",
+
+    createSlideshow:"Cipta Slideshow Baharu",
+    createSlideshowDesc:"Pilih template dan mulakan projek slideshow baharu.",
+    createSlideshowAction:"CIPTA SLIDESHOW →",
+
     mediaLibraryDesc:"Simpan dan urus koleksi imej untuk digunakan dalam projek.",
     openMedia:"BUKA MEDIA →",
+
     bannerBuilderDesc:"Bina dan sunting reka bentuk banner untuk Portal ePeserta.",
     openBuilder:"BUKA PEMBINA →",
+
     quickAccess:"Akses Pantas",
     quickAccessDesc:"Akses pantas kepada fungsi utama sistem.",
-    projectManagement:"Pengurusan Projek Slideshow",
+
     systemInformation:"Maklumat Sistem",
     systemInformationDesc:"Status paparan sistem pengurusan kandungan.",
     systemActive:"Sistem Dashboard Aktif",
     systemNote:"Maklumat statistik projek dan aktiviti pengguna akan disambungkan kepada pangkalan data pada fasa pembangunan seterusnya.",
+
     logoutLoading:"Sedang log keluar..."
   },
 
   en: {
     dashboard:"Dashboard",
     pageSubtitle:"Content Management System",
+
     galleryManagement:"GALLERY MANAGEMENT",
-    allGalleries:"All Galleries",
-    createGallery:"Create New Gallery",
     mediaLibrary:"Media Library",
+
     designTools:"DESIGN TOOLS",
     bannerBuilder:"Banner Builder",
-    slideshowEditor:"Slideshow Editor",
+    slideshowBuilder:"Slideshow Builder",
     embedGenerator:"HTML Embed Generator",
+
     administration:"ADMINISTRATION",
     userManagement:"User Management",
     settings:"Settings",
     logout:"Log Out",
+
     systemDescription:"Content Management System",
+
     welcomeTitle:"Welcome!",
-    welcomeDescription:"Manage all banners, slideshows and digital galleries for the ePeserta Portal through one FELCRA content management platform.",
+    welcomeDescription:"Manage all banners, slideshows and digital content for the ePeserta Portal through one FELCRA content management platform.",
     welcomeTag:"FELCRA CONTENT MANAGEMENT SYSTEM",
+
     contentManagement:"Content Management",
     contentSubtitle:"Select a module to start managing digital content.",
-    allGalleriesDesc:"View, update and manage all saved slideshow projects.",
-    openGallery:"OPEN GALLERIES →",
-    createGalleryDesc:"Choose a template and start a new slideshow or gallery project.",
-    createGalleryAction:"CREATE GALLERY →",
+
+    allSlideshow:"All Slideshow",
+    allSlideshowDesc:"View, update and manage all saved slideshow projects.",
+    openSlideshow:"OPEN SLIDESHOW →",
+
+    createSlideshow:"Create New Slideshow",
+    createSlideshowDesc:"Choose a template and start a new slideshow project.",
+    createSlideshowAction:"CREATE SLIDESHOW →",
+
     mediaLibraryDesc:"Store and manage image collections for your projects.",
     openMedia:"OPEN MEDIA →",
+
     bannerBuilderDesc:"Create and edit banner designs for the ePeserta Portal.",
     openBuilder:"OPEN BUILDER →",
+
     quickAccess:"Quick Access",
     quickAccessDesc:"Quick access to the system's main functions.",
-    projectManagement:"Slideshow Project Management",
+
     systemInformation:"System Information",
     systemInformationDesc:"Content management system status.",
     systemActive:"Dashboard System Active",
     systemNote:"Project statistics and user activity information will be connected to the database in a future development phase.",
+
     logoutLoading:"Logging out..."
   }
 
