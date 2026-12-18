@@ -134,11 +134,11 @@ body{
   font-size:12px;
 }
 
-/* SIDEBAR TOGGLE */
 body.sidebar-hidden .sidebar{
   transform:translateX(-100%);
 }
 
+/* MAIN */
 .main{
   margin-left:255px;
   min-height:100vh;
@@ -165,19 +165,31 @@ body.sidebar-hidden .main{
   gap:15px;
 }
 
-.toggle-btn,.theme-btn{
-  width:41px;
+.toggle-btn,.theme-btn,.language-btn{
   height:41px;
   border:1px solid var(--border);
   border-radius:8px;
   background:var(--surface);
   color:var(--text);
   cursor:pointer;
-  font-size:19px;
   box-shadow:var(--shadow);
+  transition:.2s;
 }
 
-.toggle-btn:hover,.theme-btn:hover{
+.toggle-btn,.theme-btn{
+  width:41px;
+  font-size:19px;
+}
+
+.language-btn{
+  min-width:67px;
+  padding:0 11px;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+.toggle-btn:hover,.theme-btn:hover,.language-btn:hover{
   background:var(--navy-soft);
 }
 
@@ -340,7 +352,7 @@ body.sidebar-hidden .main{
   text-decoration:underline;
 }
 
-/* QUICK ACTIONS */
+/* LOWER CONTENT */
 .content-grid{
   display:grid;
   grid-template-columns:1.35fr 1fr;
@@ -428,7 +440,9 @@ body.sidebar-hidden .main{
 .mobile-overlay{display:none}
 
 @media(max-width:1150px){
-  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .module-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
 
 @media(max-width:850px){
@@ -454,17 +468,30 @@ body.sidebar-hidden .main{
 
 @media(max-width:650px){
   .main{padding:17px}
-  .topbar{align-items:flex-start;margin-bottom:23px}
+  .topbar{
+    align-items:flex-start;
+    margin-bottom:23px;
+  }
+
   .page-heading h1{font-size:19px}
   .page-heading p{font-size:11px}
   .admin-profile strong{display:none}
   .welcome{padding:22px}
   .welcome h2{font-size:19px}
-  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+  .module-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
   .module-card{padding:14px}
   .module-card p{min-height:65px}
+
   .content-grid{grid-template-columns:1fr}
+
   .section-heading{align-items:flex-start}
+
+  .topbar-right{gap:8px}
 }
 
 @media(max-width:380px){
@@ -489,65 +516,71 @@ body.sidebar-hidden .main{
 
     <a href="dashboard.html" class="active">
       <span class="menu-icon">▦</span>
-      Dashboard
+      <span data-i18n="dashboard">Papan Pemuka</span>
     </a>
 
-    <div class="menu-label">GALLERY MANAGEMENT</div>
+    <div class="menu-label" data-i18n="galleryManagement">
+      PENGURUSAN GALERI
+    </div>
 
     <a href="slideshow/projects.html">
       <span class="menu-icon">▤</span>
-      All Galleries
+      <span data-i18n="allGalleries">Semua Galeri</span>
     </a>
 
     <a href="slideshow/index.html">
       <span class="menu-icon">＋</span>
-      Create New Gallery
+      <span data-i18n="createGallery">Cipta Galeri Baharu</span>
     </a>
 
     <a href="media-library.html">
       <span class="menu-icon">▧</span>
-      Media Library
+      <span data-i18n="mediaLibrary">Perpustakaan Media</span>
     </a>
 
-    <div class="menu-label">DESIGN TOOLS</div>
+    <div class="menu-label" data-i18n="designTools">
+      ALAT REKA BENTUK
+    </div>
 
     <a href="banners/builder.html">
       <span class="menu-icon">✎</span>
-      Banner Builder
+      <span data-i18n="bannerBuilder">Pembina Banner</span>
     </a>
 
     <a href="slideshow/editor.html">
       <span class="menu-icon">⚙</span>
-      Slideshow Editor
+      <span data-i18n="slideshowEditor">Editor Slideshow</span>
     </a>
 
     <a href="embed-generator.html">
       <span class="menu-icon">⌘</span>
-      HTML Embed Generator
+      <span data-i18n="embedGenerator">Penjana HTML Embed</span>
     </a>
 
-    <div class="menu-label">ADMINISTRATION</div>
+    <div class="menu-label" data-i18n="administration">
+      PENTADBIRAN
+    </div>
 
     <a href="#" onclick="return false;">
       <span class="menu-icon">♙</span>
-      User Management
+      <span data-i18n="userManagement">Pengurusan Pengguna</span>
     </a>
 
     <a href="#" onclick="return false;">
       <span class="menu-icon">⚙</span>
-      Settings
+      <span data-i18n="settings">Tetapan</span>
     </a>
 
     <a href="#" id="logoutButton">
       <span class="menu-icon">↪</span>
-      Log Out
+      <span data-i18n="logout">Log Keluar</span>
     </a>
 
   </nav>
 
   <div class="sidebar-footer">
     <strong>FELCRA Banner Builder</strong>
-    Content Management System
+    <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
   </div>
 
 </aside>
@@ -563,8 +596,8 @@ body.sidebar-hidden .main{
         aria-expanded="true">☰</button>
 
       <div class="page-heading">
-        <h1>Dashboard</h1>
-        <p>Content Management System</p>
+        <h1 data-i18n="dashboard">Papan Pemuka</h1>
+        <p data-i18n="pageSubtitle">Sistem Pengurusan Kandungan</p>
       </div>
 
     </div>
@@ -573,6 +606,9 @@ body.sidebar-hidden .main{
 
       <button class="theme-btn" id="themeToggle"
         title="Tukar tema" aria-label="Tukar tema">🌙</button>
+
+      <button class="language-btn" id="languageToggle"
+        title="Change language">EN</button>
 
       <div class="admin-profile">
         <div class="admin-avatar">SA</div>
@@ -587,14 +623,16 @@ body.sidebar-hidden .main{
 
   <section class="welcome">
 
-    <h2>Selamat Datang!</h2>
+    <h2 data-i18n="welcomeTitle">Selamat Datang!</h2>
 
-    <p>
+    <p data-i18n="welcomeDescription">
       Urus semua banner, slideshow dan galeri digital Portal ePeserta
       melalui satu platform pengurusan kandungan FELCRA.
     </p>
 
-    <span class="welcome-tag">FELCRA CONTENT MANAGEMENT SYSTEM</span>
+    <span class="welcome-tag" data-i18n="welcomeTag">
+      SISTEM PENGURUSAN KANDUNGAN FELCRA
+    </span>
 
   </section>
 
@@ -602,8 +640,10 @@ body.sidebar-hidden .main{
 
   <div class="section-heading">
     <div>
-      <h2>Pengurusan Kandungan</h2>
-      <p>Pilih modul untuk mula mengurus kandungan digital.</p>
+      <h2 data-i18n="contentManagement">Pengurusan Kandungan</h2>
+      <p data-i18n="contentSubtitle">
+        Pilih modul untuk mula mengurus kandungan digital.
+      </p>
     </div>
   </div>
 
@@ -611,30 +651,46 @@ body.sidebar-hidden .main{
 
     <div class="module-card">
       <div class="module-icon">▤</div>
-      <h3>All Galleries</h3>
-      <p>Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.</p>
-      <a href="slideshow/projects.html">BUKA GALERI →</a>
+      <h3 data-i18n="allGalleries">Semua Galeri</h3>
+      <p data-i18n="allGalleriesDesc">
+        Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.
+      </p>
+      <a href="slideshow/projects.html" data-i18n="openGallery">
+        BUKA GALERI →
+      </a>
     </div>
 
     <div class="module-card">
       <div class="module-icon">＋</div>
-      <h3>Create New Gallery</h3>
-      <p>Pilih template dan mulakan projek slideshow atau galeri baharu.</p>
-      <a href="slideshow/index.html">CIPTA GALERI →</a>
+      <h3 data-i18n="createGallery">Cipta Galeri Baharu</h3>
+      <p data-i18n="createGalleryDesc">
+        Pilih template dan mulakan projek slideshow atau galeri baharu.
+      </p>
+      <a href="slideshow/index.html" data-i18n="createGalleryAction">
+        CIPTA GALERI →
+      </a>
     </div>
 
     <div class="module-card">
       <div class="module-icon">▧</div>
-      <h3>Media Library</h3>
-      <p>Simpan dan urus koleksi imej untuk digunakan dalam projek.</p>
-      <a href="media-library.html">BUKA MEDIA →</a>
+      <h3 data-i18n="mediaLibrary">Perpustakaan Media</h3>
+      <p data-i18n="mediaLibraryDesc">
+        Simpan dan urus koleksi imej untuk digunakan dalam projek.
+      </p>
+      <a href="media-library.html" data-i18n="openMedia">
+        BUKA MEDIA →
+      </a>
     </div>
 
     <div class="module-card">
       <div class="module-icon">✎</div>
-      <h3>Banner Builder</h3>
-      <p>Bina dan sunting reka bentuk banner untuk Portal ePeserta.</p>
-      <a href="banners/builder.html">BUKA BUILDER →</a>
+      <h3 data-i18n="bannerBuilder">Pembina Banner</h3>
+      <p data-i18n="bannerBuilderDesc">
+        Bina dan sunting reka bentuk banner untuk Portal ePeserta.
+      </p>
+      <a href="banners/builder.html" data-i18n="openBuilder">
+        BUKA PEMBINA →
+      </a>
     </div>
 
   </section>
@@ -645,26 +701,26 @@ body.sidebar-hidden .main{
 
     <div class="panel">
 
-      <h2>Quick Access</h2>
+      <h2 data-i18n="quickAccess">Akses Pantas</h2>
 
-      <p class="panel-description">
+      <p class="panel-description" data-i18n="quickAccessDesc">
         Akses pantas kepada fungsi utama sistem.
       </p>
 
       <div class="action-list">
 
         <a class="action-item" href="slideshow/editor.html">
-          <span>Slideshow Editor</span>
+          <span data-i18n="slideshowEditor">Editor Slideshow</span>
           <span>→</span>
         </a>
 
         <a class="action-item" href="embed-generator.html">
-          <span>HTML Embed Generator</span>
+          <span data-i18n="embedGenerator">Penjana HTML Embed</span>
           <span>→</span>
         </a>
 
         <a class="action-item" href="slideshow/projects.html">
-          <span>Pengurusan Projek Slideshow</span>
+          <span data-i18n="projectManagement">Pengurusan Projek Slideshow</span>
           <span>→</span>
         </a>
 
@@ -674,18 +730,18 @@ body.sidebar-hidden .main{
 
     <div class="panel">
 
-      <h2>System Information</h2>
+      <h2 data-i18n="systemInformation">Maklumat Sistem</h2>
 
-      <p class="panel-description">
+      <p class="panel-description" data-i18n="systemInformationDesc">
         Status paparan sistem pengurusan kandungan.
       </p>
 
       <div class="status-row">
         <span class="status-dot"></span>
-        Sistem Dashboard Aktif
+        <span data-i18n="systemActive">Sistem Dashboard Aktif</span>
       </div>
 
-      <p class="note">
+      <p class="note" data-i18n="systemNote">
         Maklumat statistik projek dan aktiviti pengguna akan
         disambungkan kepada pangkalan data pada fasa pembangunan
         seterusnya.
@@ -710,29 +766,163 @@ const logoutButton = document.getElementById("logoutButton");
 const toggleSidebar = document.getElementById("toggleSidebar");
 const mobileOverlay = document.getElementById("mobileOverlay");
 const themeToggle = document.getElementById("themeToggle");
+const languageToggle = document.getElementById("languageToggle");
 
-/* THEME */
+/* LANGUAGE SYSTEM */
+
+const translations = {
+
+  ms: {
+    dashboard:"Papan Pemuka",
+    pageSubtitle:"Sistem Pengurusan Kandungan",
+    galleryManagement:"PENGURUSAN GALERI",
+    allGalleries:"Semua Galeri",
+    createGallery:"Cipta Galeri Baharu",
+    mediaLibrary:"Perpustakaan Media",
+    designTools:"ALAT REKA BENTUK",
+    bannerBuilder:"Pembina Banner",
+    slideshowEditor:"Editor Slideshow",
+    embedGenerator:"Penjana HTML Embed",
+    administration:"PENTADBIRAN",
+    userManagement:"Pengurusan Pengguna",
+    settings:"Tetapan",
+    logout:"Log Keluar",
+    systemDescription:"Sistem Pengurusan Kandungan",
+    welcomeTitle:"Selamat Datang!",
+    welcomeDescription:"Urus semua banner, slideshow dan galeri digital Portal ePeserta melalui satu platform pengurusan kandungan FELCRA.",
+    welcomeTag:"SISTEM PENGURUSAN KANDUNGAN FELCRA",
+    contentManagement:"Pengurusan Kandungan",
+    contentSubtitle:"Pilih modul untuk mula mengurus kandungan digital.",
+    allGalleriesDesc:"Lihat, kemas kini dan urus semua projek slideshow yang telah disimpan.",
+    openGallery:"BUKA GALERI →",
+    createGalleryDesc:"Pilih template dan mulakan projek slideshow atau galeri baharu.",
+    createGalleryAction:"CIPTA GALERI →",
+    mediaLibraryDesc:"Simpan dan urus koleksi imej untuk digunakan dalam projek.",
+    openMedia:"BUKA MEDIA →",
+    bannerBuilderDesc:"Bina dan sunting reka bentuk banner untuk Portal ePeserta.",
+    openBuilder:"BUKA PEMBINA →",
+    quickAccess:"Akses Pantas",
+    quickAccessDesc:"Akses pantas kepada fungsi utama sistem.",
+    projectManagement:"Pengurusan Projek Slideshow",
+    systemInformation:"Maklumat Sistem",
+    systemInformationDesc:"Status paparan sistem pengurusan kandungan.",
+    systemActive:"Sistem Dashboard Aktif",
+    systemNote:"Maklumat statistik projek dan aktiviti pengguna akan disambungkan kepada pangkalan data pada fasa pembangunan seterusnya.",
+    logoutLoading:"Sedang log keluar..."
+  },
+
+  en: {
+    dashboard:"Dashboard",
+    pageSubtitle:"Content Management System",
+    galleryManagement:"GALLERY MANAGEMENT",
+    allGalleries:"All Galleries",
+    createGallery:"Create New Gallery",
+    mediaLibrary:"Media Library",
+    designTools:"DESIGN TOOLS",
+    bannerBuilder:"Banner Builder",
+    slideshowEditor:"Slideshow Editor",
+    embedGenerator:"HTML Embed Generator",
+    administration:"ADMINISTRATION",
+    userManagement:"User Management",
+    settings:"Settings",
+    logout:"Log Out",
+    systemDescription:"Content Management System",
+    welcomeTitle:"Welcome!",
+    welcomeDescription:"Manage all banners, slideshows and digital galleries for the ePeserta Portal through one FELCRA content management platform.",
+    welcomeTag:"FELCRA CONTENT MANAGEMENT SYSTEM",
+    contentManagement:"Content Management",
+    contentSubtitle:"Select a module to start managing digital content.",
+    allGalleriesDesc:"View, update and manage all saved slideshow projects.",
+    openGallery:"OPEN GALLERIES →",
+    createGalleryDesc:"Choose a template and start a new slideshow or gallery project.",
+    createGalleryAction:"CREATE GALLERY →",
+    mediaLibraryDesc:"Store and manage image collections for your projects.",
+    openMedia:"OPEN MEDIA →",
+    bannerBuilderDesc:"Create and edit banner designs for the ePeserta Portal.",
+    openBuilder:"OPEN BUILDER →",
+    quickAccess:"Quick Access",
+    quickAccessDesc:"Quick access to the system's main functions.",
+    projectManagement:"Slideshow Project Management",
+    systemInformation:"System Information",
+    systemInformationDesc:"Content management system status.",
+    systemActive:"Dashboard System Active",
+    systemNote:"Project statistics and user activity information will be connected to the database in a future development phase.",
+    logoutLoading:"Logging out..."
+  }
+
+};
+
+function applyLanguage(language){
+
+  const selectedLanguage =
+    translations[language] ? language : "ms";
+
+  document.documentElement.lang =
+    selectedLanguage === "ms" ? "ms" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+
+    const key = element.getAttribute("data-i18n");
+
+    if(translations[selectedLanguage][key]){
+      element.textContent =
+        translations[selectedLanguage][key];
+    }
+
+  });
+
+  languageToggle.textContent =
+    selectedLanguage === "ms" ? "EN" : "BM";
+
+  languageToggle.title =
+    selectedLanguage === "ms"
+      ? "Switch to English"
+      : "Tukar ke Bahasa Melayu";
+
+  localStorage.setItem("felcra_language",selectedLanguage);
+
+}
+
+const savedLanguage =
+  localStorage.getItem("felcra_language") || "ms";
+
+applyLanguage(savedLanguage);
+
+languageToggle.addEventListener("click",()=>{
+
+  const currentLanguage =
+    localStorage.getItem("felcra_language") || "ms";
+
+  applyLanguage(currentLanguage === "ms" ? "en" : "ms");
+
+});
+
+/* DARK MODE */
 
 function applyTheme(theme){
 
   document.body.classList.toggle("dark-mode",theme==="dark");
 
-  themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+  themeToggle.textContent =
+    theme==="dark" ? "☀️" : "🌙";
 
-  themeToggle.title=theme==="dark"
-    ?"Tukar ke Light Mode"
-    :"Tukar ke Dark Mode";
+  themeToggle.title =
+    theme==="dark"
+      ? "Tukar ke Light Mode"
+      : "Tukar ke Dark Mode";
 
   localStorage.setItem("felcra_theme",theme);
+
 }
 
 applyTheme(localStorage.getItem("felcra_theme")||"light");
 
 themeToggle.addEventListener("click",()=>{
 
-  const nextTheme=document.body.classList.contains("dark-mode")
-    ?"light"
-    :"dark";
+  const nextTheme =
+    document.body.classList.contains("dark-mode")
+      ? "light"
+      : "dark";
 
   applyTheme(nextTheme);
 
@@ -758,14 +948,15 @@ function setSidebarState(isHidden){
 
   localStorage.setItem(
     "felcra_sidebar",
-    isHidden?"hidden":"open"
+    isHidden ? "hidden" : "open"
   );
 
 }
 
 toggleSidebar.addEventListener("click",()=>{
 
-  const isHidden=document.body.classList.contains("sidebar-hidden");
+  const isHidden =
+    document.body.classList.contains("sidebar-hidden");
 
   setSidebarState(!isHidden);
 
@@ -783,9 +974,10 @@ openSidebarOnPageLoad();
 
 try{
 
-  const {data:{session},error}=await supabase.auth.getSession();
+  const {data:{session},error} =
+    await supabase.auth.getSession();
 
-  if(error||!session){
+  if(error || !session){
 
     window.location.replace("index.html");
 
@@ -795,7 +987,12 @@ try{
 
       event.preventDefault();
 
-      logoutButton.textContent="Sedang log keluar...";
+      const currentLanguage =
+        localStorage.getItem("felcra_language") || "ms";
+
+      logoutButton.querySelector("[data-i18n]").textContent =
+        translations[currentLanguage].logoutLoading;
+
       logoutButton.style.pointerEvents="none";
 
       try{
