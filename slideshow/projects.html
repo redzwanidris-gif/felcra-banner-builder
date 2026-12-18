@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -11,37 +11,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+*{box-sizing:border-box}
+
 :root{
+    color-scheme:light;
     --ink:#17191d;
-    --ink-soft:#252a33;
     --navy:#183b63;
     --navy-soft:#eaf0f7;
-    --page:#f3f5f8;
-    --surface:#ffffff;
-    --line:#e3e7ed;
-    --muted:#707987;
-    --soft:#f7f8fa;
-    --danger:#b42318;
+    --page:#f5f6f8;
+    --surface:#fff;
+    --line:#e6e9ee;
+    --muted:#77808d;
+    --input:#fff;
+    --canvas-bg:#e9edf2;
+    --danger:#b13b32;
     --danger-soft:#fff0ee;
     --shadow:0 8px 24px rgba(19,31,48,.06);
 }
 
 body.dark-mode{
-    --ink:#e8edf3;
-    --ink-soft:#252d38;
-    --navy:#8eb4e0;
-    --navy-soft:#26374c;
-    --page:#151a21;
-    --surface:#202731;
-    --line:#343e4b;
-    --muted:#a1adbc;
-    --soft:#29323e;
+    color-scheme:dark;
+    --ink:#edf0f5;
+    --navy:#779dc7;
+    --navy-soft:#25374c;
+    --page:#15191f;
+    --surface:#1e242d;
+    --line:#343c48;
+    --muted:#a0aab8;
+    --input:#252c36;
+    --canvas-bg:#303844;
     --danger:#ff8980;
     --danger-soft:#472b2b;
     --shadow:0 8px 24px rgba(0,0,0,.18);
 }
-
-*{box-sizing:border-box}
 
 body{
     margin:0;
@@ -179,7 +181,7 @@ body.sidebar-hidden .main{
     z-index:500;
     background:rgba(255,255,255,.96);
     backdrop-filter:blur(12px);
-    padding:14px 25px;
+    padding:13px 24px;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -189,7 +191,7 @@ body.sidebar-hidden .main{
 }
 
 body.dark-mode .topbar{
-    background:rgba(32,39,49,.96);
+    background:rgba(30,36,45,.96);
 }
 
 .topbar-left{
@@ -223,7 +225,7 @@ body.dark-mode .topbar{
     flex-shrink:0;
 }
 
-.toggle-btn:hover{background:var(--soft)}
+.toggle-btn:hover{background:var(--canvas-bg)}
 
 .topbar-actions{
     display:flex;
@@ -251,7 +253,7 @@ body.dark-mode .topbar{
 }
 
 .theme-btn:hover,.language-btn:hover{
-    background:var(--soft);
+    background:var(--canvas-bg);
 }
 
 .btn{
@@ -273,7 +275,7 @@ body.dark-mode .topbar{
 
 .btn:hover{
     border-color:#9ca9b8;
-    background:var(--soft);
+    background:var(--canvas-bg);
 }
 
 .btn.primary{
@@ -284,17 +286,6 @@ body.dark-mode .topbar{
 
 .btn.primary:hover{opacity:.88}
 
-.btn.danger{
-    background:var(--danger-soft);
-    border-color:transparent;
-    color:var(--danger);
-}
-
-.btn:disabled{
-    opacity:.45;
-    cursor:wait;
-}
-
 /* PAGE CONTENT */
 
 .page-content{
@@ -303,9 +294,7 @@ body.dark-mode .topbar{
     margin:0 auto;
 }
 
-.intro{
-    margin-bottom:22px;
-}
+.intro{margin-bottom:22px}
 
 .intro h2{
     margin:0 0 7px;
@@ -351,15 +340,13 @@ body.dark-mode .topbar{
     padding:12px 13px 12px 39px;
     border:1px solid var(--line);
     border-radius:8px;
-    background:var(--surface);
+    background:var(--input);
     color:var(--ink);
     font-size:12px;
     outline:none;
 }
 
-.search-box:focus{
-    border-color:var(--navy);
-}
+.search-box:focus{border-color:var(--navy)}
 
 .project-count{
     color:var(--muted);
@@ -415,7 +402,7 @@ body.dark-mode .topbar{
     background:linear-gradient(135deg,#183b63,#526d91);
 }
 
-.project-placeholder .placeholder-icon{
+.placeholder-icon{
     font-size:38px;
     margin-bottom:9px;
 }
@@ -441,9 +428,7 @@ body.dark-mode .topbar{
 
 /* CARD DETAILS */
 
-.project-content{
-    padding:16px;
-}
+.project-content{padding:16px}
 
 .project-name{
     font-size:14px;
@@ -471,9 +456,7 @@ body.dark-mode .topbar{
     line-height:1.9;
 }
 
-.status-row{
-    margin-top:10px;
-}
+.status-row{margin-top:10px}
 
 .publish-status{
     display:inline-flex;
@@ -528,7 +511,7 @@ body.dark-mode .publish-status.unpublished{
 }
 
 .action-btn:hover{
-    background:var(--soft);
+    background:var(--canvas-bg);
     border-color:#9eacbd;
 }
 
@@ -658,7 +641,7 @@ body.dark-mode .action-btn.delete{
 }
 
 @media(max-width:850px){
-    .sidebar{width:255px}
+    .sidebar{width:252px}
 
     body:not(.sidebar-hidden) .sidebar{
         transform:translateX(0);
@@ -707,9 +690,7 @@ body.dark-mode .action-btn.delete{
     .project-grid{grid-template-columns:1fr}
     .project-preview{height:190px}
 
-    .topbar{
-        align-items:flex-start;
-    }
+    .topbar{align-items:flex-start}
 
     .topbar-actions{
         width:100%;
@@ -734,45 +715,27 @@ body.dark-mode .action-btn.delete{
     <nav class="menu">
 
         <a href="../dashboard.html">
-            <span>▦ &nbsp; </span>
+            <span>▦ &nbsp;</span>
             <span data-i18n="dashboard">Papan Pemuka</span>
         </a>
 
-        <div class="menu-label" data-i18n="galleryManagement">
-            PENGURUSAN GALERI
-        </div>
-
-        <a href="projects.html" class="active">
-            <span>▤ &nbsp; </span>
-            <span data-i18n="allGalleries">Semua Galeri</span>
-        </a>
-
-        <a href="index.html">
-            <span>＋ &nbsp; </span>
-            <span data-i18n="createGallery">Cipta Galeri Baharu</span>
-        </a>
-
         <a href="../media-library.html">
-            <span>▧ &nbsp; </span>
+            <span>▧ &nbsp;</span>
             <span data-i18n="mediaLibrary">Perpustakaan Media</span>
         </a>
 
-        <div class="menu-label" data-i18n="designTools">
-            ALAT REKA BENTUK
-        </div>
-
         <a href="../banners/builder.html">
-            <span>✎ &nbsp; </span>
+            <span>✎ &nbsp;</span>
             <span data-i18n="bannerBuilder">Pembina Banner</span>
         </a>
 
-        <a href="editor.html">
-            <span>⚙ &nbsp; </span>
-            <span data-i18n="slideshowEditor">Editor Slideshow</span>
+        <a href="index.html" class="active">
+            <span>▤ &nbsp;</span>
+            <span data-i18n="slideshowBuilder">Slideshow Builder</span>
         </a>
 
         <a href="../embed-generator.html">
-            <span>⌘ &nbsp; </span>
+            <span>⌘ &nbsp;</span>
             <span data-i18n="embedGenerator">Penjana HTML Embed</span>
         </a>
 
@@ -783,11 +746,13 @@ body.dark-mode .action-btn.delete{
         <button type="button" disabled>
             ♙ &nbsp; <span data-i18n="userManagement">Pengurusan Pengguna</span>
         </button>
+
         <div class="menu-note" data-i18n="comingSoon">Akan Datang</div>
 
         <button type="button" disabled>
             ⚙ &nbsp; <span data-i18n="settings">Tetapan</span>
         </button>
+
         <div class="menu-note" data-i18n="comingSoon">Akan Datang</div>
 
         <button type="button" id="logoutButton">
@@ -826,9 +791,7 @@ body.dark-mode .action-btn.delete{
             <button class="theme-btn" id="themeToggle"
                 title="Tukar tema">🌙</button>
 
-            <button class="language-btn" id="languageToggle">
-                EN
-            </button>
+            <button class="language-btn" id="languageToggle">EN</button>
 
             <a href="index.html" class="btn primary">
                 <span>＋</span>
@@ -893,7 +856,10 @@ const supabase = createClient(
 const PUBLIC_VIEW_URL =
 "https://redzwanidris-gif.github.io/felcra-banner-builder/slideshow/view.html";
 
+const PROJECT_VIEW_URL = "view.html";
+
 let allProjects = [];
+let currentUser = null;
 
 /* ELEMENTS */
 
@@ -931,13 +897,9 @@ const templateNames = {
 const translations = {
     ms:{
         dashboard:"Papan Pemuka",
-        galleryManagement:"PENGURUSAN GALERI",
-        allGalleries:"Semua Galeri",
-        createGallery:"Cipta Galeri Baharu",
         mediaLibrary:"Perpustakaan Media",
-        designTools:"ALAT REKA BENTUK",
         bannerBuilder:"Pembina Banner",
-        slideshowEditor:"Editor Slideshow",
+        slideshowBuilder:"Pembina Slideshow",
         embedGenerator:"Penjana HTML Embed",
         administration:"PENTADBIRAN",
         userManagement:"Pengurusan Pengguna",
@@ -985,18 +947,15 @@ const translations = {
         deleteError:"Gagal memadam projek: ",
         themeLight:"Tukar ke Light Mode",
         themeDark:"Tukar ke Dark Mode",
-        languageLabel:"Tukar bahasa"
+        languageLabel:"Tukar bahasa",
+        untitled:"Slideshow Tanpa Nama"
     },
 
     en:{
         dashboard:"Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        allGalleries:"All Galleries",
-        createGallery:"Create New Gallery",
         mediaLibrary:"Media Library",
-        designTools:"DESIGN TOOLS",
         bannerBuilder:"Banner Builder",
-        slideshowEditor:"Slideshow Editor",
+        slideshowBuilder:"Slideshow Builder",
         embedGenerator:"HTML Embed Generator",
         administration:"ADMINISTRATION",
         userManagement:"User Management",
@@ -1044,7 +1003,8 @@ const translations = {
         deleteError:"Failed to delete project: ",
         themeLight:"Switch to Light Mode",
         themeDark:"Switch to Dark Mode",
-        languageLabel:"Change language"
+        languageLabel:"Change language",
+        untitled:"Untitled Slideshow"
     }
 };
 
@@ -1120,14 +1080,24 @@ function showToast(message,isError=false){
 /* SESSION */
 
 async function checkSession(){
-    const {data,error} = await supabase.auth.getSession();
+    try{
+        const {data,error} = await supabase.auth.getSession();
 
-    if(error || !data.session){
+        if(error) throw error;
+
+        if(!data.session){
+            window.location.replace("../index.html");
+            return false;
+        }
+
+        currentUser = data.session.user;
+        return true;
+
+    }catch(error){
+        console.error("Session error:",error);
         window.location.replace("../index.html");
         return false;
     }
-
-    return true;
 }
 
 /* COVER IMAGE */
@@ -1266,11 +1236,13 @@ function renderProjects(projects){
 
         const isPublished = project.is_published === true;
 
+        const projectName = project.name || t("untitled");
+
         const coverHTML = cover
             ? `
                 <img
                     src="${escapeHTML(cover)}"
-                    alt="${escapeHTML(project.name)}"
+                    alt="${escapeHTML(projectName)}"
                     loading="lazy"
                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
                 >
@@ -1294,7 +1266,7 @@ function renderProjects(projects){
                 <div class="project-content">
 
                     <div class="project-name">
-                        ${escapeHTML(project.name || "Untitled Slideshow")}
+                        ${escapeHTML(projectName)}
                     </div>
 
                     <span class="project-template">
@@ -1428,7 +1400,7 @@ searchInput.addEventListener("input",filterProjects);
 /* PREVIEW */
 
 function previewProject(id){
-    const project = allProjects.find(item=>item.id === id);
+    const project = allProjects.find(item=>String(item.id) === String(id));
 
     if(!project) return;
 
@@ -1443,18 +1415,20 @@ function previewProject(id){
     window.open(url,"_blank","noopener");
 }
 
-/* EDIT */
+/* EDIT PROJECT */
 
 function editProject(id){
+    if(!id) return;
+
     window.location.href =
-        `editor.html?id=${encodeURIComponent(id)}`;
+        `${PROJECT_VIEW_URL}?id=${encodeURIComponent(id)}`;
 }
 
 /* PUBLISH / UNPUBLISH */
 
 async function togglePublish(id,button){
 
-    const project = allProjects.find(item=>item.id === id);
+    const project = allProjects.find(item=>String(item.id) === String(id));
 
     if(!project) return;
 
@@ -1464,7 +1438,7 @@ async function togglePublish(id,button){
         ? t("confirmPublish")
         : t("confirmUnpublish");
 
-    if(!confirm(`${actionText} "${project.name}"?`)){
+    if(!confirm(`${actionText} "${project.name || t("untitled")}"?`)){
         return;
     }
 
@@ -1511,7 +1485,7 @@ async function togglePublish(id,button){
 
 async function copyPublicLink(id){
 
-    const project = allProjects.find(item=>item.id === id);
+    const project = allProjects.find(item=>String(item.id) === String(id));
 
     if(!project || !project.public_token){
         showToast(t("tokenError"),true);
@@ -1534,7 +1508,13 @@ async function copyPublicLink(id){
     }catch(error){
 
         console.error(error);
-        window.prompt("Copy slideshow link:",url);
+
+        window.prompt(
+            currentLanguage === "ms"
+                ? "Salin pautan slideshow:"
+                : "Copy slideshow link:",
+            url
+        );
 
     }
 }
@@ -1543,11 +1523,11 @@ async function copyPublicLink(id){
 
 async function deleteProject(id){
 
-    const project = allProjects.find(item=>item.id === id);
+    const project = allProjects.find(item=>String(item.id) === String(id));
 
     if(!project) return;
 
-    if(!confirm(`${t("confirmDelete")} "${project.name}"?`)){
+    if(!confirm(`${t("confirmDelete")} "${project.name || t("untitled")}"?`)){
         return;
     }
 
@@ -1624,8 +1604,6 @@ function applyTheme(theme){
     localStorage.setItem("felcra_theme",theme);
 
 }
-
-applyTheme(localStorage.getItem("felcra_theme") || "light");
 
 themeToggle.addEventListener("click",()=>{
 
@@ -1713,6 +1691,14 @@ applyLanguage();
 
 applyTheme(localStorage.getItem("felcra_theme") || "light");
 
+if(window.innerWidth <= 850){
+    setSidebarState(true);
+}else{
+    setSidebarState(false);
+}
+
+/* START */
+
 if(await checkSession()){
     await loadProjects();
 }
@@ -1720,4 +1706,3 @@ if(await checkSession()){
 
 </body>
 </html>
-```
