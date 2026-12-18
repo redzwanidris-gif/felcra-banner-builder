@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -565,24 +564,33 @@ input[type="search"]:focus{
             GALLERY MANAGEMENT
         </div>
 
+        <a href="slideshow/projects.html">
+            <span class="menu-icon">▤</span>
+            <span data-i18n="projects">All Galleries</span>
+        </a>
+
+        <a href="slideshow/index.html">
+            <span class="menu-icon">＋</span>
+            <span data-i18n="createGallery">Create New Gallery</span>
+        </a>
+
         <a href="media-library.html" class="active">
             <span class="menu-icon">▣</span>
             <span data-i18n="mediaLibrary">Media Library</span>
         </a>
+
+        <div class="menu-label" data-i18n="designTools">
+            DESIGN TOOLS
+        </div>
 
         <a href="banners/builder.html">
             <span class="menu-icon">▤</span>
             <span data-i18n="bannerBuilder">Banner Builder</span>
         </a>
 
-        <a href="slideshow/index.html">
+        <a href="slideshow/editor.html">
             <span class="menu-icon">▧</span>
-            <span data-i18n="slideshow">Slideshow Template</span>
-        </a>
-
-        <a href="slideshow/projects.html">
-            <span class="menu-icon">▤</span>
-            <span data-i18n="projects">All Galleries</span>
+            <span data-i18n="slideshowEditor">Slideshow Editor</span>
         </a>
 
         <a href="embed-generator.html">
@@ -594,12 +602,12 @@ input[type="search"]:focus{
             ADMINISTRATION
         </div>
 
-        <a href="#">
+        <a href="#" onclick="return false;">
             <span class="menu-icon">♙</span>
             <span data-i18n="userManagement">User Management</span>
         </a>
 
-        <a href="#">
+        <a href="#" onclick="return false;">
             <span class="menu-icon">⚙</span>
             <span data-i18n="settings">Settings</span>
         </a>
@@ -702,7 +710,6 @@ input[type="search"]:focus{
     </div>
 
 </main>
-
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -739,16 +746,18 @@ let isBulkDeleting = false;
 const translations = {
     ms:{
         dashboard:"Dashboard",
-        galleryManagement:"PENGURUSAN GALERI",
+        galleryManagement:"GALLERY MANAGEMENT",
+        projects:"All Galleries",
+        createGallery:"Create New Gallery",
         mediaLibrary:"Media Library",
+        designTools:"DESIGN TOOLS",
         bannerBuilder:"Banner Builder",
-        slideshow:"Slideshow Template",
-        projects:"Semua Galeri",
+        slideshowEditor:"Slideshow Editor",
         embedGenerator:"HTML Embed Generator",
-        administration:"PENTADBIRAN",
-        userManagement:"Pengurusan Pengguna",
-        settings:"Tetapan",
-        logout:"Log Keluar",
+        administration:"ADMINISTRATION",
+        userManagement:"User Management",
+        settings:"Settings",
+        logout:"Log Out",
         pageTitle:"Media Library",
         pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
         selectAll:"Pilih Semua",
@@ -797,13 +806,16 @@ const translations = {
         selectAllLabel:"Pilih semua gambar",
         languageLabel:"Tukar bahasa"
     },
+
     en:{
         dashboard:"Dashboard",
         galleryManagement:"GALLERY MANAGEMENT",
-        mediaLibrary:"Media Library",
-        bannerBuilder:"Banner Builder",
-        slideshow:"Slideshow Template",
         projects:"All Galleries",
+        createGallery:"Create New Gallery",
+        mediaLibrary:"Media Library",
+        designTools:"DESIGN TOOLS",
+        bannerBuilder:"Banner Builder",
+        slideshowEditor:"Slideshow Editor",
         embedGenerator:"HTML Embed Generator",
         administration:"ADMINISTRATION",
         userManagement:"User Management",
@@ -998,8 +1010,7 @@ async function getImageKitAuth(){
 
     return data;
 }
-
-/* LOAD IMAGES */
+    /* LOAD IMAGES */
 async function loadImages(){
     try{
         await getSession();
