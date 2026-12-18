@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -23,7 +22,6 @@
     --navy-hover:#243d66;
     --danger:#c03935;
     --danger-soft:#fff0ef;
-    --success:#172b4d;
     --sidebar:#151a23;
     --sidebar-text:#c9ced8;
     --sidebar-muted:#858e9e;
@@ -44,7 +42,6 @@ body.dark-mode{
     --navy-hover:#91acd8;
     --danger:#ff8882;
     --danger-soft:#482c30;
-    --success:#9bb5e2;
     --sidebar:#0c1017;
     --sidebar-text:#d0d5df;
     --sidebar-muted:#8d97a8;
@@ -73,14 +70,22 @@ body{
 }
 
 .logo{
-    font-size:21px;
+    font-size:19px;
     font-weight:bold;
     margin-bottom:42px;
     line-height:1.5;
     color:#fff;
+    white-space:nowrap;
 }
 
-.logo span{color:#91a9ce}
+.logo span{
+    display:block;
+    color:#91a9ce;
+    font-size:11px;
+    font-weight:normal;
+    letter-spacing:.3px;
+    margin-top:2px;
+}
 
 .menu-label{
     color:var(--sidebar-muted);
@@ -121,6 +126,7 @@ body.dark-mode .menu a.active{
     width:18px;
     text-align:center;
     font-size:16px;
+    flex-shrink:0;
 }
 
 body.sidebar-hidden .sidebar{
@@ -296,7 +302,7 @@ input[type="search"]:focus{
     border-color:var(--navy);
 }
 
-/* STICKY SELECTION BAR */
+/* SELECTION BAR */
 .selection-toolbar{
     position:sticky;
     top:10px;
@@ -314,8 +320,7 @@ input[type="search"]:focus{
     box-shadow:0 5px 20px #00000012;
 }
 
-.selection-left,
-.selection-right{
+.selection-left,.selection-right{
     display:flex;
     align-items:center;
     flex-wrap:wrap;
@@ -347,9 +352,7 @@ input[type="search"]:focus{
     background:var(--border);
 }
 
-/* CHECKBOX */
-.image-checkbox,
-#selectAllCheckbox{
+.image-checkbox,#selectAllCheckbox{
     width:19px;
     height:19px;
     accent-color:var(--navy);
@@ -458,7 +461,7 @@ input[type="search"]:focus{
     cursor:not-allowed;
 }
 
-/* FOLDER MANAGEMENT */
+/* FOLDERS */
 .folder-panel{
     background:var(--surface);
     border:1px solid var(--border);
@@ -577,10 +580,13 @@ input[type="search"]:focus{
     font-size:12px;
 }
 
-@media(max-width:650px){
-    .folder-tools select{width:100%}
-    .folder-tools .folder-btn{flex:1}
+#createFolderButton{
+    background:var(--surface);
+    color:var(--navy);
+    border:1px solid var(--navy);
 }
+
+#createFolderButton:hover{background:var(--soft)}
 
 /* EMPTY */
 .empty{
@@ -605,10 +611,6 @@ input[type="search"]:focus{
 
 @media(max-width:850px){
     .sidebar{width:255px}
-
-    body:not(.sidebar-hidden) .sidebar{
-        transform:translateX(0);
-    }
 
     body:not(.sidebar-hidden) .sidebar-overlay{
         display:block;
@@ -647,63 +649,47 @@ input[type="search"]:focus{
         padding:12px;
     }
 
-    .selection-left,
-    .selection-right{width:100%}
-
+    .selection-left,.selection-right{width:100%}
     .selection-right button{flex:1}
-
     .selection-divider{display:none}
+    .folder-tools select{width:100%}
+    .folder-tools .folder-btn{flex:1}
 }
 
 @media(max-width:400px){
     .gallery{grid-template-columns:1fr}
     .image-card img{height:190px}
-
     .topbar{align-items:flex-start}
-
     .topbar-actions{
         width:100%;
         justify-content:flex-end;
     }
 }
-
-#createFolderButton{
-    background:var(--surface);
-    color:var(--navy);
-    border:1px solid var(--navy);
-}
-
-#createFolderButton:hover{background:var(--soft)}
 </style>
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
 <aside class="sidebar">
     <div class="logo">
-        FELCRA <span>Banner Builder</span>
+        FELCRA Banner Builder
+        <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
     </div>
 
     <nav class="menu">
-
         <a href="dashboard.html">
             <span class="menu-icon">▦</span>
             <span data-i18n="dashboard">Dashboard</span>
         </a>
 
-        <div class="menu-label" data-i18n="galleryManagement">
-            GALLERY MANAGEMENT
-        </div>
+        <div class="menu-label" data-i18n="galleryManagement">GALLERY MANAGEMENT</div>
 
         <a href="media-library.html" class="active">
             <span class="menu-icon">▣</span>
             <span data-i18n="mediaLibrary">Media Library</span>
         </a>
 
-        <div class="menu-label" data-i18n="designTools">
-            DESIGN TOOLS
-        </div>
+        <div class="menu-label" data-i18n="designTools">DESIGN TOOLS</div>
 
         <a href="banners/builder.html">
             <span class="menu-icon">▤</span>
@@ -720,9 +706,7 @@ input[type="search"]:focus{
             <span data-i18n="embedGenerator">HTML Embed Generator</span>
         </a>
 
-        <div class="menu-label" data-i18n="administration">
-            ADMINISTRATION
-        </div>
+        <div class="menu-label" data-i18n="administration">ADMINISTRATION</div>
 
         <a href="#" onclick="return false;">
             <span class="menu-icon">♙</span>
@@ -738,21 +722,16 @@ input[type="search"]:focus{
             <span class="menu-icon">↪</span>
             <span data-i18n="logout">Log Out</span>
         </a>
-
     </nav>
 </aside>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- MAIN -->
 <main class="main">
-
     <div class="topbar">
-
         <div class="topbar-left">
             <button class="toggle-btn" id="sidebarToggle"
-                aria-label="Toggle sidebar"
-                aria-expanded="true">☰</button>
+                aria-label="Toggle sidebar" aria-expanded="true">☰</button>
 
             <div>
                 <h1 data-i18n="pageTitle">Media Library</h1>
@@ -763,41 +742,27 @@ input[type="search"]:focus{
         </div>
 
         <div class="topbar-actions">
-
-            <button class="theme-btn" id="themeToggle"
-                title="Dark Mode">🌙</button>
-
-            <button class="language-btn" id="languageToggle">
-                EN
-            </button>
+            <button class="theme-btn" id="themeToggle" title="Dark Mode">🌙</button>
+            <button class="language-btn" id="languageToggle">EN</button>
 
             <button class="btn" id="createFolderButton" data-i18n="createFolder">
                 + Folder Baharu
             </button>
 
-            <button class="btn" id="uploadButton">
-                + Upload Gambar
-            </button>
-
-            <input type="file" id="fileInput"
-                accept="image/*" multiple hidden>
-
+            <button class="btn" id="uploadButton">+ Upload Gambar</button>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
         </div>
     </div>
 
-    <!-- STATUS -->
     <div class="status" id="status"></div>
 
-    <!-- SEARCH -->
     <div class="toolbar">
         <div class="search-wrap">
             <span>⌕</span>
-            <input type="search" id="searchInput"
-                placeholder="Cari nama gambar...">
+            <input type="search" id="searchInput" placeholder="Cari nama gambar...">
         </div>
     </div>
 
-    <!-- FOLDER MANAGEMENT -->
     <section class="folder-panel">
         <div class="folder-heading">
             <div>
@@ -815,8 +780,9 @@ input[type="search"]:focus{
         </div>
 
         <div class="folder-nav">
-            <button class="folder-btn active" id="allFilesButton"
-                data-i18n="allFiles">Semua Fail</button>
+            <button class="folder-btn active" id="allFilesButton" data-i18n="allFiles">
+                Semua Fail
+            </button>
         </div>
 
         <div class="folder-list" id="folderList"></div>
@@ -831,11 +797,8 @@ input[type="search"]:focus{
         </div>
     </section>
 
-    <!-- STICKY SELECTION TOOLBAR -->
     <div class="selection-toolbar">
-
         <div class="selection-left">
-
             <label class="select-all-label">
                 <input type="checkbox" id="selectAllCheckbox">
                 <span data-i18n="selectAll">Pilih Semua</span>
@@ -846,11 +809,9 @@ input[type="search"]:focus{
             <span class="selection-count" id="selectionCount">
                 <strong>0</strong> item tersedia
             </span>
-
         </div>
 
         <div class="selection-right">
-
             <button class="btn-select" id="clearSelectionButton">
                 <span data-i18n="clearSelection">Batal Pilihan</span>
             </button>
@@ -858,30 +819,24 @@ input[type="search"]:focus{
             <button class="btn-delete" id="deleteSelectedButton" disabled>
                 Padam Dipilih (0)
             </button>
-
         </div>
-
     </div>
 
-    <!-- GALLERY -->
     <div class="gallery" id="gallery">
         <div class="empty">
             <h3 data-i18n="loading">Memuatkan gambar...</h3>
         </div>
     </div>
-
 </main>
 
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/* SUPABASE */
 const supabase = createClient(
     "https://hvcqwxyeglhreyoqgmmq.supabase.co",
     "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
 );
 
-/* ELEMENTS */
 const fileInput = document.getElementById("fileInput");
 const uploadButton = document.getElementById("uploadButton");
 const gallery = document.getElementById("gallery");
@@ -908,7 +863,6 @@ const allFilesButton = document.getElementById("allFilesButton");
 const moveFolderSelect = document.getElementById("moveFolderSelect");
 const moveSelectedButton = document.getElementById("moveSelectedButton");
 
-/* DATA */
 let images = [];
 let folders = [];
 let currentFolderId = null;
@@ -917,196 +871,187 @@ let isBulkDeleting = false;
 let isFolderBusy = false;
 let folderSchemaAvailable = true;
 
-/* LANGUAGE */
 const translations = {
-    ms:{
-        dashboard:"Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        mediaLibrary:"Media Library",
-        designTools:"DESIGN TOOLS",
-        bannerBuilder:"Banner Builder",
-        slideshowBuilder:"Slideshow Builder",
-        embedGenerator:"HTML Embed Generator",
-        administration:"ADMINISTRATION",
-        userManagement:"User Management",
-        settings:"Settings",
-        logout:"Log Out",
-
-        pageTitle:"Media Library",
-        pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
-        selectAll:"Pilih Semua",
-        clearSelection:"Batal Pilihan",
-        loading:"Memuatkan gambar...",
-        noImages:"Belum ada gambar",
-        noImagesDescription:"Tekan Upload Gambar untuk mula membina koleksi media.",
-        searchPlaceholder:"Cari nama gambar...",
-        upload:"+ Upload Gambar",
-        uploading:"SEDANG UPLOAD...",
-        deleteSelected:"Padam Dipilih",
-        selected:"item tersedia",
-        copy:"Salin URL",
-        copied:"Disalin!",
-        delete:"Padam",
-        deleting:"Memadam...",
-        confirmSingle:"Adakah kau pasti mahu memadam gambar",
-        confirmSingleEnd:"Gambar akan dipadam daripada ImageKit dan Supabase.",
-        confirmBulkStart:"Adakah kau pasti mahu memadam",
-        confirmBulkEnd:"gambar yang dipilih?\n\nSemua gambar ini akan dipadam daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
-        confirmLogout:"Adakah kau pasti mahu log keluar?",
-        loggingOut:"SEDANG LOG KELUAR...",
-        uploadSuccess:"gambar berjaya dimuat naik dan direkod!",
-        uploadPartial:"gambar berjaya. Ralat:",
-        uploadInvalid:"Fail bukan gambar.",
-        uploadError:"Gagal memuat naik gambar:",
-        loadError:"Gagal memuatkan gambar:",
-        deleteSuccess:"Gambar berjaya dipadam daripada ImageKit dan Supabase!",
-        bulkSuccess:"Berjaya!",
-        bulkDeleted:"gambar telah dipadam daripada ImageKit dan Supabase.",
-        bulkPartial:"daripada",
-        bulkFailed:"Gambar yang gagal dipadam:",
-        deleteError:"Gagal memadam gambar:",
-        imagekitAuthError:"Pengesahan ImageKit gagal:",
-        imagekitIncomplete:"Maklumat ImageKit tidak lengkap.",
-        imagekitUploadError:"Upload ImageKit gagal.",
-        dbInsertError:"Gambar sudah masuk ImageKit tetapi gagal direkod dalam Supabase:",
-        deleteFailed:"Pemadaman tidak berjaya.",
-        copyPrompt:"Salin URL gambar:",
-        imageLabel:"Pilih gambar",
-        themeLight:"Tukar ke Light Mode",
-        themeDark:"Tukar ke Dark Mode",
-        copiedCount:"item tersedia",
-        noSearchResults:"Tiada gambar ditemui",
-        deleteProgress:"Memadam",
-        selectAllLabel:"Pilih semua gambar",
-        languageLabel:"Tukar bahasa",
-
-        foldersTitle:"Folder Gambar",
-        createFolder:"+ Create Folder",
-        folderSchemaMissing:"Folder setup belum tersedia dalam Supabase. Jalankan SQL folder terlebih dahulu. Semua gambar sedia ada masih dipaparkan.",
-        renameFolder:"Namakan Semula",
-        deleteFolder:"Padam Folder",
-        allFiles:"Semua Fail",
-        movePlaceholder:"Pindahkan gambar dipilih ke...",
-        moveSelected:"Pindah Dipilih",
-        folderPrompt:"Masukkan nama folder baharu:",
-        renamePrompt:"Masukkan nama baharu untuk folder:",
-        folderNameRequired:"Nama folder tidak boleh kosong.",
-        folderExists:"Nama folder ini sudah digunakan.",
-        folderCreated:"Folder berjaya dicipta.",
-        folderRenamed:"Nama folder berjaya dikemas kini.",
-        folderDeleted:"Folder dan semua gambar di dalamnya berjaya dipadam.",
-        folderDeleteConfirmStart:"Adakah kau pasti mahu memadam folder",
-        folderDeleteConfirmEnd:"Semua gambar di dalam folder ini akan dipadam secara kekal daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
-        folderDeleteFailed:"Folder tidak dipadam sepenuhnya. Gambar yang gagal dipadam masih dikekalkan dalam folder.",
-        folderLoadError:"Gagal memuatkan folder:",
-        folderSaveError:"Gagal menyimpan folder:",
-        noFolders:"Belum ada folder. Cipta folder untuk mula mengasingkan gambar.",
-        folderCount:"gambar",
-        moveSuccess:"gambar berjaya dipindahkan.",
-        moveError:"Gagal memindahkan gambar:",
-        chooseFolder:"Sila pilih folder destinasi.",
-        selectedNone:"Tiada gambar dipilih.",
-        folderAll:"Semua Fail",
-        folderEmpty:"Folder ini belum mempunyai gambar."
-    },
-
-    en:{
-        dashboard:"Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        mediaLibrary:"Media Library",
-        designTools:"DESIGN TOOLS",
-        bannerBuilder:"Banner Builder",
-        slideshowBuilder:"Slideshow Builder",
-        embedGenerator:"HTML Embed Generator",
-        administration:"ADMINISTRATION",
-        userManagement:"User Management",
-        settings:"Settings",
-        logout:"Log Out",
-
-        pageTitle:"Media Library",
-        pageDescription:"Store and manage all FELCRA banner images.",
-        selectAll:"Select All",
-        clearSelection:"Clear Selection",
-        loading:"Loading images...",
-        noImages:"No images yet",
-        noImagesDescription:"Click Upload Images to start building your media collection.",
-        searchPlaceholder:"Search image name...",
-        upload:"+ Upload Images",
-        uploading:"UPLOADING...",
-        deleteSelected:"Delete Selected",
-        selected:"images selected",
-        copy:"Copy URL",
-        copied:"Copied!",
-        delete:"Delete",
-        deleting:"Deleting...",
-        confirmSingle:"Are you sure you want to delete the image",
-        confirmSingleEnd:"The image will be deleted from ImageKit and Supabase.",
-        confirmBulkStart:"Are you sure you want to delete",
-        confirmBulkEnd:"selected images?\n\nAll selected images will be deleted from ImageKit and Supabase. This action cannot be undone.",
-        confirmLogout:"Are you sure you want to log out?",
-        loggingOut:"LOGGING OUT...",
-        uploadSuccess:"images successfully uploaded and recorded!",
-        uploadPartial:"images uploaded successfully. Errors:",
-        uploadInvalid:"File is not an image.",
-        uploadError:"Failed to upload image:",
-        loadError:"Failed to load images:",
-        deleteSuccess:"Image successfully deleted from ImageKit and Supabase!",
-        bulkSuccess:"Success!",
-        bulkDeleted:"images have been deleted from ImageKit and Supabase.",
-        bulkPartial:"out of",
-        bulkFailed:"Images that failed to delete:",
-        deleteError:"Failed to delete image:",
-        imagekitAuthError:"ImageKit authentication failed:",
-        imagekitIncomplete:"Incomplete ImageKit authentication details.",
-        imagekitUploadError:"ImageKit upload failed.",
-        dbInsertError:"Image uploaded to ImageKit but failed to save in Supabase:",
-        deleteFailed:"Deletion was unsuccessful.",
-        copyPrompt:"Copy image URL:",
-        imageLabel:"Select image",
-        themeLight:"Switch to Light Mode",
-        themeDark:"Switch to Dark Mode",
-        copiedCount:"images selected",
-        noSearchResults:"No images found",
-        deleteProgress:"Deleting",
-        selectAllLabel:"Select all images",
-        languageLabel:"Change language",
-
-        foldersTitle:"Image Folders",
-        createFolder:"+ Create Folder",
-        folderSchemaMissing:"Folder setup is not available in Supabase yet. Run the folder SQL first. Your existing images are still displayed.",
-        renameFolder:"Rename",
-        deleteFolder:"Delete Folder",
-        allFiles:"All Files",
-        movePlaceholder:"Move selected images to...",
-        moveSelected:"Move Selected",
-        folderPrompt:"Enter a new folder name:",
-        renamePrompt:"Enter the new folder name:",
-        folderNameRequired:"Folder name cannot be empty.",
-        folderExists:"A folder with this name already exists.",
-        folderCreated:"Folder created successfully.",
-        folderRenamed:"Folder renamed successfully.",
-        folderDeleted:"Folder and all images inside it were successfully deleted.",
-        folderDeleteConfirmStart:"Are you sure you want to delete the folder",
-        folderDeleteConfirmEnd:"All images inside this folder will be permanently deleted from ImageKit and Supabase. This action cannot be undone.",
-        folderDeleteFailed:"The folder was not fully deleted. Images that failed to delete remain in the folder.",
-        folderLoadError:"Failed to load folders:",
-        folderSaveError:"Failed to save folder:",
-        noFolders:"No folders yet. Create a folder to start organizing images.",
-        folderCount:"images",
-        moveSuccess:"images moved successfully.",
-        moveError:"Failed to move images:",
-        chooseFolder:"Please choose a destination folder.",
-        selectedNone:"No images selected.",
-        folderAll:"All Files",
-        folderEmpty:"This folder has no images yet."
-    }
+ms:{
+    systemDescription:"Sistem Pengurusan Kandungan",
+    dashboard:"Dashboard",
+    galleryManagement:"GALLERY MANAGEMENT",
+    mediaLibrary:"Media Library",
+    designTools:"DESIGN TOOLS",
+    bannerBuilder:"Banner Builder",
+    slideshowBuilder:"Slideshow Builder",
+    embedGenerator:"HTML Embed Generator",
+    administration:"ADMINISTRATION",
+    userManagement:"User Management",
+    settings:"Settings",
+    logout:"Log Out",
+    pageTitle:"Media Library",
+    pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
+    selectAll:"Pilih Semua",
+    clearSelection:"Batal Pilihan",
+    loading:"Memuatkan gambar...",
+    noImages:"Belum ada gambar",
+    noImagesDescription:"Tekan Upload Gambar untuk mula membina koleksi media.",
+    searchPlaceholder:"Cari nama gambar...",
+    upload:"+ Upload Gambar",
+    uploading:"SEDANG UPLOAD...",
+    deleteSelected:"Padam Dipilih",
+    selected:"item tersedia",
+    copy:"Salin URL",
+    copied:"Disalin!",
+    delete:"Padam",
+    deleting:"Memadam...",
+    confirmSingle:"Adakah kau pasti mahu memadam gambar",
+    confirmSingleEnd:"Gambar akan dipadam daripada ImageKit dan Supabase.",
+    confirmBulkStart:"Adakah kau pasti mahu memadam",
+    confirmBulkEnd:"gambar yang dipilih?\n\nSemua gambar ini akan dipadam daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
+    confirmLogout:"Adakah kau pasti mahu log keluar?",
+    loggingOut:"SEDANG LOG KELUAR...",
+    uploadSuccess:"gambar berjaya dimuat naik dan direkod!",
+    uploadPartial:"gambar berjaya. Ralat:",
+    uploadInvalid:"Fail bukan gambar.",
+    uploadError:"Gagal memuat naik gambar:",
+    loadError:"Gagal memuatkan gambar:",
+    deleteSuccess:"Gambar berjaya dipadam daripada ImageKit dan Supabase!",
+    bulkSuccess:"Berjaya!",
+    bulkDeleted:"gambar telah dipadam daripada ImageKit dan Supabase.",
+    bulkPartial:"daripada",
+    bulkFailed:"Gambar yang gagal dipadam:",
+    deleteError:"Gagal memadam gambar:",
+    imagekitAuthError:"Pengesahan ImageKit gagal:",
+    imagekitIncomplete:"Maklumat ImageKit tidak lengkap.",
+    imagekitUploadError:"Upload ImageKit gagal.",
+    dbInsertError:"Gambar sudah masuk ImageKit tetapi gagal direkod dalam Supabase:",
+    deleteFailed:"Pemadaman tidak berjaya.",
+    copyPrompt:"Salin URL gambar:",
+    imageLabel:"Pilih gambar",
+    themeLight:"Tukar ke Light Mode",
+    themeDark:"Tukar ke Dark Mode",
+    noSearchResults:"Tiada gambar ditemui",
+    deleteProgress:"Memadam",
+    selectAllLabel:"Pilih semua gambar",
+    languageLabel:"Tukar bahasa",
+    foldersTitle:"Folder Gambar",
+    createFolder:"+ Folder Baharu",
+    folderSchemaMissing:"Folder setup belum tersedia dalam Supabase. Jalankan SQL folder terlebih dahulu. Semua gambar sedia ada masih dipaparkan.",
+    renameFolder:"Namakan Semula",
+    deleteFolder:"Padam Folder",
+    allFiles:"Semua Fail",
+    movePlaceholder:"Pindahkan gambar dipilih ke...",
+    moveSelected:"Pindah Dipilih",
+    folderPrompt:"Masukkan nama folder baharu:",
+    renamePrompt:"Masukkan nama baharu untuk folder:",
+    folderNameRequired:"Nama folder tidak boleh kosong.",
+    folderExists:"Nama folder ini sudah digunakan.",
+    folderCreated:"Folder berjaya dicipta.",
+    folderRenamed:"Nama folder berjaya dikemas kini.",
+    folderDeleted:"Folder dan semua gambar di dalamnya berjaya dipadam.",
+    folderDeleteConfirmStart:"Adakah kau pasti mahu memadam folder",
+    folderDeleteConfirmEnd:"Semua gambar di dalam folder ini akan dipadam secara kekal daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
+    folderDeleteFailed:"Folder tidak dipadam sepenuhnya. Gambar yang gagal dipadam masih dikekalkan dalam folder.",
+    folderLoadError:"Gagal memuatkan folder:",
+    folderSaveError:"Gagal menyimpan folder:",
+    noFolders:"Belum ada folder. Cipta folder untuk mula mengasingkan gambar.",
+    folderCount:"gambar",
+    moveSuccess:"gambar berjaya dipindahkan.",
+    moveError:"Gagal memindahkan gambar:",
+    chooseFolder:"Sila pilih folder destinasi.",
+    selectedNone:"Tiada gambar dipilih.",
+    folderAll:"Semua Fail",
+    folderEmpty:"Folder ini belum mempunyai gambar."
+},
+en:{
+    systemDescription:"Content Management System",
+    dashboard:"Dashboard",
+    galleryManagement:"GALLERY MANAGEMENT",
+    mediaLibrary:"Media Library",
+    designTools:"DESIGN TOOLS",
+    bannerBuilder:"Banner Builder",
+    slideshowBuilder:"Slideshow Builder",
+    embedGenerator:"HTML Embed Generator",
+    administration:"ADMINISTRATION",
+    userManagement:"User Management",
+    settings:"Settings",
+    logout:"Log Out",
+    pageTitle:"Media Library",
+    pageDescription:"Store and manage all FELCRA banner images.",
+    selectAll:"Select All",
+    clearSelection:"Clear Selection",
+    loading:"Loading images...",
+    noImages:"No images yet",
+    noImagesDescription:"Click Upload Images to start building your media collection.",
+    searchPlaceholder:"Search image name...",
+    upload:"+ Upload Images",
+    uploading:"UPLOADING...",
+    deleteSelected:"Delete Selected",
+    selected:"images selected",
+    copy:"Copy URL",
+    copied:"Copied!",
+    delete:"Delete",
+    deleting:"Deleting...",
+    confirmSingle:"Are you sure you want to delete the image",
+    confirmSingleEnd:"The image will be deleted from ImageKit and Supabase.",
+    confirmBulkStart:"Are you sure you want to delete",
+    confirmBulkEnd:"selected images?\n\nAll selected images will be deleted from ImageKit and Supabase. This action cannot be undone.",
+    confirmLogout:"Are you sure you want to log out?",
+    loggingOut:"LOGGING OUT...",
+    uploadSuccess:"images successfully uploaded and recorded!",
+    uploadPartial:"images uploaded successfully. Errors:",
+    uploadInvalid:"File is not an image.",
+    uploadError:"Failed to upload image:",
+    loadError:"Failed to load images:",
+    deleteSuccess:"Image successfully deleted from ImageKit and Supabase!",
+    bulkSuccess:"Success!",
+    bulkDeleted:"images have been deleted from ImageKit and Supabase.",
+    bulkPartial:"out of",
+    bulkFailed:"Images that failed to delete:",
+    deleteError:"Failed to delete image:",
+    imagekitAuthError:"ImageKit authentication failed:",
+    imagekitIncomplete:"Incomplete ImageKit authentication details.",
+    imagekitUploadError:"ImageKit upload failed.",
+    dbInsertError:"Image uploaded to ImageKit but failed to save in Supabase:",
+    deleteFailed:"Deletion was unsuccessful.",
+    copyPrompt:"Copy image URL:",
+    imageLabel:"Select image",
+    themeLight:"Switch to Light Mode",
+    themeDark:"Switch to Dark Mode",
+    noSearchResults:"No images found",
+    deleteProgress:"Deleting",
+    selectAllLabel:"Select all images",
+    languageLabel:"Change language",
+    foldersTitle:"Image Folders",
+    createFolder:"+ Create Folder",
+    folderSchemaMissing:"Folder setup is not available in Supabase yet. Run the folder SQL first. Your existing images are still displayed.",
+    renameFolder:"Rename",
+    deleteFolder:"Delete Folder",
+    allFiles:"All Files",
+    movePlaceholder:"Move selected images to...",
+    moveSelected:"Move Selected",
+    folderPrompt:"Enter a new folder name:",
+    renamePrompt:"Enter the new folder name:",
+    folderNameRequired:"Folder name cannot be empty.",
+    folderExists:"A folder with this name already exists.",
+    folderCreated:"Folder created successfully.",
+    folderRenamed:"Folder renamed successfully.",
+    folderDeleted:"Folder and all images inside it were successfully deleted.",
+    folderDeleteConfirmStart:"Are you sure you want to delete the folder",
+    folderDeleteConfirmEnd:"All images inside this folder will be permanently deleted from ImageKit and Supabase. This action cannot be undone.",
+    folderDeleteFailed:"The folder was not fully deleted. Images that failed to delete remain in the folder.",
+    folderLoadError:"Failed to load folders:",
+    folderSaveError:"Failed to save folder:",
+    noFolders:"No folders yet. Create a folder to start organizing images.",
+    folderCount:"images",
+    moveSuccess:"images moved successfully.",
+    moveError:"Failed to move images:",
+    chooseFolder:"Please choose a destination folder.",
+    selectedNone:"No images selected.",
+    folderAll:"All Files",
+    folderEmpty:"This folder has no images yet."
+}
 };
 
 let currentLanguage = localStorage.getItem("felcra_language") || "ms";
-
-if(!translations[currentLanguage]){
-    currentLanguage = "ms";
-}
+if(!translations[currentLanguage]) currentLanguage = "ms";
 
 function t(key){
     return translations[currentLanguage][key] || key;
@@ -1122,13 +1067,9 @@ function applyLanguage(){
         }
     });
 
-    languageToggle.textContent =
-        currentLanguage === "ms" ? "EN" : "BM";
-
+    languageToggle.textContent = currentLanguage === "ms" ? "EN" : "BM";
     languageToggle.title = t("languageLabel");
-
     searchInput.placeholder = t("searchPlaceholder");
-
     uploadButton.textContent = t("upload");
 
     updateSelectionUI();
@@ -1143,24 +1084,14 @@ languageToggle.addEventListener("click",()=>{
 });
 
 /* SIDEBAR */
-function openSidebarOnPageLoad(){
-    document.body.classList.remove("sidebar-hidden");
-    sidebarToggle.setAttribute("aria-expanded","true");
-    localStorage.setItem("felcra_sidebar","open");
-}
-
 function setSidebarState(isHidden){
     document.body.classList.toggle("sidebar-hidden",isHidden);
+    sidebarToggle.setAttribute("aria-expanded",String(!isHidden));
+    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
+}
 
-    sidebarToggle.setAttribute(
-        "aria-expanded",
-        String(!isHidden)
-    );
-
-    localStorage.setItem(
-        "felcra_sidebar",
-        isHidden ? "hidden" : "open"
-    );
+function openSidebarOnPageLoad(){
+    setSidebarState(false);
 }
 
 sidebarToggle.addEventListener("click",()=>{
@@ -1174,25 +1105,18 @@ sidebarOverlay.addEventListener("click",()=>{
 
 openSidebarOnPageLoad();
 
-/* DARK MODE */
+/* THEME */
 function applyTheme(theme){
     document.body.classList.toggle("dark-mode",theme === "dark");
-
     themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-
-    themeToggle.title = theme === "dark"
-        ? t("themeLight")
-        : t("themeDark");
-
+    themeToggle.title = theme === "dark" ? t("themeLight") : t("themeDark");
     localStorage.setItem("felcra_theme",theme);
 }
 
 applyTheme(localStorage.getItem("felcra_theme") || "light");
 
 themeToggle.addEventListener("click",()=>{
-    const current = document.body.classList.contains("dark-mode")
-        ? "dark" : "light";
-
+    const current = document.body.classList.contains("dark-mode") ? "dark" : "light";
     applyTheme(current === "dark" ? "light" : "dark");
 });
 
@@ -1232,9 +1156,7 @@ async function getImageKitAuth(){
         }
     );
 
-    if(error){
-        throw new Error(t("imagekitAuthError")+" "+error.message);
-    }
+    if(error) throw new Error(t("imagekitAuthError")+" "+error.message);
 
     if(!data?.token || !data?.signature || !data?.publicKey){
         throw new Error(data?.error || t("imagekitIncomplete"));
@@ -1243,7 +1165,7 @@ async function getImageKitAuth(){
     return data;
 }
 
-/* LOAD IMAGES AND FOLDERS SAFELY */
+/* LOAD DATA */
 async function loadImages(){
     try{
         await getSession();
@@ -1276,9 +1198,7 @@ async function loadImages(){
         renderFolders();
         renderGallery();
 
-        if(!folderSchemaAvailable){
-            showStatus(t("folderSchemaMissing"));
-        }
+        if(!folderSchemaAvailable) showStatus(t("folderSchemaMissing"));
 
     }catch(error){
         console.error(error);
@@ -1286,33 +1206,18 @@ async function loadImages(){
     }
 }
 
-async function reloadFolderData(){
-    const {data,error} = await supabase
-        .from("media_folders")
-        .select("*")
-        .order("name",{ascending:true});
-
-    if(error) throw error;
-
-    folders = data || [];
-    renderFolders();
-}
-
 function getVisibleImages(){
     const search = searchInput.value.toLowerCase().trim();
 
     return images.filter(item=>{
         const inFolder = !currentFolderId || item.folder_id === currentFolderId;
-
-        return inFolder &&
-            (item.name || "").toLowerCase().includes(search);
+        return inFolder && (item.name || "").toLowerCase().includes(search);
     });
 }
 
 /* FOLDER UI */
 function renderFolders(){
     folderList.innerHTML = "";
-
     allFilesButton.classList.toggle("active",!currentFolderId);
 
     const currentFolder = folders.find(folder=>folder.id === currentFolderId);
@@ -1332,15 +1237,12 @@ function renderFolders(){
     }else{
         folders.forEach(folder=>{
             const chip = document.createElement("button");
-
             chip.type = "button";
-            chip.className = "folder-chip" +
-                (folder.id === currentFolderId ? " active" : "");
+            chip.className = "folder-chip" + (folder.id === currentFolderId ? " active" : "");
 
             const count = images.filter(item=>item.folder_id === folder.id).length;
 
             chip.innerHTML = `<span>📁</span><span class="folder-name"></span><small>${count} ${t("folderCount")}</small>`;
-
             chip.querySelector(".folder-name").textContent = folder.name;
 
             chip.addEventListener("click",()=>{
@@ -1373,20 +1275,16 @@ function renderFolders(){
         moveFolderSelect.append(option);
     });
 
-    moveSelectedButton.disabled =
-        selectedIds.size === 0 || isFolderBusy || isBulkDeleting;
+    moveSelectedButton.disabled = selectedIds.size === 0 || isFolderBusy || isBulkDeleting;
 }
 
 function escapeHtml(value){
     return String(value ?? "").replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     }[char]));
 }
 
+/* CREATE FOLDER */
 async function createFolder(){
     if(!folderSchemaAvailable){
         showStatus(t("folderSchemaMissing"));
@@ -1394,7 +1292,6 @@ async function createFolder(){
     }
 
     const name = prompt(t("folderPrompt"));
-
     if(name === null) return;
 
     const cleanName = name.trim();
@@ -1416,36 +1313,30 @@ async function createFolder(){
         const session = await getSession();
 
         const {data,error} = await supabase.from("media_folders")
-            .insert({
-                name:cleanName,
-                created_by:session.user.id
-            })
-            .select()
-            .single();
+            .insert({name:cleanName,created_by:session.user.id})
+            .select().single();
 
         if(error) throw error;
 
         folders.push(data);
         folders.sort((a,b)=>a.name.localeCompare(b.name));
-
         currentFolderId = data.id;
         selectedIds.clear();
 
         renderFolders();
         renderGallery();
-
         showStatus(t("folderCreated"));
 
     }catch(error){
         console.error(error);
         showStatus(t("folderSaveError")+" "+error.message);
-
     }finally{
         isFolderBusy = false;
         renderFolders();
     }
 }
 
+/* RENAME FOLDER */
 async function renameCurrentFolder(){
     if(!folderSchemaAvailable){
         showStatus(t("folderSchemaMissing"));
@@ -1453,11 +1344,9 @@ async function renameCurrentFolder(){
     }
 
     const folder = folders.find(item=>item.id === currentFolderId);
-
     if(!folder) return;
 
     const name = prompt(t("renamePrompt"),folder.name);
-
     if(name === null) return;
 
     const cleanName = name.trim();
@@ -1467,10 +1356,8 @@ async function renameCurrentFolder(){
         return;
     }
 
-    if(folders.some(item=>
-        item.id !== folder.id &&
-        item.name.toLowerCase() === cleanName.toLowerCase()
-    )){
+    if(folders.some(item=>item.id !== folder.id &&
+        item.name.toLowerCase() === cleanName.toLowerCase())){
         alert(t("folderExists"));
         return;
     }
@@ -1480,35 +1367,29 @@ async function renameCurrentFolder(){
 
     try{
         const {error} = await supabase.from("media_folders")
-            .update({name:cleanName})
-            .eq("id",folder.id);
+            .update({name:cleanName}).eq("id",folder.id);
 
         if(error) throw error;
 
         folder.name = cleanName;
-
         renderFolders();
         showStatus(t("folderRenamed"));
 
     }catch(error){
         console.error(error);
         showStatus(t("folderSaveError")+" "+error.message);
-
     }finally{
         isFolderBusy = false;
         renderFolders();
     }
 }
 
+/* DELETE FOLDER AND ITS CONTENTS */
 async function deleteCurrentFolder(){
-    if(!folderSchemaAvailable){
-        showStatus(t("folderSchemaMissing"));
-        return;
-    }
+    if(!folderSchemaAvailable || isFolderBusy) return;
 
     const folder = folders.find(item=>item.id === currentFolderId);
-
-    if(!folder || isFolderBusy) return;
+    if(!folder) return;
 
     const contents = images.filter(item=>item.folder_id === folder.id);
 
@@ -1520,7 +1401,6 @@ async function deleteCurrentFolder(){
     if(!confirmed) return;
 
     isFolderBusy = true;
-
     createFolderButton.disabled = true;
     renameFolderButton.disabled = true;
     deleteFolderButton.disabled = true;
@@ -1532,17 +1412,13 @@ async function deleteCurrentFolder(){
     try{
         for(let i=0;i<contents.length;i++){
             const item = contents[i];
-
             showStatus(`${t("deleting")} ${i+1}/${contents.length}: ${item.name}`);
 
             try{
                 await deleteImageFromServer(item);
-
                 images = images.filter(image=>image.id !== item.id);
                 selectedIds.delete(item.id);
-
                 deleted++;
-
             }catch(error){
                 failures.push(`${item.name}: ${error.message}`);
             }
@@ -1552,54 +1428,41 @@ async function deleteCurrentFolder(){
             showStatus(
                 `${t("folderDeleteFailed")}\n${deleted}/${contents.length} ${t("folderCount")} dipadam.\n\n${failures.join("\n")}`
             );
-
             return;
         }
 
-        const {error} = await supabase
-            .from("media_folders")
-            .delete()
-            .eq("id",folder.id);
+        const {error} = await supabase.from("media_folders")
+            .delete().eq("id",folder.id);
 
         if(error) throw error;
 
         folders = folders.filter(item=>item.id !== folder.id);
-
         currentFolderId = null;
         selectedIds.clear();
 
         renderFolders();
         renderGallery();
-
         showStatus(t("folderDeleted"));
 
     }catch(error){
         console.error(error);
         showStatus(t("folderSaveError")+" "+error.message);
-
     }finally{
         isFolderBusy = false;
         createFolderButton.disabled = false;
-
         renderFolders();
         renderGallery();
     }
 }
 
+/* MOVE SELECTED */
 async function moveSelectedImages(){
-    if(!folderSchemaAvailable){
-        showStatus(t("folderSchemaMissing"));
-        return;
-    }
+    if(!folderSchemaAvailable) return;
 
     const destinationValue = moveFolderSelect.value;
+    const destinationId = destinationValue === "__root__" ? null : destinationValue;
 
-    const destinationId =
-        destinationValue === "__root__" ? null : destinationValue;
-
-    const selectedImages = getVisibleImages().filter(item=>
-        selectedIds.has(item.id)
-    );
+    const selectedImages = getVisibleImages().filter(item=>selectedIds.has(item.id));
 
     if(!selectedImages.length){
         alert(t("selectedNone"));
@@ -1621,10 +1484,8 @@ async function moveSelectedImages(){
         for(const item of selectedImages){
             if(item.folder_id === destinationId) continue;
 
-            const {error} = await supabase
-                .from("media_library")
-                .update({folder_id:destinationId})
-                .eq("id",item.id);
+            const {error} = await supabase.from("media_library")
+                .update({folder_id:destinationId}).eq("id",item.id);
 
             if(error){
                 errors.push(`${item.name}: ${error.message}`);
@@ -1649,7 +1510,6 @@ async function moveSelectedImages(){
     }catch(error){
         console.error(error);
         showStatus(t("moveError")+" "+error.message);
-
     }finally{
         isFolderBusy = false;
         renderFolders();
@@ -1660,21 +1520,18 @@ async function moveSelectedImages(){
 createFolderButton.addEventListener("click",createFolder);
 renameFolderButton.addEventListener("click",renameCurrentFolder);
 deleteFolderButton.addEventListener("click",deleteCurrentFolder);
+moveSelectedButton.addEventListener("click",moveSelectedImages);
 
 allFilesButton.addEventListener("click",()=>{
     currentFolderId = null;
     selectedIds.clear();
-
     renderFolders();
     renderGallery();
 });
 
-moveSelectedButton.addEventListener("click",moveSelectedImages);
-
 /* UPLOAD IMAGE */
 async function uploadImage(file){
     const auth = await getImageKitAuth();
-
     const formData = new FormData();
 
     formData.append("file",file);
@@ -1686,13 +1543,10 @@ async function uploadImage(file){
     formData.append("publicKey",auth.publicKey);
     formData.append("useUniqueFileName","true");
 
-    const response = await fetch(
-        "https://upload.imagekit.io/api/v1/files/upload",
-        {
-            method:"POST",
-            body:formData
-        }
-    );
+    const response = await fetch("https://upload.imagekit.io/api/v1/files/upload",{
+        method:"POST",
+        body:formData
+    });
 
     const result = await response.json();
 
@@ -1713,11 +1567,8 @@ async function uploadImage(file){
         mediaRecord.folder_id = currentFolderId;
     }
 
-    const {data,error} = await supabase
-        .from("media_library")
-        .insert(mediaRecord)
-        .select()
-        .single();
+    const {data,error} = await supabase.from("media_library")
+        .insert(mediaRecord).select().single();
 
     if(error){
         throw new Error(t("dbInsertError")+" "+error.message);
@@ -1730,17 +1581,10 @@ async function uploadImage(file){
 async function deleteImageFromServer(item){
     const session = await getSession();
 
-    const {data,error} = await supabase.functions.invoke(
-        "imagekit-delete",
-        {
-            body:{
-                fileId:item.imagekit_file_id
-            },
-            headers:{
-                Authorization:`Bearer ${session.access_token}`
-            }
-        }
-    );
+    const {data,error} = await supabase.functions.invoke("imagekit-delete",{
+        body:{fileId:item.imagekit_file_id},
+        headers:{Authorization:`Bearer ${session.access_token}`}
+    });
 
     if(error){
         let detail = error.message;
@@ -1752,8 +1596,7 @@ async function deleteImageFromServer(item){
                 detail = [
                     responseData.error,
                     responseData.imagekit_status
-                        ? "ImageKit status: "+responseData.imagekit_status
-                        : "",
+                        ? "ImageKit status: "+responseData.imagekit_status : "",
                     responseData.imagekit_detail || "",
                     responseData.database_detail || ""
                 ].filter(Boolean).join(" | ") || detail;
@@ -1789,72 +1632,44 @@ async function deleteImage(item,button){
         selectedIds.delete(item.id);
 
         renderGallery();
-
         showStatus(t("deleteSuccess"));
 
     }catch(error){
         console.error("Delete error:",error);
-
         showStatus(t("deleteError")+" "+error.message);
-
         button.disabled = false;
         button.textContent = t("delete");
     }
 }
 
-/* UPDATE SELECTION BAR */
+/* SELECTION BAR */
 function updateSelectionUI(){
     const visible = getVisibleImages();
-
-    const count = visible.filter(item=>
-        selectedIds.has(item.id)
-    ).length;
-
+    const count = visible.filter(item=>selectedIds.has(item.id)).length;
     const total = visible.length;
     const remaining = Math.max(0,total-count);
 
-    selectionCount.innerHTML =
-        `<strong>${remaining}</strong> ${t("selected")}`;
+    selectionCount.innerHTML = `<strong>${remaining}</strong> ${t("selected")}`;
 
-    deleteSelectedButton.textContent =
-        `${t("deleteSelected")} (${count})`;
+    deleteSelectedButton.textContent = `${t("deleteSelected")} (${count})`;
+    deleteSelectedButton.disabled = count === 0 || isBulkDeleting;
+    clearSelectionButton.disabled = count === 0 || isBulkDeleting;
+    moveSelectedButton.disabled = count === 0 || isBulkDeleting || isFolderBusy;
 
-    deleteSelectedButton.disabled =
-        count === 0 || isBulkDeleting;
+    selectAllCheckbox.checked = total > 0 && count === total;
+    selectAllCheckbox.indeterminate = count > 0 && count < total;
+    selectAllCheckbox.disabled = total === 0 || isBulkDeleting;
 
-    clearSelectionButton.disabled =
-        count === 0 || isBulkDeleting;
-
-    moveSelectedButton.disabled =
-        count === 0 || isBulkDeleting || isFolderBusy;
-
-    selectAllCheckbox.checked =
-        total > 0 && count === total;
-
-    selectAllCheckbox.indeterminate =
-        count > 0 && count < total;
-
-    selectAllCheckbox.disabled =
-        total === 0 || isBulkDeleting;
-
-    selectAllCheckbox.setAttribute(
-        "aria-label",
-        t("selectAllLabel")
-    );
+    selectAllCheckbox.setAttribute("aria-label",t("selectAllLabel"));
 }
 
-/* SELECT ONE IMAGE */
 function toggleImageSelection(itemId,checked){
-    if(checked){
-        selectedIds.add(itemId);
-    }else{
-        selectedIds.delete(itemId);
-    }
+    if(checked) selectedIds.add(itemId);
+    else selectedIds.delete(itemId);
 
     renderGallery();
 }
 
-/* SELECT ALL */
 selectAllCheckbox.addEventListener("change",()=>{
     const visible = getVisibleImages();
 
@@ -1867,7 +1682,6 @@ selectAllCheckbox.addEventListener("change",()=>{
     renderGallery();
 });
 
-/* CLEAR SELECTION */
 clearSelectionButton.addEventListener("click",()=>{
     selectedIds.clear();
     renderGallery();
@@ -1875,9 +1689,7 @@ clearSelectionButton.addEventListener("click",()=>{
 
 /* BULK DELETE */
 deleteSelectedButton.addEventListener("click",async()=>{
-    const selectedImages = images.filter(item=>
-        selectedIds.has(item.id)
-    );
+    const selectedImages = images.filter(item=>selectedIds.has(item.id));
 
     if(!selectedImages.length || isBulkDeleting) return;
 
@@ -1892,7 +1704,6 @@ deleteSelectedButton.addEventListener("click",async()=>{
 
     const total = selectedImages.length;
     let success = 0;
-
     const errors = [];
 
     updateSelectionUI();
@@ -1901,17 +1712,13 @@ deleteSelectedButton.addEventListener("click",async()=>{
         for(let i=0;i<selectedImages.length;i++){
             const item = selectedImages[i];
 
-            deleteSelectedButton.textContent =
-                `${t("deleteProgress")} ${i+1}/${total}...`;
+            deleteSelectedButton.textContent = `${t("deleteProgress")} ${i+1}/${total}...`;
 
             try{
                 await deleteImageFromServer(item);
-
                 images = images.filter(image=>image.id !== item.id);
                 selectedIds.delete(item.id);
-
                 success++;
-
                 renderGallery();
 
             }catch(error){
@@ -1919,11 +1726,9 @@ deleteSelectedButton.addEventListener("click",async()=>{
                 errors.push(item.name+": "+error.message);
             }
         }
-
     }finally{
         isBulkDeleting = false;
         uploadButton.disabled = false;
-
         renderGallery();
     }
 
@@ -1932,16 +1737,13 @@ deleteSelectedButton.addEventListener("click",async()=>{
             `${success} ${t("bulkPartial")} ${total} ${t("selected")}.\n\n${t("bulkFailed")}\n${errors.join("\n")}`
         );
     }else{
-        showStatus(
-            `${t("bulkSuccess")} ${success} ${t("bulkDeleted")}`
-        );
+        showStatus(`${t("bulkSuccess")} ${success} ${t("bulkDeleted")}`);
     }
 });
 
 /* RENDER GALLERY */
 function renderGallery(){
     const filtered = getVisibleImages();
-
     gallery.innerHTML = "";
 
     if(!filtered.length){
@@ -1949,24 +1751,20 @@ function renderGallery(){
         empty.className = "empty";
 
         const heading = document.createElement("h3");
-
         heading.textContent = searchInput.value.trim()
             ? t("noSearchResults")
             : (currentFolderId ? t("folderEmpty") : t("noImages"));
 
         const description = document.createElement("p");
-
         description.textContent =
             !searchInput.value.trim() && !currentFolderId
-                ? t("noImagesDescription")
-                : "";
+                ? t("noImagesDescription") : "";
 
         empty.append(heading,description);
         gallery.append(empty);
 
         updateSelectionUI();
         renderFolders();
-
         return;
     }
 
@@ -1975,27 +1773,20 @@ function renderGallery(){
         card.className = "image-card";
 
         const isSelected = selectedIds.has(item.id);
-
         if(isSelected) card.classList.add("selected");
 
         const checkbox = document.createElement("input");
-
         checkbox.type = "checkbox";
         checkbox.className = "image-checkbox";
         checkbox.checked = isSelected;
         checkbox.disabled = isBulkDeleting || isFolderBusy;
-
-        checkbox.setAttribute(
-            "aria-label",
-            `${t("imageLabel")} ${item.name}`
-        );
+        checkbox.setAttribute("aria-label",`${t("imageLabel")} ${item.name}`);
 
         checkbox.addEventListener("change",()=>{
             toggleImageSelection(item.id,checkbox.checked);
         });
 
         const img = document.createElement("img");
-
         img.src = item.url;
         img.alt = item.name || "";
         img.loading = "lazy";
@@ -2007,24 +1798,20 @@ function renderGallery(){
         name.textContent = item.name || "";
 
         const date = document.createElement("small");
-
         date.textContent = item.created_at
             ? new Date(item.created_at).toLocaleDateString(
                 currentLanguage === "ms" ? "ms-MY" : "en-GB"
-            )
-            : "";
+            ) : "";
 
         const actions = document.createElement("div");
         actions.className = "actions";
 
         const copy = document.createElement("button");
-
         copy.textContent = t("copy");
 
         copy.onclick = async()=>{
             try{
                 await navigator.clipboard.writeText(item.url);
-
                 copy.textContent = t("copied");
 
                 setTimeout(()=>{
@@ -2037,7 +1824,6 @@ function renderGallery(){
         };
 
         const del = document.createElement("button");
-
         del.className = "delete";
         del.textContent = t("delete");
         del.disabled = isBulkDeleting || isFolderBusy;
@@ -2046,7 +1832,6 @@ function renderGallery(){
         actions.append(copy,del);
         info.append(name,date,actions);
         card.append(checkbox,img,info);
-
         gallery.append(card);
     });
 
@@ -2055,17 +1840,13 @@ function renderGallery(){
 }
 
 /* UPLOAD EVENTS */
-uploadButton.addEventListener("click",()=>{
-    fileInput.click();
-});
+uploadButton.addEventListener("click",()=>fileInput.click());
 
 fileInput.addEventListener("change",async()=>{
     const files = Array.from(fileInput.files || []);
-
     if(!files.length) return;
 
     hideStatus();
-
     uploadButton.disabled = true;
     uploadButton.textContent = t("uploading");
 
@@ -2080,10 +1861,8 @@ fileInput.addEventListener("change",async()=>{
 
         try{
             const saved = await uploadImage(file);
-
             images.unshift(saved);
             success++;
-
             renderGallery();
 
         }catch(error){
@@ -2097,18 +1876,14 @@ fileInput.addEventListener("change",async()=>{
     fileInput.value = "";
 
     if(errors.length){
-        showStatus(
-            `${success} ${t("uploadPartial")} ${errors.join(" | ")}`
-        );
+        showStatus(`${success} ${t("uploadPartial")} ${errors.join(" | ")}`);
     }else{
         showStatus(`${success} ${t("uploadSuccess")}`);
     }
 });
 
 /* SEARCH */
-searchInput.addEventListener("input",()=>{
-    renderGallery();
-});
+searchInput.addEventListener("input",renderGallery);
 
 /* LOGOUT */
 logoutButton.addEventListener("click",async(event)=>{
@@ -2119,10 +1894,7 @@ logoutButton.addEventListener("click",async(event)=>{
     logoutButton.style.pointerEvents = "none";
 
     const label = logoutButton.querySelector("[data-i18n]");
-
-    if(label){
-        label.textContent = t("loggingOut");
-    }
+    if(label) label.textContent = t("loggingOut");
 
     try{
         await supabase.auth.signOut({scope:"local"});
@@ -2141,6 +1913,5 @@ applyLanguage();
 await loadImages();
 
 </script>
-
 </body>
 </html>
