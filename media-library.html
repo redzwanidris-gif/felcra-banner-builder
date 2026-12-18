@@ -7,41 +7,35 @@
 <title>Media Library | FELCRA Banner Builder</title>
 
 <style>
-*{box-sizing:border-box}
+* { box-sizing:border-box; }
 
-:root{
+:root {
     color-scheme:light;
-    --page-bg:#f5f6f8;
+    --page-bg:#f4f7f5;
+    --text:#24352e;
     --surface:#ffffff;
-    --text:#20242c;
-    --muted:#858b96;
-    --border:#e7e9ee;
-    --field:#ffffff;
-    --soft:#f1f3f6;
-    --navy:#233c68;
-    --navy-hover:#192e53;
-    --sidebar:#151a23;
-    --sidebar-text:#c4cad5;
-    --shadow:0 3px 14px rgba(20,30,50,.045);
+    --border:#e5ebe7;
+    --muted:#78877f;
+    --field-bg:#ffffff;
+    --soft:#e8f2ec;
+    --empty-bg:#ffffff;
+    --shadow:0 2px 12px #153d3210;
 }
 
-body.dark-mode{
+body.dark-mode {
     color-scheme:dark;
-    --page-bg:#11151c;
-    --surface:#1b222d;
-    --text:#e8ebf1;
-    --muted:#9ba5b4;
-    --border:#303947;
-    --field:#171e28;
-    --soft:#252e3b;
-    --navy:#5879b4;
-    --navy-hover:#48699f;
-    --sidebar:#10141c;
-    --sidebar-text:#c4cad5;
-    --shadow:0 3px 14px rgba(0,0,0,.15);
+    --page-bg:#111b18;
+    --text:#e4eee8;
+    --surface:#1c2b25;
+    --border:#34473d;
+    --muted:#a0b2a8;
+    --field-bg:#15231c;
+    --soft:#293d32;
+    --empty-bg:#1c2b25;
+    --shadow:0 2px 12px #00000025;
 }
 
-body{
+body {
     margin:0;
     font-family:Arial,sans-serif;
     background:var(--page-bg);
@@ -50,437 +44,415 @@ body{
 }
 
 /* SIDEBAR */
-.sidebar{
-    width:255px;
-    background:var(--sidebar);
+.sidebar {
+    width:245px;
+    background:#123d32;
     color:white;
     position:fixed;
     inset:0 auto 0 0;
-    padding:27px 17px;
+    padding:28px 18px;
     z-index:1000;
     overflow-y:auto;
     transition:transform .3s ease;
 }
 
-.logo{
-    font-size:20px;
+.logo {
+    font-size:21px;
     font-weight:bold;
+    margin-bottom:42px;
     line-height:1.5;
-    padding:0 12px;
-    margin-bottom:35px;
-    letter-spacing:-.4px;
 }
 
-.logo span{
-    display:block;
-    color:#91a9d2;
-    font-size:12px;
-    font-weight:normal;
-    letter-spacing:.4px;
-}
+.logo span { color:#9bd2ae; }
 
-.menu-label{
-    color:#778397;
+.menu-label {
+    color:#83ad99;
     font-size:10px;
     font-weight:bold;
-    letter-spacing:1.1px;
-    padding:19px 13px 9px;
+    letter-spacing:1px;
+    padding:18px 14px 8px;
 }
 
-.menu a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    color:var(--sidebar-text);
+.menu a {
+    display:block;
+    color:#dce9e2;
     text-decoration:none;
-    padding:12px 13px;
-    border-radius:7px;
-    margin-bottom:5px;
-    font-size:13px;
-    transition:.2s;
+    padding:14px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-size:14px;
 }
 
-.menu a .nav-icon{
-    width:19px;
-    text-align:center;
-    font-size:16px;
-    flex-shrink:0;
-}
-
-.menu a:hover{
-    background:#252d3a;
+.menu a.active,
+.menu a:hover {
+    background:#24634e;
     color:white;
 }
 
-.menu a.active{
-    background:#263d65;
-    color:white;
-}
-
-.menu a.logout:hover{
-    background:#492c32;
-    color:#ffb7b7;
-}
-
-.sidebar-footer{
-    margin:30px 12px 0;
-    padding-top:17px;
-    border-top:1px solid #303744;
-    color:#778397;
-    font-size:10px;
-    line-height:1.7;
-}
-
-body.sidebar-hidden .sidebar{
+body.sidebar-hidden .sidebar {
     transform:translateX(-100%);
 }
 
-.sidebar-overlay{display:none}
+.sidebar-overlay { display:none; }
 
 /* MAIN */
-.main{
-    margin-left:255px;
-    padding:30px 38px;
+.main {
+    margin-left:245px;
+    padding:30px 35px;
     min-height:100vh;
     transition:margin-left .3s ease;
 }
 
-body.sidebar-hidden .main{margin-left:0}
+body.sidebar-hidden .main { margin-left:0; }
 
 /* TOPBAR */
-.topbar{
+.topbar {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:18px;
+    gap:15px;
     flex-wrap:wrap;
-    margin-bottom:30px;
+    margin-bottom:28px;
 }
 
-.topbar-left{
+.topbar-left {
     display:flex;
     align-items:center;
-    gap:17px;
+    gap:18px;
 }
 
-.topbar h1{
-    margin:0 0 7px;
-    font-size:25px;
-    letter-spacing:-.5px;
+.topbar h1 {
+    margin:0 0 8px;
+    font-size:27px;
 }
 
-.subtitle{
-    color:var(--muted);
-    font-size:13px;
+.muted { color:var(--muted); }
+
+.toggle-btn {
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:9px;
+    background:var(--surface);
+    color:#176b50;
+    font-size:23px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    flex-shrink:0;
 }
 
-.toggle-btn,
-.utility-btn{
-    width:40px;
-    height:40px;
+.toggle-btn:hover { background:var(--soft); }
+
+.topbar-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.theme-btn {
+    width:42px;
+    height:42px;
     border:1px solid var(--border);
-    border-radius:8px;
+    border-radius:9px;
     background:var(--surface);
     color:var(--text);
     cursor:pointer;
-    font-size:18px;
+    font-size:19px;
     box-shadow:var(--shadow);
 }
 
-.toggle-btn:hover,
-.utility-btn:hover{
-    background:var(--soft);
-}
+.theme-btn:hover { background:var(--soft); }
 
-.topbar-actions{
-    display:flex;
-    align-items:center;
-    gap:9px;
-}
-
-.language-btn{
-    width:auto;
-    min-width:43px;
-    padding:0 10px;
-    font-size:12px;
-    font-weight:bold;
-}
-
-.btn{
-    background:var(--navy);
+/* BUTTON */
+.btn {
+    background:#176b50;
     color:white;
     border:0;
-    border-radius:7px;
-    padding:12px 17px;
+    border-radius:8px;
+    padding:13px 18px;
     cursor:pointer;
-    font-size:13px;
-    font-weight:bold;
-    transition:.2s;
+    font-size:14px;
 }
 
-.btn:hover{background:var(--navy-hover)}
+.btn:hover { background:#12563f; }
 
-.btn:disabled{
-    opacity:.55;
+.btn:disabled {
+    opacity:.6;
     cursor:wait;
 }
 
-/* PAGE HEADER */
-.page-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:20px;
+.btn-delete {
+    background:#b42318;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    cursor:pointer;
+    font-size:13px;
 }
 
-.heading-title{
-    font-size:16px;
-    font-weight:bold;
-    margin-bottom:5px;
+.btn-delete:hover { background:#912018; }
+
+.btn-delete:disabled {
+    opacity:.45;
+    cursor:not-allowed;
 }
 
-.heading-description{
-    color:var(--muted);
-    font-size:12px;
+.btn-select {
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:11px 16px;
+    cursor:pointer;
+    font-size:13px;
 }
+
+.btn-select:hover { background:var(--soft); }
 
 /* TOOLBAR */
-.toolbar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    padding:16px;
+.toolbar {
     background:var(--surface);
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:18px;
     border:1px solid var(--border);
-    border-radius:10px;
-    margin-bottom:20px;
-    box-shadow:var(--shadow);
 }
 
-.search-wrap{
-    position:relative;
-    flex:1;
-    max-width:430px;
-}
-
-.search-icon{
-    position:absolute;
-    left:13px;
-    top:50%;
-    transform:translateY(-50%);
-    color:var(--muted);
-    font-size:15px;
-}
-
-input[type="search"]{
+input[type="search"] {
     width:100%;
-    padding:12px 13px 12px 38px;
+    padding:13px;
     border:1px solid var(--border);
-    border-radius:7px;
-    background:var(--field);
+    border-radius:8px;
+    background:var(--field-bg);
     color:var(--text);
-    font-size:13px;
+    font-size:14px;
     outline:none;
 }
 
-input[type="search"]:focus{
-    border-color:var(--navy);
+input[type="search"]:focus {
+    border-color:#23845f;
 }
 
-.image-count{
+/* BULK ACTIONS */
+.selection-toolbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:20px;
+    padding:14px 16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.selection-left,
+.selection-right {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.selection-label {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.selection-count {
     color:var(--muted);
-    font-size:12px;
-    white-space:nowrap;
+    font-size:13px;
+}
+
+.selection-count strong {
+    color:var(--text);
+}
+
+/* CHECKBOX */
+.image-checkbox,
+#selectAllCheckbox {
+    width:19px;
+    height:19px;
+    accent-color:#176b50;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.image-checkbox {
+    position:absolute;
+    top:12px;
+    left:12px;
+    z-index:2;
+}
+
+.select-all-label {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    cursor:pointer;
 }
 
 /* STATUS */
-.status{
+.status {
     display:none;
     margin-bottom:18px;
-    padding:13px 16px;
+    padding:14px 16px;
     background:var(--surface);
     border:1px solid var(--border);
-    border-left:4px solid var(--navy);
-    border-radius:7px;
+    border-radius:8px;
     overflow-wrap:anywhere;
     white-space:pre-wrap;
     line-height:1.6;
-    font-size:13px;
 }
-
-.status.success{border-left-color:#315d91}
-.status.error{border-left-color:#c34d4d}
 
 /* GALLERY */
-.gallery{
+.gallery {
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:17px;
+    gap:18px;
 }
 
-.image-card{
+.image-card {
+    position:relative;
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:9px;
+    border-radius:12px;
     overflow:hidden;
     box-shadow:var(--shadow);
     min-width:0;
-    transition:transform .2s,box-shadow .2s;
+    transition:border-color .15s,box-shadow .15s;
 }
 
-.image-card:hover{
-    transform:translateY(-2px);
-    box-shadow:0 7px 20px rgba(20,30,50,.09);
+.image-card.selected {
+    border:2px solid #176b50;
+    box-shadow:0 0 0 2px #176b5020;
 }
 
-.image-preview{
-    position:relative;
-    background:var(--soft);
-    overflow:hidden;
-}
-
-.image-card img{
+.image-card img {
     width:100%;
-    height:175px;
+    height:180px;
     object-fit:cover;
     display:block;
+    background:var(--soft);
 }
 
-.image-info{padding:13px}
+.image-info { padding:14px; }
 
-.image-info strong{
+.image-info strong {
     display:block;
     overflow-wrap:anywhere;
     margin-bottom:7px;
-    font-size:13px;
-    font-weight:bold;
-    line-height:1.5;
+    font-size:14px;
 }
 
-.image-info small{
+.image-info small {
     color:var(--muted);
-    font-size:11px;
+    font-size:12px;
 }
 
-.actions{
+.actions {
     display:flex;
     gap:7px;
     margin-top:13px;
 }
 
-.actions button{
+.actions button {
     flex:1;
-    border:1px solid var(--border);
-    padding:9px 7px;
+    border:0;
+    padding:9px 8px;
     border-radius:6px;
     cursor:pointer;
     background:var(--soft);
-    color:var(--text);
-    font-size:11px;
-    font-weight:bold;
+    color:#176b50;
+    font-size:12px;
 }
 
-.actions button:hover{border-color:var(--navy)}
-
-.actions button.delete{
-    background:transparent;
-    color:#c34d4d;
-    border-color:#efdada;
+.actions button.delete {
+    background:#fde9e7;
+    color:#b42318;
 }
 
-body.dark-mode .actions button.delete{
-    border-color:#563b40;
+body.dark-mode .actions button.delete {
+    background:#492c2a;
     color:#ffaaa2;
 }
 
-.actions button:disabled{
+.actions button:disabled {
     opacity:.5;
     cursor:wait;
 }
 
 /* EMPTY */
-.empty{
+.empty {
     grid-column:1/-1;
-    background:var(--surface);
-    border:1px dashed var(--border);
-    padding:65px 20px;
+    background:var(--empty-bg);
+    border:1px solid var(--border);
+    padding:55px 20px;
     text-align:center;
-    border-radius:10px;
+    border-radius:12px;
     color:var(--muted);
 }
 
-.empty-icon{
-    font-size:35px;
-    margin-bottom:13px;
-}
-
-.empty h3{
-    color:var(--text);
-    font-size:15px;
-    margin:0 0 8px;
-}
-
-.empty p{
-    font-size:12px;
-    margin:0;
-    line-height:1.6;
-}
+.empty h3 { color:var(--text); }
 
 /* RESPONSIVE */
-@media(max-width:1200px){
-    .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px) {
+    .gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
-@media(max-width:950px){
-    .sidebar{width:255px}
+@media(max-width:850px) {
+    .sidebar { width:245px; }
 
-    body:not(.sidebar-hidden) .sidebar{
+    body:not(.sidebar-hidden) .sidebar {
         transform:translateX(0);
     }
 
-    body:not(.sidebar-hidden) .sidebar-overlay{
+    body:not(.sidebar-hidden) .sidebar-overlay {
         display:block;
         position:fixed;
         inset:0;
-        background:#0007;
+        background:#0006;
         z-index:900;
     }
 
-    .main{
+    .main {
         margin-left:0;
-        padding:24px;
+        padding:22px;
     }
 
-    body.sidebar-hidden .main{margin-left:0}
+    body.sidebar-hidden .main { margin-left:0; }
 }
 
-@media(max-width:650px){
-    .main{padding:18px}
+@media(max-width:600px) {
+    .main { padding:18px; }
 
-    .gallery{
+    .gallery {
         grid-template-columns:repeat(2,minmax(0,1fr));
         gap:12px;
     }
 
-    .image-card img{height:140px}
+    .image-card img { height:140px; }
 
-    .topbar h1{font-size:21px}
+    .topbar h1 { font-size:22px; }
 
-    .toolbar{
-        align-items:stretch;
+    .selection-toolbar {
+        align-items:flex-start;
         flex-direction:column;
     }
 
-    .search-wrap{max-width:none}
+    .selection-right { width:100%; }
+
+    .selection-right button { flex:1; }
 }
 
-@media(max-width:390px){
-    .gallery{grid-template-columns:1fr}
-    .image-card img{height:190px}
-    .topbar-actions{width:100%}
+@media(max-width:380px) {
+    .gallery { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -490,80 +462,24 @@ body.dark-mode .actions button.delete{
 <!-- SIDEBAR -->
 <aside class="sidebar">
     <div class="logo">
-        FELCRA
-        <span>Banner Builder</span>
+        FELCRA <span>Banner Builder</span>
     </div>
 
     <nav class="menu">
+        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
 
-        <a href="dashboard.html">
-            <span class="nav-icon">▦</span>
-            <span data-i18n="dashboard">Dashboard</span>
-        </a>
+        <div class="menu-label">PENGURUSAN MEDIA</div>
 
-        <div class="menu-label" data-i18n="galleryManagement">
-            GALLERY MANAGEMENT
-        </div>
+        <a href="media-library.html" class="active">▣ &nbsp; Media Library</a>
+        <a href="banners/builder.html">▤ &nbsp; Banner Builder</a>
+        <a href="slideshow/index.html">▧ &nbsp; Slideshow Template</a>
 
-        <a href="slideshow/projects.html">
-            <span class="nav-icon">▤</span>
-            <span data-i18n="allGalleries">All Galleries</span>
-        </a>
+        <div class="menu-label">PENTADBIRAN</div>
 
-        <a href="slideshow/index.html">
-            <span class="nav-icon">＋</span>
-            <span data-i18n="createGallery">Create New Gallery</span>
-        </a>
-
-        <a href="media-library.html" class="active">
-            <span class="nav-icon">▧</span>
-            <span data-i18n="mediaLibrary">Media Library</span>
-        </a>
-
-        <div class="menu-label" data-i18n="designTools">
-            DESIGN TOOLS
-        </div>
-
-        <a href="banners/builder.html">
-            <span class="nav-icon">▤</span>
-            <span data-i18n="bannerBuilder">Banner Builder</span>
-        </a>
-
-        <a href="slideshow/editor.html">
-            <span class="nav-icon">▣</span>
-            <span data-i18n="slideshowEditor">Slideshow Editor</span>
-        </a>
-
-        <a href="embed-generator.html">
-            <span class="nav-icon">⌘</span>
-            <span data-i18n="embedGenerator">HTML Embed Generator</span>
-        </a>
-
-        <div class="menu-label" data-i18n="administration">
-            ADMINISTRATION
-        </div>
-
-        <a href="#" onclick="return false;">
-            <span class="nav-icon">♙</span>
-            <span data-i18n="userManagement">User Management</span>
-        </a>
-
-        <a href="#" onclick="return false;">
-            <span class="nav-icon">⚙</span>
-            <span data-i18n="settings">Settings</span>
-        </a>
-
-        <a href="#" class="logout" id="logoutButton">
-            <span class="nav-icon">↪</span>
-            <span data-i18n="logout">Log Out</span>
-        </a>
-
+        <a href="#">♙ &nbsp; Pengurusan Pengguna</a>
+        <a href="#">⚙ &nbsp; Tetapan</a>
+        <a href="#" id="logoutButton">↪ &nbsp; Log Keluar</a>
     </nav>
-
-    <div class="sidebar-footer">
-        FELCRA Banner Builder<br>
-        <span data-i18n="systemVersion">Content Management System</span>
-    </div>
 </aside>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -571,68 +487,63 @@ body.dark-mode .actions button.delete{
 <!-- MAIN -->
 <main class="main">
 
-    <!-- TOPBAR -->
     <div class="topbar">
-
         <div class="topbar-left">
             <button class="toggle-btn" id="sidebarToggle"
-                aria-label="Toggle sidebar"
+                aria-label="Buka atau tutup sidebar"
                 aria-expanded="true">☰</button>
 
             <div>
-                <h1 data-i18n="pageTitle">Media Library</h1>
-                <div class="subtitle" data-i18n="pageSubtitle">
-                    Manage and organise all FELCRA images.
+                <h1>Media Library</h1>
+                <div class="muted">
+                    Simpan dan urus semua gambar banner FELCRA.
                 </div>
             </div>
         </div>
 
         <div class="topbar-actions">
+            <button class="theme-btn" id="themeToggle"
+                title="Tukar tema">🌙</button>
 
-            <button class="utility-btn language-btn"
-                id="languageToggle" title="Change language">EN</button>
+            <button class="btn" id="uploadButton">
+                + Upload Gambar
+            </button>
 
-            <button class="utility-btn"
-                id="themeToggle" title="Toggle dark mode">🌙</button>
-
+            <input type="file" id="fileInput"
+                accept="image/*" multiple hidden>
         </div>
-
     </div>
 
-    <!-- PAGE HEADING -->
-    <div class="page-heading">
-        <div>
-            <div class="heading-title" data-i18n="libraryTitle">
-                Your Media Collection
-            </div>
-            <div class="heading-description" data-i18n="libraryDescription">
-                Upload, search and manage your image collection.
-            </div>
-        </div>
-
-        <button class="btn" id="uploadButton">
-            <span data-i18n="uploadButton">＋ Upload Images</span>
-        </button>
-
-        <input type="file" id="fileInput"
-            accept="image/*" multiple hidden>
-    </div>
-
-    <!-- STATUS -->
     <div class="status" id="status"></div>
 
-    <!-- SEARCH TOOLBAR -->
+    <!-- SEARCH -->
     <div class="toolbar">
+        <input type="search" id="searchInput"
+            placeholder="Cari nama gambar...">
+    </div>
 
-        <div class="search-wrap">
-            <span class="search-icon">⌕</span>
-            <input type="search" id="searchInput"
-                placeholder="Search image name..."
-                data-i18n-placeholder="searchPlaceholder">
+    <!-- BULK SELECTION -->
+    <div class="selection-toolbar">
+
+        <div class="selection-left">
+            <label class="select-all-label">
+                <input type="checkbox" id="selectAllCheckbox">
+                <span>Pilih Semua</span>
+            </label>
+
+            <span class="selection-count" id="selectionCount">
+                0 gambar dipilih
+            </span>
         </div>
 
-        <div class="image-count" id="imageCount">
-            0 images
+        <div class="selection-right">
+            <button class="btn-select" id="clearSelectionButton">
+                Batal Pilihan
+            </button>
+
+            <button class="btn-delete" id="deleteSelectedButton" disabled>
+                Padam Dipilih (0)
+            </button>
         </div>
 
     </div>
@@ -640,8 +551,7 @@ body.dark-mode .actions button.delete{
     <!-- GALLERY -->
     <div class="gallery" id="gallery">
         <div class="empty">
-            <div class="empty-icon">▧</div>
-            <h3 data-i18n="loading">Loading images...</h3>
+            <h3>Memuatkan gambar...</h3>
         </div>
     </div>
 
@@ -663,150 +573,29 @@ const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
 const statusBox = document.getElementById("status");
 const logoutButton = document.getElementById("logoutButton");
-const imageCount = document.getElementById("imageCount");
 
-const sidebarToggle = document.getElementById("sidebarToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-const themeToggle = document.getElementById("themeToggle");
-const languageToggle = document.getElementById("languageToggle");
+const selectAllCheckbox = document.getElementById("selectAllCheckbox");
+const selectionCount = document.getElementById("selectionCount");
+const clearSelectionButton = document.getElementById("clearSelectionButton");
+const deleteSelectedButton = document.getElementById("deleteSelectedButton");
 
-/* LANGUAGE */
-const translations = {
-    ms:{
-        dashboard:"Dashboard",
-        galleryManagement:"PENGURUSAN GALERI",
-        allGalleries:"Semua Galeri",
-        createGallery:"Cipta Galeri Baharu",
-        mediaLibrary:"Media Library",
-        designTools:"ALAT REKA BENTUK",
-        bannerBuilder:"Banner Builder",
-        slideshowEditor:"Editor Slideshow",
-        embedGenerator:"HTML Embed Generator",
-        administration:"PENTADBIRAN",
-        userManagement:"Pengurusan Pengguna",
-        settings:"Tetapan",
-        logout:"Log Keluar",
-        systemVersion:"Sistem Pengurusan Kandungan",
-        pageTitle:"Media Library",
-        pageSubtitle:"Urus dan susun semua gambar FELCRA.",
-        libraryTitle:"Koleksi Media Anda",
-        libraryDescription:"Muat naik, cari dan urus koleksi gambar.",
-        uploadButton:"＋ Upload Gambar",
-        searchPlaceholder:"Cari nama gambar...",
-        loading:"Sedang memuatkan gambar...",
-        noImages:"Belum ada gambar",
-        noImagesDescription:"Tekan Upload Gambar untuk mula membina koleksi media.",
-        noSearchResults:"Tiada gambar ditemui",
-        noSearchDescription:"Cuba gunakan kata carian yang berbeza.",
-        copyUrl:"Salin URL",
-        copied:"Disalin!",
-        delete:"Padam",
-        deleting:"Memadam...",
-        uploadProgress:"SEDANG UPLOAD...",
-        uploadSuccess:"gambar berjaya dimuat naik dan direkod!",
-        uploadPartial:"gambar berjaya. Ralat:",
-        uploadError:"Gagal memuat naik gambar:",
-        deleteConfirm:"Adakah kau pasti mahu memadam gambar",
-        deleteConfirmExtra:"Gambar akan dipadam daripada ImageKit dan Supabase.",
-        deleteSuccess:"Gambar berjaya dipadam daripada ImageKit dan Supabase!",
-        deleteError:"Gagal memadam gambar:",
-        logoutConfirm:"Adakah kau pasti mahu log keluar?",
-        loggingOut:"SEDANG LOG KELUAR...",
-        copiedPrompt:"Salin URL gambar:",
-        images:"gambar",
-        image:"gambar",
-        uploadFailed:"Upload ImageKit gagal.",
-        authFailed:"Pengesahan ImageKit gagal:",
-        loginAgain:"Sila log masuk semula."
-    },
-    en:{
-        dashboard:"Dashboard",
-        galleryManagement:"GALLERY MANAGEMENT",
-        allGalleries:"All Galleries",
-        createGallery:"Create New Gallery",
-        mediaLibrary:"Media Library",
-        designTools:"DESIGN TOOLS",
-        bannerBuilder:"Banner Builder",
-        slideshowEditor:"Slideshow Editor",
-        embedGenerator:"HTML Embed Generator",
-        administration:"ADMINISTRATION",
-        userManagement:"User Management",
-        settings:"Settings",
-        logout:"Log Out",
-        systemVersion:"Content Management System",
-        pageTitle:"Media Library",
-        pageSubtitle:"Manage and organise all FELCRA images.",
-        libraryTitle:"Your Media Collection",
-        libraryDescription:"Upload, search and manage your image collection.",
-        uploadButton:"＋ Upload Images",
-        searchPlaceholder:"Search image name...",
-        loading:"Loading images...",
-        noImages:"No images yet",
-        noImagesDescription:"Select Upload Images to start building your media collection.",
-        noSearchResults:"No images found",
-        noSearchDescription:"Try using a different search keyword.",
-        copyUrl:"Copy URL",
-        copied:"Copied!",
-        delete:"Delete",
-        deleting:"Deleting...",
-        uploadProgress:"UPLOADING...",
-        uploadSuccess:"images uploaded and saved successfully!",
-        uploadPartial:"images uploaded. Errors:",
-        uploadError:"Failed to upload image:",
-        deleteConfirm:"Are you sure you want to delete the image",
-        deleteConfirmExtra:"The image will be deleted from ImageKit and Supabase.",
-        deleteSuccess:"Image successfully deleted from ImageKit and Supabase!",
-        deleteError:"Failed to delete image:",
-        logoutConfirm:"Are you sure you want to log out?",
-        loggingOut:"LOGGING OUT...",
-        copiedPrompt:"Copy image URL:",
-        images:"images",
-        image:"image",
-        uploadFailed:"ImageKit upload failed.",
-        authFailed:"ImageKit authentication failed:",
-        loginAgain:"Please log in again."
-    }
-};
-
-let currentLanguage = localStorage.getItem("felcra_language") || "ms";
-
-function t(key){
-    return translations[currentLanguage][key] || key;
-}
-
-function applyLanguage(){
-    document.documentElement.lang = currentLanguage;
-
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        element.textContent = t(key);
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
-        element.placeholder = t(element.dataset.i18nPlaceholder);
-    });
-
-    languageToggle.textContent = currentLanguage === "ms" ? "EN" : "BM";
-
-    updateImageCount();
-    renderGallery();
-}
-
-languageToggle.addEventListener("click",()=>{
-    currentLanguage = currentLanguage === "ms" ? "en" : "ms";
-    localStorage.setItem("felcra_language",currentLanguage);
-    applyLanguage();
-});
+/* DATA */
+let images = [];
+let selectedIds = new Set();
+let isBulkDeleting = false;
 
 /* SIDEBAR */
-function openSidebarOnPageLoad(){
+const sidebarToggle = document.getElementById("sidebarToggle");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function openSidebarOnPageLoad() {
     document.body.classList.remove("sidebar-hidden");
-    sidebarToggle.setAttribute("aria-expanded","true");
-    localStorage.setItem("felcra_sidebar","open");
+    sidebarToggle.setAttribute("aria-expanded", "true");
+    localStorage.setItem("felcra_sidebar", "open");
 }
 
-function setSidebarState(isHidden){
-    document.body.classList.toggle("sidebar-hidden",isHidden);
+function setSidebarState(isHidden) {
+    document.body.classList.toggle("sidebar-hidden", isHidden);
 
     sidebarToggle.setAttribute(
         "aria-expanded",
@@ -819,125 +608,120 @@ function setSidebarState(isHidden){
     );
 }
 
-sidebarToggle.addEventListener("click",()=>{
+sidebarToggle.addEventListener("click", () => {
     const isHidden = document.body.classList.contains("sidebar-hidden");
     setSidebarState(!isHidden);
 });
 
-sidebarOverlay.addEventListener("click",()=>{
+sidebarOverlay.addEventListener("click", () => {
     setSidebarState(true);
 });
 
 openSidebarOnPageLoad();
 
 /* DARK MODE */
-function applyTheme(theme){
-    document.body.classList.toggle("dark-mode",theme === "dark");
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
 
     themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
 
     themeToggle.title = theme === "dark"
-        ? "Switch to Light Mode"
-        : "Switch to Dark Mode";
+        ? "Tukar ke Light Mode"
+        : "Tukar ke Dark Mode";
 
-    localStorage.setItem("felcra_theme",theme);
+    localStorage.setItem("felcra_theme", theme);
 }
 
 applyTheme(localStorage.getItem("felcra_theme") || "light");
 
-themeToggle.addEventListener("click",()=>{
+themeToggle.addEventListener("click", () => {
     const current = document.body.classList.contains("dark-mode")
         ? "dark" : "light";
 
     applyTheme(current === "dark" ? "light" : "dark");
 });
 
-/* MEDIA DATA */
-let images = [];
-
 /* STATUS */
-function showStatus(message,type="success"){
+function showStatus(message) {
     statusBox.textContent = message;
-    statusBox.className = "status " + type;
     statusBox.style.display = "block";
 }
 
-function updateImageCount(){
-    const count = images.length;
-    imageCount.textContent = `${count} ${t("images")}`;
-}
-
 /* SESSION */
-async function getSession(){
-    const {data,error} = await supabase.auth.getSession();
+async function getSession() {
+    const { data, error } = await supabase.auth.getSession();
 
-    if(error || !data.session){
+    if (error || !data.session) {
         window.location.replace("index.html");
-        throw new Error(t("loginAgain"));
+        throw new Error("Sila log masuk semula.");
     }
 
     return data.session;
 }
 
 /* IMAGEKIT AUTH */
-async function getImageKitAuth(){
+async function getImageKitAuth() {
     const session = await getSession();
 
-    const {data,error} = await supabase.functions.invoke(
+    const { data, error } = await supabase.functions.invoke(
         "imagekit-auth",
         {
-            headers:{
-                Authorization:`Bearer ${session.access_token}`
+            headers: {
+                Authorization: `Bearer ${session.access_token}`
             }
         }
     );
 
-    if(error){
-        throw new Error(t("authFailed") + " " + error.message);
+    if (error) {
+        throw new Error("Pengesahan ImageKit gagal: " + error.message);
     }
 
-    if(!data?.token || !data?.signature || !data?.publicKey){
-        throw new Error(data?.error || "ImageKit authentication details are incomplete.");
+    if (!data?.token || !data?.signature || !data?.publicKey) {
+        throw new Error(data?.error || "Maklumat ImageKit tidak lengkap.");
     }
 
     return data;
 }
 
 /* LOAD IMAGES */
-async function loadImages(){
-    try{
+async function loadImages() {
+    try {
         await getSession();
 
-        const {data,error} = await supabase
+        const { data, error } = await supabase
             .from("media_library")
             .select("*")
-            .order("created_at",{ascending:false});
+            .order("created_at", { ascending: false });
 
-        if(error) throw error;
+        if (error) throw error;
 
         images = data || [];
+        selectedIds.clear();
+
         renderGallery();
 
-    }catch(error){
+    } catch (error) {
         console.error(error);
-        showStatus("Gagal memuatkan gambar: " + error.message,"error");
+        showStatus("Gagal memuatkan gambar: " + error.message);
     }
 }
 
 /* UPLOAD IMAGE */
-async function uploadImage(file){
+async function uploadImage(file) {
     const auth = await getImageKitAuth();
 
     const formData = new FormData();
 
-    formData.append("file",file);
-    formData.append("fileName",file.name);
-    formData.append("folder","/felcra-banner-builder");
-    formData.append("token",auth.token);
-    formData.append("expire",String(auth.expire));
-    formData.append("signature",auth.signature);
-    formData.append("publicKey",auth.publicKey);
-    formData.append("useUniqueFileName","true");
+    formData.append("file", file);
+    formData.append("fileName", file.name);
+    formData.append("folder", "/felcra-banner-builder");
+    formData.append("token", auth.token);
+    formData.append("expire", String(auth.expire));
+    formData.append("signature", auth.signature);
+    formData.append("publicKey", auth.publicKey);
+    formData.append("useUniqueFileName", "true");
 
     const response = await fetch(
         "https://upload.imagekit.io/api/v1/files/upload",
@@ -949,24 +733,24 @@ async function uploadImage(file){
 
     const result = await response.json();
 
-    if(!response.ok){
-        throw new Error(result.message || t("uploadFailed"));
+    if (!response.ok) {
+        throw new Error(result.message || "Upload ImageKit gagal.");
     }
 
     const session = await getSession();
 
-    const {data,error} = await supabase
+    const { data, error } = await supabase
         .from("media_library")
         .insert({
-            imagekit_file_id:result.fileId,
-            name:result.name,
-            url:result.url,
-            created_by:session.user.id
+            imagekit_file_id: result.fileId,
+            name: result.name,
+            url: result.url,
+            created_by: session.user.id
         })
         .select()
         .single();
 
-    if(error){
+    if (error) {
         throw new Error(
             "Gambar sudah masuk ImageKit tetapi gagal direkod dalam Supabase: " +
             error.message
@@ -976,121 +760,256 @@ async function uploadImage(file){
     return data;
 }
 
-/* DELETE IMAGE */
-async function deleteImage(item,button){
-    const confirmed = confirm(
-        `${t("deleteConfirm")} "${item.name}"?\n\n${t("deleteConfirmExtra")}`
+/* DELETE FROM IMAGEKIT + SUPABASE */
+async function deleteImageFromServer(item) {
+    const session = await getSession();
+
+    const { data, error } = await supabase.functions.invoke(
+        "imagekit-delete",
+        {
+            body: {
+                fileId: item.imagekit_file_id
+            },
+            headers: {
+                Authorization: `Bearer ${session.access_token}`
+            }
+        }
     );
 
-    if(!confirmed) return;
+    if (error) {
+        let detail = error.message;
 
-    button.disabled = true;
-    button.textContent = t("deleting");
+        if (error.context && typeof error.context.clone === "function") {
+            try {
+                const responseData = await error.context.clone().json();
 
-    try{
-        const session = await getSession();
+                detail = [
+                    responseData.error,
+                    responseData.imagekit_status
+                        ? "Status ImageKit: " + responseData.imagekit_status
+                        : "",
+                    responseData.imagekit_detail || "",
+                    responseData.database_detail || ""
+                ].filter(Boolean).join(" | ") || detail;
 
-        const {data,error} = await supabase.functions.invoke(
-            "imagekit-delete",
-            {
-                body:{
-                    fileId:item.imagekit_file_id
-                },
-                headers:{
-                    Authorization:`Bearer ${session.access_token}`
-                }
+            } catch (e) {
+                console.error("Gagal membaca respons:", e);
             }
-        );
-
-        if(error){
-            let detail = error.message;
-
-            if(error.context && typeof error.context.clone === "function"){
-                try{
-                    const responseData = await error.context.clone().json();
-
-                    detail = [
-                        responseData.error,
-                        responseData.imagekit_status
-                            ? "Status ImageKit: " + responseData.imagekit_status
-                            : "",
-                        responseData.imagekit_detail || "",
-                        responseData.database_detail || ""
-                    ].filter(Boolean).join(" | ") || detail;
-
-                }catch(e){
-                    console.error("Gagal membaca respons:",e);
-                }
-            }
-
-            throw new Error(detail);
         }
 
-        if(!data?.success){
-            throw new Error(data?.error || "Deletion was unsuccessful.");
-        }
+        throw new Error(detail);
+    }
 
-        images = images.filter(image=>image.id !== item.id);
-
-        renderGallery();
-
-        showStatus(t("deleteSuccess"),"success");
-
-    }catch(error){
-        console.error("Delete error:",error);
-
-        showStatus(t("deleteError") + " " + error.message,"error");
-
-        button.disabled = false;
-        button.textContent = t("delete");
+    if (!data?.success) {
+        throw new Error(data?.error || "Pemadaman tidak berjaya.");
     }
 }
 
+/* SINGLE DELETE */
+async function deleteImage(item, button) {
+    const confirmed = confirm(
+        `Adakah kau pasti mahu memadam gambar "${item.name}"?\n\nGambar akan dipadam daripada ImageKit dan Supabase.`
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Memadam...";
+
+    try {
+        await deleteImageFromServer(item);
+
+        images = images.filter(image => image.id !== item.id);
+        selectedIds.delete(item.id);
+
+        renderGallery();
+
+        showStatus("Gambar berjaya dipadam daripada ImageKit dan Supabase!");
+
+    } catch (error) {
+        console.error("Delete error:", error);
+
+        showStatus("Gagal memadam gambar: " + error.message);
+
+        button.disabled = false;
+        button.textContent = "Padam";
+    }
+}
+
+/* UPDATE SELECTION DISPLAY */
+function updateSelectionUI() {
+    const count = selectedIds.size;
+
+    selectionCount.innerHTML =
+        `<strong>${count}</strong> gambar dipilih`;
+
+    deleteSelectedButton.textContent =
+        `Padam Dipilih (${count})`;
+
+    deleteSelectedButton.disabled =
+        count === 0 || isBulkDeleting;
+
+    clearSelectionButton.disabled =
+        count === 0 || isBulkDeleting;
+
+    const total = images.length;
+
+    selectAllCheckbox.checked =
+        total > 0 && count === total;
+
+    selectAllCheckbox.indeterminate =
+        count > 0 && count < total;
+
+    selectAllCheckbox.disabled =
+        total === 0 || isBulkDeleting;
+}
+
+/* SELECT / UNSELECT ONE IMAGE */
+function toggleImageSelection(itemId, checked) {
+    if (checked) {
+        selectedIds.add(itemId);
+    } else {
+        selectedIds.delete(itemId);
+    }
+
+    renderGallery();
+}
+
+/* SELECT ALL IMAGES */
+selectAllCheckbox.addEventListener("change", () => {
+    if (selectAllCheckbox.checked) {
+        images.forEach(item => selectedIds.add(item.id));
+    } else {
+        selectedIds.clear();
+    }
+
+    renderGallery();
+});
+
+/* CLEAR SELECTION */
+clearSelectionButton.addEventListener("click", () => {
+    selectedIds.clear();
+    renderGallery();
+});
+
+/* BULK DELETE */
+deleteSelectedButton.addEventListener("click", async () => {
+    const selectedImages = images.filter(item =>
+        selectedIds.has(item.id)
+    );
+
+    if (!selectedImages.length || isBulkDeleting) return;
+
+    const confirmed = confirm(
+        `Adakah kau pasti mahu memadam ${selectedImages.length} gambar yang dipilih?\n\nSemua gambar ini akan dipadam daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.`
+    );
+
+    if (!confirmed) return;
+
+    isBulkDeleting = true;
+    uploadButton.disabled = true;
+
+    const total = selectedImages.length;
+    let success = 0;
+    const errors = [];
+
+    updateSelectionUI();
+
+    try {
+        for (let i = 0; i < selectedImages.length; i++) {
+            const item = selectedImages[i];
+
+            deleteSelectedButton.textContent =
+                `Memadam ${i + 1}/${total}...`;
+
+            try {
+                await deleteImageFromServer(item);
+
+                images = images.filter(image => image.id !== item.id);
+                selectedIds.delete(item.id);
+
+                success++;
+
+                renderGallery();
+
+            } catch (error) {
+                console.error("Bulk delete error:", item.name, error);
+
+                errors.push(item.name + ": " + error.message);
+            }
+        }
+
+    } finally {
+        isBulkDeleting = false;
+        uploadButton.disabled = false;
+
+        renderGallery();
+    }
+
+    if (errors.length) {
+        showStatus(
+            `${success} daripada ${total} gambar berjaya dipadam.\n\nGambar yang gagal dipadam:\n${errors.join("\n")}`
+        );
+    } else {
+        showStatus(
+            `Berjaya! ${success} gambar telah dipadam daripada ImageKit dan Supabase.`
+        );
+    }
+});
+
 /* RENDER GALLERY */
-function renderGallery(){
+function renderGallery() {
     const search = searchInput.value.toLowerCase().trim();
 
-    const filtered = images.filter(item=>
+    const filtered = images.filter(item =>
         (item.name || "").toLowerCase().includes(search)
     );
 
     gallery.innerHTML = "";
 
-    updateImageCount();
+    if (!filtered.length) {
+        gallery.innerHTML = `
+            <div class="empty">
+                <h3>Belum ada gambar</h3>
+                <p>Tekan Upload Gambar untuk mula membina koleksi media.</p>
+            </div>`;
 
-    if(!filtered.length){
-        const empty = document.createElement("div");
-        empty.className = "empty";
-
-        const icon = document.createElement("div");
-        icon.className = "empty-icon";
-        icon.textContent = "▧";
-
-        const title = document.createElement("h3");
-        title.textContent = search ? t("noSearchResults") : t("noImages");
-
-        const description = document.createElement("p");
-        description.textContent = search
-            ? t("noSearchDescription")
-            : t("noImagesDescription");
-
-        empty.append(icon,title,description);
-        gallery.append(empty);
+        updateSelectionUI();
         return;
     }
 
-    filtered.forEach(item=>{
+    filtered.forEach(item => {
         const card = document.createElement("div");
         card.className = "image-card";
 
-        const preview = document.createElement("div");
-        preview.className = "image-preview";
+        const isSelected = selectedIds.has(item.id);
 
+        if (isSelected) {
+            card.classList.add("selected");
+        }
+
+        /* CHECKBOX */
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "image-checkbox";
+        checkbox.checked = isSelected;
+        checkbox.disabled = isBulkDeleting;
+        checkbox.setAttribute(
+            "aria-label",
+            "Pilih gambar " + item.name
+        );
+
+        checkbox.addEventListener("change", () => {
+            toggleImageSelection(item.id, checkbox.checked);
+        });
+
+        /* IMAGE */
         const img = document.createElement("img");
         img.src = item.url;
         img.alt = item.name;
         img.loading = "lazy";
 
+        /* INFO */
         const info = document.createElement("div");
         info.className = "image-info";
 
@@ -1099,72 +1018,67 @@ function renderGallery(){
 
         const date = document.createElement("small");
         date.textContent = item.created_at
-            ? new Date(item.created_at).toLocaleDateString(
-                currentLanguage === "ms" ? "ms-MY" : "en-GB"
-              )
+            ? new Date(item.created_at).toLocaleDateString("ms-MY")
             : "";
 
+        /* ACTIONS */
         const actions = document.createElement("div");
         actions.className = "actions";
 
         const copy = document.createElement("button");
-        copy.textContent = t("copyUrl");
+        copy.textContent = "Salin URL";
 
-        copy.onclick = async()=>{
-            try{
+        copy.onclick = async () => {
+            try {
                 await navigator.clipboard.writeText(item.url);
+                copy.textContent = "Disalin!";
 
-                copy.textContent = t("copied");
+                setTimeout(() => {
+                    copy.textContent = "Salin URL";
+                }, 1800);
 
-                setTimeout(()=>{
-                    copy.textContent = t("copyUrl");
-                },1800);
-
-            }catch{
-                prompt(t("copiedPrompt"),item.url);
+            } catch {
+                prompt("Salin URL gambar:", item.url);
             }
         };
 
         const del = document.createElement("button");
         del.className = "delete";
-        del.textContent = t("delete");
-        del.onclick = ()=>deleteImage(item,del);
+        del.textContent = "Padam";
+        del.disabled = isBulkDeleting;
+        del.onclick = () => deleteImage(item, del);
 
-        actions.append(copy,del);
-        preview.append(img);
-        info.append(name,date,actions);
-        card.append(preview,info);
+        actions.append(copy, del);
+        info.append(name, date, actions);
 
+        card.append(checkbox, img, info);
         gallery.append(card);
     });
+
+    updateSelectionUI();
 }
 
 /* UPLOAD EVENTS */
-uploadButton.addEventListener("click",()=>{
-    fileInput.click();
-});
+uploadButton.addEventListener("click", () => fileInput.click());
 
-fileInput.addEventListener("change",async()=>{
+fileInput.addEventListener("change", async () => {
     const files = Array.from(fileInput.files || []);
 
-    if(!files.length) return;
+    if (!files.length) return;
 
     uploadButton.disabled = true;
-    uploadButton.textContent = t("uploadProgress");
+    uploadButton.textContent = "SEDANG UPLOAD...";
 
     let success = 0;
     const errors = [];
 
-    for(const file of files){
-        if(!file.type.startsWith("image/")){
-            errors.push(file.name + ": " +
-                (currentLanguage === "ms"
-                    ? "Fail bukan gambar."
-                    : "File is not an image."));
+    for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+            errors.push(file.name + ": Fail bukan gambar.");
             continue;
         }
 
-        try{
+        try {
             const saved = await uploadImage(file);
 
             images.unshift(saved);
@@ -1172,46 +1086,44 @@ fileInput.addEventListener("change",async()=>{
 
             renderGallery();
 
-        }catch(error){
+        } catch (error) {
             console.error(error);
             errors.push(file.name + ": " + error.message);
         }
     }
 
     uploadButton.disabled = false;
-    uploadButton.textContent = t("uploadButton");
+    uploadButton.textContent = "+ Upload Gambar";
     fileInput.value = "";
 
-    if(errors.length){
+    if (errors.length) {
         showStatus(
-            success + " " + t("uploadPartial") + " " + errors.join(" | "),
-            "error"
+            success + " gambar berjaya. Ralat: " + errors.join(" | ")
         );
-    }else{
+    } else {
         showStatus(
-            success + " " + t("uploadSuccess"),
-            "success"
+            success + " gambar berjaya dimuat naik dan direkod!"
         );
     }
 });
 
 /* SEARCH */
-searchInput.addEventListener("input",renderGallery);
+searchInput.addEventListener("input", renderGallery);
 
 /* LOGOUT */
-logoutButton.addEventListener("click",async(event)=>{
+logoutButton.addEventListener("click", async (event) => {
     event.preventDefault();
 
-    const confirmed = confirm(t("logoutConfirm"));
-    if(!confirmed) return;
+    const confirmed = confirm("Adakah kau pasti mahu log keluar?");
+    if (!confirmed) return;
 
+    logoutButton.textContent = "SEDANG LOG KELUAR...";
     logoutButton.style.pointerEvents = "none";
-    logoutButton.querySelector("span:last-child").textContent = t("loggingOut");
 
-    try{
-        await supabase.auth.signOut({scope:"local"});
-    }catch(error){
-        console.error("Logout error:",error);
+    try {
+        await supabase.auth.signOut({ scope: "local" });
+    } catch (error) {
+        console.error("Logout error:", error);
     }
 
     localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
@@ -1221,7 +1133,6 @@ logoutButton.addEventListener("click",async(event)=>{
 });
 
 /* INITIAL LOAD */
-applyLanguage();
 await loadImages();
 
 </script>
