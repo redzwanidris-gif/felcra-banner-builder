@@ -25,9 +25,8 @@ body.dark-mode{
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--page);color:var(--ink);font-size:14px;transition:.2s}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 
-/* SIDEBAR */
 .sidebar{
  width:252px;background:#17191d;color:#f7f8fa;position:fixed;
  inset:0 auto 0 0;padding:25px 16px;z-index:1000;
@@ -47,7 +46,6 @@ button,input,select{font:inherit}
 .menu-note{font-size:10px;color:#778394;padding:1px 13px 7px;margin-top:-1px}
 body.sidebar-hidden .sidebar{transform:translateX(-100%)}
 
-/* MAIN */
 .main{margin-left:252px;min-height:100vh;transition:margin-left .28s}
 body.sidebar-hidden .main{margin-left:0}
 .topbar{
@@ -97,59 +95,39 @@ body.sidebar-hidden .main{margin-left:0}
  border-radius:6px;color:var(--navy);font-size:12px;font-weight:600
 }
 
-/* SINGLE COLUMN TEMPLATE CUSTOMIZER */
-.editor{
- width:100%;max-width:1600px;margin:0 auto;
- padding:22px 25px 40px;
-}
+.editor{width:100%;max-width:1600px;margin:0 auto;padding:22px 25px 40px}
 .panel{
  width:100%;min-width:0;background:var(--surface);
  border:1px solid var(--line);border-radius:10px;
- padding:22px;margin-bottom:18px;
+ padding:22px;margin-bottom:18px
 }
-.panel h3{
- font-size:12px;font-weight:800;letter-spacing:.3px;
- margin:0 0 16px;color:var(--ink)
-}
-.section{
- padding-bottom:21px;margin-bottom:21px;
- border-bottom:1px solid var(--line)
-}
+.panel h3{font-size:12px;font-weight:800;letter-spacing:.3px;margin:0 0 16px;color:var(--ink)}
+.section{padding-bottom:21px;margin-bottom:21px;border-bottom:1px solid var(--line)}
 .section:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .field{margin:13px 0}
-.field label{
- display:block;font-size:11px;font-weight:700;
- color:var(--muted);margin-bottom:7px
-}
-.field input,.field select{
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{
  width:100%;padding:10px 11px;border:1px solid var(--line);
  border-radius:7px;background:var(--input);color:var(--ink);
  outline:none;font-size:12px
 }
-.field input:focus,.field select:focus{
+.field input:focus,.field select:focus,.field textarea:focus{
  border-color:var(--navy);box-shadow:0 0 0 3px #183b6312
 }
+.field textarea{resize:vertical;min-height:75px}
 .hint{font-size:10px;line-height:1.7;color:var(--muted);margin:9px 0 0}
 .hidden{display:none!important}
 
-/* TEMPLATE INFO */
 .template-info{
  display:flex;align-items:center;justify-content:space-between;
  flex-wrap:wrap;gap:12px;margin-bottom:18px
 }
 .template-info h3{margin:0;font-size:14px}
 .template-info p{margin:5px 0 0;color:var(--muted);font-size:11px}
-.template-tag{
- background:var(--navy-soft);color:var(--navy);
- border-radius:6px;padding:7px 10px;font-size:10px;font-weight:750
-}
+.template-tag{background:var(--navy-soft);color:var(--navy);border-radius:6px;padding:7px 10px;font-size:10px;font-weight:750}
 
-/* PREVIEW */
 .canvas-area{display:flex;flex-direction:column;gap:13px;min-width:0}
-.canvas-heading{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;flex-wrap:wrap
-}
+.canvas-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .canvas-heading h3{margin:0;font-size:13px;font-weight:800}
 .canvas-heading span{font-size:10px;color:var(--muted)}
 .preview-toolbar{display:flex;gap:6px;flex-wrap:wrap}
@@ -166,7 +144,7 @@ body.sidebar-hidden .main{margin-left:0}
 }
 .slideshow-preview{
  width:100%;height:var(--preview-height,300px);
- background:var(--preview-bg,#fff);display:flex;align-items:center;
+ background:var(--preview-bg,transparent);display:flex;align-items:center;
  justify-content:center;gap:var(--preview-gap,10px);
  padding:12px;overflow:hidden;position:relative;
  font-family:Arial,sans-serif;transition:background .2s
@@ -174,7 +152,7 @@ body.sidebar-hidden .main{margin-left:0}
 .slide-card{
  flex:1;min-width:0;height:100%;overflow:hidden;
  border-radius:var(--preview-radius,7px);
- position:relative;background:#dce3ec
+ position:relative;background:#dce3ec;cursor:pointer
 }
 .slide-card img{width:100%;height:100%;object-fit:cover;display:block}
 .slideshow-preview.hero .slide-card{flex:none;width:100%}
@@ -192,8 +170,8 @@ body.sidebar-hidden .main{margin-left:0}
 .slideshow-preview.team .slide-card{border-radius:50% 50% 8px 8px}
 .slide-caption{
  position:absolute;bottom:0;left:0;right:0;padding:20px 10px 10px;
- color:white;font-size:11px;font-weight:bold;
- background:linear-gradient(transparent,#0009)
+ color:white;font-size:11px;font-weight:bold;background:linear-gradient(transparent,#0009);
+ pointer-events:none
 }
 .slideshow-preview.single-slide .slide-card{width:100%;flex:none}
 .slideshow-preview.anim-fade .slide-card{animation:fadeIn .55s ease}
@@ -203,28 +181,14 @@ body.sidebar-hidden .main{margin-left:0}
 @keyframes zoomIn{from{opacity:.4;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
 @keyframes slideIn{from{opacity:.3;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 
-.preview-controls{
- display:flex;align-items:center;justify-content:space-between;
- gap:8px;flex-wrap:wrap
-}
+.preview-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .preview-control-group{display:flex;gap:5px;align-items:center}
 .preview-counter{font-size:10px;color:var(--muted);min-width:45px;text-align:center}
 .preview-state{font-size:10px;color:var(--muted)}
-.preview-note{
- padding:10px 12px;border-radius:7px;
- background:var(--navy-soft);color:var(--navy);
- font-size:10px;line-height:1.7
-}
+.preview-note{padding:10px 12px;border-radius:7px;background:var(--navy-soft);color:var(--navy);font-size:10px;line-height:1.7}
 
-/* SETTINGS */
-.settings-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px 25px
-}
-.setting-row{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin:12px 0
-}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 25px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 .setting-row label{font-size:11px;color:var(--muted);font-weight:700}
 .setting-row input[type=range]{width:150px;max-width:45%}
 .setting-row input[type=color]{
@@ -232,9 +196,8 @@ body.sidebar-hidden .main{margin-left:0}
  border-radius:6px;background:var(--input);cursor:pointer;padding:2px
 }
 .setting-row select{
- max-width:190px;width:48%;padding:8px;
- border:1px solid var(--line);border-radius:6px;
- font-size:11px;background:var(--input);color:var(--ink)
+ max-width:190px;width:48%;padding:8px;border:1px solid var(--line);
+ border-radius:6px;font-size:11px;background:var(--input);color:var(--ink)
 }
 .value-label{font-size:10px;color:var(--muted);min-width:38px;text-align:right}
 .range-wrap{display:flex;align-items:center;gap:10px}
@@ -245,15 +208,30 @@ body.sidebar-hidden .main{margin-left:0}
 .color-setting{display:flex;align-items:center;gap:10px}
 .color-setting input{width:42px!important;height:32px!important;padding:2px!important}
 
-/* SAVE */
-.save-area{
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;flex-wrap:wrap
+.action-intro{
+ padding:11px 13px;border-radius:7px;background:var(--navy-soft);
+ color:var(--navy);font-size:10px;line-height:1.7;margin-bottom:16px
 }
+.action-card{
+ border:1px solid var(--line);border-radius:8px;padding:15px;
+ margin:12px 0;background:var(--surface)
+}
+.action-card h4{font-size:11px;margin:0 0 12px;font-weight:800}
+.action-card .field{margin:10px 0}
+.action-card .field:last-child{margin-bottom:0}
+.action-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.action-badge{
+ display:inline-block;padding:5px 8px;border-radius:5px;
+ background:var(--navy-soft);color:var(--navy);font-size:9px;font-weight:750
+}
+.action-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.action-mode-row label{font-size:11px;font-weight:700;color:var(--muted)}
+.action-slot-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.save-area{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .save-area p{font-size:11px;color:var(--muted);line-height:1.7;margin:0;max-width:700px}
 .save-buttons{display:flex;gap:8px;flex-wrap:wrap}
 
-/* TOAST + MOBILE */
 .toast{
  position:fixed;bottom:24px;right:24px;background:#17191d;color:white;
  padding:13px 18px;border-radius:8px;font-size:12px;display:none;
@@ -266,16 +244,14 @@ body.sidebar-hidden .main{margin-left:0}
  .main{margin-left:0}
  .sidebar{transform:translateX(-100%)}
  body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
- body:not(.sidebar-hidden) .mobile-overlay{
-  display:block;position:fixed;inset:0;background:#0007;z-index:900
- }
+ body:not(.sidebar-hidden) .mobile-overlay{display:block;position:fixed;inset:0;background:#0007;z-index:900}
  .editor{padding:17px 15px 30px}
  .panel{padding:17px}
  .topbar{padding:12px 14px}
  .workflow-bar{padding:10px 15px}
 }
 @media(max-width:650px){
- .settings-grid{grid-template-columns:1fr}
+ .settings-grid,.action-card-grid{grid-template-columns:1fr}
  .canvas-shell{padding:8px;min-height:170px}
  .slideshow-preview{height:220px!important}
  .topbar{align-items:flex-start}
@@ -301,10 +277,7 @@ body.sidebar-hidden .main{margin-left:0}
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
- <div class="logo">
-  FELCRA Banner Builder
-  <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
- </div>
+ <div class="logo">FELCRA Banner Builder<span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span></div>
  <nav class="menu">
   <a href="../dashboard.html" data-i18n="dashboard">▦ &nbsp; Dashboard</a>
   <div class="menu-label">GALLERY MANAGEMENT</div>
@@ -330,7 +303,7 @@ body.sidebar-hidden .main{margin-left:0}
  </div>
  <div class="top-actions">
   <a href="index.html" class="btn" data-i18n="backTemplate">← Kembali ke Template</a>
-  <button class="btn primary" id="saveTopBtn" onclick="saveTemplateSettings()" data-i18n="saveTemplate">Simpan Template</button>
+  <button class="btn primary" onclick="saveTemplateSettings()" data-i18n="saveTemplate">Simpan Template</button>
   <button class="theme-toggle" id="themeToggle" type="button">🌙</button>
   <button class="btn" id="languageBtn" type="button">EN</button>
  </div>
@@ -349,18 +322,17 @@ body.sidebar-hidden .main{margin-left:0}
 <div class="status" id="status"></div>
 
 <div class="editor">
-
- <!-- TEMPLATE INFORMATION -->
  <div class="template-info">
   <div>
-   <h3 data-i18n="customizeHeading">Customize Template</h3>
+   <h3 data-i18n="customizeHeading">CUSTOMIZE TEMPLATE</h3>
    <p data-i18n="customizeDescription">Tetapkan reka bentuk dan gaya paparan template slideshow anda.</p>
   </div>
   <span class="template-tag" id="templateName">SLIDESHOW TEMPLATE</span>
  </div>
 
- <!-- LIVE PREVIEW -->
  <section class="panel">
+
+  <!-- LIVE PREVIEW -->
   <div class="section">
    <div class="canvas-area">
     <div class="canvas-heading">
@@ -382,16 +354,16 @@ body.sidebar-hidden .main{margin-left:0}
 
     <div class="preview-controls">
      <div class="preview-control-group">
-      <button class="btn" onclick="previousSlide()" title="Previous">❮</button>
+      <button class="btn" onclick="previousSlide()">❮</button>
       <button class="btn primary" id="playPauseBtn" onclick="togglePlayback()">Ⅱ Pause</button>
-      <button class="btn" onclick="nextSlide()" title="Next">❯</button>
+      <button class="btn" onclick="nextSlide()">❯</button>
      </div>
      <span class="preview-counter" id="previewCounter">1 / 4</span>
     </div>
 
     <div class="preview-controls">
      <span class="preview-state" id="previewState">Demo Preview</span>
-     <button class="btn" onclick="restartPlayback()" data-i18n="restart">↻ Restart</button>
+     <button class="btn" onclick="restartPlayback" data-i18n="restart">↻ Restart</button>
     </div>
 
     <div class="preview-note" data-i18n="demoNote">
@@ -419,7 +391,6 @@ body.sidebar-hidden .main{margin-left:0}
       <option value="split">Split Layout</option>
      </select>
     </div>
-
     <div class="field">
      <label data-i18n="aspectRatio">Nisbah Paparan</label>
      <select id="aspectRatio">
@@ -430,7 +401,6 @@ body.sidebar-hidden .main{margin-left:0}
       <option value="21/9">21:9</option>
      </select>
     </div>
-
     <div class="field">
      <label data-i18n="previewWidth">Lebar Preview</label>
      <select id="previewWidth">
@@ -440,7 +410,6 @@ body.sidebar-hidden .main{margin-left:0}
       <option value="70%">70%</option>
      </select>
     </div>
-
     <div class="field">
      <label data-i18n="imageFit">Paparan Imej</label>
      <select id="imageFit">
@@ -453,9 +422,8 @@ body.sidebar-hidden .main{margin-left:0}
   </div>
 
   <!-- BASIC SETTINGS -->
-  <div class="section" id="basicSettings">
+  <div class="section">
    <h3 data-i18n="basicSettings">TETAPAN ASAS</h3>
-
    <div class="settings-grid">
     <div>
      <div class="field">
@@ -465,7 +433,6 @@ body.sidebar-hidden .main{margin-left:0}
        <span class="value-label" id="heightValue">300px</span>
       </div>
      </div>
-
      <div class="field">
       <label data-i18n="slideGap">Jarak Gambar</label>
       <div class="range-wrap">
@@ -473,7 +440,6 @@ body.sidebar-hidden .main{margin-left:0}
        <span class="value-label" id="gapValue">10px</span>
       </div>
      </div>
-
      <div class="field">
       <label data-i18n="slideRadius">Bucu Gambar</label>
       <div class="range-wrap">
@@ -486,18 +452,20 @@ body.sidebar-hidden .main{margin-left:0}
     <div>
      <div class="setting-row">
       <label data-i18n="backgroundColor">Warna Latar</label>
-      <div class="color-setting">
-       <input type="color" id="bgColor" value="#ffffff">
-      </div>
+      <div class="color-setting"><input type="color" id="bgColor" value="#ffffff"></div>
      </div>
-
+     <div class="field">
+      <label data-i18n="backgroundTransparency">Transparency Latar</label>
+      <div class="range-wrap">
+       <input type="range" id="bgTransparency" min="0" max="100" value="100">
+       <span class="value-label" id="transparencyValue">100%</span>
+      </div>
+      <p class="hint" data-i18n="transparencyHint">0% = transparent sepenuhnya. 100% = warna latar penuh.</p>
+     </div>
      <div class="setting-row">
       <label data-i18n="themeColor">Warna Tema</label>
-      <div class="color-setting">
-       <input type="color" id="themeColor" value="#183b63">
-      </div>
+      <div class="color-setting"><input type="color" id="themeColor" value="#183b63"></div>
      </div>
-
      <div class="setting-row">
       <label data-i18n="fontFamily">Font</label>
       <select id="fontFamily">
@@ -515,7 +483,6 @@ body.sidebar-hidden .main{margin-left:0}
   <!-- ANIMATION SETTINGS -->
   <div class="section">
    <h3 data-i18n="animationSettings">TETAPAN ANIMASI</h3>
-
    <div class="settings-grid">
     <div>
      <div class="setting-row">
@@ -526,7 +493,6 @@ body.sidebar-hidden .main{margin-left:0}
        <option value="zoom">Zoom</option>
       </select>
      </div>
-
      <div class="setting-row">
       <label data-i18n="animationSpeed">Kelajuan Animasi</label>
       <select id="animationSpeed">
@@ -536,87 +502,193 @@ body.sidebar-hidden .main{margin-left:0}
       </select>
      </div>
     </div>
-
     <div>
-     <div class="check-row">
-      <input type="checkbox" id="autoPlay" checked>
-      <label for="autoPlay" data-i18n="autoPlay">Auto Play</label>
-     </div>
-
-     <div class="check-row">
-      <input type="checkbox" id="loopSlides" checked>
-      <label for="loopSlides" data-i18n="loopSlides">Ulang slideshow (Loop)</label>
-     </div>
-
-     <div class="check-row">
-      <input type="checkbox" id="pauseHover" checked>
-      <label for="pauseHover" data-i18n="pauseHover">Pause apabila hover</label>
-     </div>
+     <div class="check-row"><input type="checkbox" id="autoPlay" checked><label for="autoPlay" data-i18n="autoPlay">Auto Play</label></div>
+     <div class="check-row"><input type="checkbox" id="loopSlides" checked><label for="loopSlides" data-i18n="loopSlides">Ulang slideshow (Loop)</label></div>
+     <div class="check-row"><input type="checkbox" id="pauseHover" checked><label for="pauseHover" data-i18n="pauseHover">Pause apabila hover</label></div>
     </div>
+   </div>
+  </div>
+
+  <!-- IMAGE CLICK ACTION -->
+  <div class="section">
+   <h3 data-i18n="clickActionHeading">IMAGE CLICK ACTION</h3>
+   <div class="action-intro" data-i18n="clickActionIntro">
+    Tetapkan apa yang berlaku apabila pengguna portal mengklik gambar slideshow. Anda boleh menggunakan satu tindakan untuk semua gambar atau menetapkan tindakan berbeza bagi setiap gambar.
+   </div>
+
+   <div class="action-card">
+    <div class="action-mode-row">
+     <label data-i18n="globalAction">Tindakan Global (Semua Gambar)</label>
+     <span class="action-badge" data-i18n="defaultAction">DEFAULT ACTION</span>
+    </div>
+    <div class="field">
+     <label data-i18n="clickAction">Tindakan apabila gambar diklik</label>
+     <select id="globalAction">
+      <option value="none" data-i18n="actionNone">Tiada tindakan</option>
+      <option value="lightbox" data-i18n="actionLightbox">Popup gambar lebih besar (Lightbox)</option>
+      <option value="link" data-i18n="actionLink">Buka URL / halaman</option>
+      <option value="newtab" data-i18n="actionNewTab">Buka URL di tab baharu</option>
+      <option value="video" data-i18n="actionVideo">Mainkan video dalam popup</option>
+      <option value="detail" data-i18n="actionDetail">Paparkan maklumat lanjut</option>
+     </select>
+    </div>
+    <div class="field" id="globalUrlField">
+     <label data-i18n="destinationUrl">URL Destinasi</label>
+     <input type="url" id="globalUrl" placeholder="https://contoh.com/halaman">
+    </div>
+    <div class="field hidden" id="globalDetailField">
+     <label data-i18n="popupTitle">Tajuk Popup</label>
+     <input type="text" id="globalDetailTitle" placeholder="Tajuk maklumat">
+     <label data-i18n="popupDescription">Keterangan</label>
+     <textarea id="globalDetailText" placeholder="Masukkan maklumat lanjut..."></textarea>
+    </div>
+    <p class="hint" data-i18n="globalActionHint">Tindakan ini digunakan untuk semua gambar yang tidak mempunyai tetapan individu.</p>
+   </div>
+
+   <div class="action-card">
+    <div class="action-mode-row">
+     <label data-i18n="individualAction">Tindakan Individu</label>
+     <label class="check-row" style="margin:0">
+      <input type="checkbox" id="enableIndividualActions">
+      <span data-i18n="enableIndividual">Aktifkan tetapan berbeza bagi setiap gambar</span>
+     </label>
+    </div>
+    <p class="hint" data-i18n="individualHint">Tetapan individu akan mengatasi tindakan global. Slot ini mewakili kedudukan gambar dalam senarai slideshow.</p>
+   </div>
+
+   <div id="individualActionList" class="hidden">
+
+    <div class="action-card">
+     <div class="action-slot-title"><h4 data-i18n="slideSlot1">GAMBAR / SLIDE 1</h4><span class="action-badge">SLOT 01</span></div>
+     <div class="action-card-grid">
+      <div class="field"><label data-i18n="clickAction">Tindakan apabila gambar diklik</label>
+       <select id="slideAction1" class="individual-action">
+        <option value="inherit" data-i18n="inheritGlobal">Ikut tetapan global</option>
+        <option value="none" data-i18n="actionNone">Tiada tindakan</option>
+        <option value="lightbox" data-i18n="actionLightbox">Popup gambar lebih besar (Lightbox)</option>
+        <option value="link" data-i18n="actionLink">Buka URL / halaman</option>
+        <option value="newtab" data-i18n="actionNewTab">Buka URL di tab baharu</option>
+        <option value="video" data-i18n="actionVideo">Mainkan video dalam popup</option>
+        <option value="detail" data-i18n="actionDetail">Paparkan maklumat lanjut</option>
+       </select>
+      </div>
+      <div class="field"><label data-i18n="destinationUrl">URL Destinasi</label><input id="slideUrl1" type="url" placeholder="https://..."></div>
+     </div>
+     <div class="field"><label data-i18n="popupTitle">Tajuk Popup</label><input id="slideTitle1" type="text" placeholder="Tajuk"></div>
+     <div class="field"><label data-i18n="popupDescription">Keterangan</label><textarea id="slideText1" placeholder="Maklumat lanjut..."></textarea></div>
+    </div>
+
+    <div class="action-card">
+     <div class="action-slot-title"><h4 data-i18n="slideSlot2">GAMBAR / SLIDE 2</h4><span class="action-badge">SLOT 02</span></div>
+     <div class="action-card-grid">
+      <div class="field"><label data-i18n="clickAction">Tindakan apabila gambar diklik</label>
+       <select id="slideAction2" class="individual-action">
+        <option value="inherit" data-i18n="inheritGlobal">Ikut tetapan global</option>
+        <option value="none" data-i18n="actionNone">Tiada tindakan</option>
+        <option value="lightbox" data-i18n="actionLightbox">Popup gambar lebih besar (Lightbox)</option>
+        <option value="link" data-i18n="actionLink">Buka URL / halaman</option>
+        <option value="newtab" data-i18n="actionNewTab">Buka URL di tab baharu</option>
+        <option value="video" data-i18n="actionVideo">Mainkan video dalam popup</option>
+        <option value="detail" data-i18n="actionDetail">Paparkan maklumat lanjut</option>
+       </select>
+      </div>
+      <div class="field"><label data-i18n="destinationUrl">URL Destinasi</label><input id="slideUrl2" type="url" placeholder="https://..."></div>
+     </div>
+     <div class="field"><label data-i18n="popupTitle">Tajuk Popup</label><input id="slideTitle2" type="text" placeholder="Tajuk"></div>
+     <div class="field"><label data-i18n="popupDescription">Keterangan</label><textarea id="slideText2" placeholder="Maklumat lanjut..."></textarea></div>
+    </div>
+
+    <div class="action-card">
+     <div class="action-slot-title"><h4 data-i18n="slideSlot3">GAMBAR / SLIDE 3</h4><span class="action-badge">SLOT 03</span></div>
+     <div class="action-card-grid">
+      <div class="field"><label data-i18n="clickAction">Tindakan apabila gambar diklik</label>
+       <select id="slideAction3" class="individual-action">
+        <option value="inherit" data-i18n="inheritGlobal">Ikut tetapan global</option>
+        <option value="none" data-i18n="actionNone">Tiada tindakan</option>
+        <option value="lightbox" data-i18n="actionLightbox">Popup gambar lebih besar (Lightbox)</option>
+        <option value="link" data-i18n="actionLink">Buka URL / halaman</option>
+        <option value="newtab" data-i18n="actionNewTab">Buka URL di tab baharu</option>
+        <option value="video" data-i18n="actionVideo">Mainkan video dalam popup</option>
+        <option value="detail" data-i18n="actionDetail">Paparkan maklumat lanjut</option>
+       </select>
+      </div>
+      <div class="field"><label data-i18n="destinationUrl">URL Destinasi</label><input id="slideUrl3" type="url" placeholder="https://..."></div>
+     </div>
+     <div class="field"><label data-i18n="popupTitle">Tajuk Popup</label><input id="slideTitle3" type="text" placeholder="Tajuk"></div>
+     <div class="field"><label data-i18n="popupDescription">Keterangan</label><textarea id="slideText3" placeholder="Maklumat lanjut..."></textarea></div>
+    </div>
+
+    <div class="action-card">
+     <div class="action-slot-title"><h4 data-i18n="slideSlot4">GAMBAR / SLIDE 4</h4><span class="action-badge">SLOT 04</span></div>
+     <div class="action-card-grid">
+      <div class="field"><label data-i18n="clickAction">Tindakan apabila gambar diklik</label>
+       <select id="slideAction4" class="individual-action">
+        <option value="inherit" data-i18n="inheritGlobal">Ikut tetapan global</option>
+        <option value="none" data-i18n="actionNone">Tiada tindakan</option>
+        <option value="lightbox" data-i18n="actionLightbox">Popup gambar lebih besar (Lightbox)</option>
+        <option value="link" data-i18n="actionLink">Buka URL / halaman</option>
+        <option value="newtab" data-i18n="actionNewTab">Buka URL di tab baharu</option>
+        <option value="video" data-i18n="actionVideo">Mainkan video dalam popup</option>
+        <option value="detail" data-i18n="actionDetail">Paparkan maklumat lanjut</option>
+       </select>
+      </div>
+      <div class="field"><label data-i18n="destinationUrl">URL Destinasi</label><input id="slideUrl4" type="url" placeholder="https://..."></div>
+     </div>
+     <div class="field"><label data-i18n="popupTitle">Tajuk Popup</label><input id="slideTitle4" type="text" placeholder="Tajuk"></div>
+     <div class="field"><label data-i18n="popupDescription">Keterangan</label><textarea id="slideText4" placeholder="Maklumat lanjut..."></textarea></div>
+    </div>
+
+    <p class="hint" data-i18n="slotNote">Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar. Apabila aset sebenar diuruskan, view.html perlu menggunakan konfigurasi ini berdasarkan kedudukan gambar yang sama.</p>
    </div>
   </div>
 
   <!-- ADVANCED SETTINGS -->
   <div class="section">
    <h3 data-i18n="advancedSettings">ADVANCED SETTINGS</h3>
-
    <div class="settings-grid">
     <div class="setting-row">
      <label data-i18n="showNavigation">Paparkan Navigation</label>
-     <select id="showNavigation">
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-     </select>
+     <select id="showNavigation"><option value="yes">Yes</option><option value="no">No</option></select>
     </div>
-
     <div class="setting-row">
      <label data-i18n="showPagination">Paparkan Pagination</label>
-     <select id="showPagination">
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-     </select>
+     <select id="showPagination"><option value="yes">Yes</option><option value="no">No</option></select>
     </div>
-
     <div class="setting-row">
      <label data-i18n="borderStyle">Gaya Border</label>
-     <select id="borderStyle">
-      <option value="none">None</option>
-      <option value="solid">Solid</option>
-      <option value="soft">Soft</option>
-     </select>
+     <select id="borderStyle"><option value="none">None</option><option value="solid">Solid</option><option value="soft">Soft</option></select>
     </div>
-
     <div class="setting-row">
      <label data-i18n="shadowEffect">Kesan Bayang</label>
-     <select id="shadowEffect">
-      <option value="none">None</option>
-      <option value="soft">Soft</option>
-      <option value="strong">Strong</option>
-     </select>
+     <select id="shadowEffect"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></select>
     </div>
    </div>
   </div>
 
-  <!-- SAVE TEMPLATE -->
+  <!-- SAVE -->
   <div class="section">
    <h3 data-i18n="saveHeading">SIMPAN TETAPAN TEMPLATE</h3>
    <div class="save-area">
-    <p data-i18n="saveNote">
-     Simpan konfigurasi reka bentuk template ini. Gambar sebenar dan kandungan slideshow akan diuruskan dalam langkah seterusnya.
-    </p>
+    <p data-i18n="saveNote">Simpan konfigurasi reka bentuk template ini. Gambar sebenar dan kandungan slideshow akan diuruskan dalam langkah seterusnya.</p>
     <div class="save-buttons">
      <button class="btn danger" onclick="resetSettings()" data-i18n="reset">Reset Tetapan</button>
      <button class="btn primary" onclick="saveTemplateSettings()" data-i18n="saveTemplate">Simpan Template</button>
     </div>
    </div>
   </div>
- </div>
-</section>
 
+ </section>
 </div>
 </main>
 
 <div class="toast" id="toast"></div>
+
+<!-- LIGHTBOX PREVIEW -->
+<div id="lightbox" class="hidden" style="position:fixed;inset:0;background:#000d;z-index:7000;align-items:center;justify-content:center;padding:25px">
+ <button onclick="closeLightbox()" style="position:absolute;right:25px;top:20px;background:#fff;color:#111;border:0;border-radius:7px;padding:10px 15px;cursor:pointer">✕</button>
+ <img id="lightboxImage" alt="Preview image" style="max-width:95%;max-height:85vh;object-fit:contain;border-radius:8px">
+</div>
 
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -636,156 +708,100 @@ let toastTimer=null;
 let currentDevice="desktop";
 
 const demoImages=[
- {
-  url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
-  name:"Landskap Pertanian"
- },
- {
-  url:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",
-  name:"Kawasan Hijau"
- },
- {
-  url:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200",
-  name:"Alam Semula Jadi"
- },
- {
-  url:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
-  name:"Hutan Tropika"
- }
+ {url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",name:"Landskap Pertanian"},
+ {url:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",name:"Kawasan Hijau"},
+ {url:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200",name:"Alam Semula Jadi"},
+ {url:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",name:"Hutan Tropika"}
 ];
 
 const translations={
 ms:{
- systemDescription:"Sistem Pengurusan Kandungan",
- dashboard:"▦ &nbsp; Dashboard",
- mediaLibrary:"▣ &nbsp; Media Library",
- bannerBuilder:"▤ &nbsp; Banner Builder",
- slideshowBuilder:"▧ &nbsp; Slideshow Builder",
- embedGenerator:"⌘ &nbsp; HTML Embed Generator",
- userManagement:"♙ &nbsp; User Management",
- settings:"⚙ &nbsp; Settings",
- comingSoon:"Coming Soon",
- pageTitle:"Customize Template",
- backTemplate:"← Kembali ke Template",
- saveTemplate:"Simpan Template",
- step1:"Pilih Template",
- step2:"Customize Template",
- step3:"Upload & Urus Aset",
- step4:"Embed Gallery",
- customizeHeading:"CUSTOMIZE TEMPLATE",
- customizeDescription:"Tetapkan reka bentuk dan gaya paparan template slideshow anda.",
- livePreview:"LIVE PREVIEW",
- previewDescription:"Pratonton reka bentuk template",
+ systemDescription:"Sistem Pengurusan Kandungan",dashboard:"▦ &nbsp; Dashboard",
+ mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
+ slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
+ userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
+ pageTitle:"Customize Template",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
+ step1:"Pilih Template",step2:"Customize Template",step3:"Upload & Urus Aset",step4:"Embed Gallery",
+ customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Tetapkan reka bentuk dan gaya paparan template slideshow anda.",
+ livePreview:"LIVE PREVIEW",previewDescription:"Pratonton reka bentuk template",
  demoNote:"Ini ialah paparan contoh menggunakan gambar demo. Gambar sebenar akan dimasukkan kemudian melalui langkah Upload & Urus Aset.",
- restart:"↻ Restart",
- displaySettings:"TETAPAN PAPARAN",
- displayMode:"Jenis Paparan",
- aspectRatio:"Nisbah Paparan",
- previewWidth:"Lebar Preview",
- imageFit:"Paparan Imej",
- basicSettings:"TETAPAN ASAS",
- slideHeight:"Tinggi Paparan",
- slideGap:"Jarak Gambar",
- slideRadius:"Bucu Gambar",
- backgroundColor:"Warna Latar",
- themeColor:"Warna Tema",
- fontFamily:"Font",
- animationSettings:"TETAPAN ANIMASI",
- animationType:"Jenis Animasi",
- animationSpeed:"Kelajuan Animasi",
- fast:"Pantas",
- normal:"Sederhana",
- slow:"Perlahan",
- autoPlay:"Auto Play",
- loopSlides:"Ulang slideshow (Loop)",
- pauseHover:"Pause apabila hover",
- advancedSettings:"ADVANCED SETTINGS",
- showNavigation:"Paparkan Navigation",
- showPagination:"Paparkan Pagination",
- borderStyle:"Gaya Border",
- shadowEffect:"Kesan Bayang",
+ restart:"↻ Restart",displaySettings:"TETAPAN PAPARAN",displayMode:"Jenis Paparan",
+ aspectRatio:"Nisbah Paparan",previewWidth:"Lebar Preview",imageFit:"Paparan Imej",
+ basicSettings:"TETAPAN ASAS",slideHeight:"Tinggi Paparan",slideGap:"Jarak Gambar",
+ slideRadius:"Bucu Gambar",backgroundColor:"Warna Latar",backgroundTransparency:"Transparency Latar",
+ transparencyHint:"0% = transparent sepenuhnya. 100% = warna latar penuh.",
+ themeColor:"Warna Tema",fontFamily:"Font",animationSettings:"TETAPAN ANIMASI",
+ animationType:"Jenis Animasi",animationSpeed:"Kelajuan Animasi",fast:"Pantas",normal:"Sederhana",
+ slow:"Perlahan",autoPlay:"Auto Play",loopSlides:"Ulang slideshow (Loop)",pauseHover:"Pause apabila hover",
+ clickActionHeading:"IMAGE CLICK ACTION",
+ clickActionIntro:"Tetapkan apa yang berlaku apabila pengguna portal mengklik gambar slideshow. Anda boleh menggunakan satu tindakan untuk semua gambar atau menetapkan tindakan berbeza bagi setiap gambar.",
+ globalAction:"Tindakan Global (Semua Gambar)",defaultAction:"DEFAULT ACTION",
+ clickAction:"Tindakan apabila gambar diklik",actionNone:"Tiada tindakan",
+ actionLightbox:"Popup gambar lebih besar (Lightbox)",actionLink:"Buka URL / halaman",
+ actionNewTab:"Buka URL di tab baharu",actionVideo:"Mainkan video dalam popup",
+ actionDetail:"Paparkan maklumat lanjut",destinationUrl:"URL Destinasi",
+ popupTitle:"Tajuk Popup",popupDescription:"Keterangan",
+ globalActionHint:"Tindakan ini digunakan untuk semua gambar yang tidak mempunyai tetapan individu.",
+ individualAction:"Tindakan Individu",enableIndividual:"Aktifkan tetapan berbeza bagi setiap gambar",
+ individualHint:"Tetapan individu akan mengatasi tindakan global. Slot ini mewakili kedudukan gambar dalam senarai slideshow.",
+ inheritGlobal:"Ikut tetapan global",slideSlot1:"GAMBAR / SLIDE 1",slideSlot2:"GAMBAR / SLIDE 2",
+ slideSlot3:"GAMBAR / SLIDE 3",slideSlot4:"GAMBAR / SLIDE 4",
+ slotNote:"Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar. view.html perlu menggunakan konfigurasi ini berdasarkan kedudukan gambar yang sama.",
+ advancedSettings:"ADVANCED SETTINGS",showNavigation:"Paparkan Navigation",
+ showPagination:"Paparkan Pagination",borderStyle:"Gaya Border",shadowEffect:"Kesan Bayang",
  saveHeading:"SIMPAN TETAPAN TEMPLATE",
  saveNote:"Simpan konfigurasi reka bentuk template ini. Gambar sebenar dan kandungan slideshow akan diuruskan dalam langkah seterusnya.",
- reset:"Reset Tetapan",
- saved:"Tetapan template berjaya disimpan pada pelayar ini.",
- resetDone:"Tetapan telah dikembalikan kepada asal.",
- resetConfirm:"Anda pasti mahu reset semua tetapan template?",
- sessionExpired:"Sesi log masuk tamat. Sila log masuk semula.",
- logoutConfirm:"Anda pasti mahu log keluar?",
- logoutFailed:"Gagal log keluar: ",
- playing:"Demo sedang dimainkan",
- paused:"Demo dihentikan",
- noTemplate:"Tiada template dipilih. Sila kembali dan pilih template dahulu.",
- demoPreview:"Demo Preview"
+ reset:"Reset Tetapan",saved:"Tetapan template berjaya disimpan pada pelayar ini.",
+ resetDone:"Tetapan telah dikembalikan kepada asal.",resetConfirm:"Anda pasti mahu reset semua tetapan template?",
+ sessionExpired:"Sesi log masuk tamat. Sila log masuk semula.",logoutConfirm:"Anda pasti mahu log keluar?",
+ logoutFailed:"Gagal log keluar: ",playing:"Demo sedang dimainkan",paused:"Demo dihentikan",
+ noTemplate:"Tiada template dipilih. Sila kembali dan pilih template dahulu."
 },
 en:{
- systemDescription:"Content Management System",
- dashboard:"▦ &nbsp; Dashboard",
- mediaLibrary:"▣ &nbsp; Media Library",
- bannerBuilder:"▤ &nbsp; Banner Builder",
- slideshowBuilder:"▧ &nbsp; Slideshow Builder",
- embedGenerator:"⌘ &nbsp; HTML Embed Generator",
- userManagement:"♙ &nbsp; User Management",
- settings:"⚙ &nbsp; Settings",
- comingSoon:"Coming Soon",
- pageTitle:"Customize Template",
- backTemplate:"← Back to Templates",
- saveTemplate:"Save Template",
- step1:"Select Template",
- step2:"Customize Template",
- step3:"Upload & Manage Assets",
- step4:"Embed Gallery",
- customizeHeading:"CUSTOMIZE TEMPLATE",
- customizeDescription:"Configure the design and appearance of your slideshow template.",
- livePreview:"LIVE PREVIEW",
- previewDescription:"Template design preview",
- demoNote:"This is a sample preview using demo images. Actual images will be added later in the Upload & Manage Assets step.",
- restart:"↻ Restart",
- displaySettings:"DISPLAY SETTINGS",
- displayMode:"Display Type",
- aspectRatio:"Aspect Ratio",
- previewWidth:"Preview Width",
- imageFit:"Image Fit",
- basicSettings:"BASIC SETTINGS",
- slideHeight:"Display Height",
- slideGap:"Image Spacing",
- slideRadius:"Image Corners",
- backgroundColor:"Background Color",
- themeColor:"Theme Color",
- fontFamily:"Font",
- animationSettings:"ANIMATION SETTINGS",
- animationType:"Animation Type",
- animationSpeed:"Animation Speed",
- fast:"Fast",
- normal:"Normal",
- slow:"Slow",
- autoPlay:"Auto Play",
- loopSlides:"Loop slideshow",
- pauseHover:"Pause on hover",
- advancedSettings:"ADVANCED SETTINGS",
- showNavigation:"Show Navigation",
- showPagination:"Show Pagination",
- borderStyle:"Border Style",
- shadowEffect:"Shadow Effect",
+ systemDescription:"Content Management System",dashboard:"▦ &nbsp; Dashboard",
+ mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
+ slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
+ userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
+ pageTitle:"Customize Template",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
+ step1:"Select Template",step2:"Customize Template",step3:"Upload & Manage Assets",step4:"Embed Gallery",
+ customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Configure the design and appearance of your slideshow template.",
+ livePreview:"LIVE PREVIEW",previewDescription:"Template design preview",
+ demoNote:"This is a sample preview using demo images. Actual images will be added in the Upload & Manage Assets step.",
+ restart:"↻ Restart",displaySettings:"DISPLAY SETTINGS",displayMode:"Display Type",
+ aspectRatio:"Aspect Ratio",previewWidth:"Preview Width",imageFit:"Image Fit",
+ basicSettings:"BASIC SETTINGS",slideHeight:"Display Height",slideGap:"Image Spacing",
+ slideRadius:"Image Corners",backgroundColor:"Background Color",backgroundTransparency:"Background Transparency",
+ transparencyHint:"0% = fully transparent. 100% = fully opaque background color.",
+ themeColor:"Theme Color",fontFamily:"Font",animationSettings:"ANIMATION SETTINGS",
+ animationType:"Animation Type",animationSpeed:"Animation Speed",fast:"Fast",normal:"Normal",
+ slow:"Slow",autoPlay:"Auto Play",loopSlides:"Loop slideshow",pauseHover:"Pause on hover",
+ clickActionHeading:"IMAGE CLICK ACTION",
+ clickActionIntro:"Choose what happens when a portal visitor clicks a slideshow image. Set one action for all images or configure each image individually.",
+ globalAction:"Global Action (All Images)",defaultAction:"DEFAULT ACTION",
+ clickAction:"Action when image is clicked",actionNone:"No action",
+ actionLightbox:"Enlarge image popup (Lightbox)",actionLink:"Open URL / page",
+ actionNewTab:"Open URL in new tab",actionVideo:"Play video in popup",
+ actionDetail:"Show more information",destinationUrl:"Destination URL",
+ popupTitle:"Popup Title",popupDescription:"Description",
+ globalActionHint:"This action applies to images without individual settings.",
+ individualAction:"Individual Actions",enableIndividual:"Enable different settings for each image",
+ individualHint:"Individual settings override the global action. Each slot represents an image position in the slideshow.",
+ inheritGlobal:"Use global setting",slideSlot1:"IMAGE / SLIDE 1",slideSlot2:"IMAGE / SLIDE 2",
+ slideSlot3:"IMAGE / SLIDE 3",slideSlot4:"IMAGE / SLIDE 4",
+ slotNote:"These four slots configure actions by image position. view.html must use the same image positions to apply these settings.",
+ advancedSettings:"ADVANCED SETTINGS",showNavigation:"Show Navigation",
+ showPagination:"Show Pagination",borderStyle:"Border Style",shadowEffect:"Shadow Effect",
  saveHeading:"SAVE TEMPLATE SETTINGS",
  saveNote:"Save this template design configuration. Actual images and slideshow content will be managed in the next step.",
- reset:"Reset Settings",
- saved:"Template settings saved in this browser.",
- resetDone:"Settings have been restored to default.",
- resetConfirm:"Are you sure you want to reset all template settings?",
- sessionExpired:"Your session has expired. Please log in again.",
- logoutConfirm:"Are you sure you want to log out?",
- logoutFailed:"Failed to log out: ",
- playing:"Demo is playing",
- paused:"Demo paused",
- noTemplate:"No template selected. Please return and select a template first.",
- demoPreview:"Demo Preview"
+ reset:"Reset Settings",saved:"Template settings saved in this browser.",
+ resetDone:"Settings have been restored to default.",resetConfirm:"Are you sure you want to reset all template settings?",
+ sessionExpired:"Your session has expired. Please log in again.",logoutConfirm:"Are you sure you want to log out?",
+ logoutFailed:"Failed to log out: ",playing:"Demo is playing",paused:"Demo paused",
+ noTemplate:"No template selected. Please return and select a template first."
 }
 };
 
-function t(key){
- return translations[currentLanguage]?.[key]||translations.ms[key]||key;
-}
+function t(key){return translations[currentLanguage]?.[key]||translations.ms[key]||key;}
 
 function applyLanguage(){
  document.documentElement.lang=currentLanguage;
@@ -796,15 +812,12 @@ function applyLanguage(){
  document.getElementById("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
  document.title=t("pageTitle")+" | FELCRA Banner Builder";
 }
-
 document.getElementById("languageBtn").addEventListener("click",()=>{
  currentLanguage=currentLanguage==="ms"?"en":"ms";
  localStorage.setItem("felcra_language",currentLanguage);
  applyLanguage();
- updatePreview();
 });
 
-/* THEME */
 function applyTheme(){
  const dark=localStorage.getItem("felcra_theme")==="dark";
  document.body.classList.toggle("dark-mode",dark);
@@ -816,7 +829,6 @@ document.getElementById("themeToggle").addEventListener("click",()=>{
  applyTheme();
 });
 
-/* SIDEBAR */
 function setSidebarState(hidden){
  document.body.classList.toggle("sidebar-hidden",hidden);
  localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
@@ -824,13 +836,10 @@ function setSidebarState(hidden){
 document.getElementById("toggleSidebarBtn").addEventListener("click",()=>{
  setSidebarState(!document.body.classList.contains("sidebar-hidden"));
 });
-document.getElementById("mobileOverlay").addEventListener("click",()=>{
- setSidebarState(true);
-});
+document.getElementById("mobileOverlay").addEventListener("click",()=>setSidebarState(true));
 if(window.innerWidth<=850)setSidebarState(true);
 else setSidebarState(false);
 
-/* SESSION */
 async function checkUserSession(){
  const {data,error}=await supabase.auth.getSession();
  if(error)throw error;
@@ -843,7 +852,6 @@ async function checkUserSession(){
  return true;
 }
 
-/* TEMPLATE */
 function normaliseLayout(layout){
  return String(layout||"").replace(/^layout-/,"").toLowerCase();
 }
@@ -851,35 +859,29 @@ function getTemplateId(template){
  return String(template?.id??template?.layout??"custom");
 }
 function loadSelectedTemplate(){
- try{
-  selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
- }catch(error){
-  selectedTemplate=null;
- }
+ try{selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));}
+ catch(error){selectedTemplate=null;}
  if(selectedTemplate){
-  document.getElementById("templateName").textContent=
-   (selectedTemplate.name||selectedTemplate.title||"SLIDESHOW TEMPLATE").toUpperCase();
+  document.getElementById("templateName").textContent=(selectedTemplate.name||selectedTemplate.title||"SLIDESHOW TEMPLATE").toUpperCase();
   const map={
    hero:"hero",responsive:"slider",split:"split",grid:"gallery",
-   masonry:"masonry",cards:"gallery",news:"split",
-   vertical:"vertical",coverflow:"coverflow",team:"team",
-   stack:"stacked",film:"filmstrip",horizontal:"gallery"
+   masonry:"masonry",cards:"gallery",news:"split",vertical:"vertical",
+   coverflow:"coverflow",team:"team",stack:"stacked",film:"filmstrip",horizontal:"gallery"
   };
-  const layout=normaliseLayout(selectedTemplate.layout);
-  const suggested=map[layout];
+  const suggested=map[normaliseLayout(selectedTemplate.layout)];
   if(suggested)document.getElementById("displayMode").value=suggested;
  }else{
   document.getElementById("templateName").textContent="CUSTOM TEMPLATE";
  }
 }
 
-/* SETTINGS */
 const settingIds=[
  "displayMode","aspectRatio","previewWidth","imageFit",
- "slideHeight","slideGap","slideRadius","bgColor","themeColor",
- "fontFamily","animationType","animationSpeed","autoPlay",
+ "slideHeight","slideGap","slideRadius","bgColor","bgTransparency",
+ "themeColor","fontFamily","animationType","animationSpeed","autoPlay",
  "loopSlides","pauseHover","showNavigation","showPagination",
- "borderStyle","shadowEffect"
+ "borderStyle","shadowEffect","globalAction","globalUrl",
+ "globalDetailTitle","globalDetailText","enableIndividualActions"
 ];
 
 function collectSettings(){
@@ -889,6 +891,15 @@ function collectSettings(){
   if(!el)return;
   settings[id]=el.type==="checkbox"?el.checked:el.value;
  });
+ settings.individualActions=[];
+ for(let i=1;i<=4;i++){
+  settings.individualActions.push({
+   action:document.getElementById("slideAction"+i).value,
+   url:document.getElementById("slideUrl"+i).value,
+   title:document.getElementById("slideTitle"+i).value,
+   text:document.getElementById("slideText"+i).value
+  });
+ }
  settings.deviceMode=currentDevice;
  settings.templateId=getTemplateId(selectedTemplate);
  settings.template=selectedTemplate;
@@ -903,43 +914,49 @@ function applySettings(settings){
   if(el.type==="checkbox")el.checked=!!settings[id];
   else el.value=settings[id];
  });
+ if(Array.isArray(settings.individualActions)){
+  settings.individualActions.forEach((item,index)=>{
+   const n=index+1;
+   if(n>4)return;
+   document.getElementById("slideAction"+n).value=item.action||"inherit";
+   document.getElementById("slideUrl"+n).value=item.url||"";
+   document.getElementById("slideTitle"+n).value=item.title||"";
+   document.getElementById("slideText"+n).value=item.text||"";
+  });
+ }
  if(settings.deviceMode)currentDevice=settings.deviceMode;
+ updateIndividualVisibility();
+ updateActionFields();
  updateDeviceButtons();
  updatePreview();
 }
 
 function saveTemplateSettings(){
  const settings=collectSettings();
- const templateId=getTemplateId(selectedTemplate);
- const key="felcra_template_settings_"+templateId;
+ const key="felcra_template_settings_"+getTemplateId(selectedTemplate);
  localStorage.setItem(key,JSON.stringify(settings));
  localStorage.setItem("felcra_current_template_settings",JSON.stringify(settings));
  showToast(t("saved"));
 }
-
 function loadTemplateSettings(){
- const templateId=getTemplateId(selectedTemplate);
- const saved=localStorage.getItem("felcra_template_settings_"+templateId);
+ const saved=localStorage.getItem("felcra_template_settings_"+getTemplateId(selectedTemplate));
  if(saved){
   try{applySettings(JSON.parse(saved));}
   catch(error){console.error("Template settings error:",error);}
  }
 }
 
-/* DEVICE PREVIEW */
 function setDevice(device){
  currentDevice=device;
  updateDeviceButtons();
  updatePreview();
 }
-
 function updateDeviceButtons(){
  ["desktop","tablet","mobile"].forEach(device=>{
   const btn=document.getElementById(device+"Btn");
   if(btn)btn.classList.toggle("primary",currentDevice===device);
  });
 }
-
 function getPreviewHeight(){
  const height=Number(document.getElementById("slideHeight").value);
  if(currentDevice==="tablet")return Math.min(height,240);
@@ -947,20 +964,21 @@ function getPreviewHeight(){
  return height;
 }
 
-/* PREVIEW */
+function hexToRgba(hex,opacity){
+ const clean=hex.replace("#","");
+ const bigint=parseInt(clean,16);
+ const r=(bigint>>16)&255,g=(bigint>>8)&255,b=bigint&255;
+ return `rgba(${r},${g},${b},${opacity/100})`;
+}
+
 function createDemoCard(item,index){
  const card=document.createElement("div");
  card.className="slide-card";
-
  const img=document.createElement("img");
  img.src=item.url;
  img.alt=item.name;
  img.style.objectFit=document.getElementById("imageFit").value;
- img.onerror=()=>{
-  img.style.opacity=".2";
-  card.style.background="#dce3ec";
- };
-
+ img.onerror=()=>{img.style.opacity=".2";card.style.background="#dce3ec";};
  card.append(img);
 
  if(["hero","split"].includes(document.getElementById("displayMode").value)){
@@ -969,6 +987,7 @@ function createDemoCard(item,index){
   caption.textContent=item.name;
   card.append(caption);
  }
+ card.addEventListener("click",()=>showDemoAction(index));
  return card;
 }
 
@@ -981,16 +1000,16 @@ function updatePreview(){
  const radius=Number(document.getElementById("slideRadius").value);
  const aspect=document.getElementById("aspectRatio").value;
  const width=document.getElementById("previewWidth").value;
+ const transparency=Number(document.getElementById("bgTransparency").value);
 
- document.getElementById("heightValue").textContent=
-  document.getElementById("slideHeight").value+"px";
+ document.getElementById("heightValue").textContent=document.getElementById("slideHeight").value+"px";
  document.getElementById("gapValue").textContent=gap+"px";
  document.getElementById("radiusValue").textContent=radius+"px";
+ document.getElementById("transparencyValue").textContent=transparency+"%";
 
  stage.style.width=width;
-
  preview.style.setProperty("--preview-height",height+"px");
- preview.style.setProperty("--preview-bg",document.getElementById("bgColor").value);
+ preview.style.setProperty("--preview-bg",hexToRgba(document.getElementById("bgColor").value,transparency));
  preview.style.setProperty("--preview-gap",gap+"px");
  preview.style.setProperty("--preview-radius",radius+"px");
  preview.style.fontFamily=document.getElementById("fontFamily").value;
@@ -998,19 +1017,15 @@ function updatePreview(){
 
  preview.className="slideshow-preview "+mode;
  if(["slider","hero"].includes(mode))preview.classList.add("single-slide");
-
  preview.innerHTML="";
 
  let visible=demoImages;
- if(["slider","hero"].includes(mode)){
-  visible=[demoImages[currentSlide]];
- }
-
- if(mode==="stacked")visible=demoImages.slice(0,3);
- if(mode==="team")visible=demoImages.slice(0,3);
+ if(["slider","hero"].includes(mode))visible=[demoImages[currentSlide]];
+ if(mode==="stacked"||mode==="team")visible=demoImages.slice(0,3);
 
  visible.forEach((item,index)=>{
-  preview.append(createDemoCard(item,index));
+  const originalIndex=demoImages.indexOf(item);
+  preview.append(createDemoCard(item,originalIndex));
  });
 
  preview.classList.add("anim-"+document.getElementById("animationType").value);
@@ -1019,109 +1034,159 @@ function updatePreview(){
   preview.style.border="2px solid "+document.getElementById("themeColor").value;
  }else if(document.getElementById("borderStyle").value==="soft"){
   preview.style.border="1px solid #d9dfe8";
- }else{
-  preview.style.border="0";
- }
+ }else preview.style.border="0";
 
  const shadow=document.getElementById("shadowEffect").value;
- preview.style.boxShadow=shadow==="none"?"none":
-  shadow==="soft"?"0 5px 18px #0002":"0 10px 30px #0004";
-
+ preview.style.boxShadow=shadow==="none"?"none":shadow==="soft"?"0 5px 18px #0002":"0 10px 30px #0004";
  updatePreviewCounter();
 }
 
 function updatePreviewCounter(){
- document.getElementById("previewCounter").textContent=
-  (currentSlide+1)+" / "+demoImages.length;
+ document.getElementById("previewCounter").textContent=(currentSlide+1)+" / "+demoImages.length;
 }
 
-/* PLAYBACK */
+/* DEMO CLICK ACTION */
+function resolveAction(index){
+ const enabled=document.getElementById("enableIndividualActions").checked;
+ const action=enabled?document.getElementById("slideAction"+(index+1)).value:"inherit";
+ if(action&&action!=="inherit"){
+  return {
+   action,
+   url:document.getElementById("slideUrl"+(index+1)).value,
+   title:document.getElementById("slideTitle"+(index+1)).value,
+   text:document.getElementById("slideText"+(index+1)).value
+  };
+ }
+ return {
+  action:document.getElementById("globalAction").value,
+  url:document.getElementById("globalUrl").value,
+  title:document.getElementById("globalDetailTitle").value,
+  text:document.getElementById("globalDetailText").value
+ };
+}
+
+function showDemoAction(index){
+ const config=resolveAction(index);
+ const item=demoImages[index];
+ switch(config.action){
+  case "none":
+   showToast(currentLanguage==="ms"?"Tiada tindakan ditetapkan.":"No action configured.");
+   break;
+  case "lightbox":
+   document.getElementById("lightboxImage").src=item.url;
+   const box=document.getElementById("lightbox");
+   box.classList.remove("hidden");
+   box.style.display="flex";
+   break;
+  case "link":
+  case "newtab":
+   if(!config.url){showToast("Sila masukkan URL destinasi.");return;}
+   window.open(config.url,config.action==="newtab"?"_blank":"_self","noopener,noreferrer");
+   break;
+  case "video":
+   if(!config.url){showToast("Sila masukkan URL video.");return;}
+   window.open(config.url,"_blank","noopener,noreferrer");
+   break;
+  case "detail":
+   alert((config.title||item.name)+"\n\n"+(config.text||"Tiada keterangan dimasukkan."));
+   break;
+  default:
+   showToast("Pilih tindakan klik gambar untuk pratonton.");
+ }
+}
+
+function closeLightbox(){
+ const box=document.getElementById("lightbox");
+ box.classList.add("hidden");
+ box.style.display="none";
+}
+document.getElementById("lightbox").addEventListener("click",e=>{
+ if(e.target.id==="lightbox")closeLightbox();
+});
+
+function updateActionFields(){
+ const action=document.getElementById("globalAction").value;
+ document.getElementById("globalUrlField").classList.toggle("hidden",!["link","newtab","video"].includes(action));
+ document.getElementById("globalDetailField").classList.toggle("hidden",action!=="detail");
+}
+function updateIndividualVisibility(){
+ document.getElementById("individualActionList").classList.toggle("hidden",!document.getElementById("enableIndividualActions").checked);
+}
+
 function nextSlide(){
  if(currentSlide<demoImages.length-1)currentSlide++;
  else if(document.getElementById("loopSlides").checked)currentSlide=0;
  else{stopPlayback();return;}
  updatePreview();
 }
-
 function previousSlide(){
  if(currentSlide>0)currentSlide--;
  else if(document.getElementById("loopSlides").checked)currentSlide=demoImages.length-1;
  updatePreview();
 }
-
 function startPlayback(){
  stopPlayback();
  isPlaying=true;
  document.getElementById("playPauseBtn").textContent="Ⅱ Pause";
  document.getElementById("previewState").textContent=t("playing");
-
  const speed=Number(document.getElementById("animationSpeed").value)||4000;
- playTimer=setInterval(()=>{
-  nextSlide();
- },speed);
+ playTimer=setInterval(nextSlide,speed);
 }
-
 function stopPlayback(){
- if(playTimer){
-  clearInterval(playTimer);
-  playTimer=null;
- }
+ if(playTimer){clearInterval(playTimer);playTimer=null;}
  isPlaying=false;
  document.getElementById("playPauseBtn").textContent="▶ Play";
  document.getElementById("previewState").textContent=t("paused");
 }
-
-function togglePlayback(){
- if(isPlaying)stopPlayback();
- else startPlayback();
-}
-
+function togglePlayback(){if(isPlaying)stopPlayback();else startPlayback();}
 function restartPlayback(){
  currentSlide=0;
  updatePreview();
  if(document.getElementById("autoPlay").checked)startPlayback();
 }
-
 function updatePlayback(){
  if(document.getElementById("autoPlay").checked)startPlayback();
  else stopPlayback();
 }
 
-/* RESET */
 function resetSettings(){
  if(!confirm(t("resetConfirm")))return;
-
  stopPlayback();
 
- document.getElementById("displayMode").value="slider";
- document.getElementById("aspectRatio").value="auto";
- document.getElementById("previewWidth").value="100%";
- document.getElementById("imageFit").value="cover";
- document.getElementById("slideHeight").value=300;
- document.getElementById("slideGap").value=10;
- document.getElementById("slideRadius").value=7;
- document.getElementById("bgColor").value="#ffffff";
- document.getElementById("themeColor").value="#183b63";
- document.getElementById("fontFamily").value="Arial";
- document.getElementById("animationType").value="slide";
- document.getElementById("animationSpeed").value="4000";
+ const defaults={
+  displayMode:"slider",aspectRatio:"auto",previewWidth:"100%",imageFit:"cover",
+  slideHeight:300,slideGap:10,slideRadius:7,bgColor:"#ffffff",bgTransparency:100,
+  themeColor:"#183b63",fontFamily:"Arial",animationType:"slide",animationSpeed:"4000",
+  showNavigation:"yes",showPagination:"yes",borderStyle:"none",shadowEffect:"none",
+  globalAction:"none",globalUrl:"",globalDetailTitle:"",globalDetailText:"",
+  enableIndividualActions:false
+ };
+ Object.entries(defaults).forEach(([id,value])=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  if(el.type==="checkbox")el.checked=value;
+  else el.value=value;
+ });
+ for(let i=1;i<=4;i++){
+  document.getElementById("slideAction"+i).value="inherit";
+  document.getElementById("slideUrl"+i).value="";
+  document.getElementById("slideTitle"+i).value="";
+  document.getElementById("slideText"+i).value="";
+ }
  document.getElementById("autoPlay").checked=true;
  document.getElementById("loopSlides").checked=true;
  document.getElementById("pauseHover").checked=true;
- document.getElementById("showNavigation").value="yes";
- document.getElementById("showPagination").value="yes";
- document.getElementById("borderStyle").value="none";
- document.getElementById("shadowEffect").value="none";
 
  currentDevice="desktop";
  currentSlide=0;
+ updateIndividualVisibility();
+ updateActionFields();
  updateDeviceButtons();
  updatePreview();
  startPlayback();
  showToast(t("resetDone"));
 }
 
-/* TOAST */
 function showToast(message){
  const toast=document.getElementById("toast");
  toast.textContent=message;
@@ -1130,16 +1195,10 @@ function showToast(message){
  toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
-/* LOGOUT */
 async function logout(){
  if(!confirm(t("logoutConfirm")))return;
- try{
-  await supabase.auth.signOut({scope:"local"});
- }catch(error){
-  console.error(error);
-  showToast(t("logoutFailed")+error.message);
-  return;
- }
+ try{await supabase.auth.signOut({scope:"local"});}
+ catch(error){console.error(error);showToast(t("logoutFailed")+error.message);return;}
  sessionStorage.removeItem("felcra_selected_template");
  localStorage.removeItem("felcra_sidebar");
  window.location.href="../index.html";
@@ -1151,17 +1210,13 @@ document.querySelectorAll(
  "#animationType,#borderStyle,#shadowEffect,#showNavigation,#showPagination"
 ).forEach(el=>el.addEventListener("change",updatePreview));
 
-document.querySelectorAll("#slideHeight,#slideGap,#slideRadius,#bgColor,#themeColor")
+document.querySelectorAll("#slideHeight,#slideGap,#slideRadius,#bgColor,#bgTransparency,#themeColor")
 .forEach(el=>el.addEventListener("input",updatePreview));
 
-document.getElementById("animationSpeed").addEventListener("change",()=>{
- if(isPlaying)startPlayback();
-});
-
+document.getElementById("animationSpeed").addEventListener("change",()=>{if(isPlaying)startPlayback();});
 document.getElementById("autoPlay").addEventListener("change",updatePlayback);
-
-document.getElementById("loopSlides").addEventListener("change",()=>{});
-document.getElementById("pauseHover").addEventListener("change",()=>{});
+document.getElementById("globalAction").addEventListener("change",updateActionFields);
+document.getElementById("enableIndividualActions").addEventListener("change",updateIndividualVisibility);
 
 document.getElementById("slideshowPreview").addEventListener("mouseenter",()=>{
  if(document.getElementById("pauseHover").checked&&isPlaying)stopPlayback();
@@ -1170,18 +1225,18 @@ document.getElementById("slideshowPreview").addEventListener("mouseleave",()=>{
  if(document.getElementById("pauseHover").checked&&document.getElementById("autoPlay").checked)startPlayback();
 });
 
-/* EXPOSE */
 Object.assign(window,{
- saveTemplateSettings,resetSettings,logout,
- nextSlide,previousSlide,togglePlayback,restartPlayback,setDevice
+ saveTemplateSettings,resetSettings,logout,nextSlide,previousSlide,
+ togglePlayback,restartPlayback,setDevice,closeLightbox
 });
 
-/* INITIALISE */
 async function initialise(){
  applyTheme();
  applyLanguage();
  loadSelectedTemplate();
  updateDeviceButtons();
+ updateIndividualVisibility();
+ updateActionFields();
 
  try{
   const loggedIn=await checkUserSession();
@@ -1198,7 +1253,6 @@ async function initialise(){
  if(document.getElementById("autoPlay").checked)startPlayback();
  else stopPlayback();
 }
-
 initialise();
 </script>
 </body>
