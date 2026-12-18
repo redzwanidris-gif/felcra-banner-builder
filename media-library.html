@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Media Library | FELCRA Banner Builder</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -12,1538 +15,1737 @@
     color-scheme:light;
     --page-bg:#f5f6f8;
     --surface:#ffffff;
-    --surface-2:#f8f9fb;
-    --text:#202632;
-    --muted:#77808e;
+    --surface-soft:#f8f9fb;
+    --text:#17191d;
+    --muted:#737b87;
     --border:#e5e8ed;
-    --field-bg:#ffffff;
-    --soft:#edf1f6;
-    --navy:#172b4d;
-    --navy-hover:#243d66;
-    --danger:#c03935;
-    --danger-soft:#fff0ef;
-    --sidebar:#151a23;
-    --sidebar-text:#c9ced8;
-    --sidebar-muted:#858e9e;
-    --shadow:0 3px 14px #172b4d0c;
+    --navy:#183b63;
+    --sidebar:#17191d;
+    --sidebar-text:#aeb4be;
+    --sidebar-active:#ffffff;
+    --danger:#dc3545;
+    --success:#16845b;
+    --shadow:0 2px 12px rgba(20,30,45,.045);
 }
 
-body.dark-mode{
+body.dark{
     color-scheme:dark;
-    --page-bg:#11151c;
-    --surface:#1c222d;
-    --surface-2:#202735;
-    --text:#edf0f5;
-    --muted:#a1aaba;
-    --border:#333d4d;
-    --field-bg:#202735;
-    --soft:#2a3444;
-    --navy:#7896c8;
-    --navy-hover:#91acd8;
-    --danger:#ff8882;
-    --danger-soft:#482c30;
-    --sidebar:#0c1017;
-    --sidebar-text:#d0d5df;
-    --sidebar-muted:#8d97a8;
-    --shadow:0 3px 14px #00000025;
+    --page-bg:#11151b;
+    --surface:#1b222c;
+    --surface-soft:#222b37;
+    --text:#edf1f6;
+    --muted:#9ba6b5;
+    --border:#303b49;
+    --navy:#315f91;
+    --shadow:0 2px 12px rgba(0,0,0,.15);
 }
 
-body{
+html,body{
     margin:0;
-    font-family:Arial,sans-serif;
+    min-height:100%;
+    font-family:Inter,Arial,sans-serif;
     background:var(--page-bg);
     color:var(--text);
-    transition:background .2s,color .2s;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.app{
+    min-height:100vh;
+    display:flex;
 }
 
 /* SIDEBAR */
 .sidebar{
-    width:255px;
-    background:var(--sidebar);
-    color:white;
+    width:252px;
+    min-width:252px;
+    background:#17191d;
+    color:#fff;
+    min-height:100vh;
+    padding:28px 17px;
+    display:flex;
+    flex-direction:column;
     position:fixed;
     inset:0 auto 0 0;
-    padding:28px 18px;
-    z-index:1000;
-    overflow-y:auto;
-    transition:transform .3s ease;
+    z-index:100;
+    transition:transform .25s ease;
 }
 
 .logo{
     font-size:19px;
-    font-weight:bold;
-    margin-bottom:42px;
-    line-height:1.5;
+    line-height:1.35;
+    font-weight:750;
+    letter-spacing:-.45px;
+    padding:0 12px;
+    margin-bottom:43px;
     color:#fff;
-    white-space:nowrap;
 }
 
 .logo span{
     display:block;
-    color:#91a9ce;
+    color:#9299a5;
     font-size:11px;
-    font-weight:normal;
-    letter-spacing:.3px;
-    margin-top:2px;
+    font-weight:400;
+    letter-spacing:.1px;
+    margin-top:5px;
 }
 
-.menu-label{
-    color:var(--sidebar-muted);
+.nav-label{
     font-size:10px;
-    font-weight:bold;
-    letter-spacing:1px;
-    padding:18px 14px 8px;
+    font-weight:700;
+    letter-spacing:1.15px;
+    color:#777f8c;
+    padding:0 13px;
+    margin:0 0 12px;
 }
 
-.menu a{
+.nav-menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.nav-link{
     display:flex;
     align-items:center;
-    gap:11px;
-    color:var(--sidebar-text);
+    gap:12px;
+    min-height:43px;
+    padding:0 13px;
+    border-radius:7px;
+    color:#aeb4be;
     text-decoration:none;
-    padding:13px 14px;
-    border-radius:8px;
-    margin-bottom:7px;
     font-size:13px;
+    font-weight:500;
     transition:.2s;
 }
 
-.menu a:hover{
-    background:#ffffff12;
-    color:white;
+.nav-link:hover{
+    background:rgba(255,255,255,.07);
+    color:#fff;
 }
 
-.menu a.active{
-    background:var(--navy);
-    color:white;
+.nav-link.active{
+    color:#17191d;
+    background:#fff;
+    font-weight:650;
 }
 
-body.dark-mode .menu a.active{
-    background:#30466a;
-}
-
-.menu-icon{
-    width:18px;
+.nav-icon{
+    width:19px;
     text-align:center;
     font-size:16px;
-    flex-shrink:0;
+    line-height:1;
 }
 
-body.sidebar-hidden .sidebar{
-    transform:translateX(-100%);
+.sidebar-bottom{
+    margin-top:auto;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
 }
 
-.sidebar-overlay{display:none}
+.nav-link.logout{color:#e18b8b}
 
 /* MAIN */
 .main{
-    margin-left:255px;
-    padding:30px 35px;
-    min-height:100vh;
-    transition:margin-left .3s ease;
+    margin-left:252px;
+    width:calc(100% - 252px);
+    min-width:0;
+    padding:30px 34px 45px;
+    transition:.25s;
 }
 
-body.sidebar-hidden .main{margin-left:0}
-
-/* TOPBAR */
 .topbar{
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:28px;
+    margin-bottom:30px;
 }
 
 .topbar-left{
     display:flex;
     align-items:center;
-    gap:17px;
+    gap:13px;
+    min-width:0;
 }
 
-.topbar h1{
-    margin:0 0 8px;
-    font-size:26px;
+.menu-toggle{
+    display:none;
+    width:38px;
+    height:38px;
+    border:1px solid var(--border);
+    background:var(--surface);
     color:var(--text);
+    border-radius:8px;
+    font-size:19px;
 }
 
-.muted{
-    color:var(--muted);
+.page-heading h1{
+    font-size:24px;
+    line-height:1.3;
+    letter-spacing:-.5px;
+    margin:0;
+    font-weight:750;
+}
+
+.page-heading p{
     font-size:13px;
+    color:var(--muted);
+    margin:6px 0 0;
 }
 
-.topbar-actions{
+.top-actions{
     display:flex;
     align-items:center;
     gap:9px;
 }
 
-.toggle-btn,
-.theme-btn,
-.language-btn{
-    height:42px;
+.icon-btn{
+    height:37px;
+    min-width:38px;
+    padding:0 11px;
     border:1px solid var(--border);
-    border-radius:9px;
     background:var(--surface);
     color:var(--text);
-    cursor:pointer;
-    box-shadow:var(--shadow);
-}
-
-.toggle-btn{
-    width:42px;
-    font-size:21px;
-    color:var(--text);
-}
-
-.theme-btn{
-    width:42px;
-    font-size:18px;
-}
-
-.language-btn{
-    min-width:54px;
-    padding:0 13px;
+    border-radius:7px;
     font-size:12px;
-    font-weight:bold;
-    color:var(--navy);
+    font-weight:600;
 }
 
-.toggle-btn:hover,
-.theme-btn:hover,
-.language-btn:hover{
-    background:var(--soft);
-}
+.icon-btn:hover{border-color:var(--navy)}
 
-/* BUTTONS */
-.btn{
+.primary-btn{
+    border:0;
     background:var(--navy);
     color:#fff;
-    border:0;
-    border-radius:8px;
-    padding:13px 18px;
-    cursor:pointer;
-    font-size:13px;
-    font-weight:bold;
-    transition:.2s;
+    border-radius:7px;
+    height:38px;
+    padding:0 15px;
+    font-size:12px;
+    font-weight:650;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
 }
 
-.btn:hover{background:var(--navy-hover)}
+.primary-btn:hover{filter:brightness(1.1)}
 
-.btn:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-.btn-select{
+.secondary-btn{
+    height:36px;
+    padding:0 13px;
+    border:1px solid var(--border);
     background:var(--surface);
     color:var(--text);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:11px 15px;
-    cursor:pointer;
+    border-radius:7px;
     font-size:12px;
-    font-weight:bold;
+    font-weight:600;
 }
 
-.btn-select:hover{background:var(--soft)}
-
-.btn-delete{
+.danger-btn{
+    height:36px;
+    padding:0 13px;
+    border:0;
     background:var(--danger);
-    color:white;
-    border:0;
-    border-radius:8px;
-    padding:11px 16px;
-    cursor:pointer;
+    color:#fff;
+    border-radius:7px;
     font-size:12px;
-    font-weight:bold;
+    font-weight:600;
 }
 
-.btn-delete:hover{opacity:.85}
-
-.btn-delete:disabled{
-    opacity:.4;
-    cursor:not-allowed;
-}
-
-/* SEARCH */
-.toolbar{
+/* CONTENT */
+.content-section{
     background:var(--surface);
-    padding:17px;
+    border:1px solid var(--border);
     border-radius:11px;
-    margin-bottom:17px;
-    border:1px solid var(--border);
     box-shadow:var(--shadow);
+    margin-bottom:20px;
 }
 
-.search-wrap{position:relative}
-
-.search-wrap span{
-    position:absolute;
-    left:13px;
-    top:50%;
-    transform:translateY(-50%);
-    color:var(--muted);
-    font-size:16px;
-}
-
-input[type="search"]{
-    width:100%;
-    padding:13px 13px 13px 40px;
-    border:1px solid var(--border);
-    border-radius:8px;
-    background:var(--field-bg);
-    color:var(--text);
-    font-size:13px;
-    outline:none;
-}
-
-input[type="search"]:focus{
-    border-color:var(--navy);
-}
-
-/* SELECTION BAR */
-.selection-toolbar{
-    position:sticky;
-    top:10px;
-    z-index:100;
+.section-header{
+    padding:19px 21px;
+    border-bottom:1px solid var(--border);
     display:flex;
     justify-content:space-between;
     align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:20px;
-    padding:13px 16px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:10px;
-    box-shadow:0 5px 20px #00000012;
+    gap:15px;
 }
 
-.selection-left,.selection-right{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
+.section-title{
+    font-size:14px;
+    font-weight:700;
+    margin:0;
 }
 
-.select-all-label{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    font-size:13px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.selection-count{
+.section-subtitle{
     color:var(--muted);
+    font-size:11px;
+    margin:5px 0 0;
+}
+
+.toolbar{
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.search-box{
+    position:relative;
+    flex:1;
+    min-width:190px;
+    max-width:360px;
+}
+
+.search-box input{
+    width:100%;
+    height:37px;
+    border:1px solid var(--border);
+    background:var(--surface-soft);
+    color:var(--text);
+    border-radius:7px;
+    padding:0 12px 0 35px;
+    outline:none;
     font-size:12px;
 }
 
-.selection-count strong{
-    color:var(--text);
+.search-box input:focus{
+    border-color:var(--navy);
+}
+
+.search-icon{
+    position:absolute;
+    left:12px;
+    top:10px;
+    color:var(--muted);
     font-size:14px;
 }
 
-.selection-divider{
-    width:1px;
-    height:23px;
-    background:var(--border);
-}
-
-.image-checkbox,#selectAllCheckbox{
-    width:19px;
-    height:19px;
-    accent-color:var(--navy);
-    cursor:pointer;
-    flex-shrink:0;
-}
-
-.image-checkbox{
-    position:absolute;
-    top:12px;
-    left:12px;
-    z-index:2;
-    width:21px;
-    height:21px;
-}
-
-/* STATUS */
-.status{
-    display:none;
-    margin-bottom:18px;
-    padding:14px 16px;
-    background:var(--surface);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-left:4px solid var(--navy);
-    border-radius:8px;
-    overflow-wrap:anywhere;
-    white-space:pre-wrap;
-    line-height:1.6;
-    font-size:13px;
-}
-
-/* GALLERY */
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:18px;
-}
-
-.image-card{
-    position:relative;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:11px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-    min-width:0;
-    transition:border-color .15s,box-shadow .15s;
-}
-
-.image-card.selected{
-    border:2px solid var(--navy);
-    box-shadow:0 0 0 2px #526b951c;
-}
-
-.image-card img{
-    width:100%;
-    height:180px;
-    object-fit:cover;
-    display:block;
-    background:var(--soft);
-}
-
-.image-info{padding:14px}
-
-.image-info strong{
-    display:block;
-    overflow-wrap:anywhere;
-    margin-bottom:7px;
-    font-size:13px;
-    line-height:1.5;
-}
-
-.image-info small{
-    color:var(--muted);
-    font-size:11px;
-}
-
-.actions{
+.toolbar-right{
     display:flex;
-    gap:7px;
-    margin-top:13px;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
 }
 
-.actions button{
-    flex:1;
+.folder-filter{
+    height:37px;
     border:1px solid var(--border);
-    padding:9px 8px;
-    border-radius:6px;
-    cursor:pointer;
-    background:var(--soft);
-    color:var(--text);
-    font-size:11px;
-}
-
-.actions button:hover{border-color:var(--navy)}
-
-.actions button.delete{
-    background:var(--danger-soft);
-    color:var(--danger);
-    border-color:transparent;
-}
-
-.actions button:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-/* FOLDERS */
-.folder-panel{
     background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:11px;
-    padding:17px;
-    margin-bottom:17px;
-    box-shadow:var(--shadow);
+    color:var(--text);
+    border-radius:7px;
+    padding:0 10px;
+    font-size:12px;
+    outline:none;
+}
+
+/* FOLDER LIST */
+.folder-area{
+    padding:0 20px 17px;
 }
 
 .folder-heading{
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-bottom:14px;
-}
-
-.folder-heading strong{font-size:14px}
-
-.folder-actions,.folder-nav,.folder-tools{
-    display:flex;
     align-items:center;
-    gap:8px;
-    flex-wrap:wrap;
+    margin:2px 0 12px;
 }
 
-.folder-btn{
-    border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--text);
-    padding:9px 12px;
-    border-radius:7px;
-    cursor:pointer;
+.folder-heading strong{
     font-size:12px;
-    font-weight:bold;
 }
 
-.folder-btn:hover{
-    background:var(--soft);
-    border-color:var(--navy);
-}
-
-.folder-btn.primary{
-    background:var(--navy);
-    color:#fff;
-    border-color:var(--navy);
-}
-
-.folder-btn.active{
-    background:var(--soft);
-    border-color:var(--navy);
-}
-
-.folder-btn.danger{
-    color:var(--danger);
-    border-color:var(--danger-soft);
-}
-
-.folder-btn:disabled{
-    opacity:.45;
-    cursor:not-allowed;
+.folder-heading span{
+    font-size:11px;
+    color:var(--muted);
 }
 
 .folder-list{
     display:flex;
-    flex-wrap:wrap;
     gap:9px;
-    margin-top:12px;
+    flex-wrap:wrap;
 }
 
 .folder-chip{
+    border:1px solid var(--border);
+    background:var(--surface-soft);
+    color:var(--text);
+    border-radius:7px;
+    padding:9px 12px;
+    font-size:11px;
     display:flex;
     align-items:center;
-    gap:8px;
-    border:1px solid var(--border);
-    background:var(--surface-2);
-    color:var(--text);
-    border-radius:8px;
-    padding:10px 13px;
+    gap:7px;
     cursor:pointer;
-    font-size:12px;
-    max-width:100%;
 }
 
 .folder-chip.active{
     border-color:var(--navy);
-    background:var(--soft);
-}
-
-.folder-chip .folder-name{overflow-wrap:anywhere}
-.folder-chip small{color:var(--muted);white-space:nowrap}
-
-.folder-breadcrumb{
-    color:var(--muted);
-    font-size:12px;
-    margin-top:5px;
-}
-
-.folder-breadcrumb strong{color:var(--text)}
-
-.folder-tools{
-    margin-top:14px;
-    padding-top:13px;
-    border-top:1px solid var(--border);
-}
-
-.folder-tools select{
-    min-width:190px;
-    max-width:100%;
-    padding:10px;
-    border:1px solid var(--border);
-    border-radius:7px;
-    background:var(--field-bg);
-    color:var(--text);
-    font-size:12px;
-}
-
-#createFolderButton{
-    background:var(--surface);
+    background:rgba(24,59,99,.09);
     color:var(--navy);
-    border:1px solid var(--navy);
+    font-weight:700;
 }
 
-#createFolderButton:hover{background:var(--soft)}
+body.dark .folder-chip.active{color:#a9c9ef}
 
-/* EMPTY */
-.empty{
-    grid-column:1/-1;
-    background:var(--surface);
-    border:1px solid var(--border);
-    padding:55px 20px;
-    text-align:center;
-    border-radius:11px;
+/* SELECTION */
+.selection-bar{
+    display:none;
+    padding:12px 20px;
+    background:var(--surface-soft);
+    border-top:1px solid var(--border);
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.selection-bar.show{display:flex}
+
+.selection-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:11px;
     color:var(--muted);
 }
 
-.empty h3{
+.selection-actions{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+/* MEDIA GRID */
+.media-grid{
+    padding:19px 20px 22px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+    gap:15px;
+}
+
+.media-card{
+    min-width:0;
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:8px;
+    overflow:hidden;
+    transition:.18s;
+    position:relative;
+}
+
+.media-card:hover{
+    border-color:#b7c3d2;
+    transform:translateY(-2px);
+}
+
+.media-card.selected{
+    border:2px solid var(--navy);
+    background:rgba(24,59,99,.035);
+}
+
+.media-preview{
+    width:100%;
+    height:145px;
+    background:var(--surface-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.media-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.media-check{
+    position:absolute;
+    top:9px;
+    left:9px;
+    width:19px;
+    height:19px;
+    accent-color:var(--navy);
+    cursor:pointer;
+    z-index:2;
+}
+
+.media-info{padding:11px 11px 12px}
+
+.media-name{
+    font-size:11px;
+    font-weight:650;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    margin-bottom:6px;
+}
+
+.media-meta{
+    font-size:10px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    gap:5px;
+}
+
+.media-actions{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+}
+
+.media-actions button{
+    flex:1;
+    height:29px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    background:var(--surface-soft);
     color:var(--text);
-    margin-top:0;
+    font-size:10px;
 }
 
-/* RESPONSIVE */
-@media(max-width:1200px){
-    .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.media-actions button:hover{
+    border-color:var(--navy);
 }
 
-@media(max-width:850px){
-    .sidebar{width:255px}
+.media-actions button.delete-one{color:var(--danger)}
 
-    body:not(.sidebar-hidden) .sidebar-overlay{
-        display:block;
-        position:fixed;
-        inset:0;
-        background:#0007;
-        z-index:900;
+.empty-state{
+    grid-column:1/-1;
+    padding:55px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.empty-state .empty-icon{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.loading-state{
+    grid-column:1/-1;
+    padding:45px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* MODAL */
+.modal-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(10,15,22,.55);
+    z-index:500;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-backdrop.show{display:flex}
+
+.modal{
+    width:100%;
+    max-width:430px;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 15px 50px rgba(0,0,0,.2);
+    overflow:hidden;
+}
+
+.modal-header{
+    padding:18px 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.modal-header h3{
+    margin:0;
+    font-size:14px;
+}
+
+.modal-close{
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    font-size:20px;
+}
+
+.modal-body{padding:20px}
+
+.field-label{
+    display:block;
+    font-size:11px;
+    font-weight:650;
+    margin-bottom:8px;
+}
+
+.field-input{
+    width:100%;
+    height:39px;
+    border:1px solid var(--border);
+    background:var(--surface-soft);
+    color:var(--text);
+    border-radius:6px;
+    padding:0 11px;
+    outline:none;
+    font-size:12px;
+}
+
+.field-input:focus{border-color:var(--navy)}
+
+.modal-note{
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+    margin-top:10px;
+}
+
+.modal-footer{
+    padding:14px 20px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:1000;
+    background:#202a35;
+    color:#fff;
+    padding:12px 17px;
+    border-radius:7px;
+    font-size:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:.2s;
+    max-width:calc(100% - 44px);
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast.error{background:#a92d39}
+.toast.success{background:#176b4c}
+
+.hidden{display:none!important}
+
+@media(max-width:900px){
+    .sidebar{
+        transform:translateX(-100%);
     }
-
+    .sidebar.open{transform:translateX(0)}
     .main{
         margin-left:0;
-        padding:22px;
-    }
-
-    body.sidebar-hidden .main{margin-left:0}
-}
-
-@media(max-width:650px){
-    .main{padding:17px}
-
-    .gallery{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:12px;
-    }
-
-    .image-card img{height:145px}
-
-    .topbar h1{font-size:22px}
-
-    .topbar-actions{gap:6px}
-
-    .selection-toolbar{
-        top:6px;
-        align-items:flex-start;
-        flex-direction:column;
-        padding:12px;
-    }
-
-    .selection-left,.selection-right{width:100%}
-    .selection-right button{flex:1}
-    .selection-divider{display:none}
-    .folder-tools select{width:100%}
-    .folder-tools .folder-btn{flex:1}
-}
-
-@media(max-width:400px){
-    .gallery{grid-template-columns:1fr}
-    .image-card img{height:190px}
-    .topbar{align-items:flex-start}
-    .topbar-actions{
         width:100%;
-        justify-content:flex-end;
+        padding:24px 22px 40px;
     }
+    .menu-toggle{display:block}
+}
+
+@media(max-width:600px){
+    .main{padding:18px 13px 35px}
+    .topbar{align-items:flex-start}
+    .top-actions{gap:5px}
+    .page-heading h1{font-size:20px}
+    .page-heading p{font-size:11px}
+    .icon-btn{min-width:34px;padding:0 8px}
+    .primary-btn{padding:0 10px;font-size:11px}
+    .media-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+        padding:13px;
+    }
+    .media-preview{height:120px}
+    .section-header,.toolbar{padding:14px}
+    .folder-area{padding:0 14px 14px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
     <div class="logo">
         FELCRA Banner Builder
         <span data-i18n="systemDescription">Sistem Pengurusan Kandungan</span>
     </div>
 
-    <nav class="menu">
-        <a href="dashboard.html">
-            <span class="menu-icon">▦</span>
+    <div class="nav-label" data-i18n="mainMenu">MAIN MENU</div>
+
+    <nav class="nav-menu">
+        <a class="nav-link" href="dashboard.html">
+            <span class="nav-icon">⌂</span>
             <span data-i18n="dashboard">Dashboard</span>
         </a>
 
-        <div class="menu-label" data-i18n="galleryManagement">GALLERY MANAGEMENT</div>
-
-        <a href="media-library.html" class="active">
-            <span class="menu-icon">▣</span>
+        <a class="nav-link active" href="media-library.html">
+            <span class="nav-icon">▧</span>
             <span data-i18n="mediaLibrary">Media Library</span>
         </a>
 
-        <div class="menu-label" data-i18n="designTools">DESIGN TOOLS</div>
-
-        <a href="banners/builder.html">
-            <span class="menu-icon">▤</span>
+        <a class="nav-link" href="banners/builder.html">
+            <span class="nav-icon">▣</span>
             <span data-i18n="bannerBuilder">Banner Builder</span>
         </a>
 
-        <a href="slideshow/index.html">
-            <span class="menu-icon">▧</span>
+        <a class="nav-link" href="slideshow.html">
+            <span class="nav-icon">▤</span>
             <span data-i18n="slideshowBuilder">Slideshow Builder</span>
         </a>
 
-        <a href="embed-generator.html">
-            <span class="menu-icon">⌘</span>
-            <span data-i18n="embedGenerator">HTML Embed Generator</span>
+        <a class="nav-link" href="html-embed.html">
+            <span class="nav-icon">&lt;/&gt;</span>
+            <span data-i18n="htmlEmbed">HTML Embed Generator</span>
         </a>
+    </nav>
 
-        <div class="menu-label" data-i18n="administration">ADMINISTRATION</div>
+    <div class="nav-label" style="margin-top:30px" data-i18n="management">MANAGEMENT</div>
 
-        <a href="#" onclick="return false;">
-            <span class="menu-icon">♙</span>
+    <nav class="nav-menu">
+        <a class="nav-link" href="users.html">
+            <span class="nav-icon">♙</span>
             <span data-i18n="userManagement">User Management</span>
         </a>
 
-        <a href="#" onclick="return false;">
-            <span class="menu-icon">⚙</span>
+        <a class="nav-link" href="settings.html">
+            <span class="nav-icon">⚙</span>
             <span data-i18n="settings">Settings</span>
         </a>
+    </nav>
 
-        <a href="#" id="logoutButton">
-            <span class="menu-icon">↪</span>
+    <div class="sidebar-bottom">
+        <a class="nav-link logout" href="#" id="logoutBtn">
+            <span class="nav-icon">↪</span>
             <span data-i18n="logout">Log Out</span>
         </a>
-    </nav>
+    </div>
 </aside>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
 <main class="main">
-    <div class="topbar">
-        <div class="topbar-left">
-            <button class="toggle-btn" id="sidebarToggle"
-                aria-label="Toggle sidebar" aria-expanded="true">☰</button>
 
-            <div>
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div class="page-heading">
                 <h1 data-i18n="pageTitle">Media Library</h1>
-                <div class="muted" data-i18n="pageDescription">
-                    Simpan dan urus semua gambar banner FELCRA.
-                </div>
+                <p data-i18n="pageDescription">Simpan dan urus semua gambar banner FELCRA.</p>
             </div>
         </div>
 
-        <div class="topbar-actions">
-            <button class="theme-btn" id="themeToggle" title="Dark Mode">🌙</button>
-            <button class="language-btn" id="languageToggle">EN</button>
-
-            <button class="btn" id="createFolderButton" data-i18n="createFolder">
-                + Folder Baharu
+        <div class="top-actions">
+            <button class="icon-btn" id="themeToggle" title="Dark Mode">☾</button>
+            <button class="icon-btn" id="languageToggle">EN</button>
+            <button class="primary-btn" id="createFolderBtn">
+                <span>＋</span>
+                <span data-i18n="newFolder">New Folder</span>
             </button>
-
-            <button class="btn" id="uploadButton">+ Upload Gambar</button>
+            <button class="primary-btn" id="uploadBtn">
+                <span>↑</span>
+                <span data-i18n="uploadImages">Upload Images</span>
+            </button>
             <input type="file" id="fileInput" accept="image/*" multiple hidden>
         </div>
-    </div>
+    </header>
 
-    <div class="status" id="status"></div>
-
-    <div class="toolbar">
-        <div class="search-wrap">
-            <span>⌕</span>
-            <input type="search" id="searchInput" placeholder="Cari nama gambar...">
-        </div>
-    </div>
-
-    <section class="folder-panel">
-        <div class="folder-heading">
+    <section class="content-section">
+        <div class="section-header">
             <div>
-                <strong data-i18n="foldersTitle">Folder Gambar</strong>
-                <div class="folder-breadcrumb" id="folderBreadcrumb"></div>
+                <h2 class="section-title" data-i18n="libraryTitle">Media Library</h2>
+                <p class="section-subtitle" data-i18n="librarySubtitle">Pengurusan koleksi imej dan folder.</p>
+            </div>
+            <span class="section-subtitle" id="totalImages">0 images</span>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search images...">
             </div>
 
-            <div class="folder-actions">
-                <button class="folder-btn" id="renameFolderButton"
-                    disabled data-i18n="renameFolder">Namakan Semula</button>
-
-                <button class="folder-btn danger" id="deleteFolderButton"
-                    disabled data-i18n="deleteFolder">Padam Folder</button>
+            <div class="toolbar-right">
+                <select class="folder-filter" id="folderFilter">
+                    <option value="all" data-i18n="allFiles">All Files</option>
+                    <option value="none" data-i18n="unfoldered">Unfoldered</option>
+                </select>
+                <button class="secondary-btn" id="refreshBtn" data-i18n="refresh">↻ Refresh</button>
             </div>
         </div>
 
-        <div class="folder-nav">
-            <button class="folder-btn active" id="allFilesButton" data-i18n="allFiles">
-                Semua Fail
-            </button>
+        <div class="folder-area">
+            <div class="folder-heading">
+                <strong data-i18n="yourFolders">Your Folders</strong>
+                <span id="folderCount">0 folders</span>
+            </div>
+            <div class="folder-list" id="folderList">
+                <button class="folder-chip active" data-folder="all">▦ All Files</button>
+            </div>
         </div>
 
-        <div class="folder-list" id="folderList"></div>
+        <div class="selection-bar" id="selectionBar">
+            <div class="selection-left">
+                <span id="selectionCount">0 remaining</span>
+                <span id="selectedCount">0 selected</span>
+            </div>
+            <div class="selection-actions">
+                <button class="secondary-btn" id="moveSelectedBtn" data-i18n="moveSelected">Move Selected</button>
+                <button class="danger-btn" id="deleteSelectedBtn" data-i18n="deleteSelected">Delete Selected</button>
+            </div>
+        </div>
 
-        <div class="folder-tools">
-            <select id="moveFolderSelect" aria-label="Pilih folder destinasi">
-                <option value="" data-i18n="movePlaceholder">Pindahkan gambar dipilih ke...</option>
-            </select>
-
-            <button class="folder-btn" id="moveSelectedButton"
-                disabled data-i18n="moveSelected">Pindah Dipilih</button>
+        <div class="media-grid" id="mediaGrid">
+            <div class="loading-state" data-i18n="loading">Loading media library...</div>
         </div>
     </section>
 
-    <div class="selection-toolbar">
-        <div class="selection-left">
-            <label class="select-all-label">
-                <input type="checkbox" id="selectAllCheckbox">
-                <span data-i18n="selectAll">Pilih Semua</span>
-            </label>
-
-            <div class="selection-divider"></div>
-
-            <span class="selection-count" id="selectionCount">
-                <strong>0</strong> item tersedia
-            </span>
-        </div>
-
-        <div class="selection-right">
-            <button class="btn-select" id="clearSelectionButton">
-                <span data-i18n="clearSelection">Batal Pilihan</span>
-            </button>
-
-            <button class="btn-delete" id="deleteSelectedButton" disabled>
-                Padam Dipilih (0)
-            </button>
-        </div>
-    </div>
-
-    <div class="gallery" id="gallery">
-        <div class="empty">
-            <h3 data-i18n="loading">Memuatkan gambar...</h3>
-        </div>
-    </div>
 </main>
+</div>
 
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+<!-- CREATE / RENAME FOLDER MODAL -->
+<div class="modal-backdrop" id="folderModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="folderModalTitle">Create New Folder</h3>
+            <button class="modal-close" data-close="folderModal">×</button>
+        </div>
+        <div class="modal-body">
+            <label class="field-label" for="folderNameInput" data-i18n="folderName">Folder Name</label>
+            <input class="field-input" id="folderNameInput" type="text" maxlength="80" placeholder="Enter folder name">
+        </div>
+        <div class="modal-footer">
+            <button class="secondary-btn" data-close="folderModal" data-i18n="cancel">Cancel</button>
+            <button class="primary-btn" id="saveFolderBtn" data-i18n="save">Save</button>
+        </div>
+    </div>
+</div>
 
-const supabase = createClient(
-    "https://hvcqwxyeglhreyoqgmmq.supabase.co",
-    "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp"
+<!-- MOVE MODAL -->
+<div class="modal-backdrop" id="moveModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 data-i18n="moveImages">Move Images</h3>
+            <button class="modal-close" data-close="moveModal">×</button>
+        </div>
+        <div class="modal-body">
+            <label class="field-label" for="moveFolderSelect" data-i18n="selectDestination">Select destination folder</label>
+            <select class="field-input" id="moveFolderSelect">
+                <option value="" data-i18n="unfoldered">Unfoldered</option>
+            </select>
+            <p class="modal-note" data-i18n="moveNote">Pilih folder untuk memindahkan imej yang dipilih.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="secondary-btn" data-close="moveModal" data-i18n="cancel">Cancel</button>
+            <button class="primary-btn" id="confirmMoveBtn" data-i18n="move">Move</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const SUPABASE_URL = "https://hvcqwxyeglhreyoqgmmq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cXZurf9y_2nP9ZpmSTbwPw_yWn1DPtp";
+
+const IMAGEKIT_UPLOAD_URL = "https://upload.imagekit.io/api/v1/files/upload";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
-const fileInput = document.getElementById("fileInput");
-const uploadButton = document.getElementById("uploadButton");
-const gallery = document.getElementById("gallery");
-const searchInput = document.getElementById("searchInput");
-const statusBox = document.getElementById("status");
-const logoutButton = document.getElementById("logoutButton");
+/* =========================================================
+   STATE
+========================================================= */
 
-const selectAllCheckbox = document.getElementById("selectAllCheckbox");
-const selectionCount = document.getElementById("selectionCount");
-const clearSelectionButton = document.getElementById("clearSelectionButton");
-const deleteSelectedButton = document.getElementById("deleteSelectedButton");
-
-const sidebarToggle = document.getElementById("sidebarToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-const themeToggle = document.getElementById("themeToggle");
-const languageToggle = document.getElementById("languageToggle");
-
-const folderList = document.getElementById("folderList");
-const folderBreadcrumb = document.getElementById("folderBreadcrumb");
-const createFolderButton = document.getElementById("createFolderButton");
-const renameFolderButton = document.getElementById("renameFolderButton");
-const deleteFolderButton = document.getElementById("deleteFolderButton");
-const allFilesButton = document.getElementById("allFilesButton");
-const moveFolderSelect = document.getElementById("moveFolderSelect");
-const moveSelectedButton = document.getElementById("moveSelectedButton");
-
-let images = [];
+let currentUser = null;
+let mediaItems = [];
 let folders = [];
-let currentFolderId = null;
 let selectedIds = new Set();
-let isBulkDeleting = false;
-let isFolderBusy = false;
-let folderSchemaAvailable = true;
+let activeFolder = "all";
+let editingFolderId = null;
+let currentLanguage = localStorage.getItem("felcra_language") || "ms";
+let currentTheme = localStorage.getItem("felcra_theme") || "light";
+
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   TRANSLATIONS
+========================================================= */
 
 const translations = {
-ms:{
-    systemDescription:"Sistem Pengurusan Kandungan",
-    dashboard:"Dashboard",
-    galleryManagement:"GALLERY MANAGEMENT",
-    mediaLibrary:"Media Library",
-    designTools:"DESIGN TOOLS",
-    bannerBuilder:"Banner Builder",
-    slideshowBuilder:"Slideshow Builder",
-    embedGenerator:"HTML Embed Generator",
-    administration:"ADMINISTRATION",
-    userManagement:"User Management",
-    settings:"Settings",
-    logout:"Log Out",
-    pageTitle:"Media Library",
-    pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
-    selectAll:"Pilih Semua",
-    clearSelection:"Batal Pilihan",
-    loading:"Memuatkan gambar...",
-    noImages:"Belum ada gambar",
-    noImagesDescription:"Tekan Upload Gambar untuk mula membina koleksi media.",
-    searchPlaceholder:"Cari nama gambar...",
-    upload:"+ Upload Gambar",
-    uploading:"SEDANG UPLOAD...",
-    deleteSelected:"Padam Dipilih",
-    selected:"item tersedia",
-    copy:"Salin URL",
-    copied:"Disalin!",
-    delete:"Padam",
-    deleting:"Memadam...",
-    confirmSingle:"Adakah kau pasti mahu memadam gambar",
-    confirmSingleEnd:"Gambar akan dipadam daripada ImageKit dan Supabase.",
-    confirmBulkStart:"Adakah kau pasti mahu memadam",
-    confirmBulkEnd:"gambar yang dipilih?\n\nSemua gambar ini akan dipadam daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
-    confirmLogout:"Adakah kau pasti mahu log keluar?",
-    loggingOut:"SEDANG LOG KELUAR...",
-    uploadSuccess:"gambar berjaya dimuat naik dan direkod!",
-    uploadPartial:"gambar berjaya. Ralat:",
-    uploadInvalid:"Fail bukan gambar.",
-    uploadError:"Gagal memuat naik gambar:",
-    loadError:"Gagal memuatkan gambar:",
-    deleteSuccess:"Gambar berjaya dipadam daripada ImageKit dan Supabase!",
-    bulkSuccess:"Berjaya!",
-    bulkDeleted:"gambar telah dipadam daripada ImageKit dan Supabase.",
-    bulkPartial:"daripada",
-    bulkFailed:"Gambar yang gagal dipadam:",
-    deleteError:"Gagal memadam gambar:",
-    imagekitAuthError:"Pengesahan ImageKit gagal:",
-    imagekitIncomplete:"Maklumat ImageKit tidak lengkap.",
-    imagekitUploadError:"Upload ImageKit gagal.",
-    dbInsertError:"Gambar sudah masuk ImageKit tetapi gagal direkod dalam Supabase:",
-    deleteFailed:"Pemadaman tidak berjaya.",
-    copyPrompt:"Salin URL gambar:",
-    imageLabel:"Pilih gambar",
-    themeLight:"Tukar ke Light Mode",
-    themeDark:"Tukar ke Dark Mode",
-    noSearchResults:"Tiada gambar ditemui",
-    deleteProgress:"Memadam",
-    selectAllLabel:"Pilih semua gambar",
-    languageLabel:"Tukar bahasa",
-    foldersTitle:"Folder Gambar",
-    createFolder:"+ Folder Baharu",
-    folderSchemaMissing:"Folder setup belum tersedia dalam Supabase. Jalankan SQL folder terlebih dahulu. Semua gambar sedia ada masih dipaparkan.",
-    renameFolder:"Namakan Semula",
-    deleteFolder:"Padam Folder",
-    allFiles:"Semua Fail",
-    movePlaceholder:"Pindahkan gambar dipilih ke...",
-    moveSelected:"Pindah Dipilih",
-    folderPrompt:"Masukkan nama folder baharu:",
-    renamePrompt:"Masukkan nama baharu untuk folder:",
-    folderNameRequired:"Nama folder tidak boleh kosong.",
-    folderExists:"Nama folder ini sudah digunakan.",
-    folderCreated:"Folder berjaya dicipta.",
-    folderRenamed:"Nama folder berjaya dikemas kini.",
-    folderDeleted:"Folder dan semua gambar di dalamnya berjaya dipadam.",
-    folderDeleteConfirmStart:"Adakah kau pasti mahu memadam folder",
-    folderDeleteConfirmEnd:"Semua gambar di dalam folder ini akan dipadam secara kekal daripada ImageKit dan Supabase. Tindakan ini tidak boleh dibatalkan.",
-    folderDeleteFailed:"Folder tidak dipadam sepenuhnya. Gambar yang gagal dipadam masih dikekalkan dalam folder.",
-    folderLoadError:"Gagal memuatkan folder:",
-    folderSaveError:"Gagal menyimpan folder:",
-    noFolders:"Belum ada folder. Cipta folder untuk mula mengasingkan gambar.",
-    folderCount:"gambar",
-    moveSuccess:"gambar berjaya dipindahkan.",
-    moveError:"Gagal memindahkan gambar:",
-    chooseFolder:"Sila pilih folder destinasi.",
-    selectedNone:"Tiada gambar dipilih.",
-    folderAll:"Semua Fail",
-    folderEmpty:"Folder ini belum mempunyai gambar."
-},
-en:{
-    systemDescription:"Content Management System",
-    dashboard:"Dashboard",
-    galleryManagement:"GALLERY MANAGEMENT",
-    mediaLibrary:"Media Library",
-    designTools:"DESIGN TOOLS",
-    bannerBuilder:"Banner Builder",
-    slideshowBuilder:"Slideshow Builder",
-    embedGenerator:"HTML Embed Generator",
-    administration:"ADMINISTRATION",
-    userManagement:"User Management",
-    settings:"Settings",
-    logout:"Log Out",
-    pageTitle:"Media Library",
-    pageDescription:"Store and manage all FELCRA banner images.",
-    selectAll:"Select All",
-    clearSelection:"Clear Selection",
-    loading:"Loading images...",
-    noImages:"No images yet",
-    noImagesDescription:"Click Upload Images to start building your media collection.",
-    searchPlaceholder:"Search image name...",
-    upload:"+ Upload Images",
-    uploading:"UPLOADING...",
-    deleteSelected:"Delete Selected",
-    selected:"images selected",
-    copy:"Copy URL",
-    copied:"Copied!",
-    delete:"Delete",
-    deleting:"Deleting...",
-    confirmSingle:"Are you sure you want to delete the image",
-    confirmSingleEnd:"The image will be deleted from ImageKit and Supabase.",
-    confirmBulkStart:"Are you sure you want to delete",
-    confirmBulkEnd:"selected images?\n\nAll selected images will be deleted from ImageKit and Supabase. This action cannot be undone.",
-    confirmLogout:"Are you sure you want to log out?",
-    loggingOut:"LOGGING OUT...",
-    uploadSuccess:"images successfully uploaded and recorded!",
-    uploadPartial:"images uploaded successfully. Errors:",
-    uploadInvalid:"File is not an image.",
-    uploadError:"Failed to upload image:",
-    loadError:"Failed to load images:",
-    deleteSuccess:"Image successfully deleted from ImageKit and Supabase!",
-    bulkSuccess:"Success!",
-    bulkDeleted:"images have been deleted from ImageKit and Supabase.",
-    bulkPartial:"out of",
-    bulkFailed:"Images that failed to delete:",
-    deleteError:"Failed to delete image:",
-    imagekitAuthError:"ImageKit authentication failed:",
-    imagekitIncomplete:"Incomplete ImageKit authentication details.",
-    imagekitUploadError:"ImageKit upload failed.",
-    dbInsertError:"Image uploaded to ImageKit but failed to save in Supabase:",
-    deleteFailed:"Deletion was unsuccessful.",
-    copyPrompt:"Copy image URL:",
-    imageLabel:"Select image",
-    themeLight:"Switch to Light Mode",
-    themeDark:"Switch to Dark Mode",
-    noSearchResults:"No images found",
-    deleteProgress:"Deleting",
-    selectAllLabel:"Select all images",
-    languageLabel:"Change language",
-    foldersTitle:"Image Folders",
-    createFolder:"+ Create Folder",
-    folderSchemaMissing:"Folder setup is not available in Supabase yet. Run the folder SQL first. Your existing images are still displayed.",
-    renameFolder:"Rename",
-    deleteFolder:"Delete Folder",
-    allFiles:"All Files",
-    movePlaceholder:"Move selected images to...",
-    moveSelected:"Move Selected",
-    folderPrompt:"Enter a new folder name:",
-    renamePrompt:"Enter the new folder name:",
-    folderNameRequired:"Folder name cannot be empty.",
-    folderExists:"A folder with this name already exists.",
-    folderCreated:"Folder created successfully.",
-    folderRenamed:"Folder renamed successfully.",
-    folderDeleted:"Folder and all images inside it were successfully deleted.",
-    folderDeleteConfirmStart:"Are you sure you want to delete the folder",
-    folderDeleteConfirmEnd:"All images inside this folder will be permanently deleted from ImageKit and Supabase. This action cannot be undone.",
-    folderDeleteFailed:"The folder was not fully deleted. Images that failed to delete remain in the folder.",
-    folderLoadError:"Failed to load folders:",
-    folderSaveError:"Failed to save folder:",
-    noFolders:"No folders yet. Create a folder to start organizing images.",
-    folderCount:"images",
-    moveSuccess:"images moved successfully.",
-    moveError:"Failed to move images:",
-    chooseFolder:"Please choose a destination folder.",
-    selectedNone:"No images selected.",
-    folderAll:"All Files",
-    folderEmpty:"This folder has no images yet."
-}
+    ms:{
+        systemDescription:"Sistem Pengurusan Kandungan",
+        mainMenu:"MAIN MENU",
+        dashboard:"Dashboard",
+        mediaLibrary:"Media Library",
+        bannerBuilder:"Banner Builder",
+        slideshowBuilder:"Slideshow Builder",
+        htmlEmbed:"HTML Embed Generator",
+        management:"MANAGEMENT",
+        userManagement:"User Management",
+        settings:"Settings",
+        logout:"Log Out",
+        pageTitle:"Media Library",
+        pageDescription:"Simpan dan urus semua gambar banner FELCRA.",
+        newFolder:"New Folder",
+        uploadImages:"Upload Images",
+        libraryTitle:"Media Library",
+        librarySubtitle:"Pengurusan koleksi imej dan folder.",
+        allFiles:"All Files",
+        unfoldered:"Unfoldered",
+        refresh:"↻ Refresh",
+        yourFolders:"Your Folders",
+        searchPlaceholder:"Search images...",
+        moveSelected:"Move Selected",
+        deleteSelected:"Delete Selected",
+        loading:"Loading media library...",
+        noImages:"Tiada imej dijumpai.",
+        noImagesDesc:"Muat naik imej untuk mula menggunakan Media Library.",
+        folderName:"Folder Name",
+        cancel:"Cancel",
+        save:"Save",
+        createFolder:"Create New Folder",
+        renameFolder:"Rename Folder",
+        moveImages:"Move Images",
+        selectDestination:"Select destination folder",
+        moveNote:"Pilih folder untuk memindahkan imej yang dipilih.",
+        move:"Move",
+        copyUrl:"Copy URL",
+        delete:"Delete",
+        edit:"Rename",
+        folderCreated:"Folder berjaya dicipta.",
+        folderUpdated:"Nama folder berjaya dikemaskini.",
+        folderDeleted:"Folder dan semua imej di dalamnya telah dipadam.",
+        imageDeleted:"Imej berjaya dipadam.",
+        imagesDeleted:"Imej terpilih berjaya dipadam.",
+        imagesMoved:"Imej berjaya dipindahkan.",
+        copied:"URL imej berjaya disalin.",
+        uploadSuccess:"Imej berjaya dimuat naik.",
+        uploadFailed:"Gagal memuat naik imej.",
+        confirmDeleteImage:"Adakah anda pasti mahu memadam imej ini?",
+        confirmDeleteSelected:"Adakah anda pasti mahu memadam semua imej yang dipilih?",
+        confirmDeleteFolder:"Padam folder ini bersama SEMUA imej di dalamnya? Tindakan ini tidak boleh dibatalkan.",
+        folderEmpty:"Folder ini kosong.",
+        folderNameRequired:"Sila masukkan nama folder.",
+        folderExists:"Nama folder telah digunakan.",
+        selectImages:"Sila pilih sekurang-kurangnya satu imej.",
+        remaining:"remaining",
+        selected:"selected",
+        images:"images",
+        folders:"folders",
+        uploadInProgress:"Sedang memuat naik",
+        loginRequired:"Sesi log masuk tidak dijumpai. Sila log masuk semula.",
+        error:"Ralat",
+        confirmLogout:"Adakah anda pasti mahu log keluar?",
+        allFilesFolder:"All Files"
+    },
+    en:{
+        systemDescription:"Content Management System",
+        mainMenu:"MAIN MENU",
+        dashboard:"Dashboard",
+        mediaLibrary:"Media Library",
+        bannerBuilder:"Banner Builder",
+        slideshowBuilder:"Slideshow Builder",
+        htmlEmbed:"HTML Embed Generator",
+        management:"MANAGEMENT",
+        userManagement:"User Management",
+        settings:"Settings",
+        logout:"Log Out",
+        pageTitle:"Media Library",
+        pageDescription:"Store and manage all FELCRA banner images.",
+        newFolder:"New Folder",
+        uploadImages:"Upload Images",
+        libraryTitle:"Media Library",
+        librarySubtitle:"Manage your image collections and folders.",
+        allFiles:"All Files",
+        unfoldered:"Unfoldered",
+        refresh:"↻ Refresh",
+        yourFolders:"Your Folders",
+        searchPlaceholder:"Search images...",
+        moveSelected:"Move Selected",
+        deleteSelected:"Delete Selected",
+        loading:"Loading media library...",
+        noImages:"No images found.",
+        noImagesDesc:"Upload images to start using Media Library.",
+        folderName:"Folder Name",
+        cancel:"Cancel",
+        save:"Save",
+        createFolder:"Create New Folder",
+        renameFolder:"Rename Folder",
+        moveImages:"Move Images",
+        selectDestination:"Select destination folder",
+        moveNote:"Select a folder to move the selected images.",
+        move:"Move",
+        copyUrl:"Copy URL",
+        delete:"Delete",
+        edit:"Rename",
+        folderCreated:"Folder created successfully.",
+        folderUpdated:"Folder name updated successfully.",
+        folderDeleted:"Folder and all images inside have been deleted.",
+        imageDeleted:"Image deleted successfully.",
+        imagesDeleted:"Selected images deleted successfully.",
+        imagesMoved:"Images moved successfully.",
+        copied:"Image URL copied.",
+        uploadSuccess:"Images uploaded successfully.",
+        uploadFailed:"Failed to upload images.",
+        confirmDeleteImage:"Are you sure you want to delete this image?",
+        confirmDeleteSelected:"Are you sure you want to delete all selected images?",
+        confirmDeleteFolder:"Delete this folder and ALL images inside it? This action cannot be undone.",
+        folderEmpty:"This folder is empty.",
+        folderNameRequired:"Please enter a folder name.",
+        folderExists:"This folder name is already in use.",
+        selectImages:"Please select at least one image.",
+        remaining:"remaining",
+        selected:"selected",
+        images:"images",
+        folders:"folders",
+        uploadInProgress:"Uploading",
+        loginRequired:"No login session found. Please log in again.",
+        error:"Error",
+        confirmLogout:"Are you sure you want to log out?",
+        allFilesFolder:"All Files"
+    }
 };
 
-let currentLanguage = localStorage.getItem("felcra_language") || "ms";
-if(!translations[currentLanguage]) currentLanguage = "ms";
-
 function t(key){
-    return translations[currentLanguage][key] || key;
+    return translations[currentLanguage]?.[key] || translations.ms[key] || key;
 }
 
 function applyLanguage(){
     document.documentElement.lang = currentLanguage;
 
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(translations[currentLanguage][key]){
-            element.textContent = t(key);
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.dataset.i18n;
+        if(translations[currentLanguage][key] !== undefined){
+            el.textContent = t(key);
         }
     });
 
-    languageToggle.textContent = currentLanguage === "ms" ? "EN" : "BM";
-    languageToggle.title = t("languageLabel");
-    searchInput.placeholder = t("searchPlaceholder");
-    uploadButton.textContent = t("upload");
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
 
-    updateSelectionUI();
+    $("languageToggle").textContent = currentLanguage === "ms" ? "EN" : "BM";
     renderFolders();
-    renderGallery();
+    renderMedia();
+    updateSelectionUI();
 }
 
-languageToggle.addEventListener("click",()=>{
+$("languageToggle").addEventListener("click",()=>{
     currentLanguage = currentLanguage === "ms" ? "en" : "ms";
     localStorage.setItem("felcra_language",currentLanguage);
     applyLanguage();
 });
 
-/* SIDEBAR */
-function setSidebarState(isHidden){
-    document.body.classList.toggle("sidebar-hidden",isHidden);
-    sidebarToggle.setAttribute("aria-expanded",String(!isHidden));
-    localStorage.setItem("felcra_sidebar",isHidden ? "hidden" : "open");
+/* =========================================================
+   THEME
+========================================================= */
+
+function applyTheme(){
+    document.body.classList.toggle("dark",currentTheme === "dark");
+    $("themeToggle").textContent = currentTheme === "dark" ? "☀" : "☾";
+    $("themeToggle").title = currentTheme === "dark" ? "Light Mode" : "Dark Mode";
 }
 
-function openSidebarOnPageLoad(){
-    setSidebarState(false);
-}
-
-sidebarToggle.addEventListener("click",()=>{
-    const isHidden = document.body.classList.contains("sidebar-hidden");
-    setSidebarState(!isHidden);
+$("themeToggle").addEventListener("click",()=>{
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    localStorage.setItem("felcra_theme",currentTheme);
+    applyTheme();
 });
 
-sidebarOverlay.addEventListener("click",()=>{
-    setSidebarState(true);
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+function applySidebar(){
+    const isOpen = localStorage.getItem("felcra_sidebar") !== "closed";
+
+    if(window.innerWidth <= 900){
+        $("sidebar").classList.toggle("open",false);
+    }else{
+        $("sidebar").classList.toggle("open",isOpen);
+    }
+}
+
+$("menuToggle").addEventListener("click",()=>{
+    if(window.innerWidth <= 900){
+        $("sidebar").classList.toggle("open");
+    }else{
+        const closed = $("sidebar").classList.toggle("closed");
+        localStorage.setItem("felcra_sidebar",closed ? "closed" : "open");
+    }
 });
 
-openSidebarOnPageLoad();
-
-/* THEME */
-function applyTheme(theme){
-    document.body.classList.toggle("dark-mode",theme === "dark");
-    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-    themeToggle.title = theme === "dark" ? t("themeLight") : t("themeDark");
-    localStorage.setItem("felcra_theme",theme);
-}
-
-applyTheme(localStorage.getItem("felcra_theme") || "light");
-
-themeToggle.addEventListener("click",()=>{
-    const current = document.body.classList.contains("dark-mode") ? "dark" : "light";
-    applyTheme(current === "dark" ? "light" : "dark");
+window.addEventListener("resize",()=>{
+    if(window.innerWidth > 900){
+        $("sidebar").classList.remove("open");
+    }
 });
 
-/* STATUS */
-function showStatus(message){
-    statusBox.textContent = message;
-    statusBox.style.display = "block";
-}
+/* =========================================================
+   AUTHENTICATION
+========================================================= */
 
-function hideStatus(){
-    statusBox.style.display = "none";
-    statusBox.textContent = "";
-}
-
-/* SESSION */
-async function getSession(){
+async function checkAuth(){
     const {data,error} = await supabase.auth.getSession();
 
     if(error || !data.session){
-        window.location.replace("index.html");
-        throw new Error("Please log in again.");
+        showToast(t("loginRequired"),"error");
+        setTimeout(()=>location.href="index.html",1800);
+        return false;
     }
 
-    return data.session;
+    currentUser = data.session.user;
+    return true;
 }
 
-/* IMAGEKIT AUTH */
-async function getImageKitAuth(){
-    const session = await getSession();
+$("logoutBtn").addEventListener("click",async e=>{
+    e.preventDefault();
 
-    const {data,error} = await supabase.functions.invoke(
-        "imagekit-auth",
-        {
-            headers:{
-                Authorization:`Bearer ${session.access_token}`
-            }
-        }
-    );
+    if(!confirm(t("confirmLogout"))) return;
 
-    if(error) throw new Error(t("imagekitAuthError")+" "+error.message);
+    await supabase.auth.signOut();
+    location.href="index.html";
+});
 
-    if(!data?.token || !data?.signature || !data?.publicKey){
-        throw new Error(data?.error || t("imagekitIncomplete"));
-    }
+/* =========================================================
+   TOAST
+========================================================= */
 
-    return data;
+let toastTimer;
+
+function showToast(message,type=""){
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.className = "toast show " + type;
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>{
+        toast.classList.remove("show");
+    },3000);
 }
 
-/* LOAD DATA */
-async function loadImages(){
-    try{
-        await getSession();
+/* =========================================================
+   MODALS
+========================================================= */
 
-        const {data:imageData,error:imageError} = await supabase
-            .from("media_library")
-            .select("*")
-            .order("created_at",{ascending:false});
-
-        if(imageError) throw imageError;
-
-        images = imageData || [];
-        selectedIds.clear();
-        currentFolderId = null;
-
-        const {data:folderData,error:folderError} = await supabase
-            .from("media_folders")
-            .select("*")
-            .order("name",{ascending:true});
-
-        if(folderError){
-            console.warn("Folder table is not available:",folderError);
-            folderSchemaAvailable = false;
-            folders = [];
-        }else{
-            folderSchemaAvailable = true;
-            folders = folderData || [];
-        }
-
-        renderFolders();
-        renderGallery();
-
-        if(!folderSchemaAvailable) showStatus(t("folderSchemaMissing"));
-
-    }catch(error){
-        console.error(error);
-        showStatus(t("loadError")+" "+error.message);
-    }
+function openModal(id){
+    $(id).classList.add("show");
 }
 
-function getVisibleImages(){
-    const search = searchInput.value.toLowerCase().trim();
+function closeModal(id){
+    $(id).classList.remove("show");
+}
 
-    return images.filter(item=>{
-        const inFolder = !currentFolderId || item.folder_id === currentFolderId;
-        return inFolder && (item.name || "").toLowerCase().includes(search);
+document.querySelectorAll("[data-close]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        closeModal(btn.dataset.close);
     });
-}
+});
 
-/* FOLDER UI */
-function renderFolders(){
-    folderList.innerHTML = "";
-    allFilesButton.classList.toggle("active",!currentFolderId);
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+    backdrop.addEventListener("click",e=>{
+        if(e.target === backdrop) backdrop.classList.remove("show");
+    });
+});
 
-    const currentFolder = folders.find(folder=>folder.id === currentFolderId);
+/* =========================================================
+   LOAD FOLDERS
+========================================================= */
 
-    folderBreadcrumb.innerHTML = currentFolder
-        ? `${t("allFiles")} / <strong>${escapeHtml(currentFolder.name)}</strong>`
-        : `<strong>${t("allFiles")}</strong>`;
+async function loadFolders(){
+    const {data,error} = await supabase
+        .from("media_folders")
+        .select("*")
+        .eq("created_by",currentUser.id)
+        .order("name",{ascending:true});
 
-    renameFolderButton.disabled = !currentFolderId || isFolderBusy;
-    deleteFolderButton.disabled = !currentFolderId || isFolderBusy;
-
-    if(!folders.length){
-        const note = document.createElement("span");
-        note.className = "muted";
-        note.textContent = t("noFolders");
-        folderList.append(note);
-    }else{
-        folders.forEach(folder=>{
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "folder-chip" + (folder.id === currentFolderId ? " active" : "");
-
-            const count = images.filter(item=>item.folder_id === folder.id).length;
-
-            chip.innerHTML = `<span>📁</span><span class="folder-name"></span><small>${count} ${t("folderCount")}</small>`;
-            chip.querySelector(".folder-name").textContent = folder.name;
-
-            chip.addEventListener("click",()=>{
-                currentFolderId = folder.id;
-                selectedIds.clear();
-                renderFolders();
-                renderGallery();
-            });
-
-            folderList.append(chip);
-        });
+    if(error){
+        console.error("Folder loading error:",error);
+        showToast(error.message,"error");
+        return;
     }
 
-    moveFolderSelect.innerHTML = "";
+    folders = data || [];
+    renderFolders();
+    updateFolderSelectors();
+}
 
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = t("movePlaceholder");
-    moveFolderSelect.append(placeholder);
+function renderFolders(){
+    const container = $("folderList");
+    container.innerHTML = "";
 
-    const rootOption = document.createElement("option");
-    rootOption.value = "__root__";
-    rootOption.textContent = t("allFiles");
-    moveFolderSelect.append(rootOption);
+    const all = document.createElement("button");
+    all.className = "folder-chip" + (activeFolder === "all" ? " active" : "");
+    all.dataset.folder = "all";
+    all.innerHTML = "▦ " + t("allFiles");
+    all.addEventListener("click",()=>selectFolder("all"));
+    container.appendChild(all);
+
+    folders.forEach(folder=>{
+        const chip = document.createElement("button");
+        chip.className = "folder-chip" + (activeFolder === folder.id ? " active" : "");
+        chip.dataset.folder = folder.id;
+        chip.innerHTML = "📁 " + escapeHTML(folder.name);
+
+        chip.addEventListener("click",()=>selectFolder(folder.id));
+        chip.addEventListener("contextmenu",e=>{
+            e.preventDefault();
+            showFolderOptions(folder);
+        });
+
+        container.appendChild(chip);
+    });
+
+    $("folderCount").textContent = `${folders.length} ${t("folders")}`;
+
+    const filter = $("folderFilter");
+    const previous = filter.value;
+    filter.innerHTML = `
+        <option value="all">${t("allFiles")}</option>
+        <option value="none">${t("unfoldered")}</option>
+    `;
 
     folders.forEach(folder=>{
         const option = document.createElement("option");
         option.value = folder.id;
         option.textContent = folder.name;
-        moveFolderSelect.append(option);
+        filter.appendChild(option);
     });
 
-    moveSelectedButton.disabled = selectedIds.size === 0 || isFolderBusy || isBulkDeleting;
+    filter.value = [...filter.options].some(o=>o.value===previous) ? previous : "all";
 }
 
-function escapeHtml(value){
-    return String(value ?? "").replace(/[&<>"']/g,char=>({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[char]));
+function updateFolderSelectors(){
+    const select = $("moveFolderSelect");
+    select.innerHTML = `<option value="">${t("unfoldered")}</option>`;
+
+    folders.forEach(folder=>{
+        const option = document.createElement("option");
+        option.value = folder.id;
+        option.textContent = folder.name;
+        select.appendChild(option);
+    });
 }
 
-/* CREATE FOLDER */
-async function createFolder(){
-    if(!folderSchemaAvailable){
-        showStatus(t("folderSchemaMissing"));
-        return;
-    }
-
-    const name = prompt(t("folderPrompt"));
-    if(name === null) return;
-
-    const cleanName = name.trim();
-
-    if(!cleanName){
-        alert(t("folderNameRequired"));
-        return;
-    }
-
-    if(folders.some(folder=>folder.name.toLowerCase() === cleanName.toLowerCase())){
-        alert(t("folderExists"));
-        return;
-    }
-
-    isFolderBusy = true;
-    renderFolders();
-
-    try{
-        const session = await getSession();
-
-        const {data,error} = await supabase.from("media_folders")
-            .insert({name:cleanName,created_by:session.user.id})
-            .select().single();
-
-        if(error) throw error;
-
-        folders.push(data);
-        folders.sort((a,b)=>a.name.localeCompare(b.name));
-        currentFolderId = data.id;
-        selectedIds.clear();
-
-        renderFolders();
-        renderGallery();
-        showStatus(t("folderCreated"));
-
-    }catch(error){
-        console.error(error);
-        showStatus(t("folderSaveError")+" "+error.message);
-    }finally{
-        isFolderBusy = false;
-        renderFolders();
-    }
-}
-
-/* RENAME FOLDER */
-async function renameCurrentFolder(){
-    if(!folderSchemaAvailable){
-        showStatus(t("folderSchemaMissing"));
-        return;
-    }
-
-    const folder = folders.find(item=>item.id === currentFolderId);
-    if(!folder) return;
-
-    const name = prompt(t("renamePrompt"),folder.name);
-    if(name === null) return;
-
-    const cleanName = name.trim();
-
-    if(!cleanName){
-        alert(t("folderNameRequired"));
-        return;
-    }
-
-    if(folders.some(item=>item.id !== folder.id &&
-        item.name.toLowerCase() === cleanName.toLowerCase())){
-        alert(t("folderExists"));
-        return;
-    }
-
-    isFolderBusy = true;
-    renderFolders();
-
-    try{
-        const {error} = await supabase.from("media_folders")
-            .update({name:cleanName}).eq("id",folder.id);
-
-        if(error) throw error;
-
-        folder.name = cleanName;
-        renderFolders();
-        showStatus(t("folderRenamed"));
-
-    }catch(error){
-        console.error(error);
-        showStatus(t("folderSaveError")+" "+error.message);
-    }finally{
-        isFolderBusy = false;
-        renderFolders();
-    }
-}
-
-/* DELETE FOLDER AND ITS CONTENTS */
-async function deleteCurrentFolder(){
-    if(!folderSchemaAvailable || isFolderBusy) return;
-
-    const folder = folders.find(item=>item.id === currentFolderId);
-    if(!folder) return;
-
-    const contents = images.filter(item=>item.folder_id === folder.id);
-
-    const confirmed = confirm(
-        `${t("folderDeleteConfirmStart")} "${folder.name}"?\n\n`+
-        `${contents.length} ${t("folderCount")}\n\n${t("folderDeleteConfirmEnd")}`
-    );
-
-    if(!confirmed) return;
-
-    isFolderBusy = true;
-    createFolderButton.disabled = true;
-    renameFolderButton.disabled = true;
-    deleteFolderButton.disabled = true;
-    moveSelectedButton.disabled = true;
-
-    const failures = [];
-    let deleted = 0;
-
-    try{
-        for(let i=0;i<contents.length;i++){
-            const item = contents[i];
-            showStatus(`${t("deleting")} ${i+1}/${contents.length}: ${item.name}`);
-
-            try{
-                await deleteImageFromServer(item);
-                images = images.filter(image=>image.id !== item.id);
-                selectedIds.delete(item.id);
-                deleted++;
-            }catch(error){
-                failures.push(`${item.name}: ${error.message}`);
-            }
-        }
-
-        if(failures.length){
-            showStatus(
-                `${t("folderDeleteFailed")}\n${deleted}/${contents.length} ${t("folderCount")} dipadam.\n\n${failures.join("\n")}`
-            );
-            return;
-        }
-
-        const {error} = await supabase.from("media_folders")
-            .delete().eq("id",folder.id);
-
-        if(error) throw error;
-
-        folders = folders.filter(item=>item.id !== folder.id);
-        currentFolderId = null;
-        selectedIds.clear();
-
-        renderFolders();
-        renderGallery();
-        showStatus(t("folderDeleted"));
-
-    }catch(error){
-        console.error(error);
-        showStatus(t("folderSaveError")+" "+error.message);
-    }finally{
-        isFolderBusy = false;
-        createFolderButton.disabled = false;
-        renderFolders();
-        renderGallery();
-    }
-}
-
-/* MOVE SELECTED */
-async function moveSelectedImages(){
-    if(!folderSchemaAvailable) return;
-
-    const destinationValue = moveFolderSelect.value;
-    const destinationId = destinationValue === "__root__" ? null : destinationValue;
-
-    const selectedImages = getVisibleImages().filter(item=>selectedIds.has(item.id));
-
-    if(!selectedImages.length){
-        alert(t("selectedNone"));
-        return;
-    }
-
-    if(!destinationValue){
-        alert(t("chooseFolder"));
-        return;
-    }
-
-    isFolderBusy = true;
-    moveSelectedButton.disabled = true;
-
-    const movedIds = [];
-    const errors = [];
-
-    try{
-        for(const item of selectedImages){
-            if(item.folder_id === destinationId) continue;
-
-            const {error} = await supabase.from("media_library")
-                .update({folder_id:destinationId}).eq("id",item.id);
-
-            if(error){
-                errors.push(`${item.name}: ${error.message}`);
-                continue;
-            }
-
-            item.folder_id = destinationId;
-            movedIds.push(item.id);
-        }
-
-        movedIds.forEach(id=>selectedIds.delete(id));
-
-        renderFolders();
-        renderGallery();
-
-        if(errors.length){
-            showStatus(`${t("moveError")}\n${errors.join("\n")}`);
-        }else{
-            showStatus(`${movedIds.length} ${t("moveSuccess")}`);
-        }
-
-    }catch(error){
-        console.error(error);
-        showStatus(t("moveError")+" "+error.message);
-    }finally{
-        isFolderBusy = false;
-        renderFolders();
-        updateSelectionUI();
-    }
-}
-
-createFolderButton.addEventListener("click",createFolder);
-renameFolderButton.addEventListener("click",renameCurrentFolder);
-deleteFolderButton.addEventListener("click",deleteCurrentFolder);
-moveSelectedButton.addEventListener("click",moveSelectedImages);
-
-allFilesButton.addEventListener("click",()=>{
-    currentFolderId = null;
+function selectFolder(id){
+    activeFolder = id;
+    $("folderFilter").value = id;
     selectedIds.clear();
     renderFolders();
-    renderGallery();
+    renderMedia();
+    updateSelectionUI();
+}
+
+function showFolderOptions(folder){
+    const choice = prompt(
+        `${folder.name}\n\n1 - ${t("edit")}\n2 - Delete`
+    );
+
+    if(choice === "1"){
+        editingFolderId = folder.id;
+        $("folderNameInput").value = folder.name;
+        $("folderModalTitle").textContent = t("renameFolder");
+        openModal("folderModal");
+    }
+
+    if(choice === "2"){
+        deleteFolder(folder);
+    }
+}
+
+/* =========================================================
+   CREATE / RENAME FOLDER
+========================================================= */
+
+$("createFolderBtn").addEventListener("click",()=>{
+    editingFolderId = null;
+    $("folderNameInput").value = "";
+    $("folderModalTitle").textContent = t("createFolder");
+    openModal("folderModal");
+    setTimeout(()=>$("folderNameInput").focus(),100);
 });
 
-/* UPLOAD IMAGE */
-async function uploadImage(file){
+$("saveFolderBtn").addEventListener("click",saveFolder);
+
+$("folderNameInput").addEventListener("keydown",e=>{
+    if(e.key === "Enter") saveFolder();
+});
+
+async function saveFolder(){
+    const name = $("folderNameInput").value.trim();
+
+    if(!name){
+        showToast(t("folderNameRequired"),"error");
+        return;
+    }
+
+    const duplicate = folders.some(f=>
+        f.name.toLowerCase() === name.toLowerCase() && f.id !== editingFolderId
+    );
+
+    if(duplicate){
+        showToast(t("folderExists"),"error");
+        return;
+    }
+
+    let result;
+
+    if(editingFolderId){
+        result = await supabase
+            .from("media_folders")
+            .update({name})
+            .eq("id",editingFolderId)
+            .eq("created_by",currentUser.id);
+    }else{
+        result = await supabase
+            .from("media_folders")
+            .insert({
+                name,
+                created_by:currentUser.id
+            });
+    }
+
+    if(result.error){
+        showToast(result.error.message,"error");
+        return;
+    }
+
+    closeModal("folderModal");
+    showToast(editingFolderId ? t("folderUpdated") : t("folderCreated"),"success");
+    editingFolderId = null;
+    await loadFolders();
+}
+
+/* =========================================================
+   IMAGEKIT DELETE
+========================================================= */
+
+async function deleteFromImageKit(fileId){
+    if(!fileId) return;
+
+    const {data,error} = await supabase.functions.invoke("imagekit-delete",{
+        body:{fileId}
+    });
+
+    if(error) throw error;
+    return data;
+}
+
+/* =========================================================
+   DELETE FOLDER - CASCADE
+========================================================= */
+
+async function deleteFolder(folder){
+    if(!confirm(t("confirmDeleteFolder"))) return;
+
+    try{
+        const {data:items,error:fetchError} = await supabase
+            .from("media_library")
+            .select("*")
+            .eq("folder_id",folder.id)
+            .eq("created_by",currentUser.id);
+
+        if(fetchError) throw fetchError;
+
+        for(const item of (items || [])){
+            if(item.imagekit_file_id){
+                await deleteFromImageKit(item.imagekit_file_id);
+            }
+        }
+
+        const {error:mediaError} = await supabase
+            .from("media_library")
+            .delete()
+            .eq("folder_id",folder.id)
+            .eq("created_by",currentUser.id);
+
+        if(mediaError) throw mediaError;
+
+        const {error:folderError} = await supabase
+            .from("media_folders")
+            .delete()
+            .eq("id",folder.id)
+            .eq("created_by",currentUser.id);
+
+        if(folderError) throw folderError;
+
+        if(activeFolder === folder.id) activeFolder = "all";
+
+        selectedIds.clear();
+        await loadFolders();
+        await loadMedia();
+
+        showToast(t("folderDeleted"),"success");
+
+    }catch(error){
+        console.error(error);
+        showToast(error.message || t("error"),"error");
+    }
+}
+
+/* =========================================================
+   LOAD MEDIA
+========================================================= */
+
+async function loadMedia(){
+    $("mediaGrid").innerHTML = `<div class="loading-state">${t("loading")}</div>`;
+
+    let query = supabase
+        .from("media_library")
+        .select("*")
+        .eq("created_by",currentUser.id)
+        .order("created_at",{ascending:false});
+
+    const {data,error} = await query;
+
+    if(error){
+        console.error(error);
+        $("mediaGrid").innerHTML = `<div class="empty-state">${escapeHTML(error.message)}</div>`;
+        showToast(error.message,"error");
+        return;
+    }
+
+    mediaItems = data || [];
+    selectedIds.clear();
+
+    $("totalImages").textContent = `${mediaItems.length} ${t("images")}`;
+
+    renderMedia();
+    updateSelectionUI();
+}
+
+/* =========================================================
+   RENDER MEDIA
+========================================================= */
+
+function renderMedia(){
+    const grid = $("mediaGrid");
+    const search = $("searchInput").value.trim().toLowerCase();
+    const folderValue = $("folderFilter").value || activeFolder;
+
+    let filtered = mediaItems.filter(item=>{
+        const matchesSearch = (item.name || "").toLowerCase().includes(search);
+
+        let matchesFolder = true;
+
+        if(folderValue === "none"){
+            matchesFolder = !item.folder_id;
+        }else if(folderValue !== "all"){
+            matchesFolder = item.folder_id === folderValue;
+        }
+
+        return matchesSearch && matchesFolder;
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0){
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">▧</div>
+                <strong>${t("noImages")}</strong>
+                <p>${t("noImagesDesc")}</p>
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(item=>{
+        const card = document.createElement("div");
+        card.className = "media-card" + (selectedIds.has(item.id) ? " selected" : "");
+
+        const date = item.created_at
+            ? new Date(item.created_at).toLocaleDateString(
+                currentLanguage === "ms" ? "ms-MY" : "en-US"
+            )
+            : "";
+
+        const folder = folders.find(f=>f.id === item.folder_id);
+
+        card.innerHTML = `
+            <div class="media-preview">
+                <input
+                    class="media-check"
+                    type="checkbox"
+                    aria-label="Select image"
+                    ${selectedIds.has(item.id) ? "checked" : ""}
+                >
+                <img src="${escapeAttribute(item.url)}" loading="lazy" alt="${escapeAttribute(item.name || "")}">
+            </div>
+            <div class="media-info">
+                <div class="media-name" title="${escapeAttribute(item.name || "")}">
+                    ${escapeHTML(item.name || "Untitled")}
+                </div>
+                <div class="media-meta">
+                    <span>${escapeHTML(folder?.name || t("unfoldered"))}</span>
+                    <span>${date}</span>
+                </div>
+                <div class="media-actions">
+                    <button class="copy-url">${t("copyUrl")}</button>
+                    <button class="delete-one">${t("delete")}</button>
+                </div>
+            </div>
+        `;
+
+        card.querySelector(".media-check").addEventListener("change",e=>{
+            if(e.target.checked){
+                selectedIds.add(item.id);
+            }else{
+                selectedIds.delete(item.id);
+            }
+            card.classList.toggle("selected",e.target.checked);
+            updateSelectionUI();
+        });
+
+        card.querySelector(".copy-url").addEventListener("click",()=>{
+            copyImageUrl(item.url);
+        });
+
+        card.querySelector(".delete-one").addEventListener("click",()=>{
+            deleteSingleImage(item);
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+/* =========================================================
+   SEARCH AND FILTER
+========================================================= */
+
+$("searchInput").addEventListener("input",renderMedia);
+
+$("folderFilter").addEventListener("change",()=>{
+    activeFolder = $("folderFilter").value;
+    selectedIds.clear();
+    renderFolders();
+    renderMedia();
+    updateSelectionUI();
+});
+
+$("refreshBtn").addEventListener("click",async()=>{
+    await loadFolders();
+    await loadMedia();
+});
+
+/* =========================================================
+   COPY URL
+========================================================= */
+
+async function copyImageUrl(url){
+    try{
+        await navigator.clipboard.writeText(url);
+        showToast(t("copied"),"success");
+    }catch(error){
+        const input = document.createElement("textarea");
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+        showToast(t("copied"),"success");
+    }
+}
+
+/* =========================================================
+   DELETE SINGLE IMAGE
+========================================================= */
+
+async function deleteSingleImage(item){
+    if(!confirm(t("confirmDeleteImage"))) return;
+
+    try{
+        if(item.imagekit_file_id){
+            await deleteFromImageKit(item.imagekit_file_id);
+        }
+
+        const {error} = await supabase
+            .from("media_library")
+            .delete()
+            .eq("id",item.id)
+            .eq("created_by",currentUser.id);
+
+        if(error) throw error;
+
+        selectedIds.delete(item.id);
+        await loadMedia();
+        showToast(t("imageDeleted"),"success");
+
+    }catch(error){
+        console.error(error);
+        showToast(error.message || t("error"),"error");
+    }
+}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+function updateSelectionUI(){
+    const count = selectedIds.size;
+    const total = mediaItems.length;
+    const remaining = Math.max(0,total-count);
+
+    $("selectionBar").classList.toggle("show",count > 0);
+
+    $("selectionCount").textContent = `${remaining} ${t("remaining")}`;
+    $("selectedCount").textContent = `${count} ${t("selected")}`;
+
+    $("deleteSelectedBtn").textContent =
+        `${t("deleteSelected")} (${count})`;
+}
+
+/* =========================================================
+   DELETE SELECTED
+========================================================= */
+
+$("deleteSelectedBtn").addEventListener("click",deleteSelected);
+
+async function deleteSelected(){
+    if(selectedIds.size === 0){
+        showToast(t("selectImages"),"error");
+        return;
+    }
+
+    if(!confirm(t("confirmDeleteSelected"))) return;
+
+    const items = mediaItems.filter(item=>selectedIds.has(item.id));
+
+    try{
+        for(const item of items){
+            if(item.imagekit_file_id){
+                await deleteFromImageKit(item.imagekit_file_id);
+            }
+        }
+
+        const ids = [...selectedIds];
+
+        const {error} = await supabase
+            .from("media_library")
+            .delete()
+            .in("id",ids)
+            .eq("created_by",currentUser.id);
+
+        if(error) throw error;
+
+        selectedIds.clear();
+        await loadMedia();
+        showToast(t("imagesDeleted"),"success");
+
+    }catch(error){
+        console.error(error);
+        showToast(error.message || t("error"),"error");
+    }
+}
+
+/* =========================================================
+   MOVE SELECTED
+========================================================= */
+
+$("moveSelectedBtn").addEventListener("click",()=>{
+    if(selectedIds.size === 0){
+        showToast(t("selectImages"),"error");
+        return;
+    }
+
+    updateFolderSelectors();
+    openModal("moveModal");
+});
+
+$("confirmMoveBtn").addEventListener("click",moveSelected);
+
+async function moveSelected(){
+    const folderId = $("moveFolderSelect").value || null;
+    const ids = [...selectedIds];
+
+    try{
+        const {error} = await supabase
+            .from("media_library")
+            .update({folder_id:folderId})
+            .in("id",ids)
+            .eq("created_by",currentUser.id);
+
+        if(error) throw error;
+
+        selectedIds.clear();
+        closeModal("moveModal");
+
+        await loadMedia();
+        showToast(t("imagesMoved"),"success");
+
+    }catch(error){
+        console.error(error);
+        showToast(error.message || t("error"),"error");
+    }
+}
+
+/* =========================================================
+   IMAGE UPLOAD
+========================================================= */
+
+$("uploadBtn").addEventListener("click",()=>$("fileInput").click());
+
+$("fileInput").addEventListener("change",async e=>{
+    const files = [...e.target.files];
+
+    if(!files.length) return;
+
+    await uploadImages(files);
+
+    e.target.value = "";
+});
+
+async function getImageKitAuth(){
+    const {data,error} = await supabase.functions.invoke("imagekit-auth");
+
+    if(error) throw error;
+
+    if(!data || !data.token || !data.signature || !data.expire || !data.publicKey){
+        throw new Error("ImageKit authentication response is incomplete.");
+    }
+
+    return data;
+}
+
+async function uploadSingleImage(file){
     const auth = await getImageKitAuth();
+
     const formData = new FormData();
 
     formData.append("file",file);
     formData.append("fileName",file.name);
-    formData.append("folder","/felcra-banner-builder");
-    formData.append("token",auth.token);
-    formData.append("expire",String(auth.expire));
-    formData.append("signature",auth.signature);
     formData.append("publicKey",auth.publicKey);
+    formData.append("signature",auth.signature);
+    formData.append("expire",auth.expire);
+    formData.append("token",auth.token);
     formData.append("useUniqueFileName","true");
 
-    const response = await fetch("https://upload.imagekit.io/api/v1/files/upload",{
+    const response = await fetch(IMAGEKIT_UPLOAD_URL,{
         method:"POST",
         body:formData
     });
@@ -1551,367 +1753,99 @@ async function uploadImage(file){
     const result = await response.json();
 
     if(!response.ok){
-        throw new Error(result.message || t("imagekitUploadError"));
+        throw new Error(result.message || "ImageKit upload failed.");
     }
 
-    const session = await getSession();
+    const {error} = await supabase
+        .from("media_library")
+        .insert({
+            name:result.name || file.name,
+            url:result.url,
+            imagekit_file_id:result.fileId,
+            created_by:currentUser.id,
+            folder_id:activeFolder === "all" ? null : activeFolder
+        });
 
-    const mediaRecord = {
-        imagekit_file_id:result.fileId,
-        name:result.name,
-        url:result.url,
-        created_by:session.user.id
-    };
+    if(error) throw error;
 
-    if(folderSchemaAvailable && currentFolderId){
-        mediaRecord.folder_id = currentFolderId;
-    }
-
-    const {data,error} = await supabase.from("media_library")
-        .insert(mediaRecord).select().single();
-
-    if(error){
-        throw new Error(t("dbInsertError")+" "+error.message);
-    }
-
-    return data;
+    return result;
 }
 
-/* DELETE IMAGE FROM SERVER */
-async function deleteImageFromServer(item){
-    const session = await getSession();
+async function uploadImages(files){
+    const validFiles = files.filter(file=>file.type.startsWith("image/"));
 
-    const {data,error} = await supabase.functions.invoke("imagekit-delete",{
-        body:{fileId:item.imagekit_file_id},
-        headers:{Authorization:`Bearer ${session.access_token}`}
-    });
-
-    if(error){
-        let detail = error.message;
-
-        if(error.context && typeof error.context.clone === "function"){
-            try{
-                const responseData = await error.context.clone().json();
-
-                detail = [
-                    responseData.error,
-                    responseData.imagekit_status
-                        ? "ImageKit status: "+responseData.imagekit_status : "",
-                    responseData.imagekit_detail || "",
-                    responseData.database_detail || ""
-                ].filter(Boolean).join(" | ") || detail;
-
-            }catch(e){
-                console.error("Failed to read response:",e);
-            }
-        }
-
-        throw new Error(detail);
-    }
-
-    if(!data?.success){
-        throw new Error(data?.error || t("deleteFailed"));
-    }
-}
-
-/* SINGLE DELETE */
-async function deleteImage(item,button){
-    const confirmed = confirm(
-        `${t("confirmSingle")} "${item.name}"?\n\n${t("confirmSingleEnd")}`
-    );
-
-    if(!confirmed) return;
-
-    button.disabled = true;
-    button.textContent = t("deleting");
-
-    try{
-        await deleteImageFromServer(item);
-
-        images = images.filter(image=>image.id !== item.id);
-        selectedIds.delete(item.id);
-
-        renderGallery();
-        showStatus(t("deleteSuccess"));
-
-    }catch(error){
-        console.error("Delete error:",error);
-        showStatus(t("deleteError")+" "+error.message);
-        button.disabled = false;
-        button.textContent = t("delete");
-    }
-}
-
-/* SELECTION BAR */
-function updateSelectionUI(){
-    const visible = getVisibleImages();
-    const count = visible.filter(item=>selectedIds.has(item.id)).length;
-    const total = visible.length;
-    const remaining = Math.max(0,total-count);
-
-    selectionCount.innerHTML = `<strong>${remaining}</strong> ${t("selected")}`;
-
-    deleteSelectedButton.textContent = `${t("deleteSelected")} (${count})`;
-    deleteSelectedButton.disabled = count === 0 || isBulkDeleting;
-    clearSelectionButton.disabled = count === 0 || isBulkDeleting;
-    moveSelectedButton.disabled = count === 0 || isBulkDeleting || isFolderBusy;
-
-    selectAllCheckbox.checked = total > 0 && count === total;
-    selectAllCheckbox.indeterminate = count > 0 && count < total;
-    selectAllCheckbox.disabled = total === 0 || isBulkDeleting;
-
-    selectAllCheckbox.setAttribute("aria-label",t("selectAllLabel"));
-}
-
-function toggleImageSelection(itemId,checked){
-    if(checked) selectedIds.add(itemId);
-    else selectedIds.delete(itemId);
-
-    renderGallery();
-}
-
-selectAllCheckbox.addEventListener("change",()=>{
-    const visible = getVisibleImages();
-
-    if(selectAllCheckbox.checked){
-        visible.forEach(item=>selectedIds.add(item.id));
-    }else{
-        visible.forEach(item=>selectedIds.delete(item.id));
-    }
-
-    renderGallery();
-});
-
-clearSelectionButton.addEventListener("click",()=>{
-    selectedIds.clear();
-    renderGallery();
-});
-
-/* BULK DELETE */
-deleteSelectedButton.addEventListener("click",async()=>{
-    const selectedImages = images.filter(item=>selectedIds.has(item.id));
-
-    if(!selectedImages.length || isBulkDeleting) return;
-
-    const confirmed = confirm(
-        `${t("confirmBulkStart")} ${selectedImages.length} ${t("confirmBulkEnd")}`
-    );
-
-    if(!confirmed) return;
-
-    isBulkDeleting = true;
-    uploadButton.disabled = true;
-
-    const total = selectedImages.length;
-    let success = 0;
-    const errors = [];
-
-    updateSelectionUI();
-
-    try{
-        for(let i=0;i<selectedImages.length;i++){
-            const item = selectedImages[i];
-
-            deleteSelectedButton.textContent = `${t("deleteProgress")} ${i+1}/${total}...`;
-
-            try{
-                await deleteImageFromServer(item);
-                images = images.filter(image=>image.id !== item.id);
-                selectedIds.delete(item.id);
-                success++;
-                renderGallery();
-
-            }catch(error){
-                console.error("Bulk delete error:",item.name,error);
-                errors.push(item.name+": "+error.message);
-            }
-        }
-    }finally{
-        isBulkDeleting = false;
-        uploadButton.disabled = false;
-        renderGallery();
-    }
-
-    if(errors.length){
-        showStatus(
-            `${success} ${t("bulkPartial")} ${total} ${t("selected")}.\n\n${t("bulkFailed")}\n${errors.join("\n")}`
-        );
-    }else{
-        showStatus(`${t("bulkSuccess")} ${success} ${t("bulkDeleted")}`);
-    }
-});
-
-/* RENDER GALLERY */
-function renderGallery(){
-    const filtered = getVisibleImages();
-    gallery.innerHTML = "";
-
-    if(!filtered.length){
-        const empty = document.createElement("div");
-        empty.className = "empty";
-
-        const heading = document.createElement("h3");
-        heading.textContent = searchInput.value.trim()
-            ? t("noSearchResults")
-            : (currentFolderId ? t("folderEmpty") : t("noImages"));
-
-        const description = document.createElement("p");
-        description.textContent =
-            !searchInput.value.trim() && !currentFolderId
-                ? t("noImagesDescription") : "";
-
-        empty.append(heading,description);
-        gallery.append(empty);
-
-        updateSelectionUI();
-        renderFolders();
+    if(validFiles.length === 0){
+        showToast(t("uploadFailed"),"error");
         return;
     }
 
-    filtered.forEach(item=>{
-        const card = document.createElement("div");
-        card.className = "image-card";
-
-        const isSelected = selectedIds.has(item.id);
-        if(isSelected) card.classList.add("selected");
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.className = "image-checkbox";
-        checkbox.checked = isSelected;
-        checkbox.disabled = isBulkDeleting || isFolderBusy;
-        checkbox.setAttribute("aria-label",`${t("imageLabel")} ${item.name}`);
-
-        checkbox.addEventListener("change",()=>{
-            toggleImageSelection(item.id,checkbox.checked);
-        });
-
-        const img = document.createElement("img");
-        img.src = item.url;
-        img.alt = item.name || "";
-        img.loading = "lazy";
-
-        const info = document.createElement("div");
-        info.className = "image-info";
-
-        const name = document.createElement("strong");
-        name.textContent = item.name || "";
-
-        const date = document.createElement("small");
-        date.textContent = item.created_at
-            ? new Date(item.created_at).toLocaleDateString(
-                currentLanguage === "ms" ? "ms-MY" : "en-GB"
-            ) : "";
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const copy = document.createElement("button");
-        copy.textContent = t("copy");
-
-        copy.onclick = async()=>{
-            try{
-                await navigator.clipboard.writeText(item.url);
-                copy.textContent = t("copied");
-
-                setTimeout(()=>{
-                    copy.textContent = t("copy");
-                },1800);
-
-            }catch{
-                prompt(t("copyPrompt"),item.url);
-            }
-        };
-
-        const del = document.createElement("button");
-        del.className = "delete";
-        del.textContent = t("delete");
-        del.disabled = isBulkDeleting || isFolderBusy;
-        del.onclick = ()=>deleteImage(item,del);
-
-        actions.append(copy,del);
-        info.append(name,date,actions);
-        card.append(checkbox,img,info);
-        gallery.append(card);
-    });
-
-    updateSelectionUI();
-    renderFolders();
-}
-
-/* UPLOAD EVENTS */
-uploadButton.addEventListener("click",()=>fileInput.click());
-
-fileInput.addEventListener("change",async()=>{
-    const files = Array.from(fileInput.files || []);
-    if(!files.length) return;
-
-    hideStatus();
+    const uploadButton = $("uploadBtn");
     uploadButton.disabled = true;
-    uploadButton.textContent = t("uploading");
+    uploadButton.textContent = t("uploadInProgress") + "...";
 
     let success = 0;
-    const errors = [];
+    let failed = 0;
 
-    for(const file of files){
-        if(!file.type.startsWith("image/")){
-            errors.push(file.name+": "+t("uploadInvalid"));
-            continue;
-        }
-
+    for(let i=0;i<validFiles.length;i++){
         try{
-            const saved = await uploadImage(file);
-            images.unshift(saved);
+            await uploadSingleImage(validFiles[i]);
             success++;
-            renderGallery();
-
         }catch(error){
-            console.error(error);
-            errors.push(file.name+": "+error.message);
+            console.error("Upload failed:",validFiles[i].name,error);
+            failed++;
         }
     }
 
     uploadButton.disabled = false;
-    uploadButton.textContent = t("upload");
-    fileInput.value = "";
+    uploadButton.innerHTML = `<span>↑</span><span>${t("uploadImages")}</span>`;
 
-    if(errors.length){
-        showStatus(`${success} ${t("uploadPartial")} ${errors.join(" | ")}`);
+    await loadMedia();
+
+    if(success > 0 && failed === 0){
+        showToast(`${success} ${t("uploadSuccess")}`,"success");
+    }else if(success > 0 && failed > 0){
+        showToast(`${success} uploaded, ${failed} failed.`,"error");
     }else{
-        showStatus(`${success} ${t("uploadSuccess")}`);
+        showToast(t("uploadFailed"),"error");
     }
-});
+}
 
-/* SEARCH */
-searchInput.addEventListener("input",renderGallery);
+/* =========================================================
+   HTML ESCAPING
+========================================================= */
 
-/* LOGOUT */
-logoutButton.addEventListener("click",async(event)=>{
-    event.preventDefault();
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
 
-    if(!confirm(t("confirmLogout"))) return;
+function escapeAttribute(value){
+    return escapeHTML(value);
+}
 
-    logoutButton.style.pointerEvents = "none";
+/* =========================================================
+   INITIALIZE
+========================================================= */
 
-    const label = logoutButton.querySelector("[data-i18n]");
-    if(label) label.textContent = t("loggingOut");
+async function initialize(){
+    applyTheme();
+    applyLanguage();
+    applySidebar();
 
-    try{
-        await supabase.auth.signOut({scope:"local"});
-    }catch(error){
-        console.error("Logout error:",error);
-    }
+    const authenticated = await checkAuth();
 
-    localStorage.removeItem("sb-hvcqwxyeglhreyoqgmmq-auth-token");
-    localStorage.removeItem("felcra_sidebar");
+    if(!authenticated) return;
 
-    window.location.replace("index.html");
-});
+    await loadFolders();
+    await loadMedia();
+}
 
-/* INITIAL LOAD */
-applyLanguage();
-await loadImages();
-
+initialize();
 </script>
 </body>
 </html>
