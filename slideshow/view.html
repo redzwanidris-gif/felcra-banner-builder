@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -643,14 +642,33 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
    </div>
   </header>
 
+  <!-- WORKFLOW: STEP 2 AKTIF -->
   <div class="workflow-bar">
-   <a href="index.html" class="workflow-step completed"><strong>1</strong><span id="step1Text">Pilih Template</span></a>
+   <a href="index.html" class="workflow-step completed">
+    <strong>1</strong>
+    <span id="step1Text">Pilih Template</span>
+   </a>
+
    <div class="workflow-line"></div>
-   <a href="editor.html" class="workflow-step completed" id="step2Link"><strong>2</strong><span id="step2Text">Customize Template</span></a>
+
+   <div class="workflow-step active">
+    <strong>2</strong>
+    <span id="step2Text">Upload &amp; Urus Aset</span>
+   </div>
+
    <div class="workflow-line"></div>
-   <div class="workflow-step active"><strong>3</strong><span id="step3Text">Upload &amp; Urus Aset</span></div>
+
+   <a href="editor.html" class="workflow-step" id="step3Link">
+    <strong>3</strong>
+    <span id="step3Text">Customize Template</span>
+   </a>
+
    <div class="workflow-line"></div>
-   <a href="../embed-generator.html" class="workflow-step"><strong>4</strong><span id="step4Text">Embed Gallery</span></a>
+
+   <a href="../embed-generator.html" class="workflow-step">
+    <strong>4</strong>
+    <span id="step4Text">Embed Gallery</span>
+   </a>
   </div>
 
   <div class="content">
@@ -796,8 +814,8 @@ const translations={
   heading:"Pengurusan Kandungan Slideshow",
   subtitle:"Urus gambar dan kandungan slideshow anda.",
   step1:"Pilih Template",
-  step2:"Customize Template",
-  step3:"Upload & Urus Aset",
+  step2:"Upload & Urus Aset",
+  step3:"Customize Template",
   step4:"Embed Gallery",
   projectInfo:"Maklumat Projek",
   projectInfoDesc:"Nama projek slideshow yang sedang diuruskan.",
@@ -844,8 +862,8 @@ const translations={
   heading:"Slideshow Content Management",
   subtitle:"Manage your slideshow images and content.",
   step1:"Select Template",
-  step2:"Customize Template",
-  step3:"Upload & Manage Assets",
+  step2:"Upload & Manage Assets",
+  step3:"Customize Template",
   step4:"Embed Gallery",
   projectInfo:"Project Information",
   projectInfoDesc:"Name of the slideshow project being managed.",
@@ -1104,7 +1122,9 @@ async function loadProject(){
   $("projectSubtitle").textContent=
    (currentLanguage==="ms"?"Projek: ":"Project: ")+(data.name||"Slideshow");
 
-  $("step2Link").href="editor.html?id="+encodeURIComponent(projectId);
+  // STEP 3: Kekalkan ID projek apabila pengguna pergi ke Customize Template.
+  $("step3Link").href="editor.html?id="+encodeURIComponent(projectId);
+
   renderImages();
   hideStatus();
   return true;
