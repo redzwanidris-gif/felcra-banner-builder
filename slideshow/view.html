@@ -83,6 +83,7 @@ body.sidebar-hidden .sidebar{transform:translateX(-100%)}
 
 .main{margin-left:252px;width:calc(100% - 252px);min-height:100vh;transition:margin-left .28s}
 body.sidebar-hidden .main{margin-left:0;width:100%}
+
 .topbar{
  position:sticky;top:0;z-index:500;background:var(--surface);
  padding:13px 24px;display:flex;justify-content:space-between;
@@ -105,25 +106,89 @@ body.sidebar-hidden .main{margin-left:0;width:100%}
 }
 .icon-btn:hover{border-color:#9ca9b8;background:var(--page)}
 
+/* PROCESS WIZARD */
+.workflow-section{
+ background:var(--surface);
+ border-bottom:1px solid var(--line);
+ padding:20px 25px 18px;
+}
+
+.workflow-heading{
+ font-size:12px;
+ font-weight:800;
+ color:var(--ink);
+ margin:0 0 17px;
+ letter-spacing:.1px;
+}
+
 .workflow-bar{
- display:flex;align-items:center;padding:12px 25px;background:var(--surface);
- border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
+ display:flex;
+ align-items:flex-start;
+ width:100%;
+ max-width:1000px;
 }
+
 .workflow-step{
- display:flex;align-items:center;gap:8px;font-weight:650;
- white-space:nowrap;text-decoration:none;color:var(--muted);
- cursor:pointer;transition:.2s
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+ gap:8px;
+ color:var(--muted);
+ text-decoration:none;
+ font-size:11px;
+ font-weight:650;
+ position:relative;
 }
-.workflow-step:hover{color:var(--navy)}
+
 .workflow-step strong{
- display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
- background:var(--page);color:var(--muted);font-size:10px;transition:.2s
+ width:32px;
+ height:32px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ border:2px solid var(--line);
+ background:var(--surface);
+ color:var(--muted);
+ font-size:12px;
+ font-weight:800;
+ transition:.2s;
+ z-index:2;
 }
+
+.workflow-step span{
+ line-height:1.4;
+ max-width:150px;
+}
+
 .workflow-step.active{color:var(--navy)}
-.workflow-step.active strong{background:var(--navy);color:#fff}
+.workflow-step.active strong{
+ background:var(--navy);
+ border-color:var(--navy);
+ color:#fff;
+ box-shadow:0 0 0 4px var(--navy-soft);
+}
+
 .workflow-step.completed{color:var(--navy)}
-.workflow-step.completed strong{background:var(--navy-soft);color:var(--navy)}
-.workflow-line{height:1px;width:44px;background:var(--line);margin:0 13px;flex-shrink:0}
+.workflow-step.completed strong{
+ background:var(--navy-soft);
+ border-color:var(--navy);
+ color:var(--navy);
+}
+
+.workflow-step:not(.active):not(.completed):hover{color:var(--navy)}
+.workflow-step:not(.active):not(.completed):hover strong{border-color:var(--navy)}
+
+.workflow-line{
+ flex:1;
+ height:2px;
+ min-width:15px;
+ max-width:100px;
+ background:var(--line);
+ margin:15px 8px 0;
+}
 
 .content{
  max-width:1120px;
@@ -138,7 +203,6 @@ body.sidebar-hidden .main{margin-left:0;width:100%}
  display:inline-block;
  margin-bottom:17px;
 }
-
 .back-link:hover{color:var(--navy)}
 
 h1{
@@ -173,84 +237,40 @@ h1{
  gap:12px;
 }
 
-.panel-head h2{
- font-size:13px;
- font-weight:700;
- margin:0;
-}
-
-.panel-head p{
- font-size:11px;
- color:var(--muted);
- margin:5px 0 0;
- line-height:1.5;
-}
-
+.panel-head h2{font-size:13px;font-weight:700;margin:0}
+.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
 .panel-body{padding:22px}
 
 .btn{
- border:0;
- border-radius:8px;
- padding:10px 15px;
- font-size:11px;
- font-weight:700;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:7px;
- transition:.2s;
+ border:0;border-radius:8px;padding:10px 15px;font-size:11px;
+ font-weight:700;display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;transition:.2s;
 }
-
 .btn-primary{background:var(--navy);color:#fff}
 .btn-primary:hover{filter:brightness(1.12)}
 .btn-light{background:var(--page);color:var(--ink);border:1px solid var(--line)}
 .btn-light:hover{border-color:var(--navy)}
 .btn-danger{background:#fff0f0;color:#b13b32;border:1px solid #ffd6d6}
-
-body.dark-mode .btn-danger{
- background:#482a2d;
- color:#ffc5c5;
- border-color:#704044;
-}
-
+body.dark-mode .btn-danger{background:#482a2d;color:#ffc5c5;border-color:#704044}
 .btn-success{background:var(--green);color:white}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
-.form-label{
- display:block;
- font-size:11px;
- font-weight:700;
- margin-bottom:8px;
-}
+.form-label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
 
 input,textarea,select{
- width:100%;
- border:1px solid var(--line);
- border-radius:8px;
- padding:11px 12px;
- background:var(--input);
- color:var(--ink);
- outline:none;
- font-size:12px;
- transition:.2s;
+ width:100%;border:1px solid var(--line);border-radius:8px;
+ padding:11px 12px;background:var(--input);color:var(--ink);
+ outline:none;font-size:12px;transition:.2s;
 }
-
 input:focus,textarea:focus,select:focus{
- border-color:var(--navy);
- box-shadow:0 0 0 3px rgba(24,59,99,.08);
+ border-color:var(--navy);box-shadow:0 0 0 3px rgba(24,59,99,.08)
 }
-
 textarea{resize:vertical;min-height:75px}
 
 .upload-zone{
- border:2px dashed var(--line);
- border-radius:11px;
- padding:36px 20px;
- text-align:center;
- background:var(--page);
- transition:.2s;
+ border:2px dashed var(--line);border-radius:11px;padding:36px 20px;
+ text-align:center;background:var(--page);transition:.2s;
 }
-
 .upload-zone.dragover{border-color:var(--navy);background:var(--navy-soft)}
 .upload-icon{font-size:29px;margin-bottom:12px}
 .upload-zone strong{font-size:12px;display:block}
@@ -258,190 +278,105 @@ textarea{resize:vertical;min-height:75px}
 .upload-hint{font-size:10px;color:var(--muted);margin-top:12px}
 
 .image-list{display:flex;flex-direction:column;gap:13px}
-
 .image-card{
- display:grid;
- grid-template-columns:150px minmax(0,1fr);
- gap:18px;
- padding:14px;
- border:1px solid var(--line);
- border-radius:11px;
- background:var(--surface);
- transition:.2s;
+ display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;
+ padding:14px;border:1px solid var(--line);border-radius:11px;
+ background:var(--surface);transition:.2s;
 }
-
 .image-card:hover{border-color:#aabbd0}
 .image-thumb{width:150px;height:115px;object-fit:cover;border-radius:8px;background:var(--page)}
 .image-fields{min-width:0}
-
 .image-title-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:13px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:13px;
 }
-
 .image-title{font-size:12px;font-weight:700;overflow-wrap:anywhere}
 .image-order{font-size:10px;color:var(--muted);white-space:nowrap}
-
-.image-field-grid{
- display:grid;
- grid-template-columns:minmax(0,1fr) 190px;
- gap:13px;
-}
-
+.image-field-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:13px}
 .image-actions{display:flex;gap:7px;align-items:center;margin-top:12px;flex-wrap:wrap}
-
 .move-btn{
- border:1px solid var(--line);
- background:var(--page);
- color:var(--ink);
- border-radius:7px;
- padding:8px 11px;
- font-size:10px;
- font-weight:600;
+ border:1px solid var(--line);background:var(--page);color:var(--ink);
+ border-radius:7px;padding:8px 11px;font-size:10px;font-weight:600;
 }
-
 .move-btn:hover{border-color:var(--navy)}
 .position-help{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
 
 .empty-state{
- padding:40px 15px;
- text-align:center;
- border:1px dashed var(--line);
- border-radius:10px;
- color:var(--muted);
- font-size:12px;
- line-height:1.7;
+ padding:40px 15px;text-align:center;border:1px dashed var(--line);
+ border-radius:10px;color:var(--muted);font-size:12px;line-height:1.7;
 }
-
 .footer-actions{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-top:22px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-top:22px;
 }
 
 .status{
- padding:12px 14px;
- border-radius:8px;
- font-size:11px;
- margin-bottom:17px;
- display:none;
- line-height:1.6;
- overflow-wrap:anywhere;
+ padding:12px 14px;border-radius:8px;font-size:11px;
+ margin-bottom:17px;display:none;line-height:1.6;overflow-wrap:anywhere;
 }
-
 .status.error{display:block;background:#fff0f0;color:#a62929}
 .status.success{display:block;background:#eaf8ef;color:#176c39}
 .status.info{display:block;background:#edf4fb;color:#244d78}
-
 body.dark-mode .status.error{background:#482a2d;color:#ffc5c5}
 body.dark-mode .status.success{background:#1c3e30;color:#b4edc9}
 body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 
-.progress{
- height:5px;
- background:var(--line);
- border-radius:10px;
- overflow:hidden;
- margin-top:12px;
- display:none;
-}
-
+.progress{height:5px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px;display:none}
 .progress-bar{height:100%;width:0;background:var(--navy);transition:width .2s}
 
 .public-shell{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:15px;
- background:#fff;
- color:#222;
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:15px;background:#fff;color:#222;
 }
-
 .public-stage{width:100%;max-width:1200px;position:relative}
-
 .public-track{display:flex;overflow:hidden;position:relative;width:100%}
-
 .public-slide{display:none;position:relative;width:100%;flex-shrink:0}
 .public-slide.active{display:block}
-
 .public-slide img{
- display:block;
- width:100%;
- height:var(--slide-height,300px);
- object-fit:var(--image-fit,cover);
- border-radius:var(--slide-radius,7px);
+ display:block;width:100%;height:var(--slide-height,300px);
+ object-fit:var(--image-fit,cover);border-radius:var(--slide-radius,7px);
 }
-
 .public-caption{padding:12px 8px;text-align:center;font-family:var(--caption-font,Arial,sans-serif)}
 .public-description{font-size:14px;line-height:1.5;margin:0 0 10px}
-
 .public-cta{
- display:inline-block;
- text-decoration:none;
- background:var(--theme-color,#183b63);
- color:white;
- border-radius:6px;
- padding:9px 17px;
- font-size:12px;
- font-weight:700;
+ display:inline-block;text-decoration:none;background:var(--theme-color,#183b63);
+ color:white;border-radius:6px;padding:9px 17px;font-size:12px;font-weight:700;
 }
-
 .public-arrow{
- position:absolute;
- top:50%;
- transform:translateY(-50%);
- border:0;
- border-radius:50%;
- width:38px;
- height:38px;
- background:rgba(0,0,0,.55);
- color:#fff;
- font-size:20px;
- z-index:3;
+ position:absolute;top:50%;transform:translateY(-50%);border:0;
+ border-radius:50%;width:38px;height:38px;background:rgba(0,0,0,.55);
+ color:#fff;font-size:20px;z-index:3;
 }
-
 .public-prev{left:12px}
 .public-next{right:12px}
 .public-dots{display:flex;justify-content:center;gap:7px;padding:12px}
 .public-dot{width:8px;height:8px;border-radius:50%;border:0;background:#c5cbd0;padding:0}
 .public-dot.active{background:var(--theme-color,#183b63)}
 .public-hidden{display:none!important}
-
-.public-error{
- font-family:Arial,sans-serif;
- text-align:center;
- padding:40px;
- color:#555;
-}
+.public-error{font-family:Arial,sans-serif;text-align:center;padding:40px;color:#555}
 
 @media(max-width:1100px){
  .content{padding:25px 22px}
  .image-field-grid{grid-template-columns:minmax(0,1fr) 170px}
 }
-
 @media(max-width:850px){
  .main{margin-left:0;width:100%}
  .sidebar{transform:translateX(-100%)}
  body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
  body:not(.sidebar-hidden) .sidebar-overlay{display:block;position:fixed;inset:0;background:#0007;z-index:900}
  .topbar{padding:12px 14px}
- .workflow-bar{padding:10px 15px}
+ .workflow-section{padding:16px 15px}
 }
-
 @media(max-width:650px){
  .topbar{height:60px;padding:0 14px}
  .topbar-title{font-size:12px}
  .top-actions{gap:5px}
  .icon-btn{padding:8px 9px;font-size:10px}
  .content{padding:20px 13px 40px}
- .workflow-line{width:20px;margin:0 7px}
- .workflow-bar{font-size:10px}
+ .workflow-heading{font-size:11px;margin-bottom:14px}
+ .workflow-step{font-size:9px;gap:6px}
+ .workflow-step strong{width:27px;height:27px;font-size:10px}
+ .workflow-line{margin-top:12px;min-width:8px;margin-left:3px;margin-right:3px}
  h1{font-size:21px}
  .panel-body{padding:15px}
  .panel-head{padding:16px}
@@ -453,12 +388,13 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
  .footer-actions .btn{width:100%}
  .footer-actions>#backBtn{width:100%}
 }
-
 @media(max-width:420px){
  .topbar-title{max-width:175px;line-height:1.4;font-size:15px}
  .icon-btn{padding:7px 8px;font-size:9px}
- .workflow-line{width:12px;margin:0 5px}
- .workflow-bar{padding:9px 10px;font-size:9px}
+ .workflow-section{padding:13px 9px}
+ .workflow-step{font-size:8px}
+ .workflow-step span{max-width:75px}
+ .workflow-line{min-width:5px;margin-left:2px;margin-right:2px}
  .image-actions .btn,.image-actions .move-btn{flex:1}
 }
 </style>
@@ -502,25 +438,36 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
    </div>
   </header>
 
-  
-<div class="workflow-bar">
- <a href="index.html" class="workflow-step completed">
-  <strong>1</strong><span id="step1Text">Pilih Template</span>
- </a>
- <div class="workflow-line"></div>
- <div class="workflow-step active">
-  <strong>2</strong><span id="step2Text">Upload &amp; Urus Aset</span>
- </div>
- <div class="workflow-line"></div>
- <a href="editor.html" class="workflow-step" id="step3Link">
-  <strong>3</strong><span id="step3Text">Customize Template</span>
- </a>
- <div class="workflow-line"></div>
- <a href="../embed-generator.html" class="workflow-step">
-  <strong>4</strong><span id="step4Text">Embed Gallery</span>
- </a>
-</div>
+  <section class="workflow-section">
+   <h3 class="workflow-heading" id="workflowHeading">Proses Penyediaan Slideshow</h3>
+   <div class="workflow-bar">
+    <a href="index.html" class="workflow-step completed">
+     <strong>1</strong>
+     <span id="step1Text">Pilih Template</span>
+    </a>
 
+    <div class="workflow-line"></div>
+
+    <div class="workflow-step active" aria-current="step">
+     <strong>2</strong>
+     <span id="step2Text">Upload &amp; Urus Aset</span>
+    </div>
+
+    <div class="workflow-line"></div>
+
+    <a href="editor.html" class="workflow-step" id="step3Link">
+     <strong>3</strong>
+     <span id="step3Text">Customize Template</span>
+    </a>
+
+    <div class="workflow-line"></div>
+
+    <a href="../embed-generator.html" class="workflow-step">
+     <strong>4</strong>
+     <span id="step4Text">Embed Gallery</span>
+    </a>
+   </div>
+  </section>
 
   <div class="content">
 
@@ -538,7 +485,6 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
       <p id="projectInfoDesc">Nama projek slideshow yang sedang diuruskan.</p>
      </div>
     </div>
-
     <div class="panel-body">
      <label class="form-label" for="projectName" id="projectNameLabel">Nama Projek</label>
      <input id="projectName" type="text" placeholder="Nama projek slideshow">
@@ -553,7 +499,6 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
      </div>
      <span id="imageCount" style="font-size:11px;color:var(--muted)">0 gambar</span>
     </div>
-
     <div class="panel-body">
      <div class="upload-zone" id="uploadZone">
       <div class="upload-icon">☁</div>
@@ -563,7 +508,6 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
       <input id="fileInput" type="file" accept="image/*" multiple hidden onchange="uploadFiles(this.files)">
       <div class="upload-hint" id="uploadHint">Format gambar: JPG, JPEG, PNG, WEBP</div>
      </div>
-
      <div class="progress" id="uploadProgress">
       <div class="progress-bar" id="uploadProgressBar"></div>
      </div>
@@ -577,7 +521,6 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
       <p id="imageListDesc">Susunan di bawah menentukan urutan paparan gambar dalam slideshow.</p>
      </div>
     </div>
-
     <div class="panel-body">
      <div id="imageList" class="image-list"></div>
      <div id="emptyImages" class="empty-state">
@@ -638,18 +581,12 @@ function safeURL(value){
  try{
   const url=new URL(value,location.href);
   return ["https:","http:"].includes(url.protocol)?url.href:"";
- }catch(e){
-  return "";
- }
+ }catch(e){return ""}
 }
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  }[char]));
 }
 
@@ -659,13 +596,14 @@ let currentLanguage=localStorage.getItem("felcra_language")||"ms";
 const translations={
  ms:{
   topbar:"Pengurusan Projek Slideshow",
+  workflowHeading:"Proses Penyediaan Slideshow",
   back:"← Kembali ke Projek Slideshow",
   heading:"Pengurusan Kandungan Slideshow",
   subtitle:"Urus gambar dan kandungan slideshow anda.",
   step1:"Pilih Template",
   step2:"Upload & Urus Aset",
   step3:"Customize Template",
-  step4:"Embed Galleri",
+  step4:"Embed Gallery",
   projectInfo:"Maklumat Projek",
   projectInfoDesc:"Nama projek slideshow yang sedang diuruskan.",
   projectName:"Nama Projek",
@@ -707,6 +645,7 @@ const translations={
  },
  en:{
   topbar:"Slideshow Project Management",
+  workflowHeading:"Slideshow Preparation Process",
   back:"← Back to Slideshow Projects",
   heading:"Slideshow Content Management",
   subtitle:"Manage your slideshow images and content.",
@@ -761,8 +700,8 @@ function t(key){
 
 function applyLanguage(){
  $("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
-
  $("topbarTitle").textContent=t("topbar");
+ $("workflowHeading").textContent=t("workflowHeading");
  $("step1Text").textContent=t("step1");
  $("step2Text").textContent=t("step2");
  $("step3Text").textContent=t("step3");
@@ -770,27 +709,22 @@ function applyLanguage(){
  $("backLink").textContent=t("back");
  $("pageHeading").textContent=t("heading");
  $("projectSubtitle").textContent=t("subtitle");
-
  $("projectInfoTitle").textContent=t("projectInfo");
  $("projectInfoDesc").textContent=t("projectInfoDesc");
  $("projectNameLabel").textContent=t("projectName");
  $("projectName").placeholder=t("projectPlaceholder");
-
  $("uploadTitle").textContent=t("uploadTitle");
  $("uploadDesc").textContent=t("uploadDesc");
  $("uploadMainText").textContent=t("uploadMain");
  $("uploadSubText").textContent=t("uploadSub");
  $("chooseFilesBtn").textContent=t("choose");
  $("uploadHint").textContent=t("uploadHint");
-
  $("imageListTitle").textContent=t("imageListTitle");
  $("imageListDesc").textContent=t("imageListDesc");
  $("emptyImages").innerHTML=escapeHTML(t("empty")).replace(/\n/g,"<br>");
-
  $("backBtn").textContent=t("backButton");
  $("previewBtn").textContent=t("preview");
  $("saveBtn").textContent=t("save");
-
  renderImages();
 }
 
@@ -818,14 +752,8 @@ function setSidebarState(hidden){
  document.body.classList.toggle("sidebar-hidden",hidden);
  localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
 }
-
-function toggleSidebar(){
- setSidebarState(!document.body.classList.contains("sidebar-hidden"));
-}
-
-function closeSidebar(){
- setSidebarState(true);
-}
+function toggleSidebar(){setSidebarState(!document.body.classList.contains("sidebar-hidden"))}
+function closeSidebar(){setSidebarState(true)}
 
 /* GLOBAL STATE */
 let project=null;
@@ -840,12 +768,7 @@ try{
  if(!window.supabase||typeof window.supabase.createClient!=="function"){
   throw new Error("Pustaka Supabase gagal dimuatkan.");
  }
-
- supabaseClient=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
- );
-
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 }catch(error){
  console.error("Supabase initialization error:",error);
 }
@@ -853,7 +776,6 @@ try{
 /* STEP 2 SETTINGS */
 function normalizeSettings(value){
  const s=value&&typeof value==="object"?value:{};
-
  return {
   displayMode:s.displayMode||"slider",
   aspectRatio:s.aspectRatio||"auto",
@@ -893,32 +815,21 @@ async function loadProject(){
   showStatus(t("noProject"),"error");
   return;
  }
-
  showStatus(t("loading"),"info");
-
  try{
   const {data,error}=await supabaseClient
-   .from("slideshow_projects")
-   .select("*")
-   .eq("id",projectId)
-   .single();
-
+   .from("slideshow_projects").select("*").eq("id",projectId).single();
   if(error)throw error;
   if(!data)throw new Error("Projek tidak dijumpai.");
 
   project=data;
   images=Array.isArray(data.images)?data.images:[];
   settings=normalizeSettings(data.settings);
-
   $("projectName").value=data.name||"";
-  $("projectSubtitle").textContent=
-   (currentLanguage==="ms"?"Projek: ":"Project: ")+(data.name||"Slideshow");
-
+  $("projectSubtitle").textContent=(currentLanguage==="ms"?"Projek: ":"Project: ")+(data.name||"Slideshow");
   $("step3Link").href="editor.html?id="+encodeURIComponent(projectId);
-
   renderImages();
   hideStatus();
-
  }catch(error){
   console.error(error);
   showStatus("Gagal memuatkan projek: "+error.message,"error");
@@ -928,32 +839,22 @@ async function loadProject(){
 /* IMAGEKIT AUTH */
 async function getImageKitAuth(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
-
- if(sessionError||!session){
-  throw new Error("Sesi log masuk tidak sah. Sila log masuk semula.");
- }
+ if(sessionError||!session)throw new Error("Sesi log masuk tidak sah. Sila log masuk semula.");
 
  const {data,error}=await supabaseClient.functions.invoke("imagekit-auth",{
   headers:{Authorization:"Bearer "+session.access_token}
  });
-
  if(error)throw new Error(error.message||"Gagal mendapatkan pengesahan ImageKit.");
-
  if(!data||!data.token||!data.signature||!data.expire||!data.publicKey){
   throw new Error("Respons imagekit-auth tidak lengkap.");
  }
-
  return data;
 }
 
 async function uploadSingleImage(file){
- if(!file.type.startsWith("image/")){
-  throw new Error(file.name+" bukan fail gambar.");
- }
-
+ if(!file.type.startsWith("image/"))throw new Error(file.name+" bukan fail gambar.");
  const auth=await getImageKitAuth();
  const form=new FormData();
-
  form.append("file",file);
  form.append("fileName",file.name);
  form.append("folder","/felcra-banner-builder");
@@ -963,33 +864,19 @@ async function uploadSingleImage(file){
  form.append("signature",auth.signature);
  form.append("expire",String(auth.expire));
 
- const response=await fetch("https://upload.imagekit.io/api/v1/files/upload",{
-  method:"POST",
-  body:form
- });
-
+ const response=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:form});
  const result=await response.json();
-
- if(!response.ok){
-  throw new Error(result.message||"Gagal memuat naik "+file.name);
- }
+ if(!response.ok)throw new Error(result.message||"Gagal memuat naik "+file.name);
 
  return {
-  name:file.name,
-  url:result.url,
-  thumbnailUrl:result.thumbnailUrl||result.url,
-  imagekit_file_id:result.fileId,
-  fileId:result.fileId,
-  description:"",
-  buttonPosition:"bottom",
-  link:"",
-  action:""
+  name:file.name,url:result.url,thumbnailUrl:result.thumbnailUrl||result.url,
+  imagekit_file_id:result.fileId,fileId:result.fileId,
+  description:"",buttonPosition:"bottom",link:"",action:""
  };
 }
 
 async function uploadFiles(fileList){
  if(uploading)return;
-
  const files=Array.from(fileList||[]);
  if(!files.length)return;
 
@@ -1003,12 +890,8 @@ async function uploadFiles(fileList){
  const errors=[];
 
  for(const file of files){
-  try{
-   images.push(await uploadSingleImage(file));
-  }catch(error){
-   errors.push(file.name+": "+error.message);
-  }
-
+  try{images.push(await uploadSingleImage(file))}
+  catch(error){errors.push(file.name+": "+error.message)}
   completed++;
   $("uploadProgressBar").style.width=(completed/files.length*100)+"%";
   renderImages();
@@ -1017,23 +900,16 @@ async function uploadFiles(fileList){
  uploading=false;
  $("chooseFilesBtn").disabled=false;
  $("fileInput").value="";
+ setTimeout(()=>$("uploadProgress").style.display="none",900);
 
- setTimeout(()=>{
-  $("uploadProgress").style.display="none";
- },900);
-
- if(errors.length){
-  showStatus(t("uploadFailed")+errors.join(" | "),"error");
- }else{
-  showStatus(completed+t("uploadSuccess"),"success");
- }
+ if(errors.length)showStatus(t("uploadFailed")+errors.join(" | "),"error");
+ else showStatus(completed+t("uploadSuccess"),"success");
 }
 
 /* IMAGE LIST */
 function renderImages(){
  const list=$("imageList");
  if(!list)return;
-
  $("imageCount").textContent=images.length+t("count");
  $("emptyImages").style.display=images.length?"none":"block";
  list.innerHTML="";
@@ -1061,14 +937,12 @@ function renderImages(){
   const order=document.createElement("div");
   order.className="image-order";
   order.textContent=t("image")+" "+(index+1);
-
   titleRow.append(title,order);
 
   const grid=document.createElement("div");
   grid.className="image-field-grid";
 
   const descWrap=document.createElement("div");
-
   const descLabel=document.createElement("label");
   descLabel.className="form-label";
   descLabel.textContent=t("description");
@@ -1076,32 +950,23 @@ function renderImages(){
   const desc=document.createElement("textarea");
   desc.placeholder=t("descriptionPlaceholder");
   desc.value=item.description||"";
-  desc.addEventListener("input",()=>{
-   images[index].description=desc.value;
-  });
-
+  desc.addEventListener("input",()=>{images[index].description=desc.value});
   descWrap.append(descLabel,desc);
 
   const positionWrap=document.createElement("div");
-
   const positionLabel=document.createElement("label");
   positionLabel.className="form-label";
   positionLabel.textContent=t("position");
 
   const position=document.createElement("select");
-  position.innerHTML=
-   '<option value="top">'+escapeHTML(t("positionTop"))+'</option>'+
+  position.innerHTML='<option value="top">'+escapeHTML(t("positionTop"))+'</option>'+
    '<option value="bottom">'+escapeHTML(t("positionBottom"))+'</option>';
-
   position.value=item.buttonPosition==="top"?"top":"bottom";
-  position.addEventListener("change",()=>{
-   images[index].buttonPosition=position.value;
-  });
+  position.addEventListener("change",()=>{images[index].buttonPosition=position.value});
 
   const help=document.createElement("div");
   help.className="position-help";
   help.textContent=t("positionHelp");
-
   positionWrap.append(positionLabel,position,help);
   grid.append(descWrap,positionWrap);
 
@@ -1109,23 +974,17 @@ function renderImages(){
   actions.className="image-actions";
 
   const up=document.createElement("button");
-  up.className="move-btn";
-  up.type="button";
-  up.textContent=t("up");
+  up.className="move-btn";up.type="button";up.textContent=t("up");
   up.disabled=index===0;
   up.addEventListener("click",()=>moveImage(index,-1));
 
   const down=document.createElement("button");
-  down.className="move-btn";
-  down.type="button";
-  down.textContent=t("down");
+  down.className="move-btn";down.type="button";down.textContent=t("down");
   down.disabled=index===images.length-1;
   down.addEventListener("click",()=>moveImage(index,1));
 
   const remove=document.createElement("button");
-  remove.className="btn btn-danger";
-  remove.type="button";
-  remove.textContent=t("delete");
+  remove.className="btn btn-danger";remove.type="button";remove.textContent=t("delete");
   remove.addEventListener("click",()=>deleteImage(index));
 
   actions.append(up,down,remove);
@@ -1137,9 +996,7 @@ function renderImages(){
 
 function moveImage(index,direction){
  const target=index+direction;
-
  if(target<0||target>=images.length)return;
-
  [images[index],images[target]]=[images[target],images[index]];
  renderImages();
 }
@@ -1149,37 +1006,22 @@ async function deleteImage(index){
  const item=images[index];
  if(!item)return;
 
- const confirmMessage=
-  t("confirmDelete")+"\n\n"+
-  (item.name||"Untitled")+
-  "\n\n"+
-  (currentLanguage==="ms"
-   ?"Tindakan ini tidak boleh dibatalkan."
-   :"This action cannot be undone.");
-
+ const confirmMessage=t("confirmDelete")+"\n\n"+(item.name||"Untitled")+"\n\n"+
+  (currentLanguage==="ms"?"Tindakan ini tidak boleh dibatalkan.":"This action cannot be undone.");
  if(!confirm(confirmMessage))return;
 
  const fileId=item.imagekit_file_id||item.fileId;
-
  if(fileId){
   try{
    const {data:{session}}=await supabaseClient.auth.getSession();
-
    if(!session)throw new Error("Sesi log masuk tidak sah.");
 
    const {data,error}=await supabaseClient.functions.invoke("imagekit-delete",{
     body:{fileId:fileId},
     headers:{Authorization:"Bearer "+session.access_token}
    });
-
-   if(error){
-    throw new Error(error.message||"Gagal memadam fail ImageKit.");
-   }
-
-   if(data&&data.success===false){
-    throw new Error(data.message||"ImageKit gagal memadam gambar.");
-   }
-
+   if(error)throw new Error(error.message||"Gagal memadam fail ImageKit.");
+   if(data&&data.success===false)throw new Error(data.message||"ImageKit gagal memadam gambar.");
   }catch(error){
    showStatus(t("deleteFailed")+error.message,"error");
    return;
@@ -1188,56 +1030,33 @@ async function deleteImage(index){
 
  images.splice(index,1);
  renderImages();
-
- showStatus(
-  currentLanguage==="ms"
-   ?"Gambar dibuang daripada senarai. Klik Simpan Perubahan untuk menyimpan."
-   :"Image removed from the list. Click Save Changes to save.",
-  "success"
- );
+ showStatus(currentLanguage==="ms"
+  ?"Gambar dibuang daripada senarai. Klik Simpan Perubahan untuk menyimpan."
+  :"Image removed from the list. Click Save Changes to save.","success");
 }
 
 /* SAVE PROJECT */
 async function saveProject(){
- if(uploading){
-  showStatus(t("uploading"),"info");
-  return;
- }
-
+ if(uploading){showStatus(t("uploading"),"info");return}
  const name=$("projectName").value.trim();
-
- if(!name){
-  showStatus(t("noName"),"error");
-  $("projectName").focus();
-  return;
- }
+ if(!name){showStatus(t("noName"),"error");$("projectName").focus();return}
 
  $("saveBtn").disabled=true;
  $("saveBtn").textContent=t("saving");
 
  try{
-  const {error}=await supabaseClient
-   .from("slideshow_projects")
-   .update({
-    name:name,
-    images:images,
-    settings:settings,
-    updated_at:new Date().toISOString()
-   })
-   .eq("id",projectId);
-
+  const {error}=await supabaseClient.from("slideshow_projects").update({
+   name:name,images:images,settings:settings,updated_at:new Date().toISOString()
+  }).eq("id",projectId);
   if(error)throw error;
 
   project.name=name;
   project.images=images;
   project.settings=settings;
-
   showStatus(t("saved"),"success");
-
  }catch(error){
   console.error(error);
   showStatus("Gagal menyimpan projek: "+error.message,"error");
-
  }finally{
   $("saveBtn").disabled=false;
   $("saveBtn").textContent=t("save");
@@ -1246,26 +1065,15 @@ async function saveProject(){
 
 /* PREVIEW */
 function previewProject(){
- const data={
-  images:images,
-  settings:settings,
-  name:$("projectName").value
- };
-
+ const data={images:images,settings:settings,name:$("projectName").value};
  const win=window.open("","_blank");
-
- if(!win){
-  showStatus(t("previewBlocked"),"error");
-  return;
- }
-
+ if(!win){showStatus(t("previewBlocked"),"error");return}
  win.document.write(buildPreviewDocument(data));
  win.document.close();
 }
 
 function buildPreviewDocument(data){
  const safeData=JSON.stringify(data).replace(/</g,"\\u003c");
-
  return `<!DOCTYPE html>
 <html>
 <head>
@@ -1291,98 +1099,58 @@ button{border:0;border-radius:50%;width:36px;height:36px;background:#333b;color:
 </head>
 <body>
 <div id="root"></div>
-
 <script>
 const data=${safeData};
 const s=data.settings||{};
 const root=document.getElementById("root");
-
 root.style.setProperty("--h",(s.slideHeight||300)+"px");
 root.style.setProperty("--fit",s.imageFit||"cover");
 root.style.setProperty("--r",(s.slideRadius??7)+"px");
 root.style.setProperty("--color",s.themeColor||"#183b63");
-
 const list=data.images||[];
 let current=0;
-
-root.innerHTML=
- '<div class="track" id="track"></div>'+
- '<div class="arrows"><button id="prev">‹</button><button id="next">›</button></div>'+
- '<div class="dots" id="dots"></div>';
-
+root.innerHTML='<div class="track" id="track"></div><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div><div class="dots" id="dots"></div>';
 const track=document.getElementById("track");
-
 list.forEach((item,i)=>{
  const slide=document.createElement("div");
  slide.className="slide"+(i===0?" active":"");
-
- const img=document.createElement("img");
- img.src=item.url;
-
- const caption=document.createElement("div");
- caption.className="caption";
-
- const desc=document.createElement("p");
- desc.className="desc";
- desc.textContent=item.description||"";
-
+ const img=document.createElement("img");img.src=item.url;
+ const caption=document.createElement("div");caption.className="caption";
+ const desc=document.createElement("p");desc.className="desc";desc.textContent=item.description||"";
  const action=s.enableIndividualActions?(s.individualActions||[])[i]:null;
  const mode=action?.action||s.globalAction;
  const href=action?.url||s.globalUrl;
-
  let button=null;
-
  if(mode==="url"&&href){
   try{
    const parsed=new URL(href,location.href);
    if(["https:","http:"].includes(parsed.protocol)){
     button=document.createElement("a");
-    button.className="cta";
-    button.textContent=action?.title||"Ketahui Lanjut";
-    button.href=parsed.href;
-    button.target="_blank";
-    button.rel="noopener";
+    button.className="cta";button.textContent=action?.title||"Ketahui Lanjut";
+    button.href=parsed.href;button.target="_blank";button.rel="noopener";
    }
   }catch(e){}
  }
-
  if(item.buttonPosition==="top"&&button)caption.append(button);
  if(item.description)caption.append(desc);
  if(item.buttonPosition!=="top"&&button)caption.append(button);
-
- slide.append(img,caption);
- track.append(slide);
+ slide.append(img,caption);track.append(slide);
 });
-
 const dots=document.getElementById("dots");
-
 list.forEach((_,i)=>{
  const b=document.createElement("button");
  b.className="dot"+(i===0?" active":"");
- b.onclick=()=>go(i);
- dots.append(b);
+ b.onclick=()=>go(i);dots.append(b);
 });
-
 function go(i){
  if(!list.length)return;
-
  current=(i+list.length)%list.length;
-
- [...track.children].forEach((el,j)=>{
-  el.classList.toggle("active",j===current);
- });
-
- [...dots.children].forEach((el,j)=>{
-  el.classList.toggle("active",j===current);
- });
+ [...track.children].forEach((el,j)=>el.classList.toggle("active",j===current));
+ [...dots.children].forEach((el,j)=>el.classList.toggle("active",j===current));
 }
-
 document.getElementById("prev").onclick=()=>go(current-1);
 document.getElementById("next").onclick=()=>go(current+1);
-
-if(s.autoPlay&&list.length>1){
- setInterval(()=>go(current+1),s.animationSpeed||4000);
-}
+if(s.autoPlay&&list.length>1)setInterval(()=>go(current+1),s.animationSpeed||4000);
 <\/script>
 </body>
 </html>`;
@@ -1392,38 +1160,23 @@ if(s.autoPlay&&list.length>1){
 async function loadPublicSlideshow(){
  $("managementApp").style.display="none";
  $("publicApp").style.display="flex";
-
  try{
-  const {data,error}=await supabaseClient.rpc(
-   "get_public_slideshow",
-   {p_token:publicToken}
-  );
-
+  const {data,error}=await supabaseClient.rpc("get_public_slideshow",{p_token:publicToken});
   if(error)throw error;
   if(!data)throw new Error("Slideshow tidak dijumpai atau pautan tidak sah.");
-
   const record=Array.isArray(data)?data[0]:data;
-
-  if(!record){
-   throw new Error("Slideshow tidak tersedia.");
-  }
+  if(!record)throw new Error("Slideshow tidak tersedia.");
 
   images=Array.isArray(record.images)?record.images:[];
   settings=normalizeSettings(record.settings);
   currentSlide=0;
-
   renderPublicSlideshow();
 
   setInterval(async()=>{
    try{
-    const {data:newData}=await supabaseClient.rpc(
-     "get_public_slideshow",
-     {p_token:publicToken}
-    );
-
+    const {data:newData}=await supabaseClient.rpc("get_public_slideshow",{p_token:publicToken});
     if(newData){
      const latest=Array.isArray(newData)?newData[0]:newData;
-
      if(latest){
       images=Array.isArray(latest.images)?latest.images:[];
       settings=normalizeSettings(latest.settings);
@@ -1431,15 +1184,11 @@ async function loadPublicSlideshow(){
       renderPublicSlideshow();
      }
     }
-   }catch(error){
-    console.error(error);
-   }
+   }catch(error){console.error(error)}
   },30000);
-
  }catch(error){
   console.error(error);
-  $("publicStage").innerHTML=
-   '<div class="public-error">'+escapeHTML(error.message)+'</div>';
+  $("publicStage").innerHTML='<div class="public-error">'+escapeHTML(error.message)+'</div>';
  }
 }
 
@@ -1455,45 +1204,15 @@ function renderPublicSlideshow(){
  }
 
  const s=settings;
- const opacity=Math.max(
-  0,
-  Math.min(100,Number(s.bgTransparency??100))
- )/100;
-
- stage.style.maxWidth=
-  s.previewWidth==="100%"?"1200px":s.previewWidth;
-
- stage.style.background=hexToRGBA(
-  s.bgColor||"#ffffff",
-  opacity
- );
-
+ const opacity=Math.max(0,Math.min(100,Number(s.bgTransparency??100)))/100;
+ stage.style.maxWidth=s.previewWidth==="100%"?"1200px":s.previewWidth;
+ stage.style.background=hexToRGBA(s.bgColor||"#ffffff",opacity);
  stage.style.padding=(s.slideGap||0)+"px";
-
- stage.style.setProperty(
-  "--slide-height",
-  (s.slideHeight||300)+"px"
- );
-
- stage.style.setProperty(
-  "--image-fit",
-  s.imageFit||"cover"
- );
-
- stage.style.setProperty(
-  "--slide-radius",
-  (s.slideRadius??7)+"px"
- );
-
- stage.style.setProperty(
-  "--theme-color",
-  s.themeColor||"#183b63"
- );
-
- stage.style.setProperty(
-  "--caption-font",
-  s.fontFamily||"Arial,sans-serif"
- );
+ stage.style.setProperty("--slide-height",(s.slideHeight||300)+"px");
+ stage.style.setProperty("--image-fit",s.imageFit||"cover");
+ stage.style.setProperty("--slide-radius",(s.slideRadius??7)+"px");
+ stage.style.setProperty("--theme-color",s.themeColor||"#183b63");
+ stage.style.setProperty("--caption-font",s.fontFamily||"Arial,sans-serif");
 
  track.innerHTML="";
  dots.innerHTML="";
@@ -1504,9 +1223,7 @@ function renderPublicSlideshow(){
 
  images.forEach((item,index)=>{
   const slide=document.createElement("div");
-
-  slide.className=
-   "public-slide"+(index===0?" active":"");
+  slide.className="public-slide"+(index===0?" active":"");
 
   const image=document.createElement("img");
   image.src=safeURL(item.url);
@@ -1522,60 +1239,27 @@ function renderPublicSlideshow(){
 
   const button=getActionForImage(item,index);
   const position=item.buttonPosition==="top"?"top":"bottom";
-
-  if(button&&position==="top"){
-   caption.appendChild(button);
-  }
-
-  if(item.description){
-   caption.appendChild(description);
-  }
-
-  if(button&&position==="bottom"){
-   caption.appendChild(button);
-  }
+  if(button&&position==="top")caption.appendChild(button);
+  if(item.description)caption.appendChild(description);
+  if(button&&position==="bottom")caption.appendChild(button);
 
   slide.append(image,caption);
   track.appendChild(slide);
 
   const dot=document.createElement("button");
-  dot.className=
-   "public-dot"+(index===0?" active":"");
-
-  dot.setAttribute(
-   "aria-label",
-   "Paparkan gambar "+(index+1)
-  );
-
-  dot.addEventListener("click",()=>{
-   goToSlide(index);
-  });
-
+  dot.className="public-dot"+(index===0?" active":"");
+  dot.setAttribute("aria-label","Paparkan gambar "+(index+1));
+  dot.addEventListener("click",()=>goToSlide(index));
   dots.appendChild(dot);
  });
 
  const displayMode=s.displayMode||"slider";
+ const showArrows=s.showNavigation!==false&&images.length>1;
+ const showDots=s.showPagination!==false&&images.length>1;
 
- const showArrows=
-  s.showNavigation!==false&&images.length>1;
-
- const showDots=
-  s.showPagination!==false&&images.length>1;
-
- $("publicPrev").classList.toggle(
-  "public-hidden",
-  !showArrows
- );
-
- $("publicNext").classList.toggle(
-  "public-hidden",
-  !showArrows
- );
-
- dots.classList.toggle(
-  "public-hidden",
-  !showDots
- );
+ $("publicPrev").classList.toggle("public-hidden",!showArrows);
+ $("publicNext").classList.toggle("public-hidden",!showArrows);
+ dots.classList.toggle("public-hidden",!showDots);
 
  if(["gallery","vertical","stacked","masonry","team"].includes(displayMode)){
   renderStaticMode(displayMode);
@@ -1585,72 +1269,47 @@ function renderPublicSlideshow(){
    slide.style.width="100%";
    slide.style.marginBottom="";
   });
-
   startAutoplay();
  }
 }
 
 function hexToRGBA(hex,alpha){
  const clean=String(hex||"#ffffff").replace("#","");
-
- if(!/^[0-9a-f]{6}$/i.test(clean)){
-  return "rgba(255,255,255,"+alpha+")";
- }
-
+ if(!/^[0-9a-f]{6}$/i.test(clean))return "rgba(255,255,255,"+alpha+")";
  const r=parseInt(clean.slice(0,2),16);
  const g=parseInt(clean.slice(2,4),16);
  const b=parseInt(clean.slice(4,6),16);
-
  return "rgba("+r+","+g+","+b+","+alpha+")";
 }
 
 function getActionForImage(item,index){
  const s=settings;
  let action=null;
+ if(s.enableIndividualActions)action=s.individualActions?.[index]||null;
 
- if(s.enableIndividualActions){
-  action=s.individualActions?.[index]||null;
- }
-
- const actionType=
-  action?.action||
-  item.action||
-  s.globalAction||
-  "none";
-
- const url=
-  action?.url||
-  item.link||
-  s.globalUrl||
-  "";
+ const actionType=action?.action||item.action||s.globalAction||"none";
+ const url=action?.url||item.link||s.globalUrl||"";
 
  if(actionType==="url"&&url){
   const safe=safeURL(url);
   if(!safe)return null;
-
   const button=document.createElement("a");
-
   button.className="public-cta";
   button.href=safe;
   button.target="_blank";
   button.rel="noopener noreferrer";
   button.textContent=action?.title||"Ketahui Lanjut";
-
   return button;
  }
-
  return null;
 }
 
 function goToSlide(index){
  if(!images.length)return;
-
  currentSlide=(index+images.length)%images.length;
-
  document.querySelectorAll(".public-slide").forEach((slide,i)=>{
   slide.classList.toggle("active",i===currentSlide);
  });
-
  document.querySelectorAll(".public-dot").forEach((dot,i)=>{
   dot.classList.toggle("active",i===currentSlide);
  });
@@ -1658,63 +1317,43 @@ function goToSlide(index){
 
 function startAutoplay(){
  clearInterval(autoplayTimer);
-
  if(settings.autoPlay===false||images.length<2)return;
-
  autoplayTimer=setInterval(()=>{
-  if(
-   settings.loopSlides===false&&
-   currentSlide>=images.length-1
-  ){
+  if(settings.loopSlides===false&&currentSlide>=images.length-1){
    clearInterval(autoplayTimer);
    return;
   }
-
   goToSlide(currentSlide+1);
-
  },Math.max(1000,Number(settings.animationSpeed)||4000));
 }
 
 function renderStaticMode(mode){
  const track=$("publicTrack");
-
  track.style.display="grid";
-
- track.style.gridTemplateColumns=
-  mode==="vertical"||mode==="stacked"
-   ?"1fr"
-   :"repeat(auto-fit,minmax(220px,1fr))";
-
+ track.style.gridTemplateColumns=mode==="vertical"||mode==="stacked"
+  ?"1fr":"repeat(auto-fit,minmax(220px,1fr))";
  track.style.gap=(settings.slideGap||10)+"px";
  track.style.overflow="visible";
 
  document.querySelectorAll(".public-slide").forEach(slide=>{
   slide.style.display="block";
   slide.style.width="100%";
-  slide.style.marginBottom=
-   mode==="vertical"?"12px":"0";
+  slide.style.marginBottom=mode==="vertical"?"12px":"0";
  });
-
  $("publicPrev").classList.add("public-hidden");
  $("publicNext").classList.add("public-hidden");
  $("publicDots").classList.add("public-hidden");
-
  clearInterval(autoplayTimer);
 }
 
 /* EVENTS */
 function bindEvents(){
  const zone=$("uploadZone");
-
  zone.addEventListener("dragover",e=>{
   e.preventDefault();
   zone.classList.add("dragover");
  });
-
- zone.addEventListener("dragleave",()=>{
-  zone.classList.remove("dragover");
- });
-
+ zone.addEventListener("dragleave",()=>zone.classList.remove("dragover"));
  zone.addEventListener("drop",e=>{
   e.preventDefault();
   zone.classList.remove("dragover");
@@ -1723,23 +1362,13 @@ function bindEvents(){
 
  $("saveBtn").addEventListener("click",saveProject);
  $("previewBtn").addEventListener("click",previewProject);
-
- $("backBtn").addEventListener("click",()=>{
-  location.href="projects.html";
- });
-
+ $("backBtn").addEventListener("click",()=>{location.href="projects.html"});
  $("themeBtn").addEventListener("click",toggleTheme);
  $("languageBtn").addEventListener("click",toggleLanguage);
-
  $("sidebarOverlay").addEventListener("click",closeSidebar);
 
- $("publicPrev").addEventListener("click",()=>{
-  goToSlide(currentSlide-1);
- });
-
- $("publicNext").addEventListener("click",()=>{
-  goToSlide(currentSlide+1);
- });
+ $("publicPrev").addEventListener("click",()=>goToSlide(currentSlide-1));
+ $("publicNext").addEventListener("click",()=>goToSlide(currentSlide+1));
 
  document.querySelectorAll(".sidebar .menu a").forEach(link=>{
   link.addEventListener("click",()=>{
@@ -1753,38 +1382,27 @@ async function init(){
  if(isPublicMode){
   $("managementApp").style.display="none";
   $("publicApp").style.display="flex";
-
   if(!supabaseClient){
-   $("publicStage").innerHTML=
-    '<div class="public-error">Pustaka Supabase gagal dimuatkan. Sila refresh halaman.</div>';
+   $("publicStage").innerHTML='<div class="public-error">Pustaka Supabase gagal dimuatkan. Sila refresh halaman.</div>';
    return;
   }
-
   await loadPublicSlideshow();
   return;
  }
 
  $("managementApp").style.display="flex";
-
  applyTheme();
  applyLanguage();
 
- if(window.innerWidth<=850){
-  setSidebarState(true);
- }else{
-  setSidebarState(false);
- }
+ if(window.innerWidth<=850)setSidebarState(true);
+ else setSidebarState(false);
 
  bindEvents();
 
  if(!supabaseClient){
-  showStatus(
-   "Pustaka Supabase gagal dimuatkan. Sila refresh halaman.",
-   "error"
-  );
+  showStatus("Pustaka Supabase gagal dimuatkan. Sila refresh halaman.","error");
   return;
  }
-
  await loadProject();
 }
 
@@ -1798,24 +1416,12 @@ window.addEventListener("resize",()=>{
 
 window.addEventListener("error",event=>{
  console.error("JavaScript error:",event.error||event.message);
-
- if(!isPublicMode){
-  showStatus(
-   "Ralat JavaScript: "+(event.message||"Sila refresh halaman."),
-   "error"
-  );
- }
+ if(!isPublicMode)showStatus("Ralat JavaScript: "+(event.message||"Sila refresh halaman."),"error");
 });
 
 window.addEventListener("unhandledrejection",event=>{
  console.error("Unhandled promise rejection:",event.reason);
-
- if(!isPublicMode){
-  showStatus(
-   "Ralat sistem: "+(event.reason?.message||String(event.reason)),
-   "error"
-  );
- }
+ if(!isPublicMode)showStatus("Ralat sistem: "+(event.reason?.message||String(event.reason)),"error");
 });
 
 init();
