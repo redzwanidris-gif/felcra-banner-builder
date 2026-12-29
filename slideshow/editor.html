@@ -105,47 +105,20 @@ body.sidebar-hidden .main{margin-left:0}
  width:100%;min-width:0;background:var(--surface);
  border:1px solid var(--line);border-radius:10px;
  padding:22px;margin-bottom:18px;
-
- /* LAYOUT DUA COLUMN */
  display:grid;
  grid-template-columns:minmax(0,1fr) minmax(340px,420px);
  column-gap:24px;
  align-items:start;
 }
-
-/* Semua tetapan berada di column kiri */
-.panel > .section:not(:first-child){
- grid-column:1;
- min-width:0;
-}
-
-/* Live Preview berada di column kanan dan kekal terapung */
+.panel > .section:not(:first-child){grid-column:1;min-width:0}
 .panel > .section:first-child{
- grid-column:2;
- grid-row:1 / span 7;
- position:sticky;
- top:86px;
- align-self:start;
- min-width:0;
- max-height:calc(100vh - 105px);
- overflow-y:auto;
- overflow-x:hidden;
- padding:15px;
- margin:0;
- border:1px solid var(--line);
- border-radius:9px;
- background:var(--surface);
+ grid-column:2;grid-row:1 / span 7;position:sticky;top:86px;
+ align-self:start;min-width:0;max-height:calc(100vh - 105px);
+ overflow-y:auto;overflow-x:hidden;padding:15px;margin:0;
+ border:1px solid var(--line);border-radius:9px;background:var(--surface)
 }
-
-/* Scrollbar kecil untuk panel preview */
-.panel > .section:first-child::-webkit-scrollbar{
- width:5px;
-}
-.panel > .section:first-child::-webkit-scrollbar-thumb{
- background:var(--line);
- border-radius:10px;
-}
-
+.panel > .section:first-child::-webkit-scrollbar{width:5px}
+.panel > .section:first-child::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
 .panel h3{font-size:12px;font-weight:800;letter-spacing:.3px;margin:0 0 16px;color:var(--ink)}
 .section{padding-bottom:21px;margin-bottom:21px;border-bottom:1px solid var(--line)}
 .section:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
@@ -253,22 +226,13 @@ body.sidebar-hidden .main{margin-left:0}
 .color-setting{display:flex;align-items:center;gap:10px}
 .color-setting input{width:42px!important;height:32px!important;padding:2px!important}
 
-.action-intro{
- padding:11px 13px;border-radius:7px;background:var(--navy-soft);
- color:var(--navy);font-size:10px;line-height:1.7;margin-bottom:16px
-}
-.action-card{
- border:1px solid var(--line);border-radius:8px;padding:15px;
- margin:12px 0;background:var(--surface)
-}
+.action-intro{padding:11px 13px;border-radius:7px;background:var(--navy-soft);color:var(--navy);font-size:10px;line-height:1.7;margin-bottom:16px}
+.action-card{border:1px solid var(--line);border-radius:8px;padding:15px;margin:12px 0;background:var(--surface)}
 .action-card h4{font-size:11px;margin:0 0 12px;font-weight:800}
 .action-card .field{margin:10px 0}
 .action-card .field:last-child{margin-bottom:0}
 .action-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-.action-badge{
- display:inline-block;padding:5px 8px;border-radius:5px;
- background:var(--navy-soft);color:var(--navy);font-size:9px;font-weight:750
-}
+.action-badge{display:inline-block;padding:5px 8px;border-radius:5px;background:var(--navy-soft);color:var(--navy);font-size:9px;font-weight:750}
 .action-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .action-mode-row label{font-size:11px;font-weight:700;color:var(--muted)}
 .action-slot-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -285,26 +249,21 @@ body.sidebar-hidden .main{margin-left:0}
 .toast.show{display:block}
 .mobile-overlay{display:none}
 
-/* TABLET DAN TELEFON: KEMBALI SATU COLUMN */
-@media(max-width:1100px){
- .panel{
-  display:block;
- }
- .panel > .section:first-child{
-  position:relative;
-  top:auto;
-  grid-column:auto;
-  grid-row:auto;
-  max-height:none;
-  overflow:visible;
-  margin-bottom:21px;
- }
- .panel > .section:not(:first-child){
-  grid-column:auto;
- }
- .canvas-shell{min-height:200px}
+.empty-preview{
+ width:100%;height:100%;min-height:150px;display:flex;
+ align-items:center;justify-content:center;text-align:center;
+ padding:25px;color:var(--muted);font-size:12px;line-height:1.8
 }
 
+@media(max-width:1100px){
+ .panel{display:block}
+ .panel > .section:first-child{
+  position:relative;top:auto;grid-column:auto;grid-row:auto;
+  max-height:none;overflow:visible;margin-bottom:21px
+ }
+ .panel > .section:not(:first-child){grid-column:auto}
+ .canvas-shell{min-height:200px}
+}
 @media(max-width:850px){
  .main{margin-left:0}
  .sidebar{transform:translateX(-100%)}
@@ -374,25 +333,22 @@ body.sidebar-hidden .main{margin-left:0}
  </div>
 </header>
 
+<!-- WORKFLOW: STEP 3 CUSTOMIZE TEMPLATE -->
 <div class="workflow-bar">
  <a href="index.html" class="workflow-step completed">
-  <strong>1</strong>
-  <span data-i18n="step1">Pilih Template</span>
+  <strong>1</strong><span data-i18n="step1">Pilih Template</span>
  </a>
  <div class="workflow-line"></div>
- <a href="editor.html" class="workflow-step active">
-  <strong>2</strong>
-  <span data-i18n="step2">Customize Template</span>
+ <a href="#" class="workflow-step completed" id="step2Link">
+  <strong>2</strong><span data-i18n="step2">Upload & Urus Aset</span>
  </a>
  <div class="workflow-line"></div>
- <a href="view.html" class="workflow-step">
-  <strong>3</strong>
-  <span data-i18n="step3">Upload & Urus Aset</span>
- </a>
+ <div class="workflow-step active">
+  <strong>3</strong><span data-i18n="step3">Customize Template</span>
+ </div>
  <div class="workflow-line"></div>
- <a href="../embed-generator.html" class="workflow-step">
-  <strong>4</strong>
-  <span data-i18n="step4">Embed Gallery</span>
+ <a href="../embed-generator.html" class="workflow-step" id="step4Link">
+  <strong>4</strong><span data-i18n="step4">Embed Gallery</span>
  </a>
 </div>
 
@@ -435,16 +391,16 @@ body.sidebar-hidden .main{margin-left:0}
       <button class="btn primary" id="playPauseBtn" onclick="togglePlayback()">Ⅱ Pause</button>
       <button class="btn" onclick="nextSlide()">❯</button>
      </div>
-     <span class="preview-counter" id="previewCounter">1 / 4</span>
+     <span class="preview-counter" id="previewCounter">0 / 0</span>
     </div>
 
     <div class="preview-controls">
-     <span class="preview-state" id="previewState">Demo Preview</span>
+     <span class="preview-state" id="previewState">Live Preview</span>
      <button class="btn" onclick="restartPlayback()" data-i18n="restart">↻ Restart</button>
     </div>
 
-    <div class="preview-note" data-i18n="demoNote">
-     Ini ialah paparan contoh menggunakan gambar demo. Gambar sebenar akan dimasukkan kemudian melalui langkah Upload & Urus Aset.
+    <div class="preview-note" id="previewNote" data-i18n="loadingImages">
+     Memuatkan gambar projek...
     </div>
    </div>
   </div>
@@ -715,7 +671,7 @@ body.sidebar-hidden .main{margin-left:0}
      <div class="field"><label data-i18n="popupDescription">Keterangan</label><textarea id="slideText4" placeholder="Maklumat lanjut..."></textarea></div>
     </div>
 
-    <p class="hint" data-i18n="slotNote">Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar. Apabila aset sebenar diuruskan, view.html perlu menggunakan konfigurasi ini berdasarkan kedudukan gambar yang sama.</p>
+    <p class="hint" data-i18n="slotNote">Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar.</p>
    </div>
   </div>
 
@@ -746,7 +702,7 @@ body.sidebar-hidden .main{margin-left:0}
   <div class="section">
    <h3 data-i18n="saveHeading">SIMPAN TETAPAN TEMPLATE</h3>
    <div class="save-area">
-    <p data-i18n="saveNote">Simpan konfigurasi reka bentuk template ini. Gambar sebenar dan kandungan slideshow akan diuruskan dalam langkah seterusnya.</p>
+    <p data-i18n="saveNote">Tetapan reka bentuk akan disimpan ke projek Supabase yang sama. Gambar Step 2 tidak akan diubah.</p>
     <div class="save-buttons">
      <button class="btn danger" onclick="resetSettings()" data-i18n="reset">Reset Tetapan</button>
      <button class="btn primary" onclick="saveTemplateSettings()" data-i18n="saveTemplate">Simpan Template</button>
@@ -760,7 +716,6 @@ body.sidebar-hidden .main{margin-left:0}
 
 <div class="toast" id="toast"></div>
 
-<!-- LIGHTBOX PREVIEW -->
 <div id="lightbox" class="hidden" style="position:fixed;inset:0;background:#000d;z-index:7000;align-items:center;justify-content:center;padding:25px">
  <button onclick="closeLightbox()" style="position:absolute;right:25px;top:20px;background:#fff;color:#111;border:0;border-radius:7px;padding:10px 15px;cursor:pointer">✕</button>
  <img id="lightboxImage" alt="Preview image" style="max-width:95%;max-height:85vh;object-fit:contain;border-radius:8px">
@@ -783,6 +738,11 @@ let isPlaying=false;
 let toastTimer=null;
 let currentDevice="desktop";
 
+let projectId=new URLSearchParams(window.location.search).get("id");
+let currentProject=null;
+let projectImages=[];
+let isProjectLoaded=false;
+
 const demoImages=[
  {url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",name:"Landskap Pertanian"},
  {url:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",name:"Kawasan Hijau"},
@@ -797,10 +757,13 @@ ms:{
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
  pageTitle:"Customize Template",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
- step1:"Pilih Template",step2:"Customize Template",step3:"Upload & Urus Aset",step4:"Embed Gallery",
+ step1:"Pilih Template",step2:"Upload & Urus Aset",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Tetapkan reka bentuk dan gaya paparan template slideshow anda.",
  livePreview:"LIVE PREVIEW",previewDescription:"Pratonton reka bentuk template",
- demoNote:"Ini ialah paparan contoh menggunakan gambar demo. Gambar sebenar akan dimasukkan kemudian melalui langkah Upload & Urus Aset.",
+ loadingImages:"Sedang memuatkan gambar projek...",
+ actualImages:"Live Preview menggunakan gambar sebenar daripada Step 2.",
+ noImages:"Belum ada gambar dalam projek ini. Sila kembali ke Step 2 dan muat naik gambar terlebih dahulu.",
+ demoNote:"Tiada projek aktif. Paparan contoh digunakan.",
  restart:"↻ Restart",displaySettings:"TETAPAN PAPARAN",displayMode:"Jenis Paparan",
  aspectRatio:"Nisbah Paparan",previewWidth:"Lebar Preview",imageFit:"Paparan Imej",
  basicSettings:"TETAPAN ASAS",slideHeight:"Tinggi Paparan",slideGap:"Jarak Gambar",
@@ -822,16 +785,20 @@ ms:{
  individualHint:"Tetapan individu akan mengatasi tindakan global. Slot ini mewakili kedudukan gambar dalam senarai slideshow.",
  inheritGlobal:"Ikut tetapan global",slideSlot1:"GAMBAR / SLIDE 1",slideSlot2:"GAMBAR / SLIDE 2",
  slideSlot3:"GAMBAR / SLIDE 3",slideSlot4:"GAMBAR / SLIDE 4",
- slotNote:"Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar. view.html perlu menggunakan konfigurasi ini berdasarkan kedudukan gambar yang sama.",
+ slotNote:"Empat slot ini ialah konfigurasi berdasarkan kedudukan gambar.",
  advancedSettings:"ADVANCED SETTINGS",showNavigation:"Paparkan Navigation",
  showPagination:"Paparkan Pagination",borderStyle:"Gaya Border",shadowEffect:"Kesan Bayang",
  saveHeading:"SIMPAN TETAPAN TEMPLATE",
- saveNote:"Simpan konfigurasi reka bentuk template ini. Gambar sebenar dan kandungan slideshow akan diuruskan dalam langkah seterusnya.",
- reset:"Reset Tetapan",saved:"Tetapan template berjaya disimpan pada pelayar ini.",
+ saveNote:"Tetapan reka bentuk akan disimpan ke projek Supabase yang sama. Gambar Step 2 tidak akan diubah.",
+ reset:"Reset Tetapan",saved:"Tetapan template berjaya disimpan ke Supabase.",
  resetDone:"Tetapan telah dikembalikan kepada asal.",resetConfirm:"Anda pasti mahu reset semua tetapan template?",
  sessionExpired:"Sesi log masuk tamat. Sila log masuk semula.",logoutConfirm:"Anda pasti mahu log keluar?",
- logoutFailed:"Gagal log keluar: ",playing:"Demo sedang dimainkan",paused:"Demo dihentikan",
- noTemplate:"Tiada template dipilih. Sila kembali dan pilih template dahulu."
+ logoutFailed:"Gagal log keluar: ",playing:"Live Preview sedang dimainkan",paused:"Preview dihentikan",
+ noTemplate:"Tiada template dipilih. Sila kembali dan pilih template dahulu.",
+ noProject:"ID projek tidak ditemui. Sila buka Customize Template melalui projek Step 2.",
+ projectNotFound:"Projek tidak ditemui atau anda tiada kebenaran untuk mengaksesnya.",
+ loadFailed:"Gagal memuatkan projek: ",saveFailed:"Gagal menyimpan tetapan: ",
+ noImagesCount:"Tiada gambar"
 },
 en:{
  systemDescription:"Content Management System",dashboard:"▦ &nbsp; Dashboard",
@@ -839,10 +806,13 @@ en:{
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
  pageTitle:"Customize Template",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
- step1:"Select Template",step2:"Customize Template",step3:"Upload & Manage Assets",step4:"Embed Gallery",
+ step1:"Select Template",step2:"Upload & Manage Assets",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Configure the design and appearance of your slideshow template.",
  livePreview:"LIVE PREVIEW",previewDescription:"Template design preview",
- demoNote:"This is a sample preview using demo images. Actual images will be added in the Upload & Manage Assets step.",
+ loadingImages:"Loading project images...",
+ actualImages:"Live Preview uses actual images uploaded in Step 2.",
+ noImages:"There are no images in this project yet. Return to Step 2 to upload images.",
+ demoNote:"No active project. A sample preview is being displayed.",
  restart:"↻ Restart",displaySettings:"DISPLAY SETTINGS",displayMode:"Display Type",
  aspectRatio:"Aspect Ratio",previewWidth:"Preview Width",imageFit:"Image Fit",
  basicSettings:"BASIC SETTINGS",slideHeight:"Display Height",slideGap:"Image Spacing",
@@ -864,20 +834,26 @@ en:{
  individualHint:"Individual settings override the global action. Each slot represents an image position in the slideshow.",
  inheritGlobal:"Use global setting",slideSlot1:"IMAGE / SLIDE 1",slideSlot2:"IMAGE / SLIDE 2",
  slideSlot3:"IMAGE / SLIDE 3",slideSlot4:"IMAGE / SLIDE 4",
- slotNote:"These four slots configure actions by image position. view.html must use the same image positions to apply these settings.",
+ slotNote:"These four slots configure actions by image position.",
  advancedSettings:"ADVANCED SETTINGS",showNavigation:"Show Navigation",
  showPagination:"Show Pagination",borderStyle:"Border Style",shadowEffect:"Shadow Effect",
  saveHeading:"SAVE TEMPLATE SETTINGS",
- saveNote:"Save this template design configuration. Actual images and slideshow content will be managed in the next step.",
- reset:"Reset Settings",saved:"Template settings saved in this browser.",
+ saveNote:"Design settings will be saved to the same Supabase project. Step 2 images will not be changed.",
+ reset:"Reset Settings",saved:"Template settings successfully saved to Supabase.",
  resetDone:"Settings have been restored to default.",resetConfirm:"Are you sure you want to reset all template settings?",
  sessionExpired:"Your session has expired. Please log in again.",logoutConfirm:"Are you sure you want to log out?",
- logoutFailed:"Failed to log out: ",playing:"Demo is playing",paused:"Demo paused",
- noTemplate:"No template selected. Please return and select a template first."
+ logoutFailed:"Failed to log out: ",playing:"Live Preview is playing",paused:"Preview paused",
+ noTemplate:"No template selected. Please return and select a template first.",
+ noProject:"Project ID not found. Open Customize Template through the Step 2 project.",
+ projectNotFound:"Project not found or you do not have permission to access it.",
+ loadFailed:"Failed to load project: ",saveFailed:"Failed to save settings: ",
+ noImagesCount:"No images"
 }
 };
 
-function t(key){return translations[currentLanguage]?.[key]||translations.ms[key]||key;}
+function t(key){
+ return translations[currentLanguage]?.[key]||translations.ms[key]||key;
+}
 
 function applyLanguage(){
  document.documentElement.lang=currentLanguage;
@@ -887,7 +863,9 @@ function applyLanguage(){
  });
  document.getElementById("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
  document.title=t("pageTitle")+" | FELCRA Banner Builder";
+ if(isProjectLoaded)updatePreviewNote();
 }
+
 document.getElementById("languageBtn").addEventListener("click",()=>{
  currentLanguage=currentLanguage==="ms"?"en":"ms";
  localStorage.setItem("felcra_language",currentLanguage);
@@ -899,6 +877,7 @@ function applyTheme(){
  document.body.classList.toggle("dark-mode",dark);
  document.getElementById("themeToggle").textContent=dark?"☀️":"🌙";
 }
+
 document.getElementById("themeToggle").addEventListener("click",()=>{
  const dark=!document.body.classList.contains("dark-mode");
  localStorage.setItem("felcra_theme",dark?"dark":"light");
@@ -909,21 +888,25 @@ function setSidebarState(hidden){
  document.body.classList.toggle("sidebar-hidden",hidden);
  localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
 }
+
 document.getElementById("toggleSidebarBtn").addEventListener("click",()=>{
  setSidebarState(!document.body.classList.contains("sidebar-hidden"));
 });
 document.getElementById("mobileOverlay").addEventListener("click",()=>setSidebarState(true));
+
 if(window.innerWidth<=850)setSidebarState(true);
 else setSidebarState(false);
 
 async function checkUserSession(){
  const {data,error}=await supabase.auth.getSession();
  if(error)throw error;
+
  if(!data.session){
   showToast(t("sessionExpired"));
   setTimeout(()=>window.location.href="../index.html",1200);
   return false;
  }
+
  currentUser=data.session.user;
  return true;
 }
@@ -931,24 +914,103 @@ async function checkUserSession(){
 function normaliseLayout(layout){
  return String(layout||"").replace(/^layout-/,"").toLowerCase();
 }
+
 function getTemplateId(template){
- return String(template?.id??template?.layout??"custom");
+ return String(template?.id??template?.layout??currentProject?.template_id??"custom");
 }
+
 function loadSelectedTemplate(){
- try{selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));}
- catch(error){selectedTemplate=null;}
+ try{
+  selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
+ }catch(error){
+  selectedTemplate=null;
+ }
+
+ if(!selectedTemplate&&currentProject?.template_id){
+  selectedTemplate={
+   id:currentProject.template_id,
+   name:currentProject.name||currentProject.template_id,
+   layout:currentProject.template_id
+  };
+ }
+
  if(selectedTemplate){
-  document.getElementById("templateName").textContent=(selectedTemplate.name||selectedTemplate.title||"SLIDESHOW TEMPLATE").toUpperCase();
+  document.getElementById("templateName").textContent=
+   (selectedTemplate.name||selectedTemplate.title||"SLIDESHOW TEMPLATE").toUpperCase();
+
   const map={
    hero:"hero",responsive:"slider",split:"split",grid:"gallery",
    masonry:"masonry",cards:"gallery",news:"split",vertical:"vertical",
    coverflow:"coverflow",team:"team",stack:"stacked",film:"filmstrip",horizontal:"gallery"
   };
+
   const suggested=map[normaliseLayout(selectedTemplate.layout)];
   if(suggested)document.getElementById("displayMode").value=suggested;
  }else{
   document.getElementById("templateName").textContent="CUSTOM TEMPLATE";
  }
+}
+
+/* LOAD PROJECT AND REAL IMAGES FROM SUPABASE */
+async function loadProject(){
+ if(!projectId){
+  showToast(t("noProject"));
+  document.getElementById("previewNote").textContent=t("noProject");
+  return false;
+ }
+
+ const {data,error}=await supabase
+  .from("slideshow_projects")
+  .select("id,name,template_id,images,settings")
+  .eq("id",projectId)
+  .maybeSingle();
+
+ if(error)throw error;
+ if(!data)throw new Error(t("projectNotFound"));
+
+ currentProject=data;
+
+ projectImages=Array.isArray(data.images)
+  ?data.images.filter(item=>item&&item.url)
+  :[];
+
+ // Pastikan pautan kembali ke Step 2 menggunakan ID projek yang sama.
+ document.getElementById("step2Link").href=
+  "view.html?id="+encodeURIComponent(projectId);
+
+ // Baca template yang telah disimpan dalam projek jika sessionStorage tiada.
+ if(!selectedTemplate&&data.template_id){
+  selectedTemplate={
+   id:data.template_id,
+   layout:data.template_id,
+   name:data.name||data.template_id
+  };
+ }
+
+ loadSelectedTemplate();
+
+ // Tetapan dari Supabase menjadi sumber utama.
+ let savedSettings=data.settings||{};
+
+ if(typeof savedSettings==="string"){
+  try{savedSettings=JSON.parse(savedSettings);}
+  catch(error){savedSettings={};}
+ }
+
+ if(savedSettings&&typeof savedSettings==="object"){
+  applySettings(savedSettings);
+ }
+
+ // Sokongan untuk tetapan lama dalam localStorage jika projek belum mempunyai settings.
+ if(!data.settings||!Object.keys(savedSettings).length){
+  loadTemplateSettings();
+ }
+
+ isProjectLoaded=true;
+ updatePreviewNote();
+ updatePreview();
+
+ return true;
 }
 
 const settingIds=[
@@ -962,12 +1024,15 @@ const settingIds=[
 
 function collectSettings(){
  const settings={};
+
  settingIds.forEach(id=>{
   const el=document.getElementById(id);
   if(!el)return;
   settings[id]=el.type==="checkbox"?el.checked:el.value;
  });
+
  settings.individualActions=[];
+
  for(let i=1;i<=4;i++){
   settings.individualActions.push({
    action:document.getElementById("slideAction"+i).value,
@@ -976,46 +1041,95 @@ function collectSettings(){
    text:document.getElementById("slideText"+i).value
   });
  }
+
  settings.deviceMode=currentDevice;
  settings.templateId=getTemplateId(selectedTemplate);
  settings.template=selectedTemplate;
+
  return settings;
 }
 
 function applySettings(settings){
- if(!settings)return;
+ if(!settings||typeof settings!=="object")return;
+
  settingIds.forEach(id=>{
   const el=document.getElementById(id);
   if(!el||settings[id]===undefined||settings[id]===null)return;
+
   if(el.type==="checkbox")el.checked=!!settings[id];
   else el.value=settings[id];
  });
+
  if(Array.isArray(settings.individualActions)){
   settings.individualActions.forEach((item,index)=>{
    const n=index+1;
-   if(n>4)return;
+   if(n>4||!item)return;
+
    document.getElementById("slideAction"+n).value=item.action||"inherit";
    document.getElementById("slideUrl"+n).value=item.url||"";
    document.getElementById("slideTitle"+n).value=item.title||"";
    document.getElementById("slideText"+n).value=item.text||"";
   });
  }
+
  if(settings.deviceMode)currentDevice=settings.deviceMode;
+
  updateIndividualVisibility();
  updateActionFields();
  updateDeviceButtons();
  updatePreview();
 }
 
-function saveTemplateSettings(){
+/* SAVE SETTINGS TO THE SAME SUPABASE PROJECT */
+async function saveTemplateSettings(){
+ if(!projectId||!currentProject){
+  showToast(t("noProject"));
+  return;
+ }
+
  const settings=collectSettings();
- const key="felcra_template_settings_"+getTemplateId(selectedTemplate);
- localStorage.setItem(key,JSON.stringify(settings));
- localStorage.setItem("felcra_current_template_settings",JSON.stringify(settings));
- showToast(t("saved"));
+ const saveButtons=document.querySelectorAll('[onclick="saveTemplateSettings()"]');
+
+ saveButtons.forEach(button=>button.disabled=true);
+
+ try{
+  const {data,error}=await supabase
+   .from("slideshow_projects")
+   .update({
+    settings:settings,
+    template_id:getTemplateId(selectedTemplate),
+    updated_at:new Date().toISOString()
+   })
+   .eq("id",projectId)
+   .select("id,settings,template_id")
+   .maybeSingle();
+
+  if(error)throw error;
+  if(!data)throw new Error(t("projectNotFound"));
+
+  currentProject={
+   ...currentProject,
+   settings:data.settings,
+   template_id:data.template_id
+  };
+
+  // Simpan salinan setempat sebagai cache sahaja.
+  const key="felcra_template_settings_"+getTemplateId(selectedTemplate);
+  localStorage.setItem(key,JSON.stringify(settings));
+  localStorage.setItem("felcra_current_template_settings",JSON.stringify(settings));
+
+  showToast(t("saved"));
+ }catch(error){
+  console.error("Save settings error:",error);
+  showToast(t("saveFailed")+error.message);
+ }finally{
+  saveButtons.forEach(button=>button.disabled=false);
+ }
 }
+
 function loadTemplateSettings(){
  const saved=localStorage.getItem("felcra_template_settings_"+getTemplateId(selectedTemplate));
+
  if(saved){
   try{applySettings(JSON.parse(saved));}
   catch(error){console.error("Template settings error:",error);}
@@ -1027,12 +1141,14 @@ function setDevice(device){
  updateDeviceButtons();
  updatePreview();
 }
+
 function updateDeviceButtons(){
  ["desktop","tablet","mobile"].forEach(device=>{
   const btn=document.getElementById(device+"Btn");
   if(btn)btn.classList.toggle("primary",currentDevice===device);
  });
 }
+
 function getPreviewHeight(){
  const height=Number(document.getElementById("slideHeight").value);
  if(currentDevice==="tablet")return Math.min(height,240);
@@ -1047,26 +1163,57 @@ function hexToRgba(hex,opacity){
  return `rgba(${r},${g},${b},${opacity/100})`;
 }
 
-function createDemoCard(item,index){
+function getPreviewImages(){
+ return projectImages;
+}
+
+function createPreviewCard(item,index){
  const card=document.createElement("div");
  card.className="slide-card";
+
  const img=document.createElement("img");
- img.src=item.url;
- img.alt=item.name;
+ img.src=item.thumbnailUrl||item.url;
+ img.alt=item.name||"Slideshow image";
  img.style.objectFit=document.getElementById("imageFit").value;
- img.onerror=()=>{img.style.opacity=".2";card.style.background="#dce3ec";};
+
+ img.onerror=()=>{
+  if(item.url&&img.src!==item.url){
+   img.src=item.url;
+  }else{
+   img.style.opacity=".2";
+   card.style.background="#dce3ec";
+  }
+ };
+
  card.append(img);
 
- if(["hero","split"].includes(document.getElementById("displayMode").value)){
+ const mode=document.getElementById("displayMode").value;
+
+ if(["hero","split"].includes(mode)||item.description){
   const caption=document.createElement("div");
   caption.className="slide-caption";
-  caption.textContent=item.name;
+  caption.textContent=item.name||item.description||"";
   card.append(caption);
  }
- card.addEventListener("click",()=>showDemoAction(index));
+
+ card.addEventListener("click",()=>showPreviewAction(index));
+
  return card;
 }
 
+function updatePreviewNote(){
+ const note=document.getElementById("previewNote");
+
+ if(!projectId){
+  note.textContent=t("demoNote");
+ }else if(projectImages.length){
+  note.textContent=t("actualImages")+" ("+projectImages.length+" gambar)";
+ }else{
+  note.textContent=t("noImages");
+ }
+}
+
+/* LIVE PREVIEW USING STEP 2 IMAGES */
 function updatePreview(){
  const preview=document.getElementById("slideshowPreview");
  const stage=document.getElementById("previewStage");
@@ -1084,6 +1231,7 @@ function updatePreview(){
  document.getElementById("transparencyValue").textContent=transparency+"%";
 
  stage.style.width=width;
+
  preview.style.setProperty("--preview-height",height+"px");
  preview.style.setProperty("--preview-bg",hexToRgba(document.getElementById("bgColor").value,transparency));
  preview.style.setProperty("--preview-gap",gap+"px");
@@ -1092,16 +1240,37 @@ function updatePreview(){
  preview.style.aspectRatio=aspect==="auto"?"":aspect;
 
  preview.className="slideshow-preview "+mode;
+
  if(["slider","hero"].includes(mode))preview.classList.add("single-slide");
+
  preview.innerHTML="";
 
- let visible=demoImages;
- if(["slider","hero"].includes(mode))visible=[demoImages[currentSlide]];
- if(mode==="stacked"||mode==="team")visible=demoImages.slice(0,3);
+ const images=getPreviewImages();
 
- visible.forEach((item,index)=>{
-  const originalIndex=demoImages.indexOf(item);
-  preview.append(createDemoCard(item,originalIndex));
+ if(!images.length){
+  const empty=document.createElement("div");
+  empty.className="empty-preview";
+  empty.textContent=t("noImages");
+  preview.append(empty);
+  document.getElementById("previewCounter").textContent="0 / 0";
+  updatePreviewNote();
+  return;
+ }
+
+ let visible=images;
+
+ if(["slider","hero"].includes(mode)){
+  const safeIndex=currentSlide%images.length;
+  visible=[images[safeIndex]];
+ }else if(mode==="stacked"||mode==="team"){
+  visible=images.slice(0,Math.min(3,images.length));
+ }else{
+  visible=images.slice(0,Math.min(8,images.length));
+ }
+
+ visible.forEach(item=>{
+  const originalIndex=images.indexOf(item);
+  preview.append(createPreviewCard(item,originalIndex));
  });
 
  preview.classList.add("anim-"+document.getElementById("animationType").value);
@@ -1110,29 +1279,44 @@ function updatePreview(){
   preview.style.border="2px solid "+document.getElementById("themeColor").value;
  }else if(document.getElementById("borderStyle").value==="soft"){
   preview.style.border="1px solid #d9dfe8";
- }else preview.style.border="0";
+ }else{
+  preview.style.border="0";
+ }
 
  const shadow=document.getElementById("shadowEffect").value;
  preview.style.boxShadow=shadow==="none"?"none":shadow==="soft"?"0 5px 18px #0002":"0 10px 30px #0004";
+
  updatePreviewCounter();
+ updatePreviewNote();
 }
 
 function updatePreviewCounter(){
- document.getElementById("previewCounter").textContent=(currentSlide+1)+" / "+demoImages.length;
+ const images=getPreviewImages();
+ const total=images.length;
+
+ if(!total){
+  document.getElementById("previewCounter").textContent="0 / 0";
+  return;
+ }
+
+ document.getElementById("previewCounter").textContent=
+  (currentSlide%total+1)+" / "+total;
 }
 
-/* DEMO CLICK ACTION */
+/* CLICK ACTION PREVIEW */
 function resolveAction(index){
  const enabled=document.getElementById("enableIndividualActions").checked;
- const action=enabled?document.getElementById("slideAction"+(index+1)).value:"inherit";
+ const action=enabled?document.getElementById("slideAction"+(index+1))?.value:"inherit";
+
  if(action&&action!=="inherit"){
   return {
    action,
-   url:document.getElementById("slideUrl"+(index+1)).value,
-   title:document.getElementById("slideTitle"+(index+1)).value,
-   text:document.getElementById("slideText"+(index+1)).value
+   url:document.getElementById("slideUrl"+(index+1))?.value||"",
+   title:document.getElementById("slideTitle"+(index+1))?.value||"",
+   text:document.getElementById("slideText"+(index+1))?.value||""
   };
  }
+
  return {
   action:document.getElementById("globalAction").value,
   url:document.getElementById("globalUrl").value,
@@ -1141,33 +1325,49 @@ function resolveAction(index){
  };
 }
 
-function showDemoAction(index){
+function showPreviewAction(index){
  const config=resolveAction(index);
- const item=demoImages[index];
+ const item=projectImages[index];
+
+ if(!item)return;
+
+ const imageUrl=item.url||item.thumbnailUrl;
+
  switch(config.action){
   case "none":
    showToast(currentLanguage==="ms"?"Tiada tindakan ditetapkan.":"No action configured.");
    break;
+
   case "lightbox":
-   document.getElementById("lightboxImage").src=item.url;
+   document.getElementById("lightboxImage").src=imageUrl;
    const box=document.getElementById("lightbox");
    box.classList.remove("hidden");
    box.style.display="flex";
    break;
+
   case "link":
   case "newtab":
-   if(!config.url){showToast("Sila masukkan URL destinasi.");return;}
+   if(!config.url){
+    showToast(currentLanguage==="ms"?"Sila masukkan URL destinasi.":"Please enter a destination URL.");
+    return;
+   }
    window.open(config.url,config.action==="newtab"?"_blank":"_self","noopener,noreferrer");
    break;
+
   case "video":
-   if(!config.url){showToast("Sila masukkan URL video.");return;}
+   if(!config.url){
+    showToast(currentLanguage==="ms"?"Sila masukkan URL video.":"Please enter a video URL.");
+    return;
+   }
    window.open(config.url,"_blank","noopener,noreferrer");
    break;
+
   case "detail":
-   alert((config.title||item.name)+"\n\n"+(config.text||"Tiada keterangan dimasukkan."));
+   alert((config.title||item.name||"Maklumat")+"\n\n"+(config.text||item.description||"Tiada keterangan dimasukkan."));
    break;
+
   default:
-   showToast("Pilih tindakan klik gambar untuk pratonton.");
+   showToast(currentLanguage==="ms"?"Pilih tindakan klik gambar untuk pratonton.":"Choose an image click action to preview.");
  }
 }
 
@@ -1176,50 +1376,94 @@ function closeLightbox(){
  box.classList.add("hidden");
  box.style.display="none";
 }
+
 document.getElementById("lightbox").addEventListener("click",e=>{
  if(e.target.id==="lightbox")closeLightbox();
 });
 
 function updateActionFields(){
  const action=document.getElementById("globalAction").value;
- document.getElementById("globalUrlField").classList.toggle("hidden",!["link","newtab","video"].includes(action));
- document.getElementById("globalDetailField").classList.toggle("hidden",action!=="detail");
+
+ document.getElementById("globalUrlField").classList.toggle(
+  "hidden",!["link","newtab","video"].includes(action)
+ );
+
+ document.getElementById("globalDetailField").classList.toggle(
+  "hidden",action!=="detail"
+ );
 }
+
 function updateIndividualVisibility(){
- document.getElementById("individualActionList").classList.toggle("hidden",!document.getElementById("enableIndividualActions").checked);
+ document.getElementById("individualActionList").classList.toggle(
+  "hidden",!document.getElementById("enableIndividualActions").checked
+ );
 }
 
 function nextSlide(){
- if(currentSlide<demoImages.length-1)currentSlide++;
- else if(document.getElementById("loopSlides").checked)currentSlide=0;
- else{stopPlayback();return;}
+ const images=getPreviewImages();
+ if(!images.length)return;
+
+ if(currentSlide<images.length-1){
+  currentSlide++;
+ }else if(document.getElementById("loopSlides").checked){
+  currentSlide=0;
+ }else{
+  stopPlayback();
+  return;
+ }
+
  updatePreview();
 }
+
 function previousSlide(){
- if(currentSlide>0)currentSlide--;
- else if(document.getElementById("loopSlides").checked)currentSlide=demoImages.length-1;
+ const images=getPreviewImages();
+ if(!images.length)return;
+
+ if(currentSlide>0){
+  currentSlide--;
+ }else if(document.getElementById("loopSlides").checked){
+  currentSlide=images.length-1;
+ }
+
  updatePreview();
 }
+
 function startPlayback(){
  stopPlayback();
+
+ if(!getPreviewImages().length)return;
+
  isPlaying=true;
  document.getElementById("playPauseBtn").textContent="Ⅱ Pause";
  document.getElementById("previewState").textContent=t("playing");
+
  const speed=Number(document.getElementById("animationSpeed").value)||4000;
  playTimer=setInterval(nextSlide,speed);
 }
+
 function stopPlayback(){
- if(playTimer){clearInterval(playTimer);playTimer=null;}
+ if(playTimer){
+  clearInterval(playTimer);
+  playTimer=null;
+ }
+
  isPlaying=false;
  document.getElementById("playPauseBtn").textContent="▶ Play";
  document.getElementById("previewState").textContent=t("paused");
 }
-function togglePlayback(){if(isPlaying)stopPlayback();else startPlayback();}
+
+function togglePlayback(){
+ if(isPlaying)stopPlayback();
+ else startPlayback();
+}
+
 function restartPlayback(){
  currentSlide=0;
  updatePreview();
+
  if(document.getElementById("autoPlay").checked)startPlayback();
 }
+
 function updatePlayback(){
  if(document.getElementById("autoPlay").checked)startPlayback();
  else stopPlayback();
@@ -1227,6 +1471,7 @@ function updatePlayback(){
 
 function resetSettings(){
  if(!confirm(t("resetConfirm")))return;
+
  stopPlayback();
 
  const defaults={
@@ -1237,28 +1482,33 @@ function resetSettings(){
   globalAction:"none",globalUrl:"",globalDetailTitle:"",globalDetailText:"",
   enableIndividualActions:false
  };
+
  Object.entries(defaults).forEach(([id,value])=>{
   const el=document.getElementById(id);
   if(!el)return;
   if(el.type==="checkbox")el.checked=value;
   else el.value=value;
  });
+
  for(let i=1;i<=4;i++){
   document.getElementById("slideAction"+i).value="inherit";
   document.getElementById("slideUrl"+i).value="";
   document.getElementById("slideTitle"+i).value="";
   document.getElementById("slideText"+i).value="";
  }
+
  document.getElementById("autoPlay").checked=true;
  document.getElementById("loopSlides").checked=true;
  document.getElementById("pauseHover").checked=true;
 
  currentDevice="desktop";
  currentSlide=0;
+
  updateIndividualVisibility();
  updateActionFields();
  updateDeviceButtons();
  updatePreview();
+
  startPlayback();
  showToast(t("resetDone"));
 }
@@ -1267,14 +1517,22 @@ function showToast(message){
  const toast=document.getElementById("toast");
  toast.textContent=message;
  toast.classList.add("show");
+
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
 async function logout(){
  if(!confirm(t("logoutConfirm")))return;
- try{await supabase.auth.signOut({scope:"local"});}
- catch(error){console.error(error);showToast(t("logoutFailed")+error.message);return;}
+
+ try{
+  await supabase.auth.signOut({scope:"local"});
+ }catch(error){
+  console.error(error);
+  showToast(t("logoutFailed")+error.message);
+  return;
+ }
+
  sessionStorage.removeItem("felcra_selected_template");
  localStorage.removeItem("felcra_sidebar");
  window.location.href="../index.html";
@@ -1286,10 +1544,14 @@ document.querySelectorAll(
  "#animationType,#borderStyle,#shadowEffect,#showNavigation,#showPagination"
 ).forEach(el=>el.addEventListener("change",updatePreview));
 
-document.querySelectorAll("#slideHeight,#slideGap,#slideRadius,#bgColor,#bgTransparency,#themeColor")
-.forEach(el=>el.addEventListener("input",updatePreview));
+document.querySelectorAll(
+ "#slideHeight,#slideGap,#slideRadius,#bgColor,#bgTransparency,#themeColor"
+).forEach(el=>el.addEventListener("input",updatePreview));
 
-document.getElementById("animationSpeed").addEventListener("change",()=>{if(isPlaying)startPlayback();});
+document.getElementById("animationSpeed").addEventListener("change",()=>{
+ if(isPlaying)startPlayback();
+});
+
 document.getElementById("autoPlay").addEventListener("change",updatePlayback);
 document.getElementById("globalAction").addEventListener("change",updateActionFields);
 document.getElementById("enableIndividualActions").addEventListener("change",updateIndividualVisibility);
@@ -1297,8 +1559,15 @@ document.getElementById("enableIndividualActions").addEventListener("change",upd
 document.getElementById("slideshowPreview").addEventListener("mouseenter",()=>{
  if(document.getElementById("pauseHover").checked&&isPlaying)stopPlayback();
 });
+
 document.getElementById("slideshowPreview").addEventListener("mouseleave",()=>{
- if(document.getElementById("pauseHover").checked&&document.getElementById("autoPlay").checked)startPlayback();
+ if(
+  document.getElementById("pauseHover").checked&&
+  document.getElementById("autoPlay").checked&&
+  getPreviewImages().length
+ ){
+  startPlayback();
+ }
 });
 
 Object.assign(window,{
@@ -1306,10 +1575,10 @@ Object.assign(window,{
  togglePlayback,restartPlayback,setDevice,closeLightbox
 });
 
+/* INITIALISE */
 async function initialise(){
  applyTheme();
  applyLanguage();
- loadSelectedTemplate();
  updateDeviceButtons();
  updateIndividualVisibility();
  updateActionFields();
@@ -1317,18 +1586,23 @@ async function initialise(){
  try{
   const loggedIn=await checkUserSession();
   if(!loggedIn)return;
+
+  await loadProject();
+
+  if(document.getElementById("autoPlay").checked&&projectImages.length){
+   startPlayback();
+  }else{
+   stopPlayback();
+  }
+
  }catch(error){
-  console.error("Session error:",error);
-  showToast(error.message);
-  return;
+  console.error("Initialise error:",error);
+  showToast(t("loadFailed")+error.message);
+  document.getElementById("previewNote").textContent=
+   t("loadFailed")+error.message;
  }
-
- loadTemplateSettings();
- updatePreview();
-
- if(document.getElementById("autoPlay").checked)startPlayback();
- else stopPlayback();
 }
+
 initialise();
 </script>
 </body>
