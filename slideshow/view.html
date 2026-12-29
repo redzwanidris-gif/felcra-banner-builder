@@ -631,7 +631,7 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 
   <header class="topbar">
    <div class="topbar-left">
-    <button class="toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle sidebar">☰</button>
+    <button class="toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle sidebar" onclick="document.body.classList.toggle('sidebar-hidden'); localStorage.setItem('felcra_sidebar', document.body.classList.contains('sidebar-hidden') ? 'hidden' : 'open')">☰</button>
     <h2 class="topbar-title" id="topbarTitle">Pengurusan Projek Slideshow</h2>
    </div>
    <div class="top-actions">
@@ -687,8 +687,8 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
       <div class="upload-icon">☁</div>
       <strong id="uploadMainText">Seret gambar ke sini atau pilih fail</strong>
       <p id="uploadSubText">Pilih satu atau beberapa gambar untuk dimuat naik.</p>
-      <button class="btn btn-primary" id="chooseFilesBtn" type="button">Pilih Gambar</button>
-      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <button class="btn btn-primary" id="chooseFilesBtn" type="button" onclick="document.getElementById('fileInput').click()">Pilih Gambar</button>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden onchange="uploadFiles(this.files)">
       <div class="upload-hint" id="uploadHint">Format gambar: JPG, JPEG, PNG, WEBP</div>
      </div>
 
@@ -1827,14 +1827,6 @@ function renderStaticMode(mode){
 
 /* EVENTS */
 function bindEvents(){
- $("chooseFilesBtn").addEventListener("click",()=>{
-  $("fileInput").click();
- });
-
- $("fileInput").addEventListener("change",e=>{
-  uploadFiles(e.target.files);
- });
-
  const zone=$("uploadZone");
 
  zone.addEventListener("dragover",e=>{
@@ -1862,7 +1854,6 @@ function bindEvents(){
  $("themeBtn").addEventListener("click",toggleTheme);
  $("languageBtn").addEventListener("click",toggleLanguage);
 
- $("mobileMenuBtn").addEventListener("click",toggleSidebar);
  $("sidebarOverlay").addEventListener("click",closeSidebar);
 
  $("publicPrev").addEventListener("click",()=>{
