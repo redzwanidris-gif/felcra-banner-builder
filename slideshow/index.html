@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slideshow Template | FELCRA Banner Builder</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -522,34 +521,64 @@ async function selectTemplate(id){
     try{
         sessionStorage.setItem("felcra_selected_template",JSON.stringify(template));
 
-        const {data,error} = await slideshowSupabaseClient
+        /*
+         * PEMBETULAN RLS:
+         * Dapatkan pengguna daripada sesi Supabase Auth.
+         * Polisi INSERT memerlukan created_by = auth.uid().
+         */
+        const { data: userData, error: authError } =
+            await slideshowSupabaseClient.auth.getUser();
+
+        if(authError){
+            throw new Error(
+                "Gagal mendapatkan sesi Supabase: " + authError.message
+            );
+        }
+
+        const user = userData && userData.user;
+
+        if(!user){
+            throw new Error(
+                "Sesi Supabase Auth tidak dijumpai. Sila log keluar dan log masuk semula."
+            );
+        }
+
+        const { data, error } = await slideshowSupabaseClient
             .from("slideshow_projects")
             .insert({
                 name: template.name,
                 template_id: template.id,
                 images: [],
                 is_published: false,
-                settings: initialSettings
+                settings: initialSettings,
+                created_by: user.id
             })
             .select("id")
             .single();
 
         if(error) throw error;
-        if(!data || !data.id) throw new Error("Project ID tidak diterima daripada Supabase.");
+
+        if(!data || !data.id){
+            throw new Error("Project ID tidak diterima daripada Supabase.");
+        }
 
         showToast(t("createSuccess"));
 
-        window.location.href = "view.html?id=" + encodeURIComponent(data.id);
+        window.location.href =
+            "view.html?id=" + encodeURIComponent(data.id);
 
     }catch(error){
         console.error("Create slideshow project error:",error);
+
         isCreatingProject = false;
         buttons.forEach(button=>button.disabled = false);
+
         showToast(t("createError"));
+
         alert(
             t("createError") + "\n\n" +
             (error.message || "Unknown error") +
-            "\n\nSila semak permission/RLS jadual slideshow_projects."
+            "\n\nSila pastikan sesi log masuk Supabase masih aktif dan profil pengguna mempunyai role admin atau super_admin serta is_active = true."
         );
     }
 }
