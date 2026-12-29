@@ -326,7 +326,7 @@ body.sidebar-hidden .main{margin-left:0}
   <h2 data-i18n="pageTitle">Customize Template</h2>
  </div>
  <div class="top-actions">
-  <a href="index.html" class="btn" data-i18n="backTemplate">← Kembali ke Template</a>
+  <a href="index.html" class="btn" id="backTemplateLink" data-i18n="backTemplate">← Kembali ke Template</a>
   <button class="btn primary" onclick="saveTemplateSettings()" data-i18n="saveTemplate">Simpan Template</button>
   <button class="theme-toggle" id="themeToggle" type="button">🌙</button>
   <button class="btn" id="languageBtn" type="button">EN</button>
@@ -335,7 +335,7 @@ body.sidebar-hidden .main{margin-left:0}
 
 <!-- WORKFLOW: STEP 3 CUSTOMIZE TEMPLATE -->
 <div class="workflow-bar">
- <a href="index.html" class="workflow-step completed">
+ <a href="index.html" class="workflow-step completed" id="step1Link">
   <strong>1</strong><span data-i18n="step1">Pilih Template</span>
  </a>
  <div class="workflow-line"></div>
@@ -405,25 +405,10 @@ body.sidebar-hidden .main{margin-left:0}
    </div>
   </div>
 
-  <!-- DISPLAY SETTINGS -->
+  <!-- DISPLAY SETTINGS: DISPLAY TYPE DIKAWAL OLEH STEP 1 -->
   <div class="section">
    <h3 data-i18n="displaySettings">TETAPAN PAPARAN</h3>
    <div class="settings-grid">
-    <div class="field">
-     <label data-i18n="displayMode">Jenis Paparan</label>
-     <select id="displayMode">
-      <option value="slider">Slider</option>
-      <option value="gallery">Gallery</option>
-      <option value="hero">Hero Banner</option>
-      <option value="vertical">Vertical Slider</option>
-      <option value="coverflow">3D Coverflow</option>
-      <option value="stacked">Stacked Cards</option>
-      <option value="filmstrip">Filmstrip</option>
-      <option value="team">Team Cards</option>
-      <option value="masonry">Masonry</option>
-      <option value="split">Split Layout</option>
-     </select>
-    </div>
     <div class="field">
      <label data-i18n="aspectRatio">Nisbah Paparan</label>
      <select id="aspectRatio">
@@ -452,6 +437,7 @@ body.sidebar-hidden .main{margin-left:0}
      </select>
     </div>
    </div>
+   <p class="hint" data-i18n="displayTypeHint">Jenis paparan ditentukan melalui template yang dipilih di Step 1. Untuk menukarnya, kembali ke Step 1.</p>
   </div>
 
   <!-- BASIC SETTINGS -->
@@ -509,6 +495,12 @@ body.sidebar-hidden .main{margin-left:0}
        <option value="Inter">Inter</option>
       </select>
      </div>
+
+     <div class="check-row">
+      <input type="checkbox" id="showImageName">
+      <label for="showImageName" data-i18n="showImageName">Papar Nama Gambar</label>
+     </div>
+     <p class="hint" data-i18n="showImageNameHint">Jika diaktifkan, nama gambar akan dipaparkan pada pratonton slideshow.</p>
     </div>
    </div>
   </div>
@@ -737,18 +729,12 @@ let playTimer=null;
 let isPlaying=false;
 let toastTimer=null;
 let currentDevice="desktop";
+let currentDisplayMode="slider";
 
 let projectId=new URLSearchParams(window.location.search).get("id");
 let currentProject=null;
 let projectImages=[];
 let isProjectLoaded=false;
-
-const demoImages=[
- {url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",name:"Landskap Pertanian"},
- {url:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",name:"Kawasan Hijau"},
- {url:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200",name:"Alam Semula Jadi"},
- {url:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",name:"Hutan Tropika"}
-];
 
 const translations={
 ms:{
@@ -763,15 +749,18 @@ ms:{
  loadingImages:"Sedang memuatkan gambar projek...",
  actualImages:"Live Preview menggunakan gambar sebenar daripada Step 2.",
  noImages:"Belum ada gambar dalam projek ini. Sila kembali ke Step 2 dan muat naik gambar terlebih dahulu.",
- demoNote:"Tiada projek aktif. Paparan contoh digunakan.",
- restart:"↻ Restart",displaySettings:"TETAPAN PAPARAN",displayMode:"Jenis Paparan",
+ demoNote:"Tiada projek aktif. Sila buka projek melalui Step 2.",
+ restart:"↻ Restart",displaySettings:"TETAPAN PAPARAN",
+ displayTypeHint:"Jenis paparan ditentukan melalui template yang dipilih di Step 1. Untuk menukarnya, kembali ke Step 1.",
  aspectRatio:"Nisbah Paparan",previewWidth:"Lebar Preview",imageFit:"Paparan Imej",
  basicSettings:"TETAPAN ASAS",slideHeight:"Tinggi Paparan",slideGap:"Jarak Gambar",
  slideRadius:"Bucu Gambar",backgroundColor:"Warna Latar",backgroundTransparency:"Transparency Latar",
  transparencyHint:"0% = transparent sepenuhnya. 100% = warna latar penuh.",
- themeColor:"Warna Tema",fontFamily:"Font",animationSettings:"TETAPAN ANIMASI",
- animationType:"Jenis Animasi",animationSpeed:"Kelajuan Animasi",fast:"Pantas",normal:"Sederhana",
- slow:"Perlahan",autoPlay:"Auto Play",loopSlides:"Ulang slideshow (Loop)",pauseHover:"Pause apabila hover",
+ themeColor:"Warna Tema",fontFamily:"Font",showImageName:"Papar Nama Gambar",
+ showImageNameHint:"Jika diaktifkan, nama gambar akan dipaparkan pada pratonton slideshow.",
+ animationSettings:"TETAPAN ANIMASI",animationType:"Jenis Animasi",animationSpeed:"Kelajuan Animasi",
+ fast:"Pantas",normal:"Sederhana",slow:"Perlahan",autoPlay:"Auto Play",
+ loopSlides:"Ulang slideshow (Loop)",pauseHover:"Pause apabila hover",
  clickActionHeading:"IMAGE CLICK ACTION",
  clickActionIntro:"Tetapkan apa yang berlaku apabila pengguna portal mengklik gambar slideshow. Anda boleh menggunakan satu tindakan untuk semua gambar atau menetapkan tindakan berbeza bagi setiap gambar.",
  globalAction:"Tindakan Global (Semua Gambar)",defaultAction:"DEFAULT ACTION",
@@ -812,16 +801,18 @@ en:{
  loadingImages:"Loading project images...",
  actualImages:"Live Preview uses actual images uploaded in Step 2.",
  noImages:"There are no images in this project yet. Return to Step 2 to upload images.",
- demoNote:"No active project. A sample preview is being displayed.",
- restart:"↻ Restart",displaySettings:"DISPLAY SETTINGS",displayMode:"Display Type",
+ demoNote:"No active project. Open a project through Step 2.",
+ restart:"↻ Restart",displaySettings:"DISPLAY SETTINGS",
+ displayTypeHint:"Display type is determined by the template selected in Step 1. Return to Step 1 to change it.",
  aspectRatio:"Aspect Ratio",previewWidth:"Preview Width",imageFit:"Image Fit",
  basicSettings:"BASIC SETTINGS",slideHeight:"Display Height",slideGap:"Image Spacing",
  slideRadius:"Image Corners",backgroundColor:"Background Color",backgroundTransparency:"Background Transparency",
  transparencyHint:"0% = fully transparent. 100% = fully opaque background color.",
- themeColor:"Theme Color",fontFamily:"Font",animationSettings:"ANIMATION SETTINGS",
- animationType:"Animation Type",animationSpeed:"Animation Speed",fast:"Fast",normal:"Normal",
- slow:"Slow",autoPlay:"Auto Play",loopSlides:"Loop slideshow",pauseHover:"Pause on hover",
- clickActionHeading:"IMAGE CLICK ACTION",
+ themeColor:"Theme Color",fontFamily:"Font",showImageName:"Show Image Name",
+ showImageNameHint:"When enabled, the image name will appear in the slideshow preview.",
+ animationSettings:"ANIMATION SETTINGS",animationType:"Animation Type",animationSpeed:"Animation Speed",
+ fast:"Fast",normal:"Normal",slow:"Slow",autoPlay:"Auto Play",loopSlides:"Loop slideshow",
+ pauseHover:"Pause on hover",clickActionHeading:"IMAGE CLICK ACTION",
  clickActionIntro:"Choose what happens when a portal visitor clicks a slideshow image. Set one action for all images or configure each image individually.",
  globalAction:"Global Action (All Images)",defaultAction:"DEFAULT ACTION",
  clickAction:"Action when image is clicked",actionNone:"No action",
@@ -919,6 +910,36 @@ function getTemplateId(template){
  return String(template?.id??template?.layout??currentProject?.template_id??"custom");
 }
 
+/* JENIS PAPARAN DIAMBIL DARIPADA TEMPLATE STEP 1 */
+function determineDisplayMode(template){
+ const raw=normaliseLayout(
+  template?.layout||
+  template?.type||
+  template?.id||
+  currentProject?.template_id||
+  "slider"
+ );
+
+ const rules=[
+  {keys:["hero"],mode:"hero"},
+  {keys:["vertical"],mode:"vertical"},
+  {keys:["coverflow"],mode:"coverflow"},
+  {keys:["stacked","stack"],mode:"stacked"},
+  {keys:["filmstrip","film"],mode:"filmstrip"},
+  {keys:["team"],mode:"team"},
+  {keys:["masonry"],mode:"masonry"},
+  {keys:["split","news"],mode:"split"},
+  {keys:["grid","gallery","cards","portfolio"],mode:"gallery"},
+  {keys:["responsive","slider","dynamic","horizontal"],mode:"slider"}
+ ];
+
+ for(const rule of rules){
+  if(rule.keys.some(key=>raw.includes(key)))return rule.mode;
+ }
+
+ return "slider";
+}
+
 function loadSelectedTemplate(){
  try{
   selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
@@ -929,7 +950,7 @@ function loadSelectedTemplate(){
  if(!selectedTemplate&&currentProject?.template_id){
   selectedTemplate={
    id:currentProject.template_id,
-   name:currentProject.name||currentProject.template_id,
+   name:currentProject.template_id,
    layout:currentProject.template_id
   };
  }
@@ -937,18 +958,24 @@ function loadSelectedTemplate(){
  if(selectedTemplate){
   document.getElementById("templateName").textContent=
    (selectedTemplate.name||selectedTemplate.title||"SLIDESHOW TEMPLATE").toUpperCase();
-
-  const map={
-   hero:"hero",responsive:"slider",split:"split",grid:"gallery",
-   masonry:"masonry",cards:"gallery",news:"split",vertical:"vertical",
-   coverflow:"coverflow",team:"team",stack:"stacked",film:"filmstrip",horizontal:"gallery"
-  };
-
-  const suggested=map[normaliseLayout(selectedTemplate.layout)];
-  if(suggested)document.getElementById("displayMode").value=suggested;
  }else{
   document.getElementById("templateName").textContent="CUSTOM TEMPLATE";
  }
+
+ currentDisplayMode=determineDisplayMode(selectedTemplate);
+}
+
+/* LINK NAVIGASI KE STEP LAIN KEKALKAN ID PROJEK */
+function updateProjectLinks(){
+ if(!projectId)return;
+
+ const query="?id="+encodeURIComponent(projectId);
+
+ document.getElementById("step1Link").href="index.html"+query;
+ document.getElementById("backTemplateLink").href="index.html"+query;
+ document.getElementById("step2Link").href="view.html"+query;
+
+ sessionStorage.setItem("felcra_current_project_id",projectId);
 }
 
 /* LOAD PROJECT AND REAL IMAGES FROM SUPABASE */
@@ -974,22 +1001,18 @@ async function loadProject(){
   ?data.images.filter(item=>item&&item.url)
   :[];
 
- // Pastikan pautan kembali ke Step 2 menggunakan ID projek yang sama.
- document.getElementById("step2Link").href=
-  "view.html?id="+encodeURIComponent(projectId);
+ updateProjectLinks();
 
- // Baca template yang telah disimpan dalam projek jika sessionStorage tiada.
  if(!selectedTemplate&&data.template_id){
   selectedTemplate={
    id:data.template_id,
    layout:data.template_id,
-   name:data.name||data.template_id
+   name:data.template_id
   };
  }
 
  loadSelectedTemplate();
 
- // Tetapan dari Supabase menjadi sumber utama.
  let savedSettings=data.settings||{};
 
  if(typeof savedSettings==="string"){
@@ -1001,7 +1024,6 @@ async function loadProject(){
   applySettings(savedSettings);
  }
 
- // Sokongan untuk tetapan lama dalam localStorage jika projek belum mempunyai settings.
  if(!data.settings||!Object.keys(savedSettings).length){
   loadTemplateSettings();
  }
@@ -1014,10 +1036,10 @@ async function loadProject(){
 }
 
 const settingIds=[
- "displayMode","aspectRatio","previewWidth","imageFit",
+ "aspectRatio","previewWidth","imageFit",
  "slideHeight","slideGap","slideRadius","bgColor","bgTransparency",
- "themeColor","fontFamily","animationType","animationSpeed","autoPlay",
- "loopSlides","pauseHover","showNavigation","showPagination",
+ "themeColor","fontFamily","showImageName","animationType","animationSpeed",
+ "autoPlay","loopSlides","pauseHover","showNavigation","showPagination",
  "borderStyle","shadowEffect","globalAction","globalUrl",
  "globalDetailTitle","globalDetailText","enableIndividualActions"
 ];
@@ -1113,7 +1135,6 @@ async function saveTemplateSettings(){
    template_id:data.template_id
   };
 
-  // Simpan salinan setempat sebagai cache sahaja.
   const key="felcra_template_settings_"+getTemplateId(selectedTemplate);
   localStorage.setItem(key,JSON.stringify(settings));
   localStorage.setItem("felcra_current_template_settings",JSON.stringify(settings));
@@ -1133,6 +1154,11 @@ function loadTemplateSettings(){
  if(saved){
   try{applySettings(JSON.parse(saved));}
   catch(error){console.error("Template settings error:",error);}
+ }
+
+ // Nama gambar secara lalai tidak dipaparkan.
+ if(!saved&&!document.getElementById("showImageName").checked){
+  document.getElementById("showImageName").checked=false;
  }
 }
 
@@ -1187,12 +1213,21 @@ function createPreviewCard(item,index){
 
  card.append(img);
 
- const mode=document.getElementById("displayMode").value;
+ const showName=document.getElementById("showImageName").checked;
+ const mode=currentDisplayMode;
 
- if(["hero","split"].includes(mode)||item.description){
+ let captionText="";
+
+ if(showName&&item.name){
+  captionText=item.name;
+ }else if(["hero","split"].includes(mode)&&item.description){
+  captionText=item.description;
+ }
+
+ if(captionText){
   const caption=document.createElement("div");
   caption.className="slide-caption";
-  caption.textContent=item.name||item.description||"";
+  caption.textContent=captionText;
   card.append(caption);
  }
 
@@ -1217,7 +1252,7 @@ function updatePreviewNote(){
 function updatePreview(){
  const preview=document.getElementById("slideshowPreview");
  const stage=document.getElementById("previewStage");
- const mode=document.getElementById("displayMode").value;
+ const mode=currentDisplayMode;
  const height=getPreviewHeight();
  const gap=Number(document.getElementById("slideGap").value);
  const radius=Number(document.getElementById("slideRadius").value);
@@ -1475,9 +1510,10 @@ function resetSettings(){
  stopPlayback();
 
  const defaults={
-  displayMode:"slider",aspectRatio:"auto",previewWidth:"100%",imageFit:"cover",
+  aspectRatio:"auto",previewWidth:"100%",imageFit:"cover",
   slideHeight:300,slideGap:10,slideRadius:7,bgColor:"#ffffff",bgTransparency:100,
-  themeColor:"#183b63",fontFamily:"Arial",animationType:"slide",animationSpeed:"4000",
+  themeColor:"#183b63",fontFamily:"Arial",showImageName:false,
+  animationType:"slide",animationSpeed:"4000",
   showNavigation:"yes",showPagination:"yes",borderStyle:"none",shadowEffect:"none",
   globalAction:"none",globalUrl:"",globalDetailTitle:"",globalDetailText:"",
   enableIndividualActions:false
@@ -1534,15 +1570,18 @@ async function logout(){
  }
 
  sessionStorage.removeItem("felcra_selected_template");
+ sessionStorage.removeItem("felcra_current_project_id");
  localStorage.removeItem("felcra_sidebar");
  window.location.href="../index.html";
 }
 
 /* EVENTS */
 document.querySelectorAll(
- "#displayMode,#aspectRatio,#previewWidth,#imageFit,#fontFamily,"+
+ "#aspectRatio,#previewWidth,#imageFit,#fontFamily,"+
  "#animationType,#borderStyle,#shadowEffect,#showNavigation,#showPagination"
 ).forEach(el=>el.addEventListener("change",updatePreview));
+
+document.getElementById("showImageName").addEventListener("change",updatePreview);
 
 document.querySelectorAll(
  "#slideHeight,#slideGap,#slideRadius,#bgColor,#bgTransparency,#themeColor"
