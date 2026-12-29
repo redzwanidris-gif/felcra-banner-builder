@@ -61,9 +61,9 @@ a{color:inherit}
 
 .app{display:flex;min-height:100vh}
 
-/* SIDEBAR - SELARAS STEP 2 */
+/* SIDEBAR - SELARAS EDITOR.HTML */
 .sidebar{
- width:252px;
+ width:220px;
  background:#17191d;
  color:#fff;
  padding:25px 16px;
@@ -73,20 +73,21 @@ a{color:inherit}
  display:flex;
  flex-direction:column;
  transition:transform .25s ease;
+ overflow-y:auto;
 }
 
 .brand{
- font-size:19px;
+ font-size:18px;
  font-weight:800;
  letter-spacing:.3px;
- padding:5px 12px 27px;
+ padding:5px 8px 27px;
  line-height:1.4;
 }
 
 .brand small{
  display:block;
  color:#aeb5c0;
- font-size:11px;
+ font-size:10px;
  font-weight:500;
  margin-top:5px;
 }
@@ -103,7 +104,7 @@ a{color:inherit}
  display:flex;
  align-items:center;
  gap:11px;
- padding:12px;
+ padding:11px 12px;
  margin:3px 0;
  color:#d4dae2;
  text-decoration:none;
@@ -113,34 +114,38 @@ a{color:inherit}
  transition:.2s;
 }
 
-.nav-link:hover,.nav-link.active{
+.nav-link:hover{
  background:#303640;
  color:#fff;
+}
+
+.nav-link.active{
+ background:#fff;
+ color:#17191d;
+ font-weight:700;
 }
 
 .nav-icon{
  width:19px;
  text-align:center;
- font-size:15px;
+ font-size:14px;
+ flex-shrink:0;
 }
 
-.sidebar-bottom{
- margin-top:auto;
- padding:12px;
- color:#aeb5c0;
- font-size:11px;
- line-height:1.7;
- border-top:1px solid rgba(255,255,255,.1);
+.coming-soon{
+ font-size:9px;
+ color:#82909f;
+ padding:0 12px 8px;
 }
 
-.sidebar-overlay{
- display:none;
-}
+.sidebar-bottom{display:none}
+
+.sidebar-overlay{display:none}
 
 /* MAIN */
 .main{
- margin-left:252px;
- width:calc(100% - 252px);
+ margin-left:220px;
+ width:calc(100% - 220px);
  min-height:100vh;
 }
 
@@ -151,7 +156,7 @@ a{color:inherit}
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 32px;
+ padding:0 30px;
  position:sticky;
  top:0;
  z-index:20;
@@ -190,13 +195,87 @@ a{color:inherit}
 .icon-btn:hover{border-color:var(--navy)}
 
 .mobile-menu{
- display:none;
+ display:inline-flex;
  border:1px solid var(--line);
  background:var(--surface);
  color:var(--ink);
  border-radius:8px;
  padding:8px 11px;
 }
+
+/* WIZARD BAR - SELARAS EDITOR.HTML */
+.steps{
+ height:42px;
+ display:flex;
+ align-items:center;
+ gap:0;
+ padding:0 30px;
+ background:var(--surface);
+ border-bottom:1px solid var(--line);
+ margin:0;
+}
+
+.step{
+ flex:1;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:0 12px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ text-decoration:none;
+ color:var(--muted);
+ position:relative;
+}
+
+.step:not(:last-child)::after{
+ content:"";
+ height:1px;
+ background:var(--line);
+ flex:1;
+ margin-left:10px;
+}
+
+.step-number{
+ width:20px;
+ height:20px;
+ min-width:20px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#edf1f5;
+ color:#637486;
+ font-size:10px;
+ font-weight:700;
+ flex-shrink:0;
+}
+
+body.dark-mode .step-number{
+ background:#344452;
+ color:#c6d2dc;
+}
+
+.step.done .step-number,
+.step.active .step-number{
+ background:var(--navy);
+ color:#fff;
+}
+
+.step.active{
+ border:0;
+ color:var(--ink);
+}
+
+.step strong{
+ display:block;
+ font-size:10px;
+ font-weight:700;
+ white-space:nowrap;
+}
+
+.step small{display:none}
 
 /* CONTENT */
 .content{
@@ -227,66 +306,6 @@ h1{
  color:var(--muted);
  margin:0 0 25px;
  line-height:1.6;
-}
-
-/* WORKFLOW STEPS */
-.steps{
- display:flex;
- gap:10px;
- margin-bottom:25px;
-}
-
-.step{
- flex:1;
- border:1px solid var(--line);
- background:var(--surface);
- border-radius:10px;
- padding:13px;
- display:flex;
- gap:10px;
- align-items:center;
- text-decoration:none;
- color:var(--ink);
- min-width:0;
-}
-
-.step-number{
- width:28px;
- height:28px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#edf1f5;
- color:#637486;
- font-size:12px;
- font-weight:700;
- flex-shrink:0;
-}
-
-body.dark-mode .step-number{
- background:#344452;
- color:#c6d2dc;
-}
-
-.step.done .step-number,
-.step.active .step-number{
- background:var(--navy);
- color:white;
-}
-
-.step.active{border-color:var(--navy)}
-
-.step strong{
- display:block;
- font-size:11px;
- font-weight:700;
-}
-
-.step small{
- display:block;
- color:var(--muted);
- font-size:10px;
- margin-top:4px;
 }
 
 /* PANELS */
@@ -676,18 +695,17 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
  color:#555;
 }
 
-/* TABLET */
+/* RESPONSIVE */
 @media(max-width:1100px){
  .content{padding:25px 22px}
  .topbar{padding:0 24px}
  .image-field-grid{grid-template-columns:minmax(0,1fr) 170px}
 }
 
-/* MOBILE SIDEBAR */
 @media(max-width:850px){
  .sidebar{
   transform:translateX(-100%);
-  width:252px;
+  width:220px;
  }
 
  body.sidebar-open .sidebar{transform:translateX(0)}
@@ -713,11 +731,19 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
   width:100%;
  }
 
- .mobile-menu{display:inline-flex}
- .topbar{padding:0 20px}
+ .steps{
+  padding:0 12px;
+  overflow-x:auto;
+ }
+
+ .step{
+  padding:0 6px;
+  gap:5px;
+ }
+
+ .step strong{font-size:9px}
 }
 
-/* SMALL TABLET */
 @media(max-width:650px){
  .topbar{height:60px;padding:0 14px}
  .topbar-title{font-size:12px}
@@ -725,11 +751,10 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
  .icon-btn{padding:8px 9px;font-size:10px}
  .content{padding:20px 13px 40px}
 
- .steps{gap:5px}
- .step{padding:9px 7px;gap:6px}
- .step small{display:none}
- .step strong{font-size:10px}
- .step-number{width:24px;height:24px;font-size:10px}
+ .steps{height:48px}
+ .step:not(:last-child)::after{margin-left:4px}
+ .step strong{font-size:8px}
+ .step-number{width:19px;height:19px;min-width:19px}
 
  h1{font-size:21px}
  .panel-body{padding:15px}
@@ -756,9 +781,8 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 @media(max-width:420px){
  .topbar-title{max-width:135px;line-height:1.4}
  .icon-btn{padding:7px 8px;font-size:9px}
- .step{flex-direction:column;text-align:center}
- .step-number{margin-bottom:2px}
- .step strong{font-size:9px}
+ .step{gap:4px;padding:0 4px}
+ .step strong{font-size:7px}
  .image-actions .btn,.image-actions .move-btn{flex:1}
 }
 </style>
@@ -767,53 +791,55 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 <body>
 
 <div id="managementApp" class="app">
+
  <aside class="sidebar">
   <div class="brand">
    FELCRA Banner Builder
-   <small>Sistem Pengurusan Kandungan</small>
+   <small>Content Management System</small>
   </div>
 
-  <div class="nav-label">Menu Utama</div>
   <a class="nav-link" href="../dashboard.html">
-   <span class="nav-icon">⌂</span> Dashboard
+   <span class="nav-icon">▦</span> Dashboard
   </a>
 
-  <div class="nav-label">Gallery Management</div>
+  <div class="nav-label">GALLERY MANAGEMENT</div>
   <a class="nav-link" href="../media-library.html">
    <span class="nav-icon">▧</span> Media Library
   </a>
 
-  <div class="nav-label">Design Tools</div>
+  <div class="nav-label">DESIGN TOOLS</div>
   <a class="nav-link" href="../banners/builder.html">
    <span class="nav-icon">▣</span> Banner Builder
   </a>
+
   <a class="nav-link active" href="index.html">
    <span class="nav-icon">▤</span> Slideshow Builder
   </a>
+
   <a class="nav-link" href="../embed-generator.html">
    <span class="nav-icon">⌘</span> HTML Embed Generator
   </a>
 
-  <div class="nav-label">Administration</div>
+  <div class="nav-label">ADMINISTRATION</div>
   <a class="nav-link" href="#" onclick="return false;" style="opacity:.5">
    <span class="nav-icon">♙</span> User Management
   </a>
+  <div class="coming-soon">Coming Soon</div>
+
   <a class="nav-link" href="#" onclick="return false;" style="opacity:.5">
    <span class="nav-icon">⚙</span> Settings
   </a>
+  <div class="coming-soon">Coming Soon</div>
+
   <a class="nav-link" href="../index.html">
    <span class="nav-icon">⇥</span> Log Keluar
   </a>
-
-  <div class="sidebar-bottom">
-   FELCRA Banner Builder<br>
-   Bahagian Pengurusan Peserta
-  </div>
  </aside>
 
  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
  <main class="main">
+
   <header class="topbar">
    <div class="topbar-left">
     <button class="mobile-menu" id="mobileMenuBtn" type="button">☰</button>
@@ -826,45 +852,37 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
    </div>
   </header>
 
+  <!-- FOUR-STEP WIZARD -->
+  <div class="steps">
+
+   <a class="step done" href="index.html">
+    <div class="step-number">✓</div>
+    <div><strong>Select Template</strong></div>
+   </a>
+
+   <a class="step done" id="step2Link" href="editor.html">
+    <div class="step-number">✓</div>
+    <div><strong>Customize Template</strong></div>
+   </a>
+
+   <div class="step active">
+    <div class="step-number">3</div>
+    <div><strong>Upload &amp; Manage Assets</strong></div>
+   </div>
+
+   <a class="step" href="../embed-generator.html">
+    <div class="step-number">4</div>
+    <div><strong>Embed Gallery</strong></div>
+   </a>
+
+  </div>
+
   <div class="content">
+
    <a href="projects.html" class="back-link" id="backLink">← Kembali ke Projek Slideshow</a>
 
    <h1 id="pageHeading">Pengurusan Kandungan Slideshow</h1>
    <p class="subtitle" id="projectSubtitle">Urus gambar dan kandungan slideshow anda.</p>
-
-   <div class="steps">
-    <a class="step done" href="index.html">
-     <div class="step-number">✓</div>
-     <div>
-      <strong>Step 1</strong>
-      <small id="step1Label">Pilih Template</small>
-     </div>
-    </a>
-
-    <a class="step done" id="step2Link" href="editor.html">
-     <div class="step-number">✓</div>
-     <div>
-      <strong>Step 2</strong>
-      <small id="step2Label">Customize Template</small>
-     </div>
-    </a>
-
-    <div class="step active">
-     <div class="step-number">3</div>
-     <div>
-      <strong>Step 3</strong>
-      <small id="step3Label">Urus Gambar</small>
-     </div>
-    </div>
-
-    <a class="step" href="../embed-generator.html">
-     <div class="step-number">4</div>
-     <div>
-      <strong>Step 4</strong>
-      <small id="step4Label">Embed Gallery</small>
-     </div>
-    </a>
-   </div>
 
    <div id="statusBox" class="status"></div>
 
@@ -930,6 +948,7 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
      <button class="btn btn-primary" id="saveBtn" type="button">Simpan Perubahan</button>
     </div>
    </div>
+
   </div>
  </main>
 </div>
@@ -998,9 +1017,9 @@ const translations={
   back:"← Kembali ke Projek Slideshow",
   heading:"Pengurusan Kandungan Slideshow",
   subtitle:"Urus gambar dan kandungan slideshow anda.",
-  step1:"Pilih Template",
+  step1:"Select Template",
   step2:"Customize Template",
-  step3:"Urus Gambar",
+  step3:"Upload & Manage Assets",
   step4:"Embed Gallery",
   projectInfo:"Maklumat Projek",
   projectInfoDesc:"Nama projek slideshow yang sedang diuruskan.",
@@ -1048,7 +1067,7 @@ const translations={
   subtitle:"Manage your slideshow images and content.",
   step1:"Select Template",
   step2:"Customize Template",
-  step3:"Manage Images",
+  step3:"Upload & Manage Assets",
   step4:"Embed Gallery",
   projectInfo:"Project Information",
   projectInfoDesc:"Name of the slideshow project being managed.",
@@ -1102,11 +1121,6 @@ function applyLanguage(){
  $("backLink").textContent=t("back");
  $("pageHeading").textContent=t("heading");
  $("projectSubtitle").textContent=t("subtitle");
-
- $("step1Label").textContent=t("step1");
- $("step2Label").textContent=t("step2");
- $("step3Label").textContent=t("step3");
- $("step4Label").textContent=t("step4");
 
  $("projectInfoTitle").textContent=t("projectInfo");
  $("projectInfoDesc").textContent=t("projectInfoDesc");
@@ -1246,8 +1260,7 @@ async function loadProject(){
   $("projectSubtitle").textContent=
    (currentLanguage==="ms"?"Projek: ":"Project: ")+(data.name||"Slideshow");
 
-  const editorLink=$("step2Link");
-  editorLink.href="editor.html?id="+encodeURIComponent(projectId);
+  $("step2Link").href="editor.html?id="+encodeURIComponent(projectId);
 
   renderImages();
   hideStatus();
