@@ -16,6 +16,7 @@
 *{box-sizing:border-box}
 
 :root{
+ color-scheme:light;
  --ink:#17191d;
  --navy:#183b63;
  --navy-soft:#eaf0f7;
@@ -31,6 +32,7 @@
 }
 
 body.dark-mode{
+ color-scheme:dark;
  --ink:#edf0f5;
  --navy:#779dc7;
  --navy-soft:#25374c;
@@ -61,221 +63,69 @@ a{color:inherit}
 
 .app{display:flex;min-height:100vh}
 
-/* SIDEBAR - SELARAS EDITOR.HTML */
+/* SHARED SHELL — SAME AS EDITOR.HTML */
 .sidebar{
- width:220px;
- background:#17191d;
- color:#fff;
- padding:25px 16px;
- position:fixed;
- inset:0 auto 0 0;
- z-index:30;
- display:flex;
- flex-direction:column;
- transition:transform .25s ease;
- overflow-y:auto;
+ width:252px;background:#17191d;color:#f7f8fa;position:fixed;
+ inset:0 auto 0 0;padding:25px 16px;z-index:1000;
+ transition:transform .28s;overflow-y:auto
 }
-
-.brand{
- font-size:18px;
- font-weight:800;
- letter-spacing:.3px;
- padding:5px 8px 27px;
- line-height:1.4;
+.logo{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:2px 8px 34px;line-height:1.45;color:#fff}
+.logo span{display:block;color:#aab7c8;font-size:11px;font-weight:600;letter-spacing:.3px;margin-top:3px}
+.menu a,.menu button{
+ display:flex;align-items:center;width:100%;text-align:left;color:#c7ced8;
+ text-decoration:none;padding:12px 13px;border:0;border-radius:8px;
+ margin:3px 0;font-size:13px;background:transparent;cursor:pointer
 }
+.menu a.active{background:#fff;color:#15191f;font-weight:700;box-shadow:inset 3px 0 #183b63}
+.menu a:hover,.menu button:hover{background:#2a303a;color:#fff}
+.menu button:disabled{opacity:.45;cursor:not-allowed}
+.menu-label{font-size:10px;font-weight:800;letter-spacing:1.25px;color:#7f8a99;padding:20px 13px 7px}
+.menu-note{font-size:10px;color:#778394;padding:1px 13px 7px;margin-top:-1px}
+body.sidebar-hidden .sidebar{transform:translateX(-100%)}
 
-.brand small{
- display:block;
- color:#aeb5c0;
- font-size:10px;
- font-weight:500;
- margin-top:5px;
-}
-
-.nav-label{
- color:#82909f;
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:1.2px;
- padding:14px 12px 8px;
-}
-
-.nav-link{
- display:flex;
- align-items:center;
- gap:11px;
- padding:11px 12px;
- margin:3px 0;
- color:#d4dae2;
- text-decoration:none;
- border-radius:8px;
- font-size:12px;
- font-weight:500;
- transition:.2s;
-}
-
-.nav-link:hover{
- background:#303640;
- color:#fff;
-}
-
-.nav-link.active{
- background:#fff;
- color:#17191d;
- font-weight:700;
-}
-
-.nav-icon{
- width:19px;
- text-align:center;
- font-size:14px;
- flex-shrink:0;
-}
-
-.coming-soon{
- font-size:9px;
- color:#82909f;
- padding:0 12px 8px;
-}
-
-.sidebar-bottom{display:none}
-
-.sidebar-overlay{display:none}
-
-/* MAIN */
-.main{
- margin-left:220px;
- width:calc(100% - 220px);
- min-height:100vh;
-}
-
+.main{margin-left:252px;width:calc(100% - 252px);min-height:100vh;transition:margin-left .28s}
+body.sidebar-hidden .main{margin-left:0;width:100%}
 .topbar{
- height:70px;
- background:var(--surface);
- border-bottom:1px solid var(--line);
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 30px;
- position:sticky;
- top:0;
- z-index:20;
+ position:sticky;top:0;z-index:500;background:var(--surface);
+ padding:13px 24px;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line)
 }
-
-.topbar-left{
- display:flex;
- align-items:center;
- gap:13px;
- min-width:0;
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.topbar-title{margin:0;font-size:19px;letter-spacing:-.35px;font-weight:700}
+.toggle-btn,.theme-toggle{
+ width:39px;height:39px;border:1px solid var(--line);border-radius:8px;
+ background:var(--surface);color:var(--ink);cursor:pointer;display:inline-grid;place-items:center
 }
-
-.topbar-title{
- font-size:14px;
- font-weight:700;
-}
-
-.top-actions{
- display:flex;
- gap:8px;
- align-items:center;
-}
-
+.toggle-btn{font-size:19px}
+.theme-toggle{font-size:18px}
+.top-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .icon-btn{
- border:1px solid var(--line);
- background:var(--surface);
- color:var(--ink);
- border-radius:8px;
- padding:8px 12px;
- font-size:11px;
- font-weight:600;
- transition:.2s;
- white-space:nowrap;
+ border:1px solid var(--line);border-radius:7px;padding:9px 12px;
+ cursor:pointer;background:var(--surface);color:var(--ink);
+ font-weight:650;font-size:12px;transition:.18s;text-decoration:none;
+ display:inline-flex;align-items:center;justify-content:center
 }
+.icon-btn:hover{border-color:#9ca9b8;background:var(--page)}
 
-.icon-btn:hover{border-color:var(--navy)}
-
-.mobile-menu{
- display:inline-flex;
- border:1px solid var(--line);
- background:var(--surface);
- color:var(--ink);
- border-radius:8px;
- padding:8px 11px;
+.workflow-bar{
+ display:flex;align-items:center;padding:12px 25px;background:var(--surface);
+ border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
 }
-
-/* WIZARD BAR - SELARAS EDITOR.HTML */
-.steps{
- height:42px;
- display:flex;
- align-items:center;
- gap:0;
- padding:0 30px;
- background:var(--surface);
- border-bottom:1px solid var(--line);
- margin:0;
+.workflow-step{
+ display:flex;align-items:center;gap:8px;font-weight:650;
+ white-space:nowrap;text-decoration:none;color:var(--muted);
+ cursor:pointer;transition:.2s
 }
-
-.step{
- flex:1;
- min-width:0;
- display:flex;
- align-items:center;
- gap:9px;
- padding:0 12px;
- border:0;
- border-radius:0;
- background:transparent;
- text-decoration:none;
- color:var(--muted);
- position:relative;
+.workflow-step:hover{color:var(--navy)}
+.workflow-step strong{
+ display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+ background:var(--page);color:var(--muted);font-size:10px;transition:.2s
 }
-
-.step:not(:last-child)::after{
- content:"";
- height:1px;
- background:var(--line);
- flex:1;
- margin-left:10px;
-}
-
-.step-number{
- width:20px;
- height:20px;
- min-width:20px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#edf1f5;
- color:#637486;
- font-size:10px;
- font-weight:700;
- flex-shrink:0;
-}
-
-body.dark-mode .step-number{
- background:#344452;
- color:#c6d2dc;
-}
-
-.step.done .step-number,
-.step.active .step-number{
- background:var(--navy);
- color:#fff;
-}
-
-.step.active{
- border:0;
- color:var(--ink);
-}
-
-.step strong{
- display:block;
- font-size:10px;
- font-weight:700;
- white-space:nowrap;
-}
-
-.step small{display:none}
+.workflow-step.active{color:var(--navy)}
+.workflow-step.active strong{background:var(--navy);color:#fff}
+.workflow-step.completed{color:var(--navy)}
+.workflow-step.completed strong{background:var(--navy-soft);color:var(--navy)}
+.workflow-line{height:1px;width:44px;background:var(--line);margin:0 13px;flex-shrink:0}
 
 /* CONTENT */
 .content{
@@ -698,50 +548,16 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 /* RESPONSIVE */
 @media(max-width:1100px){
  .content{padding:25px 22px}
- .topbar{padding:0 24px}
  .image-field-grid{grid-template-columns:minmax(0,1fr) 170px}
 }
 
 @media(max-width:850px){
- .sidebar{
-  transform:translateX(-100%);
-  width:220px;
- }
-
- body.sidebar-open .sidebar{transform:translateX(0)}
-
- .sidebar-overlay{
-  display:block;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.45);
-  z-index:25;
-  opacity:0;
-  visibility:hidden;
-  transition:.2s;
- }
-
- body.sidebar-open .sidebar-overlay{
-  opacity:1;
-  visibility:visible;
- }
-
- .main{
-  margin-left:0;
-  width:100%;
- }
-
- .steps{
-  padding:0 12px;
-  overflow-x:auto;
- }
-
- .step{
-  padding:0 6px;
-  gap:5px;
- }
-
- .step strong{font-size:9px}
+ .main{margin-left:0;width:100%}
+ .sidebar{transform:translateX(-100%)}
+ body:not(.sidebar-hidden) .sidebar{transform:translateX(0)}
+ body:not(.sidebar-hidden) .sidebar-overlay{display:block;position:fixed;inset:0;background:#0007;z-index:900}
+ .topbar{padding:12px 14px}
+ .workflow-bar{padding:10px 15px}
 }
 
 @media(max-width:650px){
@@ -751,10 +567,8 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
  .icon-btn{padding:8px 9px;font-size:10px}
  .content{padding:20px 13px 40px}
 
- .steps{height:48px}
- .step:not(:last-child)::after{margin-left:4px}
- .step strong{font-size:8px}
- .step-number{width:19px;height:19px;min-width:19px}
+ .workflow-line{width:20px;margin:0 7px}
+ .workflow-bar{font-size:10px}
 
  h1{font-size:21px}
  .panel-body{padding:15px}
@@ -779,61 +593,36 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 }
 
 @media(max-width:420px){
- .topbar-title{max-width:135px;line-height:1.4}
+ .topbar-title{max-width:175px;line-height:1.4;font-size:15px}
  .icon-btn{padding:7px 8px;font-size:9px}
- .step{gap:4px;padding:0 4px}
- .step strong{font-size:7px}
+ .workflow-line{width:12px;margin:0 5px}
+ .workflow-bar{padding:9px 10px;font-size:9px}
  .image-actions .btn,.image-actions .move-btn{flex:1}
 }
 </style>
 </head>
 
-<body>
+<body class="sidebar-hidden">
 
 <div id="managementApp" class="app">
 
- <aside class="sidebar">
-  <div class="brand">
-   FELCRA Banner Builder
-   <small>Content Management System</small>
-  </div>
-
-  <a class="nav-link" href="../dashboard.html">
-   <span class="nav-icon">▦</span> Dashboard
-  </a>
-
-  <div class="nav-label">GALLERY MANAGEMENT</div>
-  <a class="nav-link" href="../media-library.html">
-   <span class="nav-icon">▧</span> Media Library
-  </a>
-
-  <div class="nav-label">DESIGN TOOLS</div>
-  <a class="nav-link" href="../banners/builder.html">
-   <span class="nav-icon">▣</span> Banner Builder
-  </a>
-
-  <a class="nav-link active" href="index.html">
-   <span class="nav-icon">▤</span> Slideshow Builder
-  </a>
-
-  <a class="nav-link" href="../embed-generator.html">
-   <span class="nav-icon">⌘</span> HTML Embed Generator
-  </a>
-
-  <div class="nav-label">ADMINISTRATION</div>
-  <a class="nav-link" href="#" onclick="return false;" style="opacity:.5">
-   <span class="nav-icon">♙</span> User Management
-  </a>
-  <div class="coming-soon">Coming Soon</div>
-
-  <a class="nav-link" href="#" onclick="return false;" style="opacity:.5">
-   <span class="nav-icon">⚙</span> Settings
-  </a>
-  <div class="coming-soon">Coming Soon</div>
-
-  <a class="nav-link" href="../index.html">
-   <span class="nav-icon">⇥</span> Log Keluar
-  </a>
+ <aside class="sidebar" id="sidebar">
+  <div class="logo">FELCRA Banner Builder<span>Sistem Pengurusan Kandungan</span></div>
+  <nav class="menu">
+   <a href="../dashboard.html">▦ &nbsp; Dashboard</a>
+   <div class="menu-label">GALLERY MANAGEMENT</div>
+   <a href="../media-library.html">▣ &nbsp; Media Library</a>
+   <div class="menu-label">DESIGN TOOLS</div>
+   <a href="../banners/builder.html">▤ &nbsp; Banner Builder</a>
+   <a href="index.html" class="active">▧ &nbsp; Slideshow Builder</a>
+   <a href="../embed-generator.html">⌘ &nbsp; HTML Embed Generator</a>
+   <div class="menu-label">ADMINISTRATION</div>
+   <button type="button" disabled>♙ &nbsp; User Management</button>
+   <div class="menu-note">Coming Soon</div>
+   <button type="button" disabled>⚙ &nbsp; Settings</button>
+   <div class="menu-note">Coming Soon</div>
+   <a href="../index.html">↪ &nbsp; Log Keluar</a>
+  </nav>
  </aside>
 
  <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -842,39 +631,23 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
 
   <header class="topbar">
    <div class="topbar-left">
-    <button class="mobile-menu" id="mobileMenuBtn" type="button">☰</button>
-    <div class="topbar-title" id="topbarTitle">Pengurusan Projek Slideshow</div>
+    <button class="toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle sidebar">☰</button>
+    <h2 class="topbar-title" id="topbarTitle">Pengurusan Projek Slideshow</h2>
    </div>
-
    <div class="top-actions">
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
     <button class="icon-btn" id="languageBtn" type="button">EN</button>
-    <button class="icon-btn" id="themeBtn" type="button">◐ Dark Mode</button>
    </div>
   </header>
 
-  <!-- FOUR-STEP WIZARD -->
-  <div class="steps">
-
-   <a class="step done" href="index.html">
-    <div class="step-number">✓</div>
-    <div><strong>Select Template</strong></div>
-   </a>
-
-   <a class="step done" id="step2Link" href="editor.html">
-    <div class="step-number">✓</div>
-    <div><strong>Customize Template</strong></div>
-   </a>
-
-   <div class="step active">
-    <div class="step-number">3</div>
-    <div><strong>Upload &amp; Manage Assets</strong></div>
-   </div>
-
-   <a class="step" href="../embed-generator.html">
-    <div class="step-number">4</div>
-    <div><strong>Embed Gallery</strong></div>
-   </a>
-
+  <div class="workflow-bar">
+   <a href="index.html" class="workflow-step completed"><strong>1</strong><span id="step1Text">Pilih Template</span></a>
+   <div class="workflow-line"></div>
+   <a href="editor.html" class="workflow-step completed" id="step2Link"><strong>2</strong><span id="step2Text">Customize Template</span></a>
+   <div class="workflow-line"></div>
+   <div class="workflow-step active"><strong>3</strong><span id="step3Text">Upload &amp; Urus Aset</span></div>
+   <div class="workflow-line"></div>
+   <a href="../embed-generator.html" class="workflow-step"><strong>4</strong><span id="step4Text">Embed Gallery</span></a>
   </div>
 
   <div class="content">
@@ -1017,9 +790,9 @@ const translations={
   back:"← Kembali ke Projek Slideshow",
   heading:"Pengurusan Kandungan Slideshow",
   subtitle:"Urus gambar dan kandungan slideshow anda.",
-  step1:"Select Template",
+  step1:"Pilih Template",
   step2:"Customize Template",
-  step3:"Upload & Manage Assets",
+  step3:"Upload & Urus Aset",
   step4:"Embed Gallery",
   projectInfo:"Maklumat Projek",
   projectInfoDesc:"Nama projek slideshow yang sedang diuruskan.",
@@ -1118,6 +891,10 @@ function applyLanguage(){
  $("languageBtn").textContent=currentLanguage==="ms"?"EN":"BM";
 
  $("topbarTitle").textContent=t("topbar");
+ $("step1Text").textContent=t("step1");
+ $("step2Text").textContent=t("step2");
+ $("step3Text").textContent=t("step3");
+ $("step4Text").textContent=t("step4");
  $("backLink").textContent=t("back");
  $("pageHeading").textContent=t("heading");
  $("projectSubtitle").textContent=t("subtitle");
@@ -1155,7 +932,7 @@ function toggleLanguage(){
 function applyTheme(){
  const dark=localStorage.getItem("felcra_theme")==="dark";
  document.body.classList.toggle("dark-mode",dark);
- $("themeBtn").textContent=dark?"☀ Light Mode":"◐ Dark Mode";
+ $("themeBtn").textContent=dark?"☀️":"🌙";
 }
 
 function toggleTheme(){
@@ -1165,17 +942,17 @@ function toggleTheme(){
 }
 
 /* SIDEBAR */
+function setSidebarState(hidden){
+ document.body.classList.toggle("sidebar-hidden",hidden);
+ localStorage.setItem("felcra_sidebar",hidden?"hidden":"open");
+}
+
 function toggleSidebar(){
- document.body.classList.toggle("sidebar-open");
- localStorage.setItem(
-  "felcra_sidebar",
-  document.body.classList.contains("sidebar-open")?"open":"hidden"
- );
+ setSidebarState(!document.body.classList.contains("sidebar-hidden"));
 }
 
 function closeSidebar(){
- document.body.classList.remove("sidebar-open");
- localStorage.setItem("felcra_sidebar","hidden");
+ setSidebarState(true);
 }
 
 /* GLOBAL STATE */
@@ -2096,7 +1873,7 @@ function bindEvents(){
   goToSlide(currentSlide+1);
  });
 
- document.querySelectorAll(".sidebar .nav-link").forEach(link=>{
+ document.querySelectorAll(".sidebar .menu a").forEach(link=>{
   link.addEventListener("click",()=>{
    if(window.innerWidth<=850)closeSidebar();
   });
@@ -2124,13 +1901,10 @@ async function init(){
  applyTheme();
  applyLanguage();
 
- const savedSidebar=localStorage.getItem("felcra_sidebar");
-
- if(
-  savedSidebar==="open"&&
-  window.innerWidth<=850
- ){
-  document.body.classList.add("sidebar-open");
+ if(window.innerWidth<=850){
+  setSidebarState(true);
+ }else{
+  setSidebarState(false);
  }
 
  bindEvents();
@@ -2148,7 +1922,9 @@ async function init(){
 
 window.addEventListener("resize",()=>{
  if(window.innerWidth>850){
-  document.body.classList.remove("sidebar-open");
+  document.body.classList.remove("sidebar-hidden");
+ }else if(!document.body.classList.contains("sidebar-hidden")){
+  setSidebarState(true);
  }
 });
 
