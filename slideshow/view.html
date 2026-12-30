@@ -601,6 +601,20 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
  .workflow-bar{padding:9px 10px;font-size:9px}
  .image-actions .btn,.image-actions .move-btn{flex:1}
 }
+
+.public-image-wrap{position:relative;width:100%;overflow:hidden;border-radius:var(--slide-radius,7px)}
+.public-image-wrap>img{width:100%;height:var(--slide-height,300px);object-fit:var(--image-fit,cover);display:block}
+.public-hover-overlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity var(--overlay-duration,450ms) ease,transform var(--overlay-duration,450ms) ease;transform-origin:center}
+.public-hover-overlay span{font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.public-image-wrap:hover .public-hover-overlay,.public-image-wrap:focus-visible .public-hover-overlay,.public-image-wrap.overlay-active .public-hover-overlay{opacity:1}
+.public-image-wrap[data-overlay-transition="slide"] .public-hover-overlay{transform:translateY(100%)}
+.public-image-wrap[data-overlay-transition="slide"]:hover .public-hover-overlay,.public-image-wrap[data-overlay-transition="slide"].overlay-active .public-hover-overlay{transform:translateY(0)}
+.public-image-wrap[data-overlay-transition="zoom"] .public-hover-overlay{transform:scale(.65)}
+.public-image-wrap[data-overlay-transition="zoom"]:hover .public-hover-overlay,.public-image-wrap[data-overlay-transition="zoom"].overlay-active .public-hover-overlay{transform:scale(1)}
+.public-image-wrap[data-overlay-transition="flip"] .public-hover-overlay{transform:rotateX(90deg);backface-visibility:hidden}
+.public-image-wrap[data-overlay-transition="flip"]:hover .public-hover-overlay,.public-image-wrap[data-overlay-transition="flip"].overlay-active .public-hover-overlay{transform:rotateX(0)}
+.public-image-wrap[data-overlay-transition="fade"] .public-hover-overlay{transform:none}
+
 </style>
 </head>
 
@@ -1034,7 +1048,7 @@ function normalizeImageRecord(item){
 
 function normalizeSettings(value,projectTemplateId=""){
  const s=value&&typeof value==="object"?value:{};
- const templateId=String(projectTemplateId||s.templateId||s.template?.id||"");
+ const templateId=String(s.templateId||s.template?.id||projectTemplateId||"");
  const templateMeta=TEMPLATE_LAYOUTS[templateId]||{};
  const template={
   ...(templateMeta.name?{name:templateMeta.name}:{}),
@@ -1069,6 +1083,12 @@ function normalizeSettings(value,projectTemplateId=""){
   globalDetailText:s.globalDetailText||"",
   enableIndividualActions:Boolean(s.enableIndividualActions),
   individualActions:Array.isArray(s.individualActions)?s.individualActions:[],
+  hoverOverlay:{
+   enabled:Boolean(s.hoverOverlay?.enabled),
+   transition:s.hoverOverlay?.transition||"fade",
+   speed:Number(s.hoverOverlay?.speed)||450,
+   items:Array.isArray(s.hoverOverlay?.items)?s.hoverOverlay.items:[]
+  },
   deviceMode:s.deviceMode||"desktop",
   templateId:templateId,
   template:template
@@ -1124,7 +1144,6 @@ async function loadProject(){
 
   // STEP 3: Kekalkan ID projek apabila pengguna pergi ke Customize Template.
   $("step3Link").href="editor.html?id="+encodeURIComponent(projectId);
-  $("step3Link").dataset.projectId=projectId;
 
   renderImages();
   hideStatus();
@@ -1434,7 +1453,7 @@ async function saveProject(options={}){
 
  try{
   // Keep the chosen Step 1 template identity attached to this project.
-  const templateId=String(project?.template_id||settings.templateId||settings.template?.id||"");
+  const templateId=String(settings.templateId||settings.template?.id||project?.template_id||"");
   settings=normalizeSettings({...settings,templateId},templateId);
   const orderedImages=images.map(normalizeImageRecord);
 
@@ -1616,6 +1635,25 @@ function renderPublicSlideshow(){
   image.alt=item.name||"Slideshow image";
   image.loading=index===0?"eager":"lazy";
 
+  const imageWrap=document.createElement("div");
+  imageWrap.className="public-image-wrap";
+  const overlaySettings=s.hoverOverlay||{};
+  const overlayItem=(Array.isArray(overlaySettings.items)?overlaySettings.items:[]).find(x=>x&&x.key===String(item.imagekit_file_id||item.fileId||item.url||item.thumbnailUrl||item.name||""))||overlaySettings.items?.[index]||{};
+  if(overlaySettings.enabled&&overlayItem.text){
+   imageWrap.dataset.overlayTransition=overlaySettings.transition||"fade";
+   imageWrap.style.setProperty("--overlay-duration",(Number(overlaySettings.speed)||450)+"ms");
+   imageWrap.tabIndex=0;
+   const hover=document.createElement("div");hover.className="public-hover-overlay";
+   hover.style.background=overlayItem.bgColor||"#183b63";
+   hover.style.color=overlayItem.textColor||"#ffffff";
+   if(overlayItem.position==="bottom"){hover.style.alignItems="flex-end";hover.style.paddingBottom="18px";}
+   const hoverText=document.createElement("span");hoverText.textContent=overlayItem.text;
+   hoverText.style.fontSize=(Number(overlayItem.fontSize)||24)+"px";
+   hover.appendChild(hoverText);
+   imageWrap.appendChild(hover);
+   imageWrap.addEventListener("touchstart",()=>imageWrap.classList.toggle("overlay-active"),{passive:true});
+  }
+
   const caption=document.createElement("div");
   caption.className="public-caption";
 
@@ -1638,7 +1676,8 @@ function renderPublicSlideshow(){
    caption.appendChild(button);
   }
 
-  slide.append(image,caption);
+  imageWrap.insertBefore(image,imageWrap.firstChild);
+  slide.append(imageWrap,caption);
   track.appendChild(slide);
 
   const dot=document.createElement("button");
@@ -1819,10 +1858,12 @@ function renderStaticMode(mode){
  });
 
  if(mode==="split"){
+  document.querySelectorAll(".public-image-wrap").forEach(wrap=>wrap.style.height="var(--slide-height,300px)");
   document.querySelectorAll(".public-slide img").forEach(img=>img.style.height="var(--slide-height,300px)");
   document.querySelectorAll(".public-caption").forEach(c=>c.style.textAlign="left");
  }
  if(mode==="masonry"){
+  document.querySelectorAll(".public-image-wrap").forEach((wrap,i)=>wrap.style.height=(i%3===1?"220px":"var(--slide-height,300px)"));
   document.querySelectorAll(".public-slide img").forEach((img,i)=>img.style.height=(i%3===1?"220px":"var(--slide-height,300px)"));
  }
  if(mode==="team"){
@@ -1864,21 +1905,6 @@ function bindEvents(){
  });
 
  $("saveBtn").addEventListener("click",saveProject);
-
- // Jangan tinggalkan Step 2 sebelum semua gambar, susunan dan metadata disimpan.
- $("step3Link").addEventListener("click",async event=>{
-  event.preventDefault();
-  if(uploading){
-   showStatus(t("uploading"),"info");
-   return;
-  }
-  const saved=await saveProject({silent:true});
-  if(!saved){
-   showStatus("Gagal menyimpan perubahan Step 2. Semak mesej ralat dan cuba lagi.","error");
-   return;
-  }
-  window.location.href="editor.html?id="+encodeURIComponent(projectId);
- });
  $("previewBtn").addEventListener("click",previewProject);
 
  $("backBtn").addEventListener("click",()=>{
