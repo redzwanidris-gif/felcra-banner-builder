@@ -307,6 +307,13 @@ let currentLanguage = localStorage.getItem("felcra_language") || "ms";
 let toastTimer;
 let isCreatingProject = false;
 
+/*
+ * Jika pengguna kembali dari Step 3 untuk menukar template,
+ * project ID mesti dikekalkan melalui URL: index.html?id=PROJECT_ID.
+ * Dengan itu, pemilihan template baharu akan mengemas kini projek sama.
+ */
+const currentProjectId = new URLSearchParams(window.location.search).get("id");
+
 if(!translations[currentLanguage]) currentLanguage = "ms";
 
 function t(key){
@@ -522,9 +529,10 @@ async function selectTemplate(id){
         sessionStorage.setItem("felcra_selected_template",JSON.stringify(template));
 
         /*
-         * PEMBETULAN RLS:
          * Dapatkan pengguna daripada sesi Supabase Auth.
-         * Polisi INSERT memerlukan created_by = auth.uid().
+         * INSERT memerlukan created_by = auth.uid().
+         * Untuk projek sedia ada, UPDATE hanya medan nama, template_id,
+         * settings dan updated_at. Medan images langsung tidak disentuh.
          */
         const { data: userData, error: authError } =
             await slideshowSupabaseClient.auth.getUser();
@@ -543,29 +551,59 @@ async function selectTemplate(id){
             );
         }
 
-        const { data, error } = await slideshowSupabaseClient
-            .from("slideshow_projects")
-            .insert({
-                name: template.name,
-                template_id: template.id,
-                images: [],
-                is_published: false,
-                settings: initialSettings,
-                created_by: user.id
-            })
-            .select("id")
-            .single();
+        let projectId = currentProjectId;
 
-        if(error) throw error;
+        if(projectId){
+            /* KEMAS KINI PROJEK SEDIA ADA — KEKALKAN IMAGES */
+            const { data, error } = await slideshowSupabaseClient
+                .from("slideshow_projects")
+                .update({
+                    name: template.name,
+                    template_id: template.id,
+                    settings: initialSettings,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id", projectId)
+                .select("id")
+                .single();
 
-        if(!data || !data.id){
-            throw new Error("Project ID tidak diterima daripada Supabase.");
+            if(error) throw error;
+
+            if(!data || !data.id){
+                throw new Error("Projek sedia ada tidak dijumpai atau tidak boleh dikemas kini.");
+            }
+
+            projectId = data.id;
+        }else{
+            /* PROJEK BAHARU — HANYA JIKA TIADA PROJECT ID */
+            const { data, error } = await slideshowSupabaseClient
+                .from("slideshow_projects")
+                .insert({
+                    name: template.name,
+                    template_id: template.id,
+                    images: [],
+                    is_published: false,
+                    settings: initialSettings,
+                    created_by: user.id
+                })
+                .select("id")
+                .single();
+
+            if(error) throw error;
+
+            if(!data || !data.id){
+                throw new Error("Project ID tidak diterima daripada Supabase.");
+            }
+
+            projectId = data.id;
         }
+
+        sessionStorage.setItem("felcra_current_project_id",String(projectId));
 
         showToast(t("createSuccess"));
 
         window.location.href =
-            "view.html?id=" + encodeURIComponent(data.id);
+            "view.html?id=" + encodeURIComponent(projectId);
 
     }catch(error){
         console.error("Create slideshow project error:",error);
@@ -607,6 +645,7 @@ document.querySelectorAll("[data-wizard-disabled]").forEach(link=>{
 function logout(){
     if(confirm(t("logoutConfirm"))){
         sessionStorage.removeItem("felcra_selected_template");
+        sessionStorage.removeItem("felcra_current_project_id");
         localStorage.removeItem("felcra_sidebar");
         window.location.href = "../index.html";
     }
