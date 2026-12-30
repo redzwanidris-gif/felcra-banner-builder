@@ -74,7 +74,14 @@ body.sidebar-hidden .main{margin-left:0}
 .btn.danger{background:transparent;border-color:#e5c9c6;color:#b13b32}
 .btn:disabled{opacity:.45;cursor:wait}
 
-.workflow-bar{
+.
+/* Tajuk dan penunjuk langkah wizard — diseragamkan dengan Step 1 */
+.wizard-heading-card{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 25px}
+.wizard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wizard-heading h2{font-size:15px;margin:0;color:var(--ink)}
+.wizard-heading span{font-size:11px;color:var(--navy);font-weight:700;white-space:nowrap}
+@media(max-width:600px){.wizard-heading-card{padding:12px 16px}.wizard-heading{align-items:flex-start;flex-direction:column;gap:5px}}
+workflow-bar{
  display:flex;align-items:center;padding:12px 25px;background:var(--surface);
  border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
 }
@@ -366,7 +373,13 @@ body.sidebar-hidden .main{margin-left:0}
  </div>
 </header>
 
-<!-- WORKFLOW: STEP 3 CUSTOMIZE TEMPLATE -->
+<section class="wizard-heading-card" aria-label="Proses Penyediaan Slideshow">
+ <div class="wizard-heading">
+  <h2 data-i18n="wizardTitle">Proses Penyediaan Slideshow</h2>
+  <span data-i18n="stepIndicator">LANGKAH 3 DARIPADA 4</span>
+ </div>
+</section>
+\n<!-- WORKFLOW: STEP 3 CUSTOMIZE TEMPLATE -->
 <div class="workflow-bar">
  <a href="index.html" class="workflow-step completed" id="step1Link">
   <strong>1</strong><span data-i18n="step1">Pilih Template</span>
@@ -801,7 +814,7 @@ ms:{
  mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
- pageTitle:"Customize Template",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
+ pageTitle:"Customize Template",wizardTitle:"Proses Penyediaan Slideshow",stepIndicator:"LANGKAH 3 DARIPADA 4",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
  step1:"Pilih Template",step2:"Upload & Urus Aset",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Tetapkan reka bentuk dan gaya paparan template slideshow anda.",
  livePreview:"LIVE PREVIEW",previewDescription:"Pratonton reka bentuk template",
@@ -861,7 +874,7 @@ en:{
  mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
- pageTitle:"Customize Template",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
+ pageTitle:"Customize Template",wizardTitle:"Slideshow Setup Process",stepIndicator:"STEP 3 OF 4",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
  step1:"Select Template",step2:"Upload & Manage Assets",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Configure the design and appearance of your slideshow template.",
  livePreview:"LIVE PREVIEW",previewDescription:"Template design preview",
