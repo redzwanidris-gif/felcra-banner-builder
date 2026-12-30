@@ -106,32 +106,25 @@ body.sidebar-hidden .main{margin-left:0;width:100%}
 }
 .icon-btn:hover{border-color:#9ca9b8;background:var(--page)}
 
-.
-/* Tajuk dan penunjuk langkah wizard — diseragamkan dengan Step 1 */
-.wizard-heading-card{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 25px}
-.wizard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wizard-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:21px 23px;margin-bottom:22px;box-shadow:var(--shadow)}
+.wizard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
 .wizard-heading h2{font-size:15px;margin:0;color:var(--ink)}
-.wizard-heading span{font-size:11px;color:var(--navy);font-weight:700;white-space:nowrap}
-@media(max-width:600px){.wizard-heading-card{padding:12px 16px}.wizard-heading{align-items:flex-start;flex-direction:column;gap:5px}}
-workflow-bar{
- display:flex;align-items:center;padding:12px 25px;background:var(--surface);
- border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
-}
-.workflow-step{
- display:flex;align-items:center;gap:8px;font-weight:650;
- white-space:nowrap;text-decoration:none;color:var(--muted);
- cursor:pointer;transition:.2s
-}
-.workflow-step:hover{color:var(--navy)}
-.workflow-step strong{
- display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
- background:var(--page);color:var(--muted);font-size:10px;transition:.2s
-}
-.workflow-step.active{color:var(--navy)}
-.workflow-step.active strong{background:var(--navy);color:#fff}
-.workflow-step.completed{color:var(--navy)}
-.workflow-step.completed strong{background:var(--navy-soft);color:var(--navy)}
-.workflow-line{height:1px;width:44px;background:var(--line);margin:0 13px;flex-shrink:0}
+.wizard-heading span{font-size:11px;color:var(--navy);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{display:flex;align-items:center;gap:10px;min-width:0;position:relative;text-decoration:none;cursor:pointer;padding:8px;margin:-8px;border-radius:8px;transition:background .2s}
+.step:hover{background:var(--page)}
+.step:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.step[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.step-number{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--page);color:var(--muted);font-size:12px;font-weight:700;flex-shrink:0}
+.step.active .step-number{background:var(--navy);color:#fff}
+.step.done .step-number{background:#dce8f4;color:#183b63}
+body.dark-mode .step.done .step-number{background:#304963;color:#dceafa}
+.step-text{min-width:0}
+.step-text strong{display:block;font-size:11px;line-height:1.4;color:var(--ink)}
+.step-text small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.step:not(:last-child):after{content:"";height:1px;background:var(--line);position:absolute;right:-7px;width:8px;pointer-events:none}
+
+@media(max-width:650px){.steps{grid-template-columns:repeat(2,1fr);row-gap:17px}.step:not(:last-child):after{display:none}.step{margin:-5px;padding:5px}}
 
 /* CONTENT */
 .content{
@@ -662,43 +655,33 @@ body.dark-mode .status.info{background:#243c54;color:#c7e0fa}
     <button class="icon-btn" id="languageBtn" type="button">EN</button>
    </div>
   </header>
+\n  
+<div class="content">
 
-  <section class="wizard-heading-card" aria-label="Proses Penyediaan Slideshow">
+   <section class="wizard-card" aria-label="Proses Penyediaan Slideshow">
  <div class="wizard-heading">
   <h2 data-i18n="wizardTitle">Proses Penyediaan Slideshow</h2>
   <span data-i18n="stepIndicator">LANGKAH 2 DARIPADA 4</span>
  </div>
-</section>
-\n  <!-- WORKFLOW: STEP 2 AKTIF -->
-  <div class="workflow-bar">
-   <a href="index.html" class="workflow-step completed">
-    <strong>1</strong>
-    <span id="step1Text">Pilih Template</span>
-   </a>
-
-   <div class="workflow-line"></div>
-
-   <div class="workflow-step active">
-    <strong>2</strong>
-    <span id="step2Text">Upload &amp; Urus Aset</span>
-   </div>
-
-   <div class="workflow-line"></div>
-
-   <a href="editor.html" class="workflow-step" id="step3Link">
-    <strong>3</strong>
-    <span id="step3Text">Customize Template</span>
-   </a>
-
-   <div class="workflow-line"></div>
-
-   <a href="../embed-generator.html" class="workflow-step">
-    <strong>4</strong>
-    <span id="step4Text">Embed Gallery</span>
-   </a>
+ <div class="steps">
+  <a href="index.html" class="step done" title="Pilih Template">
+   <div class="step-number">1</div>
+   <div class="step-text"><strong id="step1Text" data-i18n="step1">Pilih Template</strong><small data-i18n="step1Sub">Pilih reka bentuk</small></div>
+  </a>
+  <div class="step active" aria-current="step" title="Upload & Urus Aset">
+   <div class="step-number">2</div>
+   <div class="step-text"><strong id="step2Text" data-i18n="step2">Upload & Urus Aset</strong><small data-i18n="step2Sub">Urus bahan media</small></div>
   </div>
-
-  <div class="content">
+  <a href="editor.html" class="step" id="step3Link" title="Customize Template">
+   <div class="step-number">3</div>
+   <div class="step-text"><strong id="step3Text" data-i18n="step3">Customize Template</strong><small data-i18n="step3Sub">Sesuaikan paparan</small></div>
+  </a>
+  <a href="../embed-generator.html" class="step" title="Embed Gallery">
+   <div class="step-number">4</div>
+   <div class="step-text"><strong id="step4Text" data-i18n="step4">Embed Gallery</strong><small data-i18n="step4Sub">Jana kod paparan</small></div>
+  </a>
+ </div>
+</section>
 
    <a href="projects.html" class="back-link" id="backLink">← Kembali ke Projek Slideshow</a>
 
@@ -845,6 +828,7 @@ const translations={
   step2:"Upload & Urus Aset",
   step3:"Customize Template",
   step4:"Embed Gallery",
+   step1Sub:"Pilih reka bentuk",step2Sub:"Urus bahan media",step3Sub:"Sesuaikan paparan",step4Sub:"Jana kod paparan",
   projectInfo:"Maklumat Projek",
   projectInfoDesc:"Nama projek slideshow yang sedang diuruskan.",
   projectName:"Nama Projek",
@@ -885,6 +869,7 @@ const translations={
   count:" gambar"
  },
  en:{
+  wizardTitle:"Slideshow Setup Process",stepIndicator:"STEP 2 OF 4",
   topbar:"Slideshow Builder",
   back:"← Back to Slideshow Projects",
   heading:"Slideshow Content Management",
@@ -893,6 +878,7 @@ const translations={
   step2:"Upload & Manage Assets",
   step3:"Customize Template",
   step4:"Embed Gallery",
+   step1Sub:"Choose a design",step2Sub:"Manage media assets",step3Sub:"Adjust the display",step4Sub:"Generate embed code",
   projectInfo:"Project Information",
   projectInfoDesc:"Name of the slideshow project being managed.",
   projectName:"Project Name",
@@ -948,6 +934,7 @@ function applyLanguage(){
  $("step2Text").textContent=t("step2");
  $("step3Text").textContent=t("step3");
  $("step4Text").textContent=t("step4");
+  document.querySelectorAll(".step-text small[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
  $("backLink").textContent=t("back");
  $("pageHeading").textContent=t("heading");
  $("projectSubtitle").textContent=t("subtitle");
