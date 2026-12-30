@@ -74,32 +74,25 @@ body.sidebar-hidden .main{margin-left:0}
 .btn.danger{background:transparent;border-color:#e5c9c6;color:#b13b32}
 .btn:disabled{opacity:.45;cursor:wait}
 
-.
-/* Tajuk dan penunjuk langkah wizard — diseragamkan dengan Step 1 */
-.wizard-heading-card{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 25px}
-.wizard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wizard-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:21px 23px;margin-bottom:22px;box-shadow:var(--shadow)}
+.wizard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
 .wizard-heading h2{font-size:15px;margin:0;color:var(--ink)}
-.wizard-heading span{font-size:11px;color:var(--navy);font-weight:700;white-space:nowrap}
-@media(max-width:600px){.wizard-heading-card{padding:12px 16px}.wizard-heading{align-items:flex-start;flex-direction:column;gap:5px}}
-workflow-bar{
- display:flex;align-items:center;padding:12px 25px;background:var(--surface);
- border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;overflow-x:auto
-}
-.workflow-step{
- display:flex;align-items:center;gap:8px;font-weight:650;
- white-space:nowrap;text-decoration:none;color:var(--muted);
- cursor:pointer;transition:.2s
-}
-.workflow-step:hover{color:var(--navy)}
-.workflow-step strong{
- display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
- background:var(--page);color:var(--muted);font-size:10px;transition:.2s
-}
-.workflow-step.active{color:var(--navy)}
-.workflow-step.active strong{background:var(--navy);color:#fff}
-.workflow-step.completed{color:var(--navy)}
-.workflow-step.completed strong{background:var(--navy-soft);color:var(--navy)}
-.workflow-line{height:1px;width:44px;background:var(--line);margin:0 13px;flex-shrink:0}
+.wizard-heading span{font-size:11px;color:var(--navy);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{display:flex;align-items:center;gap:10px;min-width:0;position:relative;text-decoration:none;cursor:pointer;padding:8px;margin:-8px;border-radius:8px;transition:background .2s}
+.step:hover{background:var(--page)}
+.step:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.step[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.step-number{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--page);color:var(--muted);font-size:12px;font-weight:700;flex-shrink:0}
+.step.active .step-number{background:var(--navy);color:#fff}
+.step.done .step-number{background:#dce8f4;color:#183b63}
+body.dark-mode .step.done .step-number{background:#304963;color:#dceafa}
+.step-text{min-width:0}
+.step-text strong{display:block;font-size:11px;line-height:1.4;color:var(--ink)}
+.step-text small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.step:not(:last-child):after{content:"";height:1px;background:var(--line);position:absolute;right:-7px;width:8px;pointer-events:none}
+
+@media(max-width:650px){.steps{grid-template-columns:repeat(2,1fr);row-gap:17px}.step:not(:last-child):after{display:none}.step{margin:-5px;padding:5px}}
 
 .status{
  display:none;margin:14px 24px 0;padding:10px 13px;background:var(--navy-soft);
@@ -372,35 +365,35 @@ workflow-bar{
   <button class="btn" id="languageBtn" type="button">EN</button>
  </div>
 </header>
+\n
+<div class="status" id="status"></div>
 
-<section class="wizard-heading-card" aria-label="Proses Penyediaan Slideshow">
+<div class="editor">
+ <section class="wizard-card" aria-label="Proses Penyediaan Slideshow">
  <div class="wizard-heading">
   <h2 data-i18n="wizardTitle">Proses Penyediaan Slideshow</h2>
   <span data-i18n="stepIndicator">LANGKAH 3 DARIPADA 4</span>
  </div>
-</section>
-\n<!-- WORKFLOW: STEP 3 CUSTOMIZE TEMPLATE -->
-<div class="workflow-bar">
- <a href="index.html" class="workflow-step completed" id="step1Link">
-  <strong>1</strong><span data-i18n="step1">Pilih Template</span>
- </a>
- <div class="workflow-line"></div>
- <a href="#" class="workflow-step completed" id="step2Link">
-  <strong>2</strong><span data-i18n="step2">Upload & Urus Aset</span>
- </a>
- <div class="workflow-line"></div>
- <div class="workflow-step active">
-  <strong>3</strong><span data-i18n="step3">Customize Template</span>
+ <div class="steps">
+  <a href="index.html" class="step done" id="step1Link" title="Pilih Template">
+   <div class="step-number">1</div>
+   <div class="step-text"><strong data-i18n="step1">Pilih Template</strong><small data-i18n="step1Sub">Pilih reka bentuk</small></div>
+  </a>
+  <a href="#" class="step done" id="step2Link" title="Upload & Urus Aset">
+   <div class="step-number">2</div>
+   <div class="step-text"><strong data-i18n="step2">Upload & Urus Aset</strong><small data-i18n="step2Sub">Urus bahan media</small></div>
+  </a>
+  <div class="step active" aria-current="step" title="Customize Template">
+   <div class="step-number">3</div>
+   <div class="step-text"><strong data-i18n="step3">Customize Template</strong><small data-i18n="step3Sub">Sesuaikan paparan</small></div>
+  </div>
+  <a href="../embed-generator.html" class="step" id="step4Link" title="Embed Gallery">
+   <div class="step-number">4</div>
+   <div class="step-text"><strong data-i18n="step4">Embed Gallery</strong><small data-i18n="step4Sub">Jana kod paparan</small></div>
+  </a>
  </div>
- <div class="workflow-line"></div>
- <a href="../embed-generator.html" class="workflow-step" id="step4Link">
-  <strong>4</strong><span data-i18n="step4">Embed Gallery</span>
- </a>
-</div>
+</section>
 
-<div class="status" id="status"></div>
-
-<div class="editor">
  <div class="template-info">
   <div>
    <h3 data-i18n="customizeHeading">CUSTOMIZE TEMPLATE</h3>
@@ -814,7 +807,8 @@ ms:{
  mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
- pageTitle:"Customize Template",wizardTitle:"Proses Penyediaan Slideshow",stepIndicator:"LANGKAH 3 DARIPADA 4",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
+ pageTitle:"Customize Template",wizardTitle:"Proses Penyediaan Slideshow",stepIndicator:"LANGKAH 3 DARIPADA 4",
+ step1Sub:"Pilih reka bentuk",step2Sub:"Urus bahan media",step3Sub:"Sesuaikan paparan",step4Sub:"Jana kod paparan",backTemplate:"← Kembali ke Template",saveTemplate:"Simpan Template",
  step1:"Pilih Template",step2:"Upload & Urus Aset",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Tetapkan reka bentuk dan gaya paparan template slideshow anda.",
  livePreview:"LIVE PREVIEW",previewDescription:"Pratonton reka bentuk template",
@@ -874,7 +868,8 @@ en:{
  mediaLibrary:"▣ &nbsp; Media Library",bannerBuilder:"▤ &nbsp; Banner Builder",
  slideshowBuilder:"▧ &nbsp; Slideshow Builder",embedGenerator:"⌘ &nbsp; HTML Embed Generator",
  userManagement:"♙ &nbsp; User Management",settings:"⚙ &nbsp; Settings",comingSoon:"Coming Soon",
- pageTitle:"Customize Template",wizardTitle:"Slideshow Setup Process",stepIndicator:"STEP 3 OF 4",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
+ pageTitle:"Customize Template",wizardTitle:"Slideshow Setup Process",stepIndicator:"STEP 3 OF 4",
+ step1Sub:"Choose a design",step2Sub:"Manage media assets",step3Sub:"Adjust the display",step4Sub:"Generate embed code",backTemplate:"← Back to Templates",saveTemplate:"Save Template",
  step1:"Select Template",step2:"Upload & Manage Assets",step3:"Customize Template",step4:"Embed Gallery",
  customizeHeading:"CUSTOMIZE TEMPLATE",customizeDescription:"Configure the design and appearance of your slideshow template.",
  livePreview:"LIVE PREVIEW",previewDescription:"Template design preview",
