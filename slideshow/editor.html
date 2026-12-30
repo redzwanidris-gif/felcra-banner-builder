@@ -365,7 +365,7 @@ body.dark-mode .step.done .step-number{background:#304963;color:#dceafa}
   <button class="btn" id="languageBtn" type="button">EN</button>
  </div>
 </header>
- 
+\n
 <div class="status" id="status"></div>
 
 <div class="editor">
@@ -1057,6 +1057,7 @@ function updateProjectLinks(){
  document.getElementById("step1Link").href="index.html"+query;
  document.getElementById("backTemplateLink").href="index.html"+query;
  document.getElementById("step2Link").href="view.html"+query;
+ document.getElementById("step4Link").href="../embed-generator.html"+query;
 
  sessionStorage.setItem("felcra_current_project_id",projectId);
 }
