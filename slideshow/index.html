@@ -306,13 +306,8 @@ let currentFilter = "all";
 let currentLanguage = localStorage.getItem("felcra_language") || "ms";
 let toastTimer;
 let isCreatingProject = false;
-
-/*
- * Jika pengguna kembali dari Step 3 untuk menukar template,
- * project ID mesti dikekalkan melalui URL: index.html?id=PROJECT_ID.
- * Dengan itu, pemilihan template baharu akan mengemas kini projek sama.
- */
-const currentProjectId = new URLSearchParams(window.location.search).get("id");
+// Jika pengguna kembali dari Step 3, kekalkan ID projek yang sama.
+const existingProjectId = new URLSearchParams(window.location.search).get("id");
 
 if(!translations[currentLanguage]) currentLanguage = "ms";
 
@@ -528,54 +523,64 @@ async function selectTemplate(id){
     try{
         sessionStorage.setItem("felcra_selected_template",JSON.stringify(template));
 
-        /*
-         * Dapatkan pengguna daripada sesi Supabase Auth.
-         * INSERT memerlukan created_by = auth.uid().
-         * Untuk projek sedia ada, UPDATE hanya medan nama, template_id,
-         * settings dan updated_at. Medan images langsung tidak disentuh.
-         */
         const { data: userData, error: authError } =
             await slideshowSupabaseClient.auth.getUser();
 
         if(authError){
-            throw new Error(
-                "Gagal mendapatkan sesi Supabase: " + authError.message
-            );
+            throw new Error("Gagal mendapatkan sesi Supabase: " + authError.message);
         }
 
         const user = userData && userData.user;
-
         if(!user){
-            throw new Error(
-                "Sesi Supabase Auth tidak dijumpai. Sila log keluar dan log masuk semula."
-            );
+            throw new Error("Sesi Supabase Auth tidak dijumpai. Sila log keluar dan log masuk semula.");
         }
 
-        let projectId = currentProjectId;
+        let projectId = existingProjectId;
 
         if(projectId){
-            /* KEMAS KINI PROJEK SEDIA ADA — KEKALKAN IMAGES */
-            const { data, error } = await slideshowSupabaseClient
+            // Kembali memilih template: kemas kini projek yang sama.
+            // Kekalkan images dan semua tetapan Customize yang telah disimpan.
+            const {data: existingProject,error: readError} = await slideshowSupabaseClient
                 .from("slideshow_projects")
-                .update({
-                    name: template.name,
-                    template_id: template.id,
-                    settings: initialSettings,
-                    updated_at: new Date().toISOString()
-                })
-                .eq("id", projectId)
-                .select("id")
-                .single();
+                .select("id,name,template_id,images,settings")
+                .eq("id",projectId)
+                .maybeSingle();
 
-            if(error) throw error;
+            if(readError) throw readError;
+            if(!existingProject) throw new Error("Projek asal tidak dijumpai. Sila kembali ke senarai projek.");
 
-            if(!data || !data.id){
-                throw new Error("Projek sedia ada tidak dijumpai atau tidak boleh dikemas kini.");
+            let previousSettings = existingProject.settings || {};
+            if(typeof previousSettings === "string"){
+                try{ previousSettings = JSON.parse(previousSettings); }
+                catch(_){ previousSettings = {}; }
+            }
+            if(!previousSettings || typeof previousSettings !== "object" || Array.isArray(previousSettings)){
+                previousSettings = {};
             }
 
-            projectId = data.id;
+            const preservedSettings = {
+                ...initialSettings,
+                ...previousSettings,
+                templateId: template.id,
+                template: template
+            };
+
+            const {data: updatedProject,error: updateError} = await slideshowSupabaseClient
+                .from("slideshow_projects")
+                .update({
+                    name: existingProject.name || template.name,
+                    template_id: template.id,
+                    settings: preservedSettings,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id",projectId)
+                .select("id")
+                .maybeSingle();
+
+            if(updateError) throw updateError;
+            if(!updatedProject) throw new Error("Projek tidak berjaya dikemas kini. Semak kebenaran akses Supabase.");
         }else{
-            /* PROJEK BAHARU — HANYA JIKA TIADA PROJECT ID */
+            // Pilihan template pertama: cipta projek baharu.
             const { data, error } = await slideshowSupabaseClient
                 .from("slideshow_projects")
                 .insert({
@@ -590,29 +595,20 @@ async function selectTemplate(id){
                 .single();
 
             if(error) throw error;
-
-            if(!data || !data.id){
-                throw new Error("Project ID tidak diterima daripada Supabase.");
-            }
-
+            if(!data || !data.id) throw new Error("Project ID tidak diterima daripada Supabase.");
             projectId = data.id;
         }
 
         sessionStorage.setItem("felcra_current_project_id",String(projectId));
+        showToast(existingProjectId ? "Template berjaya ditukar. Projek, gambar dan tetapan asal dikekalkan." : t("createSuccess"));
 
-        showToast(t("createSuccess"));
-
-        window.location.href =
-            "view.html?id=" + encodeURIComponent(projectId);
+        window.location.href = "view.html?id=" + encodeURIComponent(projectId);
 
     }catch(error){
-        console.error("Create slideshow project error:",error);
-
+        console.error("Select slideshow template error:",error);
         isCreatingProject = false;
         buttons.forEach(button=>button.disabled = false);
-
         showToast(t("createError"));
-
         alert(
             t("createError") + "\n\n" +
             (error.message || "Unknown error") +
@@ -620,7 +616,6 @@ async function selectTemplate(id){
         );
     }
 }
-
 /* TEMPLATE CARD ACTIONS */
 document.getElementById("templateGrid").addEventListener("click",event=>{
     const button = event.target.closest("button[data-action]");
@@ -645,7 +640,6 @@ document.querySelectorAll("[data-wizard-disabled]").forEach(link=>{
 function logout(){
     if(confirm(t("logoutConfirm"))){
         sessionStorage.removeItem("felcra_selected_template");
-        sessionStorage.removeItem("felcra_current_project_id");
         localStorage.removeItem("felcra_sidebar");
         window.location.href = "../index.html";
     }
