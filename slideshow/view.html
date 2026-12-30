@@ -1034,7 +1034,7 @@ function normalizeImageRecord(item){
 
 function normalizeSettings(value,projectTemplateId=""){
  const s=value&&typeof value==="object"?value:{};
- const templateId=String(s.templateId||s.template?.id||projectTemplateId||"");
+ const templateId=String(projectTemplateId||s.templateId||s.template?.id||"");
  const templateMeta=TEMPLATE_LAYOUTS[templateId]||{};
  const template={
   ...(templateMeta.name?{name:templateMeta.name}:{}),
@@ -1124,6 +1124,7 @@ async function loadProject(){
 
   // STEP 3: Kekalkan ID projek apabila pengguna pergi ke Customize Template.
   $("step3Link").href="editor.html?id="+encodeURIComponent(projectId);
+  $("step3Link").dataset.projectId=projectId;
 
   renderImages();
   hideStatus();
@@ -1433,7 +1434,7 @@ async function saveProject(options={}){
 
  try{
   // Keep the chosen Step 1 template identity attached to this project.
-  const templateId=String(settings.templateId||settings.template?.id||project?.template_id||"");
+  const templateId=String(project?.template_id||settings.templateId||settings.template?.id||"");
   settings=normalizeSettings({...settings,templateId},templateId);
   const orderedImages=images.map(normalizeImageRecord);
 
@@ -1863,6 +1864,21 @@ function bindEvents(){
  });
 
  $("saveBtn").addEventListener("click",saveProject);
+
+ // Jangan tinggalkan Step 2 sebelum semua gambar, susunan dan metadata disimpan.
+ $("step3Link").addEventListener("click",async event=>{
+  event.preventDefault();
+  if(uploading){
+   showStatus(t("uploading"),"info");
+   return;
+  }
+  const saved=await saveProject({silent:true});
+  if(!saved){
+   showStatus("Gagal menyimpan perubahan Step 2. Semak mesej ralat dan cuba lagi.","error");
+   return;
+  }
+  window.location.href="editor.html?id="+encodeURIComponent(projectId);
+ });
  $("previewBtn").addEventListener("click",previewProject);
 
  $("backBtn").addEventListener("click",()=>{
