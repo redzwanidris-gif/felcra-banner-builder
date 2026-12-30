@@ -294,6 +294,39 @@ body.sidebar-hidden .main{margin-left:0}
  .canvas-heading{align-items:flex-start;flex-direction:column}
  .preview-controls{align-items:flex-start}
 }
+
+/* HOVER OVERLAY EDITOR PREVIEW */
+.slide-card{isolation:isolate}
+.hover-overlay{
+ position:absolute;inset:0;z-index:3;display:flex;align-items:center;
+ justify-content:center;padding:12px;text-align:center;opacity:0;
+ pointer-events:none;transition:opacity var(--overlay-duration,450ms) ease,
+ transform var(--overlay-duration,450ms) ease;
+ transform:translateY(0) scale(1) rotateX(0);transform-origin:center;
+}
+.hover-overlay span{font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.slide-card:hover .hover-overlay,.slide-card:focus-visible .hover-overlay,
+.slide-card.overlay-active .hover-overlay{opacity:1}
+.slide-card[data-overlay-transition="slide"] .hover-overlay{transform:translateY(100%)}
+.slide-card[data-overlay-transition="slide"]:hover .hover-overlay,
+.slide-card[data-overlay-transition="slide"].overlay-active .hover-overlay{transform:translateY(0)}
+.slide-card[data-overlay-transition="zoom"] .hover-overlay{transform:scale(.65)}
+.slide-card[data-overlay-transition="zoom"]:hover .hover-overlay,
+.slide-card[data-overlay-transition="zoom"].overlay-active .hover-overlay{transform:scale(1)}
+.slide-card[data-overlay-transition="flip"] .hover-overlay{transform:rotateX(90deg);backface-visibility:hidden}
+.slide-card[data-overlay-transition="flip"]:hover .hover-overlay,
+.slide-card[data-overlay-transition="flip"].overlay-active .hover-overlay{transform:rotateX(0)}
+.slide-card[data-overlay-transition="fade"] .hover-overlay{transform:none}
+.overlay-settings-list{display:grid;gap:12px;margin-top:14px}
+.overlay-setting-card{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface)}
+.overlay-setting-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.overlay-setting-head strong{font-size:11px}
+.overlay-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.overlay-setting-grid .field{margin:8px 0}
+.overlay-setting-grid input[type=color]{height:38px;padding:3px}
+.overlay-empty{padding:12px;border-radius:7px;background:var(--navy-soft);color:var(--navy);font-size:11px;line-height:1.6}
+@media(max-width:650px){.overlay-setting-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -535,6 +568,31 @@ body.sidebar-hidden .main{margin-left:0}
    </div>
   </div>
 
+
+  <!-- HOVER OVERLAY SETTINGS -->
+  <div class="section" id="hoverOverlaySection">
+   <h3 data-i18n="hoverOverlayHeading">HOVER OVERLAY / KESAN APABILA CURSOR DI ATAS GAMBAR</h3>
+   <div class="action-intro" data-i18n="hoverOverlayIntro">Tetapkan kotak warna dan tulisan yang akan menutup setiap gambar apabila pengguna menggerakkan cursor ke atasnya.</div>
+   <div class="settings-grid">
+    <div class="field">
+     <label data-i18n="enableHoverOverlay">Aktifkan Hover Overlay</label>
+     <select id="hoverOverlayEnabled"><option value="true">Aktif</option><option value="false">Tidak Aktif</option></select>
+    </div>
+    <div class="field">
+     <label data-i18n="overlayTransition">Jenis Transition</label>
+     <select id="overlayTransition">
+      <option value="fade">Fade</option><option value="slide">Slide Up</option><option value="zoom">Zoom</option><option value="flip">Flip</option>
+     </select>
+    </div>
+    <div class="field">
+     <label data-i18n="overlaySpeed">Kelajuan Transition</label>
+     <select id="overlaySpeed"><option value="250">Pantas</option><option value="450" selected>Sederhana</option><option value="800">Perlahan</option></select>
+    </div>
+   </div>
+   <p class="hint" data-i18n="overlayTouchHint">Pada telefon atau tablet, pengguna boleh ketik gambar untuk memaparkan overlay.</p>
+   <div id="hoverOverlayItems" class="overlay-settings-list"><div class="overlay-empty" data-i18n="overlayLoading">Memuatkan tetapan gambar...</div></div>
+  </div>
+
   <!-- IMAGE CLICK ACTION -->
   <div class="section">
    <h3 data-i18n="clickActionHeading">IMAGE CLICK ACTION</h3>
@@ -735,6 +793,7 @@ let projectId=new URLSearchParams(window.location.search).get("id");
 let currentProject=null;
 let projectImages=[];
 let isProjectLoaded=false;
+let savedHoverOverlay={enabled:false,transition:"fade",speed:450,items:[]};
 
 const translations={
 ms:{
@@ -787,7 +846,15 @@ ms:{
  noProject:"ID projek tidak ditemui. Sila buka Customize Template melalui projek Step 2.",
  projectNotFound:"Projek tidak ditemui atau anda tiada kebenaran untuk mengaksesnya.",
  loadFailed:"Gagal memuatkan projek: ",saveFailed:"Gagal menyimpan tetapan: ",
- noImagesCount:"Tiada gambar"
+ noImagesCount:"Tiada gambar",
+ hoverOverlayHeading:"HOVER OVERLAY / KESAN APABILA CURSOR DI ATAS GAMBAR",
+ hoverOverlayIntro:"Tetapkan kotak warna dan tulisan yang akan menutup setiap gambar apabila pengguna menggerakkan cursor ke atasnya.",
+ enableHoverOverlay:"Aktifkan Hover Overlay",overlayTransition:"Jenis Transition",overlaySpeed:"Kelajuan Transition",
+ overlayTouchHint:"Pada telefon atau tablet, pengguna boleh ketik gambar untuk memaparkan overlay.",
+ overlayLoading:"Memuatkan tetapan gambar...",overlayNoImages:"Tiada gambar. Muat naik gambar di Step 2 dahulu.",
+ overlayImage:"Gambar",overlayText:"Tulisan Overlay",overlayTextPlaceholder:"Contoh: STAFF",overlayBoxColor:"Warna Kotak",
+ overlayTextColor:"Warna Tulisan",overlayFontSize:"Saiz Tulisan",overlayTextPosition:"Kedudukan Tulisan",
+ overlayCenter:"Tengah",overlayBottom:"Bawah",overlayActive:"Aktif",overlayInactive:"Tidak Aktif"
 },
 en:{
  systemDescription:"Content Management System",dashboard:"▦ &nbsp; Dashboard",
@@ -838,7 +905,15 @@ en:{
  noProject:"Project ID not found. Open Customize Template through the Step 2 project.",
  projectNotFound:"Project not found or you do not have permission to access it.",
  loadFailed:"Failed to load project: ",saveFailed:"Failed to save settings: ",
- noImagesCount:"No images"
+ noImagesCount:"No images",
+ hoverOverlayHeading:"HOVER OVERLAY / IMAGE HOVER EFFECT",
+ hoverOverlayIntro:"Set the colored panel and text that covers each image when a visitor moves the cursor over it.",
+ enableHoverOverlay:"Enable Hover Overlay",overlayTransition:"Transition Type",overlaySpeed:"Transition Speed",
+ overlayTouchHint:"On phones or tablets, visitors can tap an image to show the overlay.",
+ overlayLoading:"Loading image settings...",overlayNoImages:"No images. Upload images in Step 2 first.",
+ overlayImage:"Image",overlayText:"Overlay Text",overlayTextPlaceholder:"Example: STAFF",overlayBoxColor:"Box Color",
+ overlayTextColor:"Text Color",overlayFontSize:"Text Size",overlayTextPosition:"Text Position",
+ overlayCenter:"Center",overlayBottom:"Bottom",overlayActive:"Enabled",overlayInactive:"Disabled"
 }
 };
 
@@ -941,51 +1016,18 @@ function determineDisplayMode(template){
 }
 
 function loadSelectedTemplate(){
- let storedTemplate=null;
  try{
-  storedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
+  selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
  }catch(error){
-  storedTemplate=null;
+  selectedTemplate=null;
  }
 
- const projectTemplateId=String(currentProject?.template_id||"");
- const storedTemplateId=String(storedTemplate?.id??"");
-
- // template_id dalam rekod projek ialah sumber utama. Session storage hanya
- // digunakan jika ID-nya sepadan dengan projek yang sedang dibuka.
- if(projectTemplateId){
-  if(storedTemplate && storedTemplateId===projectTemplateId){
-   selectedTemplate=storedTemplate;
-  }else{
-   const templateMeta={
-    "1":{name:"Dynamic Image Slider",layout:"hero"},
-    "2":{name:"Responsive jQuery Slider",layout:"responsive"},
-    "3":{name:"Full Width Hero Slider",layout:"hero"},
-    "4":{name:"Split Image Slider",layout:"split"},
-    "5":{name:"Portfolio Skin Gallery",layout:"grid"},
-    "6":{name:"Masonry Gallery",layout:"masonry"},
-    "7":{name:"Lightbox Gallery",layout:"grid"},
-    "8":{name:"Horizontal Gallery",layout:"horizontal"},
-    "9":{name:"Promotional Card Slider",layout:"cards"},
-    "10":{name:"News & Announcement Slider",layout:"news"},
-    "11":{name:"Vertical Slider",layout:"vertical"},
-    "12":{name:"3D Coverflow Slider",layout:"coverflow"},
-    "13":{name:"Cool Team Slider",layout:"team"},
-    "14":{name:"Hipster Meet the Team",layout:"team"},
-    "15":{name:"Stacked Card Slider",layout:"stack"},
-    "16":{name:"Filmstrip Slider",layout:"film"}
-   };
-   const meta=templateMeta[projectTemplateId]||{};
-   selectedTemplate={
-    id:projectTemplateId,
-    name:meta.name||projectTemplateId,
-    layout:meta.layout||projectTemplateId
-   };
-  }
- }else if(storedTemplate){
-  selectedTemplate=storedTemplate;
- }else{
-  selectedTemplate=null;
+ if(!selectedTemplate&&currentProject?.template_id){
+  selectedTemplate={
+   id:currentProject.template_id,
+   name:currentProject.template_id,
+   layout:currentProject.template_id
+  };
  }
 
  if(selectedTemplate){
@@ -997,6 +1039,7 @@ function loadSelectedTemplate(){
 
  currentDisplayMode=determineDisplayMode(selectedTemplate);
 }
+
 /* LINK NAVIGASI KE STEP LAIN KEKALKAN ID PROJEK */
 function updateProjectLinks(){
  if(!projectId)return;
@@ -1030,11 +1073,7 @@ async function loadProject(){
  currentProject=data;
 
  projectImages=Array.isArray(data.images)
-  ?data.images.filter(item=>item&&(item.url||item.thumbnailUrl)).map(item=>({
-    ...item,
-    url:item.url||item.thumbnailUrl,
-    thumbnailUrl:item.thumbnailUrl||item.url
-   }))
+  ?data.images.filter(item=>item&&item.url)
   :[];
 
  updateProjectLinks();
@@ -1065,6 +1104,7 @@ async function loadProject(){
  }
 
  isProjectLoaded=true;
+ renderHoverOverlaySettings();
  updatePreviewNote();
  updatePreview();
 
@@ -1077,7 +1117,7 @@ const settingIds=[
  "themeColor","fontFamily","showImageName","animationType","animationSpeed",
  "autoPlay","loopSlides","pauseHover","showNavigation","showPagination",
  "borderStyle","shadowEffect","globalAction","globalUrl",
- "globalDetailTitle","globalDetailText","enableIndividualActions"
+ "globalDetailTitle","globalDetailText","enableIndividualActions","hoverOverlayEnabled","overlayTransition","overlaySpeed"
 ];
 
 function collectSettings(){
@@ -1100,6 +1140,15 @@ function collectSettings(){
   });
  }
 
+ settings.hoverOverlay={
+  enabled:document.getElementById("hoverOverlayEnabled").value==="true",
+  transition:document.getElementById("overlayTransition").value,
+  speed:Number(document.getElementById("overlaySpeed").value)||450,
+  items:projectImages.map((item,index)=>{
+   const cfg=getOverlayItem(index);
+   return {...cfg,key:getImageIdentity(item),text:cfg.text||"",bgColor:cfg.bgColor||"#183b63",textColor:cfg.textColor||"#ffffff",fontSize:Number(cfg.fontSize)||24,position:cfg.position||"center"};
+  })
+ };
  settings.deviceMode=currentDevice;
  settings.templateId=getTemplateId(selectedTemplate);
  settings.template=selectedTemplate;
@@ -1130,6 +1179,13 @@ function applySettings(settings){
   });
  }
 
+ if(settings.hoverOverlay&&typeof settings.hoverOverlay==="object"){
+  document.getElementById("hoverOverlayEnabled").value=settings.hoverOverlay.enabled===false?"false":"true";
+  document.getElementById("overlayTransition").value=settings.hoverOverlay.transition||"fade";
+  document.getElementById("overlaySpeed").value=String(settings.hoverOverlay.speed||450);
+  savedHoverOverlay=settings.hoverOverlay;
+ }
+ renderHoverOverlaySettings();
  if(settings.deviceMode)currentDevice=settings.deviceMode;
 
  updateIndividualVisibility();
@@ -1145,6 +1201,7 @@ async function saveTemplateSettings(){
   return;
  }
 
+ readHoverOverlayControls();
  const settings=collectSettings();
  const saveButtons=document.querySelectorAll('[onclick="saveTemplateSettings()"]');
 
@@ -1229,6 +1286,67 @@ function getPreviewImages(){
  return projectImages;
 }
 
+function getImageIdentity(item){
+ return String(item?.imagekit_file_id||item?.fileId||item?.url||item?.thumbnailUrl||item?.name||"");
+}
+
+function getOverlayItem(index){
+ const item=projectImages[index]||{};
+ const key=getImageIdentity(item);
+ const list=Array.isArray(savedHoverOverlay?.items)?savedHoverOverlay.items:[];
+ return list.find(x=>x&&x.key===key)||list[index]||{
+  key,text:"",bgColor:"#183b63",textColor:"#ffffff",fontSize:24,position:"center"
+ };
+}
+
+function readHoverOverlayControls(){
+ savedHoverOverlay={
+  enabled:document.getElementById("hoverOverlayEnabled").value==="true",
+  transition:document.getElementById("overlayTransition").value||"fade",
+  speed:Number(document.getElementById("overlaySpeed").value)||450,
+  items:projectImages.map((item,index)=>({ ...getOverlayItem(index),key:getImageIdentity(item) }))
+ };
+}
+
+function renderHoverOverlaySettings(){
+ const host=document.getElementById("hoverOverlayItems");
+ if(!host)return;
+ host.innerHTML="";
+ if(!projectImages.length){
+  const empty=document.createElement("div");empty.className="overlay-empty";empty.textContent=t("overlayNoImages");host.append(empty);return;
+ }
+ projectImages.forEach((item,index)=>{
+  const cfg=getOverlayItem(index);
+  const card=document.createElement("div");card.className="overlay-setting-card";
+  const head=document.createElement("div");head.className="overlay-setting-head";
+  const title=document.createElement("strong");title.textContent=t("overlayImage")+" "+(index+1)+" — "+(item.name||"Gambar "+(index+1));
+  const badge=document.createElement("span");badge.className="action-badge";badge.textContent="SLOT "+String(index+1).padStart(2,"0");
+  head.append(title,badge);card.append(head);
+  const grid=document.createElement("div");grid.className="overlay-setting-grid";
+  const makeField=(labelText,control)=>{const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.textContent=labelText;wrap.append(label,control);grid.append(wrap);};
+  const text=document.createElement("input");text.type="text";text.maxLength=80;text.placeholder=t("overlayTextPlaceholder");text.value=cfg.text||"";
+  text.addEventListener("input",()=>{cfg.text=text.value;saveOverlayItem(index,cfg);});
+  const bg=document.createElement("input");bg.type="color";bg.value=cfg.bgColor||"#183b63";bg.addEventListener("input",()=>{cfg.bgColor=bg.value;saveOverlayItem(index,cfg);});
+  const fg=document.createElement("input");fg.type="color";fg.value=cfg.textColor||"#ffffff";fg.addEventListener("input",()=>{cfg.textColor=fg.value;saveOverlayItem(index,cfg);});
+  const size=document.createElement("input");size.type="number";size.min="10";size.max="100";size.value=cfg.fontSize||24;size.addEventListener("input",()=>{cfg.fontSize=Math.max(10,Math.min(100,Number(size.value)||24));saveOverlayItem(index,cfg);});
+  const position=document.createElement("select");
+  [["center",t("overlayCenter")],["bottom",t("overlayBottom")]].forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;position.append(op);});
+  position.value=cfg.position||"center";position.addEventListener("change",()=>{cfg.position=position.value;saveOverlayItem(index,cfg);});
+  makeField(t("overlayText"),text);makeField(t("overlayBoxColor"),bg);makeField(t("overlayTextColor"),fg);makeField(t("overlayFontSize"),size);makeField(t("overlayTextPosition"),position);
+  card.append(grid);host.append(card);
+ });
+}
+
+function saveOverlayItem(index,cfg){
+ const items=Array.isArray(savedHoverOverlay?.items)?[...savedHoverOverlay.items]:[];
+ const key=getImageIdentity(projectImages[index]);
+ const next={...cfg,key};
+ const existing=items.findIndex(x=>x&&x.key===key);
+ if(existing>=0)items[existing]=next;else items[index]=next;
+ savedHoverOverlay={...savedHoverOverlay,items};
+ updatePreview();
+}
+
 function createPreviewCard(item,index){
  const card=document.createElement("div");
  card.className="slide-card";
@@ -1248,6 +1366,20 @@ function createPreviewCard(item,index){
  };
 
  card.append(img);
+ const overlayCfg=getOverlayItem(index);
+ const overlayEnabled=document.getElementById("hoverOverlayEnabled").value==="true";
+ if(overlayEnabled&&overlayCfg.text){
+  card.dataset.overlayTransition=document.getElementById("overlayTransition").value||"fade";
+  card.style.setProperty("--overlay-duration",(Number(document.getElementById("overlaySpeed").value)||450)+"ms");
+  const overlay=document.createElement("div");overlay.className="hover-overlay";
+  overlay.style.background=overlayCfg.bgColor||"#183b63";
+  overlay.style.color=overlayCfg.textColor||"#ffffff";
+  if(overlayCfg.position==="bottom"){overlay.style.alignItems="flex-end";overlay.style.paddingBottom="18px";}
+  const overlayText=document.createElement("span");overlayText.textContent=overlayCfg.text;
+  overlayText.style.fontSize=(Number(overlayCfg.fontSize)||24)+"px";
+  overlay.append(overlayText);card.append(overlay);
+  card.tabIndex=0;
+ }
 
  const showName=document.getElementById("showImageName").checked;
  const mode=currentDisplayMode;
@@ -1267,7 +1399,13 @@ function createPreviewCard(item,index){
   card.append(caption);
  }
 
- card.addEventListener("click",()=>showPreviewAction(index));
+ card.addEventListener("click",()=>{
+  if(overlayEnabled&&overlayCfg.text&&window.matchMedia("(hover: none)").matches&&!card.classList.contains("overlay-active")){
+   card.classList.add("overlay-active");
+   return;
+  }
+  showPreviewAction(index);
+ });
 
  return card;
 }
@@ -1552,8 +1690,9 @@ function resetSettings(){
   animationType:"slide",animationSpeed:"4000",
   showNavigation:"yes",showPagination:"yes",borderStyle:"none",shadowEffect:"none",
   globalAction:"none",globalUrl:"",globalDetailTitle:"",globalDetailText:"",
-  enableIndividualActions:false
+  enableIndividualActions:false,hoverOverlayEnabled:"false",overlayTransition:"fade",overlaySpeed:"450"
  };
+ savedHoverOverlay={enabled:false,transition:"fade",speed:450,items:projectImages.map(item=>({key:getImageIdentity(item),text:"",bgColor:"#183b63",textColor:"#ffffff",fontSize:24,position:"center"}))};
 
  Object.entries(defaults).forEach(([id,value])=>{
   const el=document.getElementById(id);
@@ -1579,6 +1718,7 @@ function resetSettings(){
  updateIndividualVisibility();
  updateActionFields();
  updateDeviceButtons();
+ renderHoverOverlaySettings();
  updatePreview();
 
  startPlayback();
@@ -1630,6 +1770,7 @@ document.getElementById("animationSpeed").addEventListener("change",()=>{
 document.getElementById("autoPlay").addEventListener("change",updatePlayback);
 document.getElementById("globalAction").addEventListener("change",updateActionFields);
 document.getElementById("enableIndividualActions").addEventListener("change",updateIndividualVisibility);
+["hoverOverlayEnabled","overlayTransition","overlaySpeed"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{readHoverOverlayControls();updatePreview();}));
 
 document.getElementById("slideshowPreview").addEventListener("mouseenter",()=>{
  if(document.getElementById("pauseHover").checked&&isPlaying)stopPlayback();
