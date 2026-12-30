@@ -941,18 +941,51 @@ function determineDisplayMode(template){
 }
 
 function loadSelectedTemplate(){
+ let storedTemplate=null;
  try{
-  selectedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
+  storedTemplate=JSON.parse(sessionStorage.getItem("felcra_selected_template"));
  }catch(error){
-  selectedTemplate=null;
+  storedTemplate=null;
  }
 
- if(!selectedTemplate&&currentProject?.template_id){
-  selectedTemplate={
-   id:currentProject.template_id,
-   name:currentProject.template_id,
-   layout:currentProject.template_id
-  };
+ const projectTemplateId=String(currentProject?.template_id||"");
+ const storedTemplateId=String(storedTemplate?.id??"");
+
+ // template_id dalam rekod projek ialah sumber utama. Session storage hanya
+ // digunakan jika ID-nya sepadan dengan projek yang sedang dibuka.
+ if(projectTemplateId){
+  if(storedTemplate && storedTemplateId===projectTemplateId){
+   selectedTemplate=storedTemplate;
+  }else{
+   const templateMeta={
+    "1":{name:"Dynamic Image Slider",layout:"hero"},
+    "2":{name:"Responsive jQuery Slider",layout:"responsive"},
+    "3":{name:"Full Width Hero Slider",layout:"hero"},
+    "4":{name:"Split Image Slider",layout:"split"},
+    "5":{name:"Portfolio Skin Gallery",layout:"grid"},
+    "6":{name:"Masonry Gallery",layout:"masonry"},
+    "7":{name:"Lightbox Gallery",layout:"grid"},
+    "8":{name:"Horizontal Gallery",layout:"horizontal"},
+    "9":{name:"Promotional Card Slider",layout:"cards"},
+    "10":{name:"News & Announcement Slider",layout:"news"},
+    "11":{name:"Vertical Slider",layout:"vertical"},
+    "12":{name:"3D Coverflow Slider",layout:"coverflow"},
+    "13":{name:"Cool Team Slider",layout:"team"},
+    "14":{name:"Hipster Meet the Team",layout:"team"},
+    "15":{name:"Stacked Card Slider",layout:"stack"},
+    "16":{name:"Filmstrip Slider",layout:"film"}
+   };
+   const meta=templateMeta[projectTemplateId]||{};
+   selectedTemplate={
+    id:projectTemplateId,
+    name:meta.name||projectTemplateId,
+    layout:meta.layout||projectTemplateId
+   };
+  }
+ }else if(storedTemplate){
+  selectedTemplate=storedTemplate;
+ }else{
+  selectedTemplate=null;
  }
 
  if(selectedTemplate){
@@ -964,7 +997,6 @@ function loadSelectedTemplate(){
 
  currentDisplayMode=determineDisplayMode(selectedTemplate);
 }
-
 /* LINK NAVIGASI KE STEP LAIN KEKALKAN ID PROJEK */
 function updateProjectLinks(){
  if(!projectId)return;
@@ -998,7 +1030,11 @@ async function loadProject(){
  currentProject=data;
 
  projectImages=Array.isArray(data.images)
-  ?data.images.filter(item=>item&&item.url)
+  ?data.images.filter(item=>item&&(item.url||item.thumbnailUrl)).map(item=>({
+    ...item,
+    url:item.url||item.thumbnailUrl,
+    thumbnailUrl:item.thumbnailUrl||item.url
+   }))
   :[];
 
  updateProjectLinks();
