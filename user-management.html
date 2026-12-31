@@ -1458,12 +1458,8 @@ async function initialize(){
     return;
   }
 
-  const adminName = currentProfile.full_name || "Super Admin";
-
-  document.getElementById("adminName").textContent = adminName;
-
-  document.getElementById("adminAvatar").textContent =
-    adminName.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ document.getElementById("adminName").textContent = "Super Admin";
+document.getElementById("adminAvatar").textContent = "SA";
 
   renderUsers();
 
